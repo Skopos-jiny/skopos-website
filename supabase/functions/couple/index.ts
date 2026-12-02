@@ -38,6 +38,43 @@ async function findCouple(sb, uid) {
   return data && data.length ? data[0] : null;
 }
 
+// 결제 직후 초대 코드 발급이 늦어졌고, 결제 화면의 자동 재확인 기록(이 탭의 sessionStorage)까지 사라진 경우
+// (다른 기기·새 탭·24시간 경과) 커플 화면에서 상태를 볼 때 같은 결제로 코드를 한 번만 발급해 복구한다.
+// 추가 결제 없음 · couples.imp_uid 고유 인덱스로 중복 발급 방지 (verify-payment ensureCoupleCode 와 같은 규칙)
+const COUPLE_ORDER_NAME = 'SKOPOS SDTI 커플 진단 (2인)';
+function makeCoupleCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = '';
+  for (let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  return c;
+}
+async function recoverOwnerCouple(sb, uid) {
+  const { data: pays, error } = await sb.from('payments')
+    .select('imp_uid,merchant_uid,status,order_name')
+    .eq('user_id', uid).eq('status', 'paid').eq('order_name', COUPLE_ORDER_NAME)
+    .order('paid_at', { ascending: false }).limit(5);
+  if (error) { console.error('couple recover lookup failed:', error.message); return null; }
+  const pay = (pays || []).find(p => p && p.imp_uid);
+  if (!pay) return null;
+  const { data: existing } = await sb.from('couples').select('*').eq('imp_uid', pay.imp_uid).maybeSingle();
+  if (existing) return existing;
+  for (let i = 0; i < 5; i++) {
+    const code = makeCoupleCode();
+    const { error: cErr } = await sb.from('couples').insert([{ code, owner_id: uid, imp_uid: pay.imp_uid, merchant_uid: pay.merchant_uid }]);
+    if (!cErr) {
+      console.error('couple: recovered missing invite code on status', pay.imp_uid);
+      const { data: made } = await sb.from('couples').select('*').eq('imp_uid', pay.imp_uid).maybeSingle();
+      return made || { code, owner_id: uid, partner_id: null, imp_uid: pay.imp_uid };
+    }
+    if (cErr.code === '23505') {
+      const { data: raced } = await sb.from('couples').select('*').eq('imp_uid', pay.imp_uid).maybeSingle();
+      if (raced) return raced;
+    }
+    console.error('couple recover insert failed:', cErr.message);
+  }
+  return null;
+}
+
 async function ensureEntitlement(sb, me, code) {
   // 파트너 정밀 검사 이용권이 없으면 발급. 이미 있으면 그대로 true
   const { data: ent, error: eErr } = await sb.from('payments').select('id')
@@ -132,7 +169,7 @@ const handler = async (event) => {
       return json(200, { success: true, code });
     }
 
-    const c = await findCouple(sb, me.id);
+    const c = (await findCouple(sb, me.id)) || (await recoverOwnerCouple(sb, me.id));
     if (!c) return json(200, { success: true, couple: null });
 
     const role = c.owner_id === me.id ? 'owner' : 'partner';
