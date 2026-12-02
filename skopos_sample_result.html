@@ -43,7 +43,7 @@
   --green:#8CB450;--green-lt:#EEF5DD;
   --blue:#008CDC;--blue-lt:#D7EEFA;
   --purple:#7E57C2;--teal:#26A69A;--coral:#FF7043;
-  --dark:#0F0F1A;--mid:#3D3D5C;--gray:#8890A4;
+  --dark:#0F0F1A;--mid:#3D3D5C;--gray:#6B7286;
   --line:rgba(15,15,26,.08);
   --bg:#F7F8FC;--cream:#FDF8F3;--white:#FFFFFF;
   --gold:#C9A96E;
@@ -95,7 +95,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 
 /* ── 챕터 구분선 ── */
 .chapter{margin:60px 0 28px;text-align:center}
-.chapter-num{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-variant-numeric:lining-nums;font-size:1rem;color:var(--gold);letter-spacing:.3em;font-weight:500;margin-bottom:6px}
+.chapter-num{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-variant-numeric:lining-nums;font-size:1rem;color:var(--gold);color:color-mix(in srgb,var(--gold) 70%,#1A1A2E);letter-spacing:.3em;font-weight:600;margin-bottom:6px}
 .chapter-title{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-variant-numeric:lining-nums;font-size:1.7rem;font-weight:500;color:var(--dark);letter-spacing:-.015em}
 .chapter-line{width:60px;height:1px;background:var(--gold);margin:14px auto 0}
 
@@ -147,7 +147,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .score-dot{font-size:1rem;line-height:1}
 .score-dot.filled{color:var(--dot-color, var(--pink))}
 .score-dot.empty{color:rgba(15,15,26,.12)}
-.score-tier{font-size:.72rem;font-weight:800;color:var(--dot-color, var(--pink));min-width:80px;text-align:right;letter-spacing:-.005em}
+.score-tier{font-size:.72rem;font-weight:800;color:var(--dot-color, var(--pink));color:color-mix(in srgb,var(--dot-color, var(--pink)) 62%,#1A1A2E);min-width:80px;text-align:right;letter-spacing:-.005em}
 
 /* ── TOP 3 욕구 카드 ── */
 .top3-grid{display:grid;gap:16px;margin-top:8px}
@@ -181,13 +181,13 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
   font-size:.82rem;color:var(--mid);line-height:1.75;font-weight:500;
   margin-bottom:12px;
 }
-.top-behavior-label{font-size:.66rem;font-weight:800;color:var(--tc, var(--pink));letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
+.top-behavior-label{font-size:.66rem;font-weight:800;color:var(--tc, var(--pink));color:color-mix(in srgb,var(--tc, var(--pink)) 62%,#1A1A2E);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
 .top-impl{
   padding:14px 16px;background:rgba(220,20,120,.04);
   border-left:3px solid var(--tc, var(--pink));border-radius:0 12px 12px 0;
   font-size:.82rem;color:var(--mid);line-height:1.75;font-weight:500;
 }
-.top-impl-label{font-size:.66rem;font-weight:800;color:var(--tc, var(--pink));letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
+.top-impl-label{font-size:.66rem;font-weight:800;color:var(--tc, var(--pink));color:color-mix(in srgb,var(--tc, var(--pink)) 62%,#1A1A2E);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
 
 /* ── 인테리어 처방 미리보기 ── */
 .rx-grid{display:grid;gap:14px;margin-top:8px}
@@ -204,9 +204,9 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
   background:var(--pink-lt);color:var(--pink);
   font-size:.78rem;font-weight:700;border-radius:50px;
 }
-.rx-item.alt{background:var(--blue-lt);color:var(--blue)}
-.rx-item.alt2{background:var(--green-lt);color:var(--green)}
-.rx-item.alt3{background:var(--orange-lt);color:var(--orange)}
+.rx-item.alt{background:var(--blue-lt);color:var(--blue);color:color-mix(in srgb,var(--blue) 55%,#1A1A2E)}
+.rx-item.alt2{background:var(--green-lt);color:var(--green);color:color-mix(in srgb,var(--green) 55%,#1A1A2E)}
+.rx-item.alt3{background:var(--orange-lt);color:var(--orange);color:color-mix(in srgb,var(--orange) 55%,#1A1A2E)}
 
 /* ── 컬러 팔레트 미리보기 ── */
 .palette-card{
@@ -393,10 +393,10 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .mk-risk-item strong{display:block;font-size:.98rem;color:#0F0F1A;margin-bottom:3px;word-break:keep-all}
 .mk-risk-item p{font-size:.86rem;color:#4A4E63;line-height:1.7;margin:0;word-break:keep-all}
 .mk-risk-item p.mk-fix{margin-top:8px;font-size:.82rem;font-weight:700;color:#DC1478;background:#FFF4F9;border-radius:8px;padding:7px 10px;line-height:1.55}
-.mk-src{display:inline-block;margin-top:6px;font-size:.7rem;color:#8890A4;font-weight:600}
+.mk-src{display:inline-block;margin-top:6px;font-size:.7rem;color:#6B7286;font-weight:600}
 .mk-close{margin:14px 0 0;text-align:center;font-size:.9rem;font-weight:800;color:#0F0F1A;line-height:1.6;word-break:keep-all}
 .mk-close em{font-style:normal;color:#DC1478}
-.mk-note{margin:8px 0 0;text-align:center;font-size:.72rem;color:#8890A4;line-height:1.6;word-break:keep-all}
+.mk-note{margin:8px 0 0;text-align:center;font-size:.72rem;color:#6B7286;line-height:1.6;word-break:keep-all}
 .mk-cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(15,15,26,.08);border-radius:14px;overflow:hidden;font-size:.86rem;text-align:left}
 .mk-cmp th,.mk-cmp td{padding:12px 10px;border-bottom:1px solid rgba(15,15,26,.06);vertical-align:top;line-height:1.55;word-break:keep-all}
 .mk-cmp tr:last-child th,.mk-cmp tr:last-child td{border-bottom:0}
@@ -404,7 +404,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .mk-cmp thead th.mk-pro{background:#DC1478;color:#fff}
 .mk-cmp tbody th{width:17%;color:#6B7088;font-weight:700;background:#FBFBFD}
 .mk-cmp td.mk-pro{background:#FFF7FB;color:#0F0F1A;font-weight:700}
-.mk-cmp td.mk-free{color:#8890A4}
+.mk-cmp td.mk-free{color:#6B7286}
 .mk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:mk}
 .mk-step{background:#fff;border:1px solid rgba(15,15,26,.07);border-radius:14px;padding:14px 10px;text-align:center}
 .mk-step b{display:block;font-size:.7rem;color:#DC1478;font-weight:800;margin-bottom:4px}
@@ -434,7 +434,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .mk-why-row{display:grid;grid-template-columns:38% 1fr;gap:10px;align-items:start;background:#fff;border:1px solid rgba(15,15,26,.07);border-radius:14px;padding:13px 14px;text-align:left}
 .mk-why-row b{font-size:.86rem;color:#0F0F1A;line-height:1.5;word-break:keep-all}
 .mk-why-row span{font-size:.8rem;color:#4A4E63;line-height:1.6;word-break:keep-all}
-.mk-why-row em{font-style:normal;display:block;margin-top:3px;font-size:.7rem;color:#8890A4;font-weight:600}
+.mk-why-row em{font-style:normal;display:block;margin-top:3px;font-size:.7rem;color:#6B7286;font-weight:600}
 .mk-map{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(15,15,26,.08);border-radius:14px;overflow:hidden;font-size:.82rem;text-align:left}
 .mk-map th,.mk-map td{padding:10px 10px;border-bottom:1px solid rgba(15,15,26,.06);line-height:1.5;word-break:keep-all;vertical-align:top}
 .mk-map tr:last-child td{border-bottom:0}
@@ -475,6 +475,9 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .top-body{text-align:justify;text-align-last:left;text-justify:inter-word;word-break:keep-all;letter-spacing:-.01em;text-wrap:pretty}
 .result-desc,.locked-sub{text-align:center;word-break:keep-all;text-wrap:balance}
 .hero-title,.final-cta-title,.locked-title,.hero-sub,.final-cta-sub{text-wrap:balance;word-break:keep-all}
+
+/* 모바일 좁은 칸에서는 양쪽 맞춤 대신 왼쪽 정렬 (단어 사이가 벌어지지 않게, 2026-12-03) */
+@media(max-width:560px){.mk-risk-item p,.mk-case p,.mk-why-row span,.mk-faq p,.mk-qa span,.top-body{text-align:left}}
 </style>
 <script src="/skopos-track.js" defer></script>
 <style id="ib-launch-css">
@@ -487,8 +490,8 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .ib-launch-btn{display:block;max-width:320px;margin:0 auto;padding:13px 16px;border-radius:50px;background:#E91E8C;color:#fff;font-weight:800;font-size:.92rem;text-decoration:none}
 .ib-launch-link{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:700;color:#E91E8C;text-decoration:none}
 </style>
-<link rel="stylesheet" href="/skopos-typo.css">
-<script src="/skopos-typo.js" defer></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<script src="/skopos-typo.js?v=20261203" defer></script>
 </head>
 <body>
 
