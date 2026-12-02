@@ -131,7 +131,7 @@
       fire(session.user);
     } else if (!opts.passive) {
       if (opts.onGate) { try { opts.onGate(); } catch (e) {} }
-      mountGate({ title: opts.title, subtitle: opts.subtitle });
+      mountGate({ title: opts.title, subtitle: opts.subtitle, cta: opts.cta });
     }
   }
 

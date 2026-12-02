@@ -168,7 +168,8 @@ h2{font-size:1rem;margin:0 0 12px}
       }
       if (!j.success) { setMsg($('payMsg'), j.message || '결제를 확인하지 못했어요. 카카오톡 채널로 문의해 주세요.'); return; }
       try { sessionStorage.removeItem('skopos_int_pending'); } catch (e) {}
-      try { window.SkoposTrack && SkoposTrack.event('purchase', { value: PRICES[p], order_id: merchantUid, product: 'interior_' + p }); } catch (e) {}
+      // 이미 확인된 결제(새로고침·다른 탭에서 다시 확인)는 구매로 다시 세지 않는다
+      try { if (!j.already) window.SkoposTrack && SkoposTrack.event('purchase', { value: PRICES[p], order_id: merchantUid, result_type: 'interior_' + p, user_id: user && user.id }); } catch (e) {}
       setMsg($('payMsg'), '');
       if (p === 'premium1') { $('doneGo').href = '/business#credits'; $('doneGo').textContent = '업체 화면으로 가기'; done('SDTI 정밀검사 횟수권 1회가 적립됐어요. 업체 화면에서 고객의 리포트를 구매할 때 쓸 수 있어요.', j.credits); }
       else done((p === 'pack10' ? '10회' : '1회') + ' 이용권이 적립됐어요. 지금 바로 검사를 시작할 수 있어요.', j.credits);
@@ -222,9 +223,13 @@ h2{font-size:1rem;margin:0 0 12px}
   const retPlan = ret && ['pack10', 'single', 'premium1'].includes(q.get('plan')) ? q.get('plan') : '';
   if (ret) { try { history.replaceState({}, '', location.pathname); } catch (e) {} }
 
+  // 결제 화면 조회 (결제 후 복귀 주소는 제외, 같은 세션에서는 1번만)
+  // skopos-track.js 는 defer 로 읽히므로 DOMContentLoaded 뒤에 기록한다
+  if (!ret) document.addEventListener('DOMContentLoaded', () => { try { window.SkoposTrack && SkoposTrack.event('checkout_view', { value: PRICES[wantPlan] || PRICES.single, result_type: 'interior_' + (PRICES[wantPlan] ? wantPlan : 'single') }); } catch (e) {} });
   SkoposAuth.guard({
     title: '인테리어 공간욕구검사 이용권',
     subtitle: '이용권은 로그인한 계정에 적립돼요.<br>로그인 후 구매하거나 코드를 등록해 주세요.',
+    cta: '로그인하고 구매 이어가기',
     async onReady(u){
       user = u; await loadStatus();
       // 결제한 이용권 종류는 복귀 주소에서 먼저 읽는다 (다른 탭·브라우저로 돌아온 경우 대비)

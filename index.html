@@ -563,6 +563,16 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .tier.couple .tier-btn:hover{box-shadow:0 10px 32px rgba(220,20,120,.45);transform:translateY(-2px)}
 .tier-was{font-size:.95rem;font-weight:700;color:var(--gray);text-decoration:line-through;margin-left:8px;vertical-align:middle}
 @media(max-width:1024px){.tier-wrap{grid-template-columns:1fr;max-width:520px}}
+.tier-interior{max-width:1180px;margin:22px auto 0;display:flex;gap:28px;align-items:center;border-radius:24px;padding:30px 32px;background:linear-gradient(135deg,#FFF8EC,#FFFFFF 60%);border:1.5px solid rgba(240,160,20,.35);box-shadow:var(--sh)}
+.tier-interior .ti-main{flex:1;min-width:0}
+.tier-interior .tier-tag{background:rgba(240,160,20,.16);color:#B86E00}
+.tier-interior .ti-desc{font-size:.9rem;color:var(--mid);line-height:1.65;margin:4px 0 12px;word-break:keep-all}
+.tier-interior .ti-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tier-interior .ti-chips span{font-size:.76rem;font-weight:700;color:#8A5A00;background:rgba(240,160,20,.12);padding:5px 11px;border-radius:50px}
+.tier-interior .ti-buy{flex:0 0 260px;text-align:center}
+.tier-interior .tier-note{margin-bottom:16px}
+.tier-interior .tier-btn{background:linear-gradient(135deg,var(--orange),#FFB74D);color:var(--dark);box-shadow:0 6px 20px rgba(240,160,20,.3)}
+@media(max-width:1024px){.tier-interior{max-width:520px;flex-direction:column;align-items:stretch;padding:28px 24px;gap:18px}.tier-interior .ti-buy{flex:none}}
 .popular{position:absolute;top:20px;left:20px;right:20px;background:linear-gradient(135deg,var(--pink),#FF6B9D);color:#fff;font-size:.7rem;font-weight:800;padding:6px 12px;border-radius:50px;z-index:1;text-align:center;letter-spacing:-.005em;box-shadow:0 4px 14px rgba(220,20,120,.35)}
 
 /* ── TYPES ── */
@@ -1007,16 +1017,6 @@ em{font-style:normal}
 .tier-couple{display:block;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px dashed rgba(233,30,140,.45);text-decoration:none;text-align:center;color:inherit}.tier-couple b{display:block;font-size:.92rem;color:#E91E8C}.tier-couple span{font-size:.78rem;opacity:.8}
 
 /* 글꼴: 사이트 전체를 Pretendard 한 가지로 통일합니다 (제목·본문·숫자 공통). */
-.ib-banner{position:sticky;top:68px;left:0;right:0;z-index:99;background:linear-gradient(135deg,#DC1478 0%,#E91E8C 55%,#FF6B9D 100%);box-shadow:0 4px 18px rgba(220,20,120,.22)}
-.ib-banner[hidden]{display:none}
-.ib-inner{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.ib-pill{flex-shrink:0;font-size:.72rem;font-weight:900;color:#DC1478;background:#fff;padding:5px 11px;border-radius:50px;letter-spacing:-.01em;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap}
-.ib-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
-.ib-text strong{font-size:.95rem;font-weight:800;letter-spacing:-.02em;color:#fff}
-.ib-text small{font-size:.78rem;color:rgba(255,255,255,.9);word-break:keep-all}
-.ib-cta{flex-shrink:0;font-size:.85rem;font-weight:900;color:#DC1478;background:#fff;padding:8px 14px;border-radius:50px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.ib-sub-short{display:none}
-@media(max-width:700px){.ib-inner{padding:8px 16px;gap:6px;flex-wrap:wrap}.ib-pill{font-size:.64rem;padding:4px 9px}.ib-cta{font-size:.74rem;padding:6px 11px;margin-left:auto}.ib-text{flex-basis:100%;order:3;line-height:1.35}.ib-text strong{font-size:.82rem}.ib-sub-full{display:none}.ib-sub-short{display:block;font-size:.7rem}}
 </style>
 <script src="/skopos-track.js" defer></script>
 <link rel="stylesheet" href="/skopos-typo.css">
@@ -1042,21 +1042,7 @@ em{font-style:normal}
   </div>
 </nav>
 
-<!-- INTERIOR BETA TOP BAR (12/1 정식 출시 전까지 한시 노출) -->
-<section id="interiorBetaBanner" class="ib-banner" aria-label="SDTI 인테리어 공간욕구검사 사전 베타 안내">
-  <a class="ib-inner" href="/interior-beta" onclick="if(window.gtag)gtag('event','interior_cta_click',{location:'topbar'})">
-    <span class="ib-pill">NEW &middot; 11월 30일까지 무료</span>
-    <span class="ib-text"><strong>SDTI 인테리어 공간욕구검사 &middot; 12월 1일 정식 출시</strong><small class="ib-sub-full">사전 베타 참여를 원하시면 카카오톡 채널에 "사전 베타 참여"를 남겨 주세요. 정식 출시 후 쓸 수 있는 이용권 코드를 카카오톡으로 보내 드려요.</small><small class="ib-sub-short">카카오톡 채널에 "사전 베타 참여" 문의 시 이용권 코드 발급</small></span>
-    <span class="ib-cta">사전 베타 참여하기 &rarr;</span>
-  </a>
-</section>
-<script>(function(){var b=document.getElementById('interiorBetaBanner');if(!b)return;function hide(){b.hidden=true;}
-/* 12월 1일 00:00(KST) 이후에는 서버 응답을 기다리지 않고 바로 숨김 */
-if(Date.now()>=Date.UTC(2026,10,30,15,0,0)){hide();return;}
-fetch('/api/interior-beta',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(s){
-  if(!s){if(Date.now()>=Date.UTC(2026,10,30,15,0,0))hide();return;}
-  if(!s.active||(s.endsAt&&s.serverNow&&s.serverNow>=s.endsAt))hide();
-}).catch(function(){if(Date.now()>=Date.UTC(2026,10,30,15,0,0))hide();});})();</script>
+
 
 
 
@@ -1224,6 +1210,19 @@ fetch('/api/interior-beta',{cache:'no-store'}).then(function(r){return r.ok?r.js
           <div class="tier-feat"><div class="tier-feat-ic">♥</div><span>개인·커플 결과지 2부 PDF 발급</span></div>
         </div>
         <a class="tier-btn" href="payment.html?plan=couple">커플 진단 ₩49,900 →</a>
+      </div>
+    </div>
+    <div class="tier-interior" id="interiorPlan">
+      <div class="ti-main">
+        <div class="tier-tag">인테리어 상담 전</div>
+        <div class="tier-name">SDTI 인테리어 공간욕구검사</div>
+        <p class="ti-desc">8개 공간욕구 영역의 기준점과 지금의 공간을 비교하고, 공간별 공사 범위·조건을 정리해 상담 실장님과 함께 볼 결과지를 만들어요.</p>
+        <div class="ti-chips"><span>56문항 · 15분 안팎</span><span>고객용 리포트 + 상담 가이드</span><span>PDF 저장 · 마이페이지 다시 보기</span></div>
+      </div>
+      <div class="ti-buy">
+        <div class="tier-price"><sub>₩</sub>59,900</div>
+        <div class="tier-note">1회 이용권 · 검사 1번, 결과는 계속 열람</div>
+        <a class="tier-btn" href="/interior-beta" onclick="if(window.gtag)gtag('event','interior_cta_click',{location:'plans'})">인테리어 검사 안내 보기 →</a>
       </div>
     </div>
   </div>

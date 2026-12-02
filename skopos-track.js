@@ -11,13 +11,44 @@
  */
 (function (w, d) {
   'use strict';
-  // 로그인 처리 화면이나 주소에 인증 코드·토큰이 실린 경우에는 외부 추적(픽셀·GA)에 주소가 넘어가지 않도록 건너뛴다
-  if (/naver-callback/.test(w.location.pathname) ||
-      /(?:access_token|refresh_token|type=recovery)/.test(w.location.hash) ||
-      /[?&](?:code|state|token)=/.test(w.location.search)) {
+  // 로그인 처리 화면이나 주소에 인증 코드·토큰이 실린 경우에는 외부 추적(픽셀·GA)에 주소가 넘어가지 않도록
+  // 주소가 정리될 때까지(로그인 라이브러리가 토큰을 읽고 주소를 지운 뒤) 추적 시작을 미룬다.
+  // 그동안 들어온 이벤트·로그인 연결 요청은 모아 두었다가 시작할 때 한꺼번에 보낸다.
+  // (2026-12-02: 예전에는 이 페이지에서 추적을 아예 껐기 때문에 Google·카카오 로그인 후 돌아온 화면에서 바로 결제하면
+  //  결제·가입 이벤트가 빠졌다)
+  function sensitiveUrl() {
+    return /(?:access_token|refresh_token|type=recovery)/.test(w.location.hash) ||
+      /[?&](?:code|state|token)=/.test(w.location.search);
+  }
+  if (/naver-callback/.test(w.location.pathname)) {
     w.SkoposTrack = { event: function () {}, attr: function () { return null; }, anonId: function () { return null; }, linkUser: function () {}, watch: function () {} };
     return;
   }
+  if (sensitiveUrl()) {
+    var q = [];
+    w.SkoposTrack = {
+      event: function () { q.push(['event', arguments]); },
+      attr: function () { return null; }, anonId: function () { return null; },
+      linkUser: function () { q.push(['linkUser', arguments]); },
+      watch: function () { q.push(['watch', arguments]); },
+      __deferred: true
+    };
+    var waited = 0;
+    (function wait() {
+      if (!sensitiveUrl()) { start(); flush(); return; }
+      waited += 200;
+      // 주소가 끝내 정리되지 않으면(로그인 실패 등) 외부 추적 없이 끝낸다
+      if (waited < 15000) setTimeout(wait, 200);
+    })();
+    function flush() {
+      var T = w.SkoposTrack;
+      q.forEach(function (it) { try { T[it[0]].apply(null, it[1]); } catch (e) {} });
+      q = [];
+    }
+    return;
+  }
+  start();
+  function start() {
   var CFG = {
     pixelId: '2679260049178159',
     gaId: 'G-M6RMFNZ7W3',
@@ -74,8 +105,14 @@
     }
     if (a) {
       ls('skopos_attr_last', a);
-      if (!ls('skopos_attr_first')) ls('skopos_attr_first', a);
+      var f0 = ls('skopos_attr_first');
+      // 처음엔 직접 방문이었다가 나중에 광고로 들어온 경우, 첫 출처를 광고로 채운다 (직접 방문 표시는 출처가 아님)
+      if (!f0 || f0.source === '(direct)') ls('skopos_attr_first', a);
       landing = a;
+    } else if (!ls('skopos_attr_first')) {
+      // 출처 정보 없이 처음 들어온 방문(주소 직접 입력·북마크·앱 링크 등): '직접 방문'으로 표시해
+      // 보고서에서 '출처 확인 불가'(추적이 실행되지 않았거나 저장소가 막힌 경우 = 값 없음)와 구분한다
+      ls('skopos_attr_first', { source: '(direct)', medium: '(none)', campaign: null, content: null, ts: now });
     }
   })();
   function attr() {
@@ -138,6 +175,11 @@
     if ((name === 'purchase' || name === 'free_redeem') && params.order_id) {
       var key = 'skopos_ev_' + name + '_' + params.order_id;
       try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+    }
+    // 결제 화면 조회는 새로고침·재로그인으로 다시 열어도 같은 세션·같은 화면·같은 금액이면 한 번만
+    if (name === 'checkout_view') {
+      var ck = 'skopos_ev_checkout_' + w.location.pathname + '_' + (params.value != null ? params.value : '') + '_' + (params.result_type || '');
+      try { if (sessionStorage.getItem(ck)) return; sessionStorage.setItem(ck, '1'); } catch (e) {}
     }
     try {
       var m = FB_MAP[name];
@@ -293,4 +335,5 @@
   }
   if(d.readyState==='loading') d.addEventListener('DOMContentLoaded', injectKakao); else injectKakao();
 
+  }
 })(window, document);

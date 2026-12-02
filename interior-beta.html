@@ -67,37 +67,31 @@ h1 em{font-style:normal;color:var(--pink)}
 <script src="/skopos-typo.js" defer></script>
 </head><body>
 <div id="guideLoading" role="status" aria-live="polite"><div class="gl-logo">SKO<span>POS</span></div><div class="gl-spin" aria-hidden="true"></div><b>검사 데이터를 분석 중입니다</b><p>고객의 상담 가이드를 준비하고 있어요. 잠시만 기다려 주세요.</p></div>
-<nav id="landingNav"><a class="nav-brand" href="/">SKO<span>POS</span></a><span class="nav-tag">✦ 12월 1일 정식 출시 · 사전 베타</span></nav>
+<nav id="landingNav"><a class="nav-brand" href="/">SKO<span>POS</span></a><span class="nav-tag">✦ 정식판</span></nav>
 <main>
 <section id="intro">
-  <span class="badge">● 회원가입 후 무료 참여 · 11월 30일까지</span>
+  <span class="badge">● 정식판 · 이용권으로 바로 시작</span>
   <div class="eyebrow">SDTI 인테리어 공간욕구검사</div>
   <h1>인테리어 전에,<br><em>내 집의 기준</em>부터</h1>
   <p class="sub">SDTI 8개 공간욕구 영역으로 나의 욕구 기준점을 찾고 지금의 공간이 얼마나 채워 주는지 비교한 뒤, 공사 범위와 조건을 정리해 상담 실장님과 함께 볼 결과지를 만듭니다.</p>
   <div class="chips"><span>⏱ 15분 안팎</span><span>📊 욕구 기준점·지금의 공간 비교</span><span>🏠 공간별 공사 범위</span><span>🧾 상담용 PDF</span></div>
   <div class="stats"><div class="stat"><b>56</b><small>검사 문항</small></div><div class="stat"><b>8</b><small>욕구 영역</small></div><div class="stat"><b>2</b><small>결과지 (고객·상담 실장님)</small></div></div>
 </section>
-<div class="launch" id="launchNote"><b>12월 1일 정식 출시 예정이에요</b><p>지금은 사전 베타 기간이에요(11월 30일까지 무료). 사전 베타에 참여하신 분께는 <strong>정식 출시 후 쓸 수 있는 이용권 코드</strong>를 드려요.</p><p>참여를 원하시거나 궁금한 점이 있으면 카카오톡 채널에 "사전 베타 참여"라고 남겨 주세요. 이용권 코드도 카카오톡으로 보내 드려요.</p><a class="launch-btn" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">카카오톡으로 사전 베타 참여 문의</a></div>
-<script>fetch('/api/interior-beta',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(!x||x.active||document.documentElement.classList.contains('invite-mode'))return;var e=document.getElementById('launchNote');if(!e)return;
-if(x.serverNow>=x.endsAt){/* 12월 1일 이후: 베타 종료 안내 + 카카오톡 문의 */
-e.innerHTML='<b>SDTI 인테리어 공간욕구검사 정식판</b><p><strong>1회 이용권 59,900원</strong> · 검사 1번, 결과와 PDF는 계속 다시 볼 수 있어요</p><p>인테리어 업체는 업체 등록 후 고객에게 검사 링크를 보내고, 고객이 동의한 결과를 상담 가이드로 받아 볼 수 있어요. <a href="/business" style="color:#DC1478;font-weight:800">업체 등록 안내</a></p><p>사전 베타 이용권 코드가 있으시면 구매 화면에서 입력해 주세요. 베타 기간에 저장한 결과는 마이페이지에서 계속 볼 수 있어요.</p><a class="launch-btn" href="/interior-pay" style="background:#E91E8C;color:#fff">이용권 구매하기</a><a class="launch-btn" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>';
-var b=document.querySelector('#intro .badge');if(b)b.textContent='● 정식판 · 이용권으로 바로 시작';var t=document.querySelector('#landingNav .nav-tag');if(t)t.textContent='✦ 정식판';
-var cd=document.querySelector('.card');if(cd){var h=cd.querySelector('h2');if(h)h.textContent='이용 안내';var li=cd.querySelectorAll('li');if(li[0])li[0].textContent='이용권: 1회 59,900원';if(li[1])li[1].textContent='이용권 1회로 검사 1번을 하고, 저장된 결과와 PDF는 언제든 다시 볼 수 있어요. 검사를 시작한 뒤 24시간 안에는 다시 들어와도 같은 회차로 이어져요';var nb=cd.querySelector('.notice b');if(nb)nb.textContent='안내';}
-}else e.hidden=true;}).catch(()=>{});</script>
+<div class="launch" id="launchNote"><b>SDTI 인테리어 공간욕구검사 정식판</b><p><strong>1회 이용권 59,900원</strong> · 검사 1번, 결과와 PDF는 계속 다시 볼 수 있어요</p><p>인테리어 업체는 업체 등록 후 고객에게 검사 링크를 보내고, 고객이 동의한 결과를 상담 가이드로 받아 볼 수 있어요. <a href="/business" style="color:#DC1478;font-weight:800">업체 등록 안내</a></p><p>사전 베타 이용권 코드가 있으시면 구매 화면에서 입력해 주세요. 베타 기간에 저장한 결과는 마이페이지에서 계속 볼 수 있어요.</p><a class="launch-btn" href="/interior-pay?plan=single" style="background:#E91E8C;color:#fff" onclick="if(window.gtag)gtag('event','interior_buy_click',{location:'landing'})">이용권 구매하기</a><a class="launch-btn" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a></div>
 <div class="invite" id="inviteCard" hidden><h2><span class="inv-biz">업체</span>에서 보낸 SDTI 인테리어 공간욕구검사예요</h2><p><b><span class="inv-biz">업체</span></b>에서 요청한 검사예요. 고객님이 따로 결제하실 것은 없어요.</p><p>검사를 마치면 결과는 로그인한 내 계정에 저장되고, <span class="inv-biz">업체</span>가 상담 가이드를 구매하면 상담 준비를 위해 아래 내용이 공유돼요.</p><dl><dt>받는 곳</dt><dd><span class="inv-biz">업체</span></dd><dt>쓰는 목적</dt><dd>인테리어 상담 준비와 상담 진행</dd><dt>공유하는 내용</dt><dd>이름(별칭), 8개 공간욕구 영역 분석, 핵심 요구, 집·가족·생활 기초 정보, 공간별 공사 범위와 조건, 직접 적은 메모, 문항별 응답, 응답 방식에서 추정한 소통 참고 사항</dd><dt>공유하지 않는 내용</dt><dd>연락처, 이메일, 로그인 정보, 다른 검사 결과</dd><dt>공유 기간</dt><dd>공유를 중지하거나 탈퇴할 때까지. 마이페이지에서 공유 중지를 요청할 수 있어요. 업체가 상담 가이드를 구매하기 전에는 바로 중지되고, 구매한 뒤에는 요청 7일 뒤에 중지돼요. 그동안에는 공유 중인 결과를 삭제할 수 없어요.</dd></dl><p>동의하지 않으면 이 초대 검사는 진행할 수 없어요.</p><label><input type="checkbox" id="invAgree"><span>위 내용을 확인했고, 검사 결과를 <span class="inv-biz">업체</span>에 공유하는 데 동의합니다.</span></label></div>
 <script>(function(){var q=new URLSearchParams(location.search);if(/^[0-9a-f]{16}$/i.test(q.get('i')||'')||/^[0-9a-f-]{36}$/i.test(q.get('g')||'')){document.documentElement.classList.add('invite-mode');var b=document.querySelector('#intro .badge');if(b)b.textContent=q.get('g')?'● 업체 화면 · 고객이 공유한 상담 가이드':'● 초대받은 검사';var t=document.querySelector('#landingNav .nav-tag');if(t)t.textContent='✦ SDTI 인테리어';}})();</script>
-<div id="account"><div class="inapp" id="inappNotice" hidden><b>앱 안에서 열린 화면이에요</b><p>카카오톡, 인스타그램, 네이버 같은 앱 안에서는 로그인이나 결과지 PDF 저장이 안 될 수 있어요. 기본 브라우저(Chrome, Safari, 삼성 인터넷)에서 열면 끝까지 편하게 진행할 수 있어요.</p><div class="inapp-btns"><button type="button" class="go" id="inappOpen">기본 브라우저로 열기</button><button type="button" id="inappCopy">링크 복사</button></div><p class="inapp-help" id="inappHelp" role="status" hidden></p></div><button id="start" disabled>회원가입·로그인 후 무료 베타 시작</button><p id="message" role="status">베타 운영 기간을 확인하고 있습니다.</p><button id="signout" hidden>로그아웃</button></div>
+<div id="account"><div class="inapp" id="inappNotice" hidden><b>앱 안에서 열린 화면이에요</b><p>카카오톡, 인스타그램, 네이버 같은 앱 안에서는 로그인이나 결과지 PDF 저장이 안 될 수 있어요. 기본 브라우저(Chrome, Safari, 삼성 인터넷)에서 열면 끝까지 편하게 진행할 수 있어요.</p><div class="inapp-btns"><button type="button" class="go" id="inappOpen">기본 브라우저로 열기</button><button type="button" id="inappCopy">링크 복사</button></div><p class="inapp-help" id="inappHelp" role="status" hidden></p></div><button id="start" disabled>이용권으로 검사 시작</button><p id="message" role="status">이용 상태를 확인하고 있습니다.</p><button id="signout" hidden>로그아웃</button></div>
 <div class="card" id="betaCard">
-  <h2>베타 참여 안내</h2>
+  <h2>이용 안내</h2>
   <ul>
-    <li>운영 기간: 2026.11.01 ~ 11.30 23:59 (한국시간)</li>
-    <li>무료 · 자동 결제 없음 · 정밀 검사 구매는 필요하지 않습니다</li>
+    <li>이용권: 1회 59,900원</li>
+    <li>이용권 1회로 검사 1번을 하고, 저장된 결과와 PDF는 언제든 다시 볼 수 있어요. 검사를 시작한 뒤 24시간 안에는 다시 들어와도 같은 회차로 이어져요. 자동 결제는 없고, 정밀 검사 구매는 필요하지 않아요</li>
     <li>기초 정보 4단계를 먼저 고른 뒤, SDTI 8개 공간욕구 영역을 공간심리학·환경심리학·뇌과학·긍정심리학 관점에서 묻는 56문항 검사가 시작됩니다. 평소의 나를 묻는 문장 48개와 지금의 공간을 묻는 문장 8개가 섞여 나와요. 문항마다 5단계 중 하나를 고르면 돼요. 전체 15분 안팎 걸려요</li>
     <li>문항마다 제한 시간이 있어요. 문장 길이와 지금까지의 응답 속도에 맞춰 6~18초 사이에서 정해집니다</li>
     <li>결과지는 고객용(나의 공간욕구 리포트)과 상담 실장님용(상담 가이드) 두 가지로 PDF 저장할 수 있습니다</li>
     <li>기존 SDTI 정밀 검사와 별도로 만든 상담용 검사입니다. 정밀 검사를 받으셨다면 첫 단계에서 내 계정의 결과를 불러와 상위 욕구부터 질문합니다</li>
   </ul>
-  <p class="notice"><b>BETA</b> 결과지가 만들어지면 로그인한 내 계정에 저장돼요. 저장 항목은 이름(별칭), 검사 응답, 집·가족·생활 기초 정보, 직접 적은 메모이며, 결과를 다시 보는 데만 씁니다. 마이페이지에서 언제든 삭제할 수 있고, 탈퇴하면 함께 삭제돼요.</p>
+  <p class="notice"><b>안내</b> 결과지가 만들어지면 로그인한 내 계정에 저장돼요. 저장 항목은 이름(별칭), 검사 응답, 집·가족·생활 기초 정보, 직접 적은 메모이며, 결과를 다시 보는 데만 씁니다. 마이페이지에서 언제든 삭제할 수 있고, 탈퇴하면 함께 삭제돼요.</p>
   <p class="muted">검사 도중의 답변은 이 기기에만 7일 동안 임시 저장돼, 창이 닫히거나 연결이 끊겨도 다시 들어오면 이어서 할 수 있어요. "검사 나가기"나 로그아웃을 하면 임시 저장은 지워져요.</p>
   <p class="muted">고객용과 상담 실장님용은 같은 계정에서 전환해 보는 두 가지 보기예요. 상담 실장님용 내용도 고객이 볼 수 있어요. 업체가 보낸 초대 링크로 검사한 경우에는 고객에게 고객용 리포트만 보여요.</p>
   <p class="muted">제한 시간을 다듬기 위해 문항별 응답 시간과 시간 초과 여부만 이름 없이 통계로 남깁니다.</p>
@@ -106,4 +100,4 @@ var cd=document.querySelector('.card');if(cd){var h=cd.querySelector('h2');if(h)
 <p class="reg">공간심리학 기반 SDTI · 한국저작권위원회 등록 제 C-2026-029862 호 (검사 엔진)</p>
 <iframe id="betaFrame" title="SDTI 인테리어 공간욕구검사" hidden sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-forms"></iframe><noscript>검사를 이용하려면 JavaScript를 활성화해 주세요.</noscript><div id="inappSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><strong id="sheetTitle">PDF 저장은 기본 브라우저에서 해 주세요</strong><p id="sheetText"></p><div class="sheet-btns"><button type="button" class="go" id="sheetOpen">기본 브라우저에서 결과 열기</button><button type="button" id="sheetCopy">결과 링크 복사</button><button type="button" class="plain" id="sheetTry">여기서 저장 시도하기</button><button type="button" class="plain" id="sheetClose">닫기</button></div><p class="inapp-help" id="sheetHelp" role="status" hidden></p></div></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script><script src="/skopos-auth.js"></script><script src="/interior-beta.js?v=20261117e"></script><script src="/skopos-track.js" defer></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script><script src="/skopos-auth.js"></script><script src="/interior-beta.js?v=20261202a"></script><script src="/skopos-track.js" defer></script></body></html>

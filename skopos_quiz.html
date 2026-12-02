@@ -1752,10 +1752,9 @@ function openResultGate(from){
   showResultGate();
   try{ trackEvent('quiz_result_gate_shown',{result_type:_pendingResult?_pendingResult.type.id:'',from:from||''}); }catch(e){}
 }
-// 인테리어 공간욕구검사 안내: 베타 운영 중일 때만 보이기
+// 인테리어 공간욕구검사 안내: 12월 1일 정식 출시 후 항상 보이기 (정식판 1회 59,900원)
 function showInteriorNext(){
-  const el=document.getElementById('nsInterior');if(!el)return;
-  fetch('/api/interior-beta',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{if(s&&s.active)el.hidden=false;}).catch(()=>{});
+  const el=document.getElementById('nsInterior');if(el)el.hidden=false;
 }
 function showResultGate(){
   if(!window.SkoposAuth) return;
@@ -2217,7 +2216,7 @@ function renderResult(t, sub, unlocked){
       <p class="ns-head">✦ 상황에 맞게 이어서 해 보세요</p>
       <a class="ns-card" id="nsInterior" href="/interior-beta" hidden onclick="trackEvent('interior_cta_click',{location:'free_result'})">
         <span class="ns-ico">🏠</span>
-        <span class="ns-txt"><strong>이사·인테리어를 앞두고 있다면</strong><small>SDTI 인테리어 공간욕구검사로 상담 전에 내 집의 기준을 정리해 보세요 · 11월 무료 베타</small></span>
+        <span class="ns-txt"><strong>이사·인테리어를 앞두고 있다면</strong><small>SDTI 인테리어 공간욕구검사로 상담 전에 내 집의 기준을 정리해 보세요 · 1회 59,900원</small></span>
         <span class="ns-arr">→</span>
       </a>
       <a class="ns-card" href="payment.html?plan=couple" onclick="trackEvent('couple_cta_click',{location:'free_result'})">

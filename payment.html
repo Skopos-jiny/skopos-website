@@ -591,7 +591,7 @@ async function verifyAndStart(impUid,merchantUid,name,email,attempt){
       if(attempt<3){showAlert('payAlert','결제는 완료됐어요. 커플 초대 코드를 발급하는 중이에요. 잠시 후 자동으로 다시 확인할게요. (다시 결제하지 마세요)');setTimeout(()=>verifyAndStart(impUid,merchantUid,name,email,attempt+1),2000*(attempt+1));}
       else{showAlert('payAlert','결제는 완료됐어요. 초대 코드 발급이 지연되고 있어요. 이 화면을 새로고침하면 추가 결제 없이 다시 확인해요. 계속 안 되면 카카오톡 채널로 결제 시각을 알려 주세요.');}
       return;}
-    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}sessionStorage.setItem('skopos_paid','1');try{ window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='couple.html?new=1';}else{window.location.href='skopos_premium_quiz.html?paid=1';}}
+    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}sessionStorage.setItem('skopos_paid','1');try{ if(!result.already) window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='couple.html?new=1';}else{window.location.href='skopos_premium_quiz.html?paid=1';}}
     else{showAlert('payAlert','결제 검증 실패: '+(result.message||'관리자에게 문의해 주세요'));document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
   }catch(err){savePendingVerify(impUid,merchantUid);showAlert('payAlert','결제 검증 서버에 연결하지 못했습니다. 새로고침하면 결제 확인을 다시 시도해요. 계속 안 되면 카카오톡 채널로 문의해 주세요.');document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
 }
@@ -600,7 +600,7 @@ try{ setPlan(currentPlan); }catch(e){}
 try{ const iv=(new URLSearchParams(location.search).get('invite')||'').toUpperCase(); if(/^[A-Z0-9]{6}$/.test(iv)){ setPlan('couple'); document.getElementById('inviteCode').value=iv; } }catch(e){}
 window.addEventListener('load',async()=>{
   const params=new URLSearchParams(window.location.search);
-  if(!params.get('imp_uid')){ try{ window.SkoposTrack && SkoposTrack.event('checkout_view',{value:BASE_AMOUNT}); }catch(e){} }
+  if(!params.get('imp_uid')){ try{ window.SkoposTrack && SkoposTrack.event('checkout_view',{value:PLAN_PRICES[currentPlan]||BASE_AMOUNT,result_type:currentPlan}); }catch(e){} }
   const impUid=params.get('imp_uid'),merchantUid=params.get('merchant_uid'),impSuccess=params.get('imp_success');
   // 복귀 파라미터는 1회 소비 후 URL 에서 제거 (재시도·새로고침 시 오판 방지)
   if(impUid){
