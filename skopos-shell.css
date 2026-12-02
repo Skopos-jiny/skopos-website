@@ -4,7 +4,7 @@
 .side-logo{font-size:1.1rem;font-weight:900;color:#0F0F1A;text-decoration:none;letter-spacing:.02em;padding:4px 8px}
 .side-logo span{color:#E91E8C}
 .mode{display:flex;background:#F1F2F7;border-radius:12px;padding:4px;margin:16px 0 14px}
-.mode a{flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-size:.84rem;font-weight:800;color:#8890A4;text-decoration:none;transition:all .15s}
+.mode a{flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-size:.84rem;font-weight:800;color:#6B7286;text-decoration:none;transition:all .15s}
 .mode a.on{background:#fff;color:#0F0F1A;box-shadow:0 1px 6px rgba(15,15,26,.1)}
 .side-menu{display:flex;flex-direction:column;gap:2px}
 .side-menu button,.side-menu a{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;font:inherit;font-size:.9rem;font-weight:700;color:#3D3D5C;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s}
@@ -18,24 +18,24 @@
 .ws-card{display:block;border:1px solid #F3C6DE;background:#FFF7FB;border-radius:14px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit}
 .ws-card small{display:inline-block;font-size:.66rem;font-weight:800;color:#C01572;background:#fff;border:1px solid #F3C6DE;border-radius:50px;padding:2px 8px}
 .ws-card b{display:block;font-size:.95rem;font-weight:800;color:#0F0F1A;margin-top:8px;overflow-wrap:anywhere}
-.ws-card span{display:block;font-size:.74rem;color:#8890A4;margin-top:2px}
+.ws-card span{display:block;font-size:.74rem;color:#6B7286;margin-top:2px}
 .side-foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:2px}
-.side-foot a,.side-foot button{display:block;width:100%;padding:9px 12px;border:0;background:none;font:inherit;font-size:.8rem;font-weight:600;color:#8890A4;text-align:left;text-decoration:none;cursor:pointer;border-radius:10px}
+.side-foot a,.side-foot button{display:block;width:100%;padding:9px 12px;border:0;background:none;font:inherit;font-size:.8rem;font-weight:600;color:#6B7286;text-align:left;text-decoration:none;cursor:pointer;border-radius:10px}
 .side-foot a:hover,.side-foot button:hover{background:#F7F8FC;color:#E91E8C}
 .shell-main{flex:1;min-width:0}
 .topbar{position:sticky;top:0;z-index:100;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #E6E8F0}
 .topbar h1{font-size:1rem;font-weight:800;color:#0F0F1A;margin:0;line-height:1.3}
-.topbar .who{margin-left:auto;font-size:.8rem;color:#8890A4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+.topbar .who{margin-left:auto;font-size:.8rem;color:#6B7286;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
 .burger{display:none;width:38px;height:38px;border:1px solid #E6E8F0;border-radius:10px;background:#fff;font-size:1.1rem;cursor:pointer;flex:none}
 .scrim{display:none;position:fixed;inset:0;background:rgba(15,15,26,.45);z-index:290}
 .pg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .pg-head h2{font-size:1.35rem;font-weight:800;color:#0F0F1A;margin:0;line-height:1.35}
-.pg-head p{font-size:.86rem;color:#8890A4;margin:4px 0 0;line-height:1.6}
+.pg-head p{font-size:.86rem;color:#6B7286;margin:4px 0 0;line-height:1.6}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .tile{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.05);border:0;font:inherit;text-align:left;cursor:pointer;color:inherit;text-decoration:none;display:block}
-.tile small{display:block;font-size:.74rem;font-weight:700;color:#8890A4}
+.tile small{display:block;font-size:.74rem;font-weight:700;color:#6B7286}
 .tile b{display:block;font-size:1.5rem;font-weight:900;color:#E91E8C;margin-top:4px;line-height:1.2}
-.tile span{display:block;font-size:.72rem;color:#8890A4;margin-top:4px}
+.tile span{display:block;font-size:.72rem;color:#6B7286;margin-top:4px}
 .tests{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .test{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;flex-direction:column}
 .test .tag{align-self:flex-start;font-size:.68rem;font-weight:800;color:#C01572;background:#FDF0F6;border-radius:50px;padding:3px 10px}
