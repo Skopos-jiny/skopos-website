@@ -484,7 +484,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .ib-launch-title{margin:12px 0 8px;font-size:1.08rem;font-weight:800;line-height:1.45;color:#0F0F1A}
 .ib-launch-sub{font-size:.86rem;line-height:1.7;color:#5A5F73;margin:0 0 16px}
 .ib-launch-sub strong{color:#DC1478}
-.ib-launch-btn{display:block;max-width:320px;margin:0 auto;padding:13px 16px;border-radius:50px;background:#FEE500;color:#191919;font-weight:800;font-size:.92rem;text-decoration:none}
+.ib-launch-btn{display:block;max-width:320px;margin:0 auto;padding:13px 16px;border-radius:50px;background:#E91E8C;color:#fff;font-weight:800;font-size:.92rem;text-decoration:none}
 .ib-launch-link{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:700;color:#E91E8C;text-decoration:none}
 </style>
 <link rel="stylesheet" href="/skopos-typo.css">
@@ -1008,15 +1008,13 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
     </div>
   </div>
 
-  <!-- ═════════ 인테리어 공간욕구검사 사전 베타 안내 (베타 기간에만 표시) ═════════ -->
-  <div class="ib-launch" id="ibLaunch" hidden>
-    <div class="ib-launch-tag">🏠 12월 1일 정식 출시 예정</div>
-    <h3 class="ib-launch-title">이사·인테리어를 앞두고 있다면<br>SDTI 인테리어 공간욕구검사 사전 베타</h3>
-    <p class="ib-launch-sub">상담 전에 내 집의 기준을 정리해 주는 검사예요. 11월 30일까지는 무료 사전 베타로 열려 있고, 사전 베타에 참여하신 분께는 <strong>정식 출시 후 쓸 수 있는 이용권 코드</strong>를 드려요.</p>
-    <a class="ib-launch-btn" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','beta_kakao_click',{location:'sample'})">카카오톡으로 사전 베타 참여 문의</a>
-    <a class="ib-launch-link" href="/interior-beta" onclick="if(window.gtag)gtag('event','interior_cta_click',{location:'sample'})">검사 안내 먼저 보기 →</a>
+  <!-- ═════════ 인테리어 공간욕구검사 정식판 안내 (2026-12-01 정식 출시) ═════════ -->
+  <div class="ib-launch" id="ibLaunch">
+    <div class="ib-launch-tag">🏠 정식판 · 1회 59,900원</div>
+    <h3 class="ib-launch-title">이사·인테리어를 앞두고 있다면<br>SDTI 인테리어 공간욕구검사</h3>
+    <p class="ib-launch-sub">상담 전에 내 집의 기준을 정리해 주는 검사예요. 56문항, 15분 안팎이면 고객용 리포트와 상담 가이드가 만들어지고, 결과와 PDF는 마이페이지에서 계속 다시 볼 수 있어요.</p>
+    <a class="ib-launch-btn" href="/interior-beta" onclick="if(window.gtag)gtag('event','interior_cta_click',{location:'sample'})">인테리어 검사 안내 보기</a>
   </div>
-<script>fetch('/api/interior-beta',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&x.active)document.getElementById('ibLaunch').hidden=false;}).catch(()=>{});</script>
 
 </div>
 
