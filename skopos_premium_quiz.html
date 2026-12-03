@@ -3511,7 +3511,7 @@ const KAKAO_APP_KEY='YOUR_KAKAO_JS_APP_KEY';
 // ── 연령대별 문항 응답 시간(초) ──────────────────────────────
 const AGE_TIMES={ young:12.5, mid:14.5, senior:18.0 };
 const QUIZ_VERSION='P1.0';            // 문항 세트 버전. 문항을 교체하면 올린다
-const SCORING_VERSION='2026-11-16';   // 채점 방식 버전 (SEC_ITEM_DIR 기준일)
+const SCORING_VERSION='2026-12-03';   // 채점 방식 버전 (12/03: 유형 판정 합성 표준화, 영역 동점 정렬)
 const CONSENT_KEY='skopos_research_consent';
 let _runConsent=false;   // 이번 검사 회차에서 선택한 연구 활용 동의 (창마다 따로 유지)
 let _runId='';           // 이번 검사 회차 ID (임시 저장 구분용)
@@ -3715,6 +3715,23 @@ function getSectionScore(type, scores, sec, fallback=50){
     if(typeof value === 'number' && Number.isFinite(value)) return Math.max(0, Math.min(100, value));
   }
   return fallback;
+}
+// 영역 점수 내림차순. 동점이면 내 유형에서 더 두드러지는 영역(유형 대표 프로파일)을 앞에 두고,
+// 그래도 같으면 기존 영역 순서를 따른다. 다시 보기·PDF·공유 카드 어디서나 같은 순서가 나온다.
+function secTieWeight(type, sec){
+  const b=type&&type.bars; if(!b||!sec) return 0;
+  const v=b[sec.legacyLabel]??b[sec.label];
+  return (typeof v==='number'&&Number.isFinite(v))?v:0;
+}
+function bySecScore(type){
+  const idx=x=>Number.isInteger(x.originalIndex)?x.originalIndex:SECS.findIndex(s=>s===x.sec||s.label===x.label||krText(s.label)===x.label);
+  return (a,b)=>{
+    if(b.val!==a.val) return b.val-a.val;
+    const ia=idx(a), ib=idx(b);
+    const ta=secTieWeight(type,SECS[ia]), tb=secTieWeight(type,SECS[ib]);
+    if(tb!==ta) return tb-ta;
+    return ia-ib;
+  };
 }
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function toast(msg,dur=2800){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
@@ -4034,7 +4051,23 @@ function tagStats(){
     mean[k]=m; varr[k]=Math.max(vv,0.01);
   });
   const sd={}; tags.forEach(k=>sd[k]=Math.sqrt(varr[k]));
-  _TAG_STATS={mean,sd}; return _TAG_STATS;
+  // 유형별 합성 점수(Σ 가중치×태그)의 기대값·표준편차. 한 문항 안의 태그끼리 함께 움직이는 것까지 반영한다.
+  const typeMean={}, typeSd={};
+  TYPES.forEach(t=>{
+    let m=0, vv=0;
+    QS.forEach(q=>{
+      const n=q.type==='scale'?5:(q.o?q.o.length:4);
+      let em=0, eq=0;
+      for(let idx=0;idx<n;idx++){
+        const tg=tagFor(q,idx); let val=0;
+        Object.entries(t.weight).forEach(([k,w])=>{ val+=(tg[k]||0)*w; });
+        em+=val; eq+=val*val;
+      }
+      em/=n; eq/=n; m+=em; vv+=(eq-em*em);
+    });
+    typeMean[t.id]=m; typeSd[t.id]=Math.sqrt(Math.max(vv,0.01));
+  });
+  _TAG_STATS={mean,sd,typeMean,typeSd}; return _TAG_STATS;
 }
 
 function compute(){
@@ -4056,16 +4089,16 @@ function compute(){
     });
     secScores[sec.label]=n>=3?Math.round((sum/n-1)/4*100):50;
   });
-  // 유형 매칭 — z-score 표준화 (과잉 공급 태그 자동 보정, 12유형 균등 분류)
-  const {mean,sd}=tagStats();
+  // 유형 매칭 — 합성 표준화 (2026-12-03)
+  // 유형마다 가중치×태그 합계를 먼저 만들고, 그 합계를 무작위 응답 기준 기대값·표준편차로 표준화한다.
+  // 이전 방식(태그마다 따로 표준화 후 평균)은 1~3문항에만 나오는 태그 하나가 유형을 좌우해
+  // 같은 사람이 다시 검사했을 때 유형이 바뀌는 일이 잦았다. 12유형 고른 분포는 그대로 유지된다.
+  const {typeMean,typeSd}=tagStats();
   let best=TYPES[0],top=-Infinity;
   TYPES.forEach(t=>{
-    let s=0,wsum=0;
-    Object.entries(t.weight).forEach(([k,w])=>{
-      const z=((c[k]||0)-(mean[k]||0))/(sd[k]||1);
-      s+=z*w; wsum+=w;
-    });
-    const score=wsum?s/wsum:0;
+    let raw=0;
+    Object.entries(t.weight).forEach(([k,w])=>{ raw+=(c[k]||0)*w; });
+    const score=(raw-(typeMean[t.id]||0))/(typeSd[t.id]||1);
     if(score>top){top=score;best=t;}
   });
   return{type:best,scores:secScores,counts:c};
@@ -4738,7 +4771,7 @@ function renderResult(t,scores){
             sec, originalIndex:i,
             val: getSectionScore(t, scores, sec, 50),
             color: secColors[i],
-          })).sort((a,b)=>b.val - a.val);
+          })).sort(bySecScore(t));
 
           return radarSorted.map(item=>{
             const {sec, val, color} = item;
@@ -4766,7 +4799,7 @@ function renderResult(t,scores){
         val: getSectionScore(t, scores, sec, 50),
         color: secColors[i],
       }));
-      const sorted = [...allSections].sort((a,b)=>b.val - a.val);
+      const sorted = [...allSections].sort(bySecScore(t));
       const top3 = sorted.slice(0, 3);
       const others = sorted.slice(3);
 
@@ -5508,7 +5541,7 @@ function buildInstaCardHTML(t, scores, userName){
     val:   getSectionScore(t, scores, sec, 50),
     color: secColors[i],
     icon:  sec.icon,
-  })).sort((a,b)=>b.val-a.val).slice(0,3);
+  })).sort(bySecScore(t)).slice(0,3);
 
   const igPaletteData = getTypeField(t,'palette');
   const palChips = igPaletteData.slice(0,5).map((c,i)=>
@@ -5797,7 +5830,7 @@ async function _renderInstaCardCanvas(t, scores, userName){
     val:   getSectionScore(t, scores, sec, 50),
     color: secColors[i],
     icon:  sec.icon,
-  })).sort((a,b)=>b.val-a.val).slice(0,3);
+  })).sort(bySecScore(t)).slice(0,3);
 
   const igPalette = (getTypeField(t,'palette') || []).slice(0,5);
   while(igPalette.length < 5) igPalette.push('#3D3D5C');
@@ -6583,7 +6616,7 @@ async function downloadPDF(){
       sec, originalIndex:i,
       val: getSectionScore(t, scores, sec),
       color: secColors[i],
-    })).sort((a,b)=>b.val - a.val);
+    })).sort(bySecScore(t));
 
     const barsHtml = pdfRadarSorted.map(item=>{
       const {sec, val} = item;
@@ -6722,7 +6755,7 @@ async function downloadPDF(){
       val: getSectionScore(t, scores, sec),
       color: secColors[i],
     }));
-    const top3ForPdf = [...allSecsForPdf].sort((a,b)=>b.val - a.val).slice(0, 3);
+    const top3ForPdf = [...allSecsForPdf].sort(bySecScore(t)).slice(0, 3);
 
     for(let rankIdx = 0; rankIdx < top3ForPdf.length; rankIdx++){
       const item = top3ForPdf[rankIdx];
