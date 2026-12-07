@@ -61,7 +61,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
 .btn-pdf{background:#0F0F1A;color:#fff}
 .btn-pdf:hover{background:#2A2A3C}
 .btn-pdf:disabled{opacity:.5;cursor:not-allowed}
-.badge-type{font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:50px;white-space:nowrap}
+.badge-type{display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;line-height:1.2;padding:2px 10px;border-radius:50px;white-space:nowrap}
 .badge-premium{background:linear-gradient(135deg,#E91E8C,#FF9800);color:#fff}
 .badge-free{background:rgba(0,0,0,.06);color:#6B7286}
 
@@ -470,7 +470,7 @@ async function renderInterior(user){
       const date=new Date(r.created_at).toLocaleDateString('ko-KR');
       const top=(r.top||[]).map(id=>INTERIOR_DIMS[id]).filter(Boolean).join(' · ')||'분석 결과 보기';
       const id=String(r.id).replace(/[^0-9a-f-]/gi,'');
-      return `<div class="result-card ir-card"><span class="result-emoji ir-emoji">🏠</span><div class="result-info"><div class="result-type">${top}</div><div class="result-meta">인테리어 공간욕구검사${r.version==='official'?'':' (베타)'} · ${date}</div></div><div class="result-actions"><a class="btn-sm btn-view" href="interior-beta?r=${id}">결과 보기</a><button class="btn-sm ir-del" data-id="${id}">삭제</button></div></div>`;}).join('');
+      return `<div class="result-card ir-card"><span class="result-emoji ir-emoji">🏠</span><div class="result-info"><div class="result-type">${top}</div><div class="result-meta">인테리어 공간욕구검사${r.version==='official'?'':' (베타)'} · ${date}</div></div><div class="result-actions"><span class="badge-type badge-premium">SDTI 인테리어</span><a class="btn-sm btn-view" href="interior-beta?r=${id}">결과 보기</a><button class="btn-sm ir-del" data-id="${id}">삭제</button></div></div>`;}).join('');
     area.querySelectorAll('.ir-del').forEach(b=>b.addEventListener('click',async()=>{
       if(!confirm('이 인테리어 검사 결과를 삭제할까요? 삭제하면 되돌릴 수 없고, 사용한 이용권도 돌아오지 않아요.'))return;
       const {error}=await sb.from('interior_results').delete().eq('id',b.dataset.id).eq('user_id',user.id);
