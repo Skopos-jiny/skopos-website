@@ -1,4 +1,4 @@
-# Cloudflare Pages 리다이렉트 (netlify.toml 의 [[redirects]] 와 동일)
+# Cloudflare Pages 리다이렉트
 /selinhaja          /  301
 /selinhaja.html     /  301
 /goodpartner        /  301
@@ -9,8 +9,6 @@
 # 저장소 관리용 파일은 웹에서 열리지 않게 차단 (서버 코드·설정·내부 메모)
 /README.txt         /  301
 /package.json       /  301
-/netlify.toml       /  301
-/netlify/*          /  301
 /supabase/*         /  301
 /AGENTS.md          /  301
 /tests/*            /  301

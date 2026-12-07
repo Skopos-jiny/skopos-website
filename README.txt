@@ -6,7 +6,6 @@ skopos.kr
 - 서버 기능: Supabase Edge Functions (supabase/functions 폴더가 원본)
   verify-payment, validate-coupon, redeem-free-coupon, couple, naver-auth, portone-webhook
 - 데이터: Supabase (결제, 검사 결과, 쿠폰, 커플 진단, 유입 기록)
-- netlify 폴더는 이전 호스팅 시절 코드로, 현재는 사용하지 않습니다.
 
 ■ 주요 페이지
 - /                     홈
