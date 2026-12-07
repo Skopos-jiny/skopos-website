@@ -319,7 +319,7 @@
   /* 그레이스케일 */
   --dark:#0F0F1A;        /* SKO 텍스트 */
   --mid:#3D3D5C;
-  --gray:#8890A4;
+  --gray:#6B7286;
   --line:rgba(15,15,26,.08);
   --bg:#F7F8FC;
   --cream:#FDF8F3;
@@ -492,8 +492,8 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 .vis-chip{position:absolute;background:var(--white);border-radius:12px;padding:8px 14px;box-shadow:var(--sh);font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;z-index:3}
 .vis-chip.c1{top:24px;right:-8px;color:var(--pink);animation:chipbob 4s ease-in-out infinite}
-.vis-chip.c2{bottom:44px;left:-8px;color:var(--orange);animation:chipbob 4s ease-in-out .8s infinite}
-.vis-chip.c3{top:50%;left:-20px;color:var(--green);animation:chipbob 4s ease-in-out 1.6s infinite}
+.vis-chip.c2{bottom:44px;left:-8px;color:var(--orange);color:color-mix(in srgb,var(--orange) 62%,#1A1A2E);animation:chipbob 4s ease-in-out .8s infinite}
+.vis-chip.c3{top:50%;left:-20px;color:var(--green);color:color-mix(in srgb,var(--green) 62%,#1A1A2E);animation:chipbob 4s ease-in-out 1.6s infinite}
 @keyframes chipbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
 /* ── SHARED ── */
@@ -584,11 +584,11 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .type-emoji{font-size:1.9rem;margin-bottom:10px;line-height:1}
 .type-char{width:68px;height:68px;margin-bottom:10px}
 .type-char img{width:100%;height:100%;display:block;object-fit:contain}
-.type-charname{font-size:.74rem;font-weight:800;color:var(--tc,var(--pink));margin-bottom:3px;letter-spacing:-.01em}
+.type-charname{font-size:.74rem;font-weight:800;color:var(--tc,var(--pink));color:color-mix(in srgb,var(--tc,var(--pink)) 62%,#1A1A2E);margin-bottom:3px;letter-spacing:-.01em}
 .type-charname span{font-weight:500;color:var(--gray);margin-left:5px}
 .type-name{font-size:.92rem;font-weight:800;margin-bottom:5px;letter-spacing:-.01em}
 .type-desc{font-size:.77rem;color:var(--gray);line-height:1.5;min-height:2.3em}
-.type-tag{display:inline-block;font-size:.67rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:10px;background:var(--tc-bg,var(--pink-lt));color:var(--tc,var(--pink));letter-spacing:-.005em}
+.type-tag{display:inline-block;font-size:.67rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:10px;background:var(--tc-bg,var(--pink-lt));color:var(--tc,var(--pink));color:color-mix(in srgb,var(--tc,var(--pink)) 62%,#1A1A2E);letter-spacing:-.005em}
 
 /* ── 12가지 유형 그룹 범례 ── */
 .type-group-legend{
@@ -1019,8 +1019,8 @@ em{font-style:normal}
 /* 글꼴: 사이트 전체를 Pretendard 한 가지로 통일합니다 (제목·본문·숫자 공통). */
 </style>
 <script src="/skopos-track.js" defer></script>
-<link rel="stylesheet" href="/skopos-typo.css">
-<script src="/skopos-typo.js" defer></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<script src="/skopos-typo.js?v=20261203" defer></script>
 </head>
 <body>
 

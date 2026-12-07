@@ -768,10 +768,10 @@ em{font-style:normal;}
 .mk-risk-item strong{display:block;font-size:.98rem;color:#0F0F1A;margin-bottom:3px;word-break:keep-all}
 .mk-risk-item p{font-size:.86rem;color:#4A4E63;line-height:1.7;margin:0;word-break:keep-all}
 .mk-risk-item p.mk-fix{margin-top:8px;font-size:.82rem;font-weight:700;color:#DC1478;background:#FFF4F9;border-radius:8px;padding:7px 10px;line-height:1.55}
-.mk-src{display:inline-block;margin-top:6px;font-size:.7rem;color:#8890A4;font-weight:600}
+.mk-src{display:inline-block;margin-top:6px;font-size:.7rem;color:#6B7286;font-weight:600}
 .mk-close{margin:14px 0 0;text-align:center;font-size:.9rem;font-weight:800;color:#0F0F1A;line-height:1.6;word-break:keep-all}
 .mk-close em{font-style:normal;color:#DC1478}
-.mk-note{margin:8px 0 0;text-align:center;font-size:.72rem;color:#8890A4;line-height:1.6;word-break:keep-all}
+.mk-note{margin:8px 0 0;text-align:center;font-size:.72rem;color:#6B7286;line-height:1.6;word-break:keep-all}
 .mk-cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(15,15,26,.08);border-radius:14px;overflow:hidden;font-size:.86rem;text-align:left}
 .mk-cmp th,.mk-cmp td{padding:12px 10px;border-bottom:1px solid rgba(15,15,26,.06);vertical-align:top;line-height:1.55;word-break:keep-all}
 .mk-cmp tr:last-child th,.mk-cmp tr:last-child td{border-bottom:0}
@@ -779,7 +779,7 @@ em{font-style:normal;}
 .mk-cmp thead th.mk-pro{background:#DC1478;color:#fff}
 .mk-cmp tbody th{width:17%;color:#6B7088;font-weight:700;background:#FBFBFD}
 .mk-cmp td.mk-pro{background:#FFF7FB;color:#0F0F1A;font-weight:700}
-.mk-cmp td.mk-free{color:#8890A4}
+.mk-cmp td.mk-free{color:#6B7286}
 .mk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:mk}
 .mk-step{background:#fff;border:1px solid rgba(15,15,26,.07);border-radius:14px;padding:14px 10px;text-align:center}
 .mk-step b{display:block;font-size:.7rem;color:#DC1478;font-weight:800;margin-bottom:4px}
@@ -809,7 +809,7 @@ em{font-style:normal;}
 .mk-why-row{display:grid;grid-template-columns:38% 1fr;gap:10px;align-items:start;background:#fff;border:1px solid rgba(15,15,26,.07);border-radius:14px;padding:13px 14px;text-align:left}
 .mk-why-row b{font-size:.86rem;color:#0F0F1A;line-height:1.5;word-break:keep-all}
 .mk-why-row span{font-size:.8rem;color:#4A4E63;line-height:1.6;word-break:keep-all}
-.mk-why-row em{font-style:normal;display:block;margin-top:3px;font-size:.7rem;color:#8890A4;font-weight:600}
+.mk-why-row em{font-style:normal;display:block;margin-top:3px;font-size:.7rem;color:#6B7286;font-weight:600}
 .mk-map{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(15,15,26,.08);border-radius:14px;overflow:hidden;font-size:.82rem;text-align:left}
 .mk-map th,.mk-map td{padding:10px 10px;border-bottom:1px solid rgba(15,15,26,.06);line-height:1.5;word-break:keep-all;vertical-align:top}
 .mk-map tr:last-child td{border-bottom:0}
@@ -845,6 +845,9 @@ em{font-style:normal;}
 .upgrade-cta .mk-risk-item p,.upgrade-cta .mk-case p{text-align:left}
 @media(max-width:380px){.mk-risk-item p,.mk-case p,.mk-why-row span{text-align:left}}
 @media(max-width:560px){.mk-steps{grid-template-columns:repeat(2,1fr)}.mk-cmp{font-size:.8rem}.mk-cmp th,.mk-cmp td{padding:11px 8px}}
+
+/* 모바일 좁은 칸에서는 양쪽 맞춤 대신 왼쪽 정렬 (단어 사이가 벌어지지 않게, 2026-12-03) */
+@media(max-width:560px){.mk-risk-item p,.mk-case p,.mk-why-row span,.mk-faq p,.mk-qa span{text-align:left}}
 </style>
 <script src="/skopos-track.js" defer></script>
 <style id="sk-journey">
@@ -857,7 +860,7 @@ em{font-style:normal;}
 .pv-btn{display:block;width:100%;max-width:340px;margin:0 auto;padding:16px 22px;border:0;border-radius:50px;background:linear-gradient(135deg,var(--pink),#FF6B9D);color:#fff;font:inherit;font-size:.98rem;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(220,20,120,.3)}
 .pv-note{margin-top:10px;font-size:.74rem;color:var(--gray);font-weight:600;line-height:1.6}
 .pv-sample{display:block;margin:18px auto 0;text-align:center;font-size:.84rem;font-weight:700;color:var(--pink);text-decoration:none}
-.sk-back{display:inline-block;margin-top:8px;font-size:.78rem;color:#8890A4;text-decoration:underline;text-underline-offset:3px}
+.sk-back{display:inline-block;margin-top:8px;font-size:.78rem;color:#6B7286;text-decoration:underline;text-underline-offset:3px}
 /* 결과 화면 다음 행동 */
 .upg-sample{position:relative;z-index:1;display:block;margin:12px auto 0;text-align:center;font-size:.84rem;font-weight:700;color:var(--pink);text-decoration:none}
 .ns-wrap{margin:8px 0 8px}
@@ -870,8 +873,8 @@ em{font-style:normal;}
 .ns-txt small{font-size:.76rem;color:var(--gray);line-height:1.55;word-break:keep-all}
 .ns-arr{color:var(--pink);font-weight:800;flex-shrink:0}
 </style>
-<link rel="stylesheet" href="/skopos-typo.css">
-<script src="/skopos-typo.js" defer></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<script src="/skopos-typo.js?v=20261203" defer></script>
 </head>
 <body>
 <nav aria-label="주 메뉴">
@@ -1760,7 +1763,7 @@ function showResultGate(){
   if(!window.SkoposAuth) return;
   SkoposAuth.showGate({
     title:'결과가 준비됐어요',
-    subtitle:'22문항을 모두 마치셨어요.<br>로그인하면 <strong>결과를 바로 확인</strong>하고 계정에 저장해 드려요.<br><small style="color:#8890A4">회원가입 후에도 답변은 그대로 유지돼요.</small>',
+    subtitle:'22문항을 모두 마치셨어요.<br>로그인하면 <strong>결과를 바로 확인</strong>하고 계정에 저장해 드려요.<br><small style="color:#6B7286">회원가입 후에도 답변은 그대로 유지돼요.</small>',
     cta:'로그인하고 결과 보기'
   });
   try{const lead=document.querySelector('.sk-gate .sk-lead');if(lead&&!lead.querySelector('.sk-back')&&document.getElementById('sr').classList.contains('active')){const a=document.createElement('a');a.href='#';a.className='sk-back';a.textContent='결과 미리보기로 돌아가기';a.addEventListener('click',e=>{e.preventDefault();SkoposAuth.hideGate();});lead.appendChild(document.createElement('br'));lead.appendChild(a);}}catch(e){}

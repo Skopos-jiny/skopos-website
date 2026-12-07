@@ -114,7 +114,7 @@
   function startView(){
     if (!window.SkoposAuth) return;
     // 리포트가 준비될 때까지 '분석 중' 화면을 보여 준다 (로그인 창은 이 화면 위에 뜬다)
-    panel('<div style="text-align:center;padding:28px 0"><div style="width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid #F3C6DE;border-top-color:#E91E8C;animation:bizspin .9s linear infinite"></div><b style="font-size:1.05rem">검사 데이터를 분석 중입니다</b><p style="font-size:.86rem;color:#8890A4;margin:8px 0 0">고객의 정밀검사 리포트를 준비하고 있어요. 잠시만 기다려 주세요.</p></div><style>@keyframes bizspin{to{transform:rotate(360deg)}}</style>');
+    panel('<div style="text-align:center;padding:28px 0"><div style="width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid #F3C6DE;border-top-color:#E91E8C;animation:bizspin .9s linear infinite"></div><b style="font-size:1.05rem">검사 데이터를 분석 중입니다</b><p style="font-size:.86rem;color:#6B7286;margin:8px 0 0">고객의 정밀검사 리포트를 준비하고 있어요. 잠시만 기다려 주세요.</p></div><style>@keyframes bizspin{to{transform:rotate(360deg)}}</style>');
     SkoposAuth.guard({
       title: '업체 화면',
       subtitle: '업체 계정으로 로그인하면 고객의 정밀검사 리포트를 볼 수 있어요.',

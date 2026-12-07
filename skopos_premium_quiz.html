@@ -124,6 +124,8 @@ nav{position:sticky;top:0;left:0;right:0;z-index:200;height:60px;display:flex;al
 
 /* ── AGE SELECT (연령대 선택) ── */
 #sa{background:linear-gradient(135deg,#0F0F1A 0%,#1E1040 100%);position:relative;overflow:hidden}
+/* 밝은 화면(문항·결과)의 보조 글자는 대비 4.5:1 이상으로 (어두운 시작 화면은 기존 색 유지) */
+#sq,#sl,#srv,#sr,.rv,.season-modal{--gray:#6B7286}
 #sa::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(233,30,140,.15) 0%,transparent 70%);pointer-events:none}
 #sa::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,152,0,.12) 0%,transparent 70%);pointer-events:none}
 .age-inner{position:relative;z-index:1;text-align:center;max-width:540px;width:100%}
@@ -1216,8 +1218,8 @@ html{scroll-behavior:smooth}
 <script src="/skopos-track.js" defer></script>
 <script src="/skopos-premium-biz.js?v=20261117c" defer></script>
 <script src="/skopos-characters.js"></script>
-<link rel="stylesheet" href="/skopos-typo.css">
-<script src="/skopos-typo.js" defer></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<script src="/skopos-typo.js?v=20261203" defer></script>
 </head>
 
 <body>
@@ -1226,7 +1228,7 @@ html{scroll-behavior:smooth}
   <a class="nav-brand" href="index.html">SKO<span>POS</span></a>
   <div class="nav-right">
     <span class="nav-tag">✦ 정밀 진단 ₩29,900</span>
-    <a href="skopos_quiz.html" style="font-size:.78rem;color:var(--gray);margin-left:8px">무료 진단 →</a>
+    <a href="skopos_quiz.html" style="font-size:.78rem;color:#6B7286;margin-left:8px">무료 진단 →</a>
   </div>
 </nav>
 
@@ -3708,6 +3710,13 @@ function krText(s){
     .replace(/시그니처/g,'대표');
 }
 
+// 영역 색을 작은 글자에 쓸 때 흰 배경 대비 4.5:1 이상이 되도록 짙게 섞은 hex (PDF 캡처 호환)
+function inkOf(hex){
+  const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||''));if(!m) return hex;
+  const n=parseInt(m[1],16),mix=(c,d)=>Math.round(c*0.6+d*0.4);
+  const r=mix(n>>16&255,0x1A),g=mix(n>>8&255,0x1A),b=mix(n&255,0x2E);
+  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
 function getSectionScore(type, scores, sec, fallback=50){
   // 개인 응답으로 계산·저장한 점수만 사용한다. 유형별 예시값은 개인 점수가 아니다.
   for(const key of [sec.key, sec.label, sec.legacyLabel]){
@@ -4780,7 +4789,7 @@ function renderResult(t,scores){
               <span class="r-bar-icon">${sec.icon}</span>
               <span class="r-bar-label">${sec.label}</span>
               <div class="r-bar-track"><div class="r-bar-fill" data-val="${val}" style="background:${color}"></div></div>
-              <span class="r-bar-tier" style="color:${color}">${scale.label}</span>
+              <span class="r-bar-tier" style="color:${inkOf(color)}">${scale.label}</span>
             </div>`;
           }).join('');
         })()}
@@ -4819,12 +4828,12 @@ function renderResult(t,scores){
                 <div class="sdd-section-name">${sec.label}</div>
                 <div class="sdd-score-row">
                   <span class="sdd-dots" style="color:${color}" aria-label="${scale.label}">${scale.dots}</span>
-                  <span class="sdd-level" style="background:${color}15;color:${color}">${scale.label}</span>
+                  <span class="sdd-level" style="background:${color}15;color:${inkOf(color)}">${scale.label}</span>
                 </div>
                 <div class="sdd-tier-desc">${scale.desc}</div>
               </div>
             </div>
-            <div class="sdd-headline" style="color:${color}">${krText(insight.headline)}</div>
+            <div class="sdd-headline" style="color:${inkOf(color)}">${krText(insight.headline)}</div>
             <p class="sdd-body">${krText(insight.body)}</p>
             <div class="sdd-detail-grid">
               <div class="sdd-detail">
@@ -4854,7 +4863,7 @@ function renderResult(t,scores){
                 <span class="sdd-mini-name">${sec.label}</span>
                 <span class="sdd-mini-dots" style="color:${color}" aria-label="${scale.label}">${scale.dots}</span>
               </div>
-              <div class="sdd-mini-desc">${headline} · <span style="color:${color};font-weight:700">${scale.label}</span></div>
+              <div class="sdd-mini-desc">${headline} · <span style="color:${inkOf(color)};font-weight:700">${scale.label}</span></div>
             </div>
           </div>`;
       }).join('');
@@ -6770,7 +6779,7 @@ async function downloadPDF(){
         ${innerHeader(pageNum, PDF_TOTAL)}
 
         <div class="pdf-top-rank" style="background:${item.color}">${rankBadge} 핵심 욕구</div>
-        <div class="pdf-section-tag" style="color:${item.color}">SECTION 0${3+rankIdx+1} · TOP ${rankIdx+1}</div>
+        <div class="pdf-section-tag" style="color:${inkOf(item.color)}">SECTION 0${3+rankIdx+1} · TOP ${rankIdx+1}</div>
         <div class="pdf-section-title">${rankLabel}로 뚜렷한 욕구</div>
         <div class="pdf-section-sub">8가지 영역 중 ${rankIdx===0?'가장':rankIdx===1?'두 번째로':'세 번째로'} 강하게 드러나는 욕구예요.${rankIdx===0?' 이 한 가지가 당신의 공간 의사결정에서 가장 큰 비중을 차지합니다.':''}</div>
 
@@ -6781,13 +6790,13 @@ async function downloadPDF(){
               <div class="pdf-top-section-name">${item.sec.label}</div>
               <div class="pdf-top-score-row">
                 <span class="pdf-top-dots" style="color:${item.color}">${scale.dots}</span>
-                <span class="pdf-top-level" style="background:${item.color}15;color:${item.color}">${scale.label}</span>
+                <span class="pdf-top-level" style="background:${item.color}15;color:${inkOf(item.color)}">${scale.label}</span>
               </div>
               <div class="pdf-top-tier-desc">${scale.desc}</div>
             </div>
           </div>
 
-          <div class="pdf-top-headline" style="color:${item.color}">${krText(insight.headline)}</div>
+          <div class="pdf-top-headline" style="color:${inkOf(item.color)}">${krText(insight.headline)}</div>
           <p class="pdf-top-body">${krText(insight.body)}</p>
 
           <div class="pdf-top-detail-grid">
@@ -6804,7 +6813,7 @@ async function downloadPDF(){
         </div>
 
         <div class="pdf-top-tip" style="border-left:3px solid ${item.color}">
-          <div class="pdf-top-tip-label" style="color:${item.color}">💎 우선순위 한 가지</div>
+          <div class="pdf-top-tip-label" style="color:${inkOf(item.color)}">💎 우선순위 한 가지</div>
           <div class="pdf-top-tip-text">${rankIdx===0
             ? `이 영역은 당신에게 <strong>가장 큰 영향력</strong>을 갖는 욕구예요. 예산이 한정되어 있다면, <strong>이 영역에 가장 먼저</strong> 투자하세요. 작은 변화도 만족도에 크게 작용합니다.`
             : rankIdx===1
