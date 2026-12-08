@@ -890,12 +890,32 @@ em{font-style:normal;}
 .copyright-chip b{white-space:nowrap}
 .ns-head,.rtag,.radar-ttl,.bblk-tag,.ittl,.space-reveal-tag,.ie{font-size:.74rem;letter-spacing:.04em}
 .kw,.space-card-kw,.upg-tag,.upg-price-note,.upg-trust,.mk-src,.nav-tag,.bdg{font-size:.76rem}
-.mk-cmp thead th:first-child{width:54px}
-.mk-cmp thead th:nth-child(2){width:31%}
-.mk-cmp tbody th{width:auto;white-space:nowrap;padding-left:12px;padding-right:6px}
+/* 비교표·근거표 다듬기 (2026-12-09): 칸 너비 재배분, 항목을 한 줄씩, 가운데 맞춤, 가격 강조 */
+.mk-cmp{font-size:.84rem;border-radius:16px;box-shadow:0 4px 14px rgba(15,15,26,.04)}
+.mk-cmp th,.mk-cmp td{padding:13px 12px;line-height:1.6;vertical-align:middle}
+.mk-cmp thead th{font-size:.8rem;padding:11px 12px}
+.mk-cmp thead th:first-child{width:52px}
+.mk-cmp thead th:nth-child(2){width:30%}
+.mk-cmp tbody th{width:auto;white-space:nowrap;padding:13px 6px 13px 14px;font-size:.78rem}
+.mk-cmp td.mk-free{font-size:.8rem}
+.mk-cmp td.mk-none{color:#A9AEC0}
+.mk-cmp td.mk-pro span{display:block;padding-left:1.3em;text-indent:-1.3em}
+.mk-cmp td.mk-pro span::before{content:"✓";display:inline-block;width:1.3em;text-indent:0;color:#DC1478;font-weight:800}
+.mk-cmp td.mk-pro span+span{margin-top:3px}
+.mk-cmp .nb{white-space:nowrap;font-style:normal;color:inherit;font-weight:inherit}
+.mk-cmp tr.mk-price td.mk-pro{font-size:.98rem;font-weight:800;color:#DC1478;line-height:1.35}
+.mk-cmp tr.mk-price small{display:block;font-size:.74rem;font-weight:600;color:#6B7088;margin-top:2px}
+@media(max-width:560px){.mk-cmp{font-size:.82rem}.mk-cmp th,.mk-cmp td{padding:12px 10px}.mk-cmp tbody th{padding:12px 4px 12px 12px}}
+.mk-map{font-size:.84rem;border-radius:16px;box-shadow:0 4px 14px rgba(15,15,26,.04)}
+.mk-map th,.mk-map td{padding:12px 12px;line-height:1.6}
+.mk-map thead th{font-size:.8rem}
+.mk-map td:first-child{width:34%;vertical-align:middle;background:#FBFBFD}
+@media(max-width:560px){.mk-map{font-size:.82rem}.mk-map th,.mk-map td{padding:11px 10px}}
 .ns-card small{line-height:1.65}
 .sit-body ul{padding-left:20px}
 .sit-body li{margin-bottom:2px}
+/* 결과 화면: 카드가 세 겹으로 겹쳐 본문 폭이 좁아지던 것을 모바일에서 넓힘 */
+@media(max-width:480px){#sr.screen{padding-left:14px;padding-right:14px}#sr .rw{padding-left:16px;padding-right:16px}#sr .upgrade-cta{padding-left:14px;padding-right:14px}#sr .behavior-block{padding-left:18px;padding-right:18px}}
 </style>
 </head>
 <body>
@@ -2182,7 +2202,7 @@ function renderResult(t, sub, unlocked){
     </div>
     <div class="iblk">
       <p class="ittl">💡 나에게 맞는 소품·소재 처방</p>
-      <p class="ibdy">핵심 키워드: <strong>${t.keys.join(' · ')}</strong><br><br>
+      <p class="ibdy">핵심 키워드: <strong>${t.keys.join(', ')}</strong><br><br>
       위 키워드를 중심으로 가구·소품·조명·소재를 선택하면
       지금보다 훨씬 나답고 편안한 공간이 완성됩니다.</p>
     </div>
@@ -2225,12 +2245,12 @@ function renderResult(t, sub, unlocked){
 <table class="mk-cmp">
   <thead><tr><th></th><th>무료</th><th class="mk-pro">정밀 검사</th></tr></thead>
   <tbody>
-    <tr><th>시간</th><td class="mk-free">22문항<br>3분 이내</td><td class="mk-pro">144문항<br>35분 내외</td></tr>
-    <tr><th>결과</th><td class="mk-free">대표 유형</td><td class="mk-pro">8개 영역 강도<br>TOP 3 핵심 욕구</td></tr>
-    <tr><th>처방</th><td class="mk-free">키워드</td><td class="mk-pro">공간별 소품·소재·조명<br>5색 팔레트</td></tr>
-    <tr><th>실행</th><td class="mk-free">없음</td><td class="mk-pro">간격 재기 · 90일 플랜<br>예산대별 가이드</td></tr>
-    <tr><th>보관</th><td class="mk-free">화면</td><td class="mk-pro">22쪽 PDF · 영구 열람</td></tr>
-    <tr><th>가격</th><td class="mk-free">무료</td><td class="mk-pro">29,900원 · 1회</td></tr>
+    <tr><th>시간</th><td class="mk-free">22문항<br>3분 이내</td><td class="mk-pro"><span>144문항</span><span>35분 내외</span></td></tr>
+    <tr><th>결과</th><td class="mk-free">대표 유형</td><td class="mk-pro"><span>8개 영역 강도</span><span><i class="nb">TOP 3</i> 핵심 욕구</span></td></tr>
+    <tr><th>처방</th><td class="mk-free">키워드</td><td class="mk-pro"><span>공간별 <i class="nb">소품·소재·조명</i></span><span>5색 팔레트</span></td></tr>
+    <tr><th>실행</th><td class="mk-free mk-none">없음</td><td class="mk-pro"><span>간격 재기</span><span>90일 플랜</span><span>예산대별 가이드</span></td></tr>
+    <tr><th>보관</th><td class="mk-free">화면</td><td class="mk-pro"><span>22쪽 PDF</span><span>영구 열람</span></td></tr>
+    <tr class="mk-price"><th>가격</th><td class="mk-free">무료</td><td class="mk-pro">29,900원 <small>1회 결제</small></td></tr>
   </tbody>
 </table>
       </div>
@@ -2290,7 +2310,7 @@ function renderResult(t, sub, unlocked){
 
     <!-- 카카오톡 공유 버튼 -->
     <div style="margin-top:36px;padding-top:28px;border-top:1px solid rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;gap:14px">
-      <p style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700">✦ 결과 공유하기</p>
+      <p style="font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);font-weight:700">✦ 결과 공유하기</p>
       <button class="kk-share-btn" onclick="shareKakao()" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;padding:14px 24px;background:#FEE500;color:#191919;border:none;cursor:pointer;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:.92rem;font-weight:800;letter-spacing:.01em;transition:transform .2s var(--ez),box-shadow .2s var(--ez);border-radius:50px;box-shadow:0 4px 12px rgba(254,229,0,.3)">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.28 1.38 4.28 3.46 5.48l-.88 3.24a.3.3 0 0 0 .45.32L9.1 15.1c.3.03.6.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#191919"/></svg>
         카카오톡으로 공유하기
