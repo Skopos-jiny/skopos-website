@@ -1887,6 +1887,7 @@ function startQuiz(){
   let ack=false; try{ ack=sessionStorage.getItem('skopos_inapp_ack')==='1'; }catch(e){}
   if(isInAppBrowser() && !_authed && !ack){ openInappNotice(); return; }
   try{ trackEvent('quiz_start',{authed:_authed}); }catch(e){}
+  try{ window.SkoposTrack && SkoposTrack.event('free_quiz_start', {}); }catch(e){}
   cur=0;ans={};_resultRunning=false;
   clearPending();
   show('sq');
@@ -2084,6 +2085,7 @@ function runResult(){
       result_type: type.id,
       authed: _authed
     });
+    try{ window.SkoposTrack && SkoposTrack.event('free_quiz_questions_done', { result_type: type.id }); }catch(e){}
     if(_authed){
       revealResult();
     }else{
