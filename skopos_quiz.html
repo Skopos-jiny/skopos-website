@@ -883,6 +883,20 @@ em{font-style:normal;}
 </style>
 <link rel="stylesheet" href="/skopos-typo.css?v=20261203">
 <script src="/skopos-typo.js?v=20261203" defer></script>
+<style id="sk-readability">
+/* 가독성 보정 (2026-12-09): 작은 글씨 키우기, 한글 자간 줄이기, 비교표 첫 칸 줄바꿈 방지 */
+.disc{font-size:.76rem;line-height:1.7}
+.copyright-chip{font-size:.72rem;text-align:left;line-height:1.5}
+.copyright-chip b{white-space:nowrap}
+.ns-head,.rtag,.radar-ttl,.bblk-tag,.ittl,.space-reveal-tag,.ie{font-size:.74rem;letter-spacing:.04em}
+.kw,.space-card-kw,.upg-tag,.upg-price-note,.upg-trust,.mk-src,.nav-tag,.bdg{font-size:.76rem}
+.mk-cmp thead th:first-child{width:54px}
+.mk-cmp thead th:nth-child(2){width:31%}
+.mk-cmp tbody th{width:auto;white-space:nowrap;padding-left:12px;padding-right:6px}
+.ns-card small{line-height:1.65}
+.sit-body ul{padding-left:20px}
+.sit-body li{margin-bottom:2px}
+</style>
 </head>
 <body>
 <nav aria-label="주 메뉴">
@@ -900,7 +914,7 @@ em{font-style:normal;}
   <div class="orb" style="width:360px;height:360px;animation-delay:-3s"></div>
   <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(233,30,140,.25);padding:5px 16px;margin-bottom:18px;background:rgba(233,30,140,.06);border-radius:50px;opacity:0;animation:fu .8s var(--ez) forwards 0s">
     <span style="width:6px;height:6px;border-radius:50%;background:#E91E8C;animation:blink 1.6s infinite"></span>
-    <span style="font-size:.58rem;letter-spacing:.12em;color:#E91E8C;font-weight:700">공간심리학 기반 취향 욕구 진단</span>
+    <span style="font-size:.74rem;letter-spacing:.04em;color:#E91E8C;font-weight:700">공간심리학 기반 취향 욕구 진단</span>
   </div>
   <p class="ie">SKOPOS | 스코포스 공간 욕구 유형 검사 (SDTI)</p>
   <h1 class="it">당신의 <em>취향과 욕구</em>를<br>확인해드립니다</h1>
@@ -924,8 +938,8 @@ em{font-style:normal;}
     <div class="mk-step"><b>STEP 3</b><strong>소품·소재 처방</strong><span>로그인하면<br>전체 결과</span></div>
     <div class="mk-step"><b>NEXT</b><strong>정밀 검사</strong><span>144문항으로<br>무엇부터 바꿀지</span></div>
   </div>
-  <p class="disc" style="margin-bottom:4px">문항은 로그인 없이 바로 진행하실 수 있어요 · 결과 확인과 저장에만 로그인이 필요합니다</p>
-  <p class="disc">현재 무료 · 환경심리학을 중심으로 공간 인지·감각·웰빙 연구를 바탕으로 설계한 검사</p>
+  <p class="disc" style="margin-bottom:4px">문항은 로그인 없이 바로 진행할 수 있어요.<br>결과 확인과 저장에만 로그인이 필요합니다.</p>
+  <p class="disc">환경심리학을 중심으로 공간 인지, 감각, 웰빙 연구를<br>바탕으로 설계한 무료 검사입니다.</p>
   <div style="text-align:center">
     <span class="copyright-chip">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
@@ -2138,7 +2152,7 @@ function renderResult(t, sub, unlocked){
 
     <!-- 캐릭터 -->
     <div style="display:flex;flex-direction:column;align-items:center;margin:28px 0 32px">
-      <p style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:14px">나의 공간 캐릭터</p>
+      <p style="font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:14px">나의 공간 캐릭터</p>
       <div class="char-box" style="width:168px;height:168px;filter:drop-shadow(0 6px 16px rgba(59,47,69,.12));animation:charIn .8s var(--ez) both">${charSVG}</div>
       <p class="char-name">${cm.n}</p>
       <p class="char-sub">${dec(subPlain)} · ${cm.a}</p>

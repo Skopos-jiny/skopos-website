@@ -1021,6 +1021,31 @@ em{font-style:normal}
 <script src="/skopos-track.js" defer></script>
 <link rel="stylesheet" href="/skopos-typo.css?v=20261203">
 <script src="/skopos-typo.js?v=20261203" defer></script>
+<style id="sk-readability">
+/* 가독성 보정 (2026-12-09): 작은 글씨 키우기, 좁은 칸 줄바꿈 줄이기, 구역 간격 정리 */
+.btn-price-note{text-wrap:balance}
+.type-desc{font-size:.8rem;line-height:1.6}
+.type-tag{font-size:.72rem}
+.sci-desc{font-size:.84rem;line-height:1.7}
+.sci-src{display:block;margin-top:6px;font-size:.74rem;color:#8A90A6}
+.sci-note{font-size:.8rem;line-height:1.7;color:var(--gray);margin-top:16px}
+@media(max-width:768px){
+  .sci-grid{gap:48px}
+  .sci-cards{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .sci-card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start;padding:16px 18px}
+  .sci-card .sci-icon{grid-row:1 / span 2;margin:2px 0 0;font-size:1.5rem;line-height:1}
+  .sci-body{line-height:1.8}
+}
+@media(max-width:600px){
+  .section-wrap{padding-top:64px;padding-bottom:64px}
+  .type-desc{font-size:.76rem;line-height:1.55}
+  .type-tag{font-size:.7rem}
+  .type-charname{font-size:.76rem}
+  .type-charname span{font-size:.7rem}
+  .bpl-badge{font-size:.7rem}
+  .nav-pill-label,.hero-badge-en,.tier-tag,.popular,.deliv-tag{font-size:.74rem}
+}
+</style>
 </head>
 <body>
 
@@ -1376,12 +1401,12 @@ em{font-style:normal}
         <h2 class="s-title" style="text-align:left;margin-top:12px;margin-bottom:16px">집에 오면 왜<br>쉬어지지 않을까요?</h2>
         <p class="sci-body">공간이 사람에게 미치는 영향은 환경심리학과 뇌과학, 성격 연구에서 오래 다뤄 온 주제입니다. SDTI의 8개 영역은 아래와 같은 연구에서 출발해, 사람마다 다른 공간 욕구를 묻도록 설계했습니다.</p>
         <div class="sci-cards">
-          <div class="sci-card c1"><div class="sci-icon">🏠</div><div class="sci-name">집과 회복</div><div class="sci-desc">집을 어수선하고 덜 끝난 곳으로 묘사한 여성일수록 하루 스트레스 호르몬의 흐름이 완만했습니다. (Saxbe·Repetti, 2010)</div></div>
-          <div class="sci-card c2"><div class="sci-icon">🌿</div><div class="sci-name">자연과 회복</div><div class="sci-desc">창밖으로 나무가 보이는 병실의 환자가 벽이 보이는 병실의 환자보다 입원 기간이 짧았습니다. (Ulrich, 1984)</div></div>
-          <div class="sci-card c3"><div class="sci-icon">🪞</div><div class="sci-name">공간과 나다움</div><div class="sci-desc">방만 보고도 그 방 주인의 성격 일부를 꽤 정확히 짐작할 수 있었습니다. (Gosling 외, 2002)</div></div>
-          <div class="sci-card c4"><div class="sci-icon">⚡</div><div class="sci-name">감각 민감도</div><div class="sci-desc">빛과 소리 같은 자극을 얼마나 깊게 받아들이는지는 사람마다 다른 기질입니다. (Aron·Aron, 1997)</div></div>
+          <div class="sci-card c1"><div class="sci-icon">🏠</div><div class="sci-name">집과 회복</div><div class="sci-desc">집을 어수선하고 덜 끝난 곳으로 묘사한 여성일수록 하루 스트레스 호르몬의 흐름이 완만했습니다.<span class="sci-src">Saxbe·Repetti, 2010</span></div></div>
+          <div class="sci-card c2"><div class="sci-icon">🌿</div><div class="sci-name">자연과 회복</div><div class="sci-desc">창밖으로 나무가 보이는 병실의 환자가 벽이 보이는 병실의 환자보다 입원 기간이 짧았습니다.<span class="sci-src">Ulrich, 1984</span></div></div>
+          <div class="sci-card c3"><div class="sci-icon">🪞</div><div class="sci-name">공간과 나다움</div><div class="sci-desc">방만 보고도 그 방 주인의 성격 일부를 꽤 정확히 짐작할 수 있었습니다.<span class="sci-src">Gosling 외, 2002</span></div></div>
+          <div class="sci-card c4"><div class="sci-icon">⚡</div><div class="sci-name">감각 민감도</div><div class="sci-desc">빛과 소리 같은 자극을 얼마나 깊게 받아들이는지는 사람마다 다른 기질입니다.<span class="sci-src">Aron·Aron, 1997</span></div></div>
         </div>
-        <p class="sci-body" style="font-size:.78rem;margin-top:14px">SDTI는 응답을 바탕으로 공간 욕구의 경향을 보여 주는 자기 보고식 검사이며, 의학적·심리학적 진단이 아닙니다.</p>
+        <p class="sci-note">SDTI는 응답을 바탕으로 공간 욕구의 경향을 보여 주는 자기 보고식 검사이며, 의학적·심리학적 진단이 아닙니다.</p>
       </div>
       </div>
       <div>
