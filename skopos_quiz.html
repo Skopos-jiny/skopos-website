@@ -864,6 +864,14 @@ em{font-style:normal;}
 /* 결과 화면 다음 행동 */
 .upg-sample{position:relative;z-index:1;display:block;margin:12px auto 0;text-align:center;font-size:.84rem;font-weight:700;color:var(--pink);text-decoration:none}
 .ns-wrap{margin:8px 0 8px}
+.sit-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.sit-chip{min-height:44px;padding:0 16px;border-radius:50px;border:1px solid rgba(0,0,0,.12);background:#fff;color:var(--dark);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.sit-chip.on{background:#E91E8C;border-color:#E91E8C;color:#fff}
+.sit-body{margin-bottom:12px;padding:16px 18px;border-radius:16px;background:rgba(233,30,140,.05);border:1px solid rgba(233,30,140,.18);text-align:left}
+.sit-body strong{display:block;font-size:.95rem;margin-bottom:8px;color:var(--dark)}
+.sit-body ul{margin:0 0 10px;padding-left:18px;font-size:.86rem;line-height:1.75;color:var(--dark)}
+.sit-body p{font-size:.84rem;line-height:1.7;color:var(--gray);margin:0 0 10px}
+.sit-body a.sit-go{display:inline-block;font-size:.86rem;font-weight:800;color:#E91E8C;text-decoration:underline}
 .ns-head{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700;text-align:center;margin-bottom:12px}
 .ns-card{display:flex;align-items:center;gap:12px;padding:16px 18px;margin-bottom:10px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.08);text-decoration:none;color:var(--dark);box-shadow:0 4px 14px rgba(15,15,26,.04)}
 .ns-card[hidden]{display:none}
@@ -896,7 +904,7 @@ em{font-style:normal;}
   </div>
   <p class="ie">SKOPOS | 스코포스 공간 욕구 유형 검사 (SDTI)</p>
   <h1 class="it">당신의 <em>취향과 욕구</em>를<br>확인해드립니다</h1>
-  <p class="is">어떤 가구·소품·조명·소재가 나에게 맞는지 아시나요?<br>공간심리학 기반으로 내 욕구 구조를 분석해<br>당신만의 공간 취향 언어를 찾아드립니다.</p>
+  <p class="is">이사, 신혼집, 인테리어를 앞두고 계신가요?<br>사기 전에, 계약하기 전에<br>내가 편안해지는 공간의 기준을 3분 만에 확인하세요.</p>
   <div class="ibgs">
     <span class="bdg">🛋️ 가구·소품 처방</span>
     <span class="bdg">🪴 공간심리학 기반</span>
@@ -1758,6 +1766,34 @@ function openResultGate(from){
   try{ trackEvent('quiz_result_gate_shown',{result_type:_pendingResult?_pendingResult.type.id:'',from:from||''}); }catch(e){}
 }
 // 인테리어 공간욕구검사 안내: 12월 1일 정식 출시 후 항상 보이기 (정식판 1회 59,900원)
+// 결과 화면: 상황을 고르면 그 상황에 맞는 다음 행동을 먼저 보여 준다 (채점과 무관)
+const SITUATION_CHECKS={
+  sanctuary:['창을 닫았을 때 도로와 이웃 소리가 얼마나 들리는지','침실 창으로 가로등이나 간판 빛이 직접 들어오는지','물건을 보이지 않게 넣어 둘 수납이 충분한지'],
+  nature:['거실에 해가 드는 방향과 시간대','창밖으로 나무나 하늘이 보이는지','화분을 둘 창가나 베란다 자리가 있는지'],
+  luxe:['바닥, 몰딩, 문 같은 기본 마감의 상태와 색','간접 조명이나 스포트 조명으로 바꿀 수 있는 천장인지','아끼는 가구나 작품을 둘 벽면과 여백'],
+  artistic:['그림과 선반을 걸 수 있는 벽인지','가구 배치를 바꿔 볼 여유 면적이 있는지','벽 색이나 조명을 바꿔도 되는 계약 조건인지'],
+  minimal:['밖에 나오는 물건이 없을 만큼 수납이 충분한지','벽과 바닥 선이 반듯하고 콘센트 위치가 정돈돼 있는지','가구를 벽에 딱 맞게 둘 수 있는 치수인지'],
+  cozy:['소파와 식탁을 넉넉히 둘 거실과 주방 크기','겨울 난방과 외풍, 바닥의 온기','함께 모이는 자리와 혼자 쉬는 자리가 나뉘는지']
+};
+function pickSituation(sit){
+  const body=document.getElementById('sitBody'); if(!body) return;
+  document.querySelectorAll('.sit-chip').forEach(b=>{const on=b.dataset.sit===sit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  const t=resultType||{}; const plain=t.plain||'내 유형';
+  let h='';
+  if(sit==='move'){
+    const list=SITUATION_CHECKS[t.group]||SITUATION_CHECKS.cozy;
+    h='<strong>'+plain+'이라면, 집을 볼 때 이것부터 확인하세요</strong><ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>정밀 검사에서는 8개 영역 점수와 거실·침실·주방별 처방까지 받아, 이사 갈 집에 바로 적용할 수 있어요.</p><a class="sit-go" href="skopos_sample_result.html" onclick="trackEvent(\'sample_preview_click\',{location:\'situation_move\'})">정밀 검사 결과지 샘플 먼저 보기 →</a>';
+  }else if(sit==='interior'){
+    h='<strong>상담 전에 내 집의 기준부터 정리하세요</strong><p>공사는 한 번 하면 되돌리기 어렵습니다. SDTI 인테리어 공간욕구검사는 8개 영역의 기준점과 지금 집을 비교하고, 공간별 공사 범위와 조건을 정리해 상담 실장님과 함께 볼 결과지를 만들어 드려요. 56문항, 15분 안팎, 1회 59,900원.</p><a class="sit-go" href="/interior-beta" onclick="trackEvent(\'interior_cta_click\',{location:\'situation_interior\'})">인테리어 검사 안내 보기 →</a>';
+  }else if(sit==='together'){
+    h='<strong>취향 싸움이 아니라 욕구 차이일 수 있어요</strong><p>먼저 이 검사를 함께 살 분에게 보내 서로의 유형을 확인해 보세요. 3분이면 됩니다. 두 사람 모두 정밀 검사를 마치면 커플 진단에서 8개 영역을 나란히 비교하고 먼저 합의할 공간을 알려 드려요.</p><a class="sit-go" href="javascript:void(0)" onclick="shareKakao()">카카오톡으로 검사 보내기 →</a><br><a class="sit-go" style="margin-top:6px" href="payment.html?plan=couple" onclick="trackEvent(\'couple_cta_click\',{location:\'situation_together\'})">커플 진단 안내 보기 · 2인 49,900원 →</a>';
+  }else{
+    h='<strong>내 유형, 주변 사람과 비교해 보세요</strong><p>같이 사는 사람이나 친구의 유형을 알면 서로 편안한 공간이 왜 다른지 보입니다.</p><a class="sit-go" href="javascript:void(0)" onclick="shareKakao()">카카오톡으로 결과 공유하기 →</a><br><a class="sit-go" style="margin-top:6px" href="skopos_sample_result.html" onclick="trackEvent(\'sample_preview_click\',{location:\'situation_curious\'})">정밀 검사는 무엇이 다른지 샘플 보기 →</a>';
+  }
+  body.innerHTML=h; body.hidden=false;
+  try{localStorage.setItem('skopos_situation',sit);}catch(e){}
+  try{ trackEvent('situation_select',{situation:sit,result_type:t.id||''}); }catch(e){}
+}
 function showInteriorNext(){
   const el=document.getElementById('nsInterior');if(el)el.hidden=false;
 }
@@ -2218,7 +2254,14 @@ function renderResult(t, sub, unlocked){
 
     <!-- 상황별 다음 행동 -->
     <div class="ns-wrap">
-      <p class="ns-head">✦ 상황에 맞게 이어서 해 보세요</p>
+      <p class="ns-head">✦ 지금 어떤 상황이신가요?</p>
+      <div class="sit-chips" role="group" aria-label="지금 상황 선택">
+        <button type="button" class="sit-chip" data-sit="move" onclick="pickSituation('move')">이사·집 구하는 중</button>
+        <button type="button" class="sit-chip" data-sit="interior" onclick="pickSituation('interior')">인테리어 예정</button>
+        <button type="button" class="sit-chip" data-sit="together" onclick="pickSituation('together')">함께 살 집 준비</button>
+        <button type="button" class="sit-chip" data-sit="curious" onclick="pickSituation('curious')">그냥 궁금해서</button>
+      </div>
+      <div id="sitBody" class="sit-body" hidden></div>
       <a class="ns-card" id="nsInterior" href="/interior-beta" hidden onclick="trackEvent('interior_cta_click',{location:'free_result'})">
         <span class="ns-ico">🏠</span>
         <span class="ns-txt"><strong>이사·인테리어를 앞두고 있다면</strong><small>SDTI 인테리어 공간욕구검사로 상담 전에 내 집의 기준을 정리해 보세요 · 1회 59,900원</small></span>
