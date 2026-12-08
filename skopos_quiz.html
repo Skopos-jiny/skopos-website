@@ -864,6 +864,14 @@ em{font-style:normal;}
 /* 결과 화면 다음 행동 */
 .upg-sample{position:relative;z-index:1;display:block;margin:12px auto 0;text-align:center;font-size:.84rem;font-weight:700;color:var(--pink);text-decoration:none}
 .ns-wrap{margin:8px 0 8px}
+.sit-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.sit-chip{min-height:44px;padding:0 16px;border-radius:50px;border:1px solid rgba(0,0,0,.12);background:#fff;color:var(--dark);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.sit-chip.on{background:#E91E8C;border-color:#E91E8C;color:#fff}
+.sit-body{margin-bottom:12px;padding:16px 18px;border-radius:16px;background:rgba(233,30,140,.05);border:1px solid rgba(233,30,140,.18);text-align:left}
+.sit-body strong{display:block;font-size:.95rem;margin-bottom:8px;color:var(--dark)}
+.sit-body ul{margin:0 0 10px;padding-left:18px;font-size:.86rem;line-height:1.75;color:var(--dark)}
+.sit-body p{font-size:.84rem;line-height:1.7;color:var(--gray);margin:0 0 10px}
+.sit-body a.sit-go{display:inline-block;font-size:.86rem;font-weight:800;color:#E91E8C;text-decoration:underline}
 .ns-head{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700;text-align:center;margin-bottom:12px}
 .ns-card{display:flex;align-items:center;gap:12px;padding:16px 18px;margin-bottom:10px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.08);text-decoration:none;color:var(--dark);box-shadow:0 4px 14px rgba(15,15,26,.04)}
 .ns-card[hidden]{display:none}
@@ -875,6 +883,40 @@ em{font-style:normal;}
 </style>
 <link rel="stylesheet" href="/skopos-typo.css?v=20261203">
 <script src="/skopos-typo.js?v=20261203" defer></script>
+<style id="sk-readability">
+/* 가독성 보정 (2026-12-09): 작은 글씨 키우기, 한글 자간 줄이기, 비교표 첫 칸 줄바꿈 방지 */
+.disc{font-size:.76rem;line-height:1.7}
+.copyright-chip{font-size:.72rem;text-align:left;line-height:1.5}
+.copyright-chip b{white-space:nowrap}
+.ns-head,.rtag,.radar-ttl,.bblk-tag,.ittl,.space-reveal-tag,.ie{font-size:.74rem;letter-spacing:.04em}
+.kw,.space-card-kw,.upg-tag,.upg-price-note,.upg-trust,.mk-src,.nav-tag,.bdg{font-size:.76rem}
+/* 비교표·근거표 다듬기 (2026-12-09): 칸 너비 재배분, 항목을 한 줄씩, 가운데 맞춤, 가격 강조 */
+.mk-cmp{font-size:.84rem;border-radius:16px;box-shadow:0 4px 14px rgba(15,15,26,.04)}
+.mk-cmp th,.mk-cmp td{padding:13px 12px;line-height:1.6;vertical-align:middle}
+.mk-cmp thead th{font-size:.8rem;padding:11px 12px}
+.mk-cmp thead th:first-child{width:52px}
+.mk-cmp thead th:nth-child(2){width:30%}
+.mk-cmp tbody th{width:auto;white-space:nowrap;padding:13px 6px 13px 14px;font-size:.78rem}
+.mk-cmp td.mk-free{font-size:.8rem}
+.mk-cmp td.mk-none{color:#A9AEC0}
+.mk-cmp td.mk-pro span{display:block;padding-left:1.3em;text-indent:-1.3em}
+.mk-cmp td.mk-pro span::before{content:"✓";display:inline-block;width:1.3em;text-indent:0;color:#DC1478;font-weight:800}
+.mk-cmp td.mk-pro span+span{margin-top:3px}
+.mk-cmp .nb{white-space:nowrap;font-style:normal;color:inherit;font-weight:inherit}
+.mk-cmp tr.mk-price td.mk-pro{font-size:.98rem;font-weight:800;color:#DC1478;line-height:1.35}
+.mk-cmp tr.mk-price small{display:block;font-size:.74rem;font-weight:600;color:#6B7088;margin-top:2px}
+@media(max-width:560px){.mk-cmp{font-size:.82rem}.mk-cmp th,.mk-cmp td{padding:12px 10px}.mk-cmp tbody th{padding:12px 4px 12px 12px}}
+.mk-map{font-size:.84rem;border-radius:16px;box-shadow:0 4px 14px rgba(15,15,26,.04)}
+.mk-map th,.mk-map td{padding:12px 12px;line-height:1.6}
+.mk-map thead th{font-size:.8rem}
+.mk-map td:first-child{width:34%;vertical-align:middle;background:#FBFBFD}
+@media(max-width:560px){.mk-map{font-size:.82rem}.mk-map th,.mk-map td{padding:11px 10px}}
+.ns-card small{line-height:1.65}
+.sit-body ul{padding-left:20px}
+.sit-body li{margin-bottom:2px}
+/* 결과 화면: 카드가 세 겹으로 겹쳐 본문 폭이 좁아지던 것을 모바일에서 넓힘 */
+@media(max-width:480px){#sr.screen{padding-left:14px;padding-right:14px}#sr .rw{padding-left:16px;padding-right:16px}#sr .upgrade-cta{padding-left:14px;padding-right:14px}#sr .behavior-block{padding-left:18px;padding-right:18px}}
+</style>
 </head>
 <body>
 <nav aria-label="주 메뉴">
@@ -892,11 +934,11 @@ em{font-style:normal;}
   <div class="orb" style="width:360px;height:360px;animation-delay:-3s"></div>
   <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(233,30,140,.25);padding:5px 16px;margin-bottom:18px;background:rgba(233,30,140,.06);border-radius:50px;opacity:0;animation:fu .8s var(--ez) forwards 0s">
     <span style="width:6px;height:6px;border-radius:50%;background:#E91E8C;animation:blink 1.6s infinite"></span>
-    <span style="font-size:.58rem;letter-spacing:.12em;color:#E91E8C;font-weight:700">공간심리학 기반 취향 욕구 진단</span>
+    <span style="font-size:.74rem;letter-spacing:.04em;color:#E91E8C;font-weight:700">공간심리학 기반 취향 욕구 진단</span>
   </div>
   <p class="ie">SKOPOS | 스코포스 공간 욕구 유형 검사 (SDTI)</p>
   <h1 class="it">당신의 <em>취향과 욕구</em>를<br>확인해드립니다</h1>
-  <p class="is">어떤 가구·소품·조명·소재가 나에게 맞는지 아시나요?<br>공간심리학 기반으로 내 욕구 구조를 분석해<br>당신만의 공간 취향 언어를 찾아드립니다.</p>
+  <p class="is">이사, 신혼집, 인테리어를 앞두고 계신가요?<br>사기 전에, 계약하기 전에<br>내가 편안해지는 공간의 기준을 3분 만에 확인하세요.</p>
   <div class="ibgs">
     <span class="bdg">🛋️ 가구·소품 처방</span>
     <span class="bdg">🪴 공간심리학 기반</span>
@@ -907,6 +949,8 @@ em{font-style:normal;}
     <div style="text-align:center"><div class="sv">3<span style="font-size:1rem">분</span></div><div class="sl">총 소요 시간</div></div>
     <div style="text-align:center"><div class="sv">12</div><div class="sl">욕구 유형</div></div>
   </div>
+  <div id="coupleNote" hidden style="max-width:520px;margin:0 auto 18px;padding:14px 18px;border:1px solid rgba(233,30,140,.25);border-radius:16px;background:rgba(233,30,140,.05);font-size:.86rem;line-height:1.7;color:var(--gray);position:relative;z-index:1"><strong style="display:block;color:#0F0F1A;font-size:.92rem">커플 진단을 찾아오셨나요?</strong>먼저 3분 무료 검사로 내 공간 유형을 확인해 보세요. 결과 화면에서 커플 진단으로 이어갈 수 있어요.<a href="payment.html?plan=couple" onclick="trackEvent('couple_cta_click',{location:'quiz_intro'})" style="display:inline-block;margin-top:6px;color:#E91E8C;font-weight:700;text-decoration:underline">커플 진단 안내 먼저 보기</a></div>
+  <script>try{if(new URLSearchParams(location.search).get('utm_campaign')==='couple')document.getElementById('coupleNote').hidden=false;}catch(e){}</script>
   <button class="bstart" onclick="startQuiz()">무료로 시작하기 · 3분</button>
   <div class="mk-steps" style="max-width:560px;margin:22px auto 0;position:relative;z-index:1">
     <div class="mk-step"><b>STEP 1</b><strong>22문항 응답</strong><span>문항당 8초<br>3분 이내</span></div>
@@ -914,8 +958,8 @@ em{font-style:normal;}
     <div class="mk-step"><b>STEP 3</b><strong>소품·소재 처방</strong><span>로그인하면<br>전체 결과</span></div>
     <div class="mk-step"><b>NEXT</b><strong>정밀 검사</strong><span>144문항으로<br>무엇부터 바꿀지</span></div>
   </div>
-  <p class="disc" style="margin-bottom:4px">문항은 로그인 없이 바로 진행하실 수 있어요 · 결과 확인과 저장에만 로그인이 필요합니다</p>
-  <p class="disc">현재 무료 · 환경심리학을 중심으로 공간 인지·감각·웰빙 연구를 바탕으로 설계한 검사</p>
+  <p class="disc" style="margin-bottom:4px">문항은 로그인 없이 바로 진행할 수 있어요.<br>결과 확인과 저장에만 로그인이 필요합니다.</p>
+  <p class="disc">환경심리학을 중심으로 공간 인지, 감각, 웰빙 연구를<br>바탕으로 설계한 무료 검사입니다.</p>
   <div style="text-align:center">
     <span class="copyright-chip">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
@@ -999,7 +1043,7 @@ const SECS=[
 // 22문항: 공간·소품·인테리어 컨셉
 // ═══════════════════════════════════════════════════════
 const QS=[
-// ── 감각·소재 (4문항)
+// ── 감각·소재 (4문항, 소리 문항 포함)
 {s:0,n:'손에 닿는 소재는 눈보다 먼저 그 공간이 편한지 알려 줘요',
  t:'손에 닿았을 때 가장 [[em]]편안한 소재[[/em]]는?',
  o:[{i:'🪵',l:'원목·대나무',d:'거칠고 따뜻한 자연 결',g:{natural:3,craft:1,warmth:1}},
@@ -1014,12 +1058,6 @@ const QS=[
     {i:'🌟',l:'밝고 균일한 조명',d:'활기차고 선명한 공간',g:{energy:3,control:2,minimal:1}},
     {i:'🎭',l:'포인트 스포트',d:'강조하고 싶은 곳만 비추는',g:{gallery:3,artistic:1,luxe:1}}]},
 
-{s:0,n:'같은 방도 색에 따라 차분하게도, 활기차게도 느껴져요',
- t:'가장 끌리는 [[em]]공간 컬러[[/em]]는?',
- o:[{i:'🤍',l:'화이트·아이보리',d:'깨끗하고 여백 있는',g:{minimal:3,control:1,calm:1}},
-    {i:'🤎',l:'베이지·브라운·오트밀',d:'따뜻하고 자연스러운',g:{natural:2,craft:2,warmth:1}},
-    {i:'🖤',l:'딥 그린·네이비·차콜',d:'깊고 무게감 있는',g:{luxe:2,calm:1,esteem:1}},
-    {i:'🎨',l:'포인트 컬러 하나',d:'강렬하게 개성을 드러내는',g:{flow:3,artistic:2,identity:1}}]},
 
 {s:0,n:'공간은 눈으로만 보지 않아요. 손끝과 쓰임으로도 느껴요',
  t:'소품을 고를 때 가장 먼저 보는 것은?',
@@ -1027,6 +1065,12 @@ const QS=[
     {i:'✋',l:'질감·촉감',d:'손으로 만졌을 때의 느낌',g:{craft:2,natural:2,warmth:1}},
     {i:'📐',l:'크기·비례·실용성',d:'공간에 딱 맞는 쓸모',g:{control:3,minimal:2}},
     {i:'💬',l:'스토리·브랜드',d:'물건 뒤의 이야기와 맥락',g:{patina:2,identity:2,flow:1}}]},
+{s:0,n:'같은 소리도 어떤 사람에게는 배경이고, 어떤 사람에게는 쉬지 못하는 이유가 돼요',
+ t:'집에서 쉴 때 [[em]]소리[[/em]]는 어떤 편이 좋은가요?',
+ o:[{i:'🤫',l:'아무 소리도 없는 고요함',d:'작은 생활 소음도 신경이 쓰인다',g:{safety:3,calm:2,solo:1}},
+    {i:'🎧',l:'내가 고른 음악만 잔잔하게',d:'소리도 내가 정하고 싶다',g:{solo:3,calm:1,identity:1}},
+    {i:'🗣️',l:'사람 목소리와 생활 소리',d:'집에 인기척이 있어야 편하다',g:{family:3,warmth:2}},
+    {i:'🪟',l:'창밖 바람·빗소리',d:'바깥 기운이 들어오는 게 좋다',g:{open:3,natural:1}}]},
 
 // ── 스타일·분위기 (4문항)
 {s:1,n:'끌리는 분위기에는 내가 바라는 생활 모습이 담겨 있어요',
@@ -1050,12 +1094,6 @@ const QS=[
     {i:'🏮',l:'조명·캔들·아로마',d:'분위기를 만드는 소품',g:{cozy:3,calm:1,warmth:1}},
     {i:'🍽️',l:'식기·주방 소품',d:'일상을 특별하게 만드는',g:{family:2,warmth:2,craft:1}}]},
 
-{s:1,n:'오래 머물고 싶은 곳에는 내가 편안해지는 조건이 숨어 있어요',
- t:'가장 오래 머물고 싶은 [[em]]카페 스타일[[/em]]은?',
- o:[{i:'🌿',l:'식물 가득한 가드닝 카페',d:'자연 속에 있는 듯한',g:{natural:3,open:2,warmth:1}},
-    {i:'⬛',l:'모던 미니멀 카페',d:'화이트·블랙·심플한 공간',g:{minimal:3,control:2}},
-    {i:'📚',l:'빈티지 북카페',d:'시간의 레이어가 쌓인',g:{patina:3,identity:1,flow:1}},
-    {i:'✨',l:'럭셔리 호텔 라운지',d:'정제된 고급감과 서비스',g:{luxe:3,esteem:2}}]},
 
 // ── 공간·기능 (4문항)
 {s:2,n:'가장 오래 머무는 자리가 내 생활의 중심이에요',
@@ -1078,6 +1116,12 @@ const QS=[
     {i:'☀️',l:'충분한 채광·자연광',d:'빛이 없으면 못 산다',g:{open:3,natural:2,energy:1}},
     {i:'🛋️',l:'편안한 소파·침대',d:'푹 쉴 수 있는 가구',g:{cozy:3,safety:3,warmth:1}},
     {i:'🎨',l:'내 취향이 담긴 오브제',d:'개성 없는 공간은 싫다',g:{identity:3,artistic:1,flow:1}}]},
+{s:2,n:'눈에 들어오는 물건의 양은 머리가 쉬는 정도와 이어져 있어요',
+ t:'식탁이나 책상 위에 [[em]]물건이 쌓여 있으면[[/em]] 나는?',
+ o:[{i:'🧺',l:'바로 제자리에 돌려놓는다',d:'치워야 다른 일을 시작할 수 있다',g:{control:3,energy:1}},
+    {i:'🚪',l:'일단 안 보이는 곳에 넣는다',d:'시야가 비어야 마음이 쉰다',g:{safety:2,calm:2,minimal:1}},
+    {i:'☕',l:'쓰는 물건이면 그대로 둔다',d:'살림의 흔적이 있어야 집 같다',g:{warmth:2,family:2,cozy:1}},
+    {i:'🧸',l:'좋아하는 물건은 보이게 둔다',d:'아끼는 것은 눈에 보여야 한다',g:{patina:2,identity:2,gallery:1}}]},
 
 {s:2,n:'사람은 자연이 보이거나 닿는 곳에서 편안함을 느끼는 경향이 있어요',
  t:'공간 안 [[em]]자연[[/em]]은 어떤 방식이어야 하나요?',
@@ -1087,6 +1131,12 @@ const QS=[
     {i:'🖼️',l:'없어도 괜찮다',d:'인테리어 자체가 먼저',g:{minimal:2,control:2,gallery:1}}]},
 
 // ── 컬러·소품 (3문항)
+{s:3,n:'같은 방도 색에 따라 차분하게도, 활기차게도 느껴져요',
+ t:'가장 끌리는 [[em]]공간 컬러[[/em]]는?',
+ o:[{i:'🤍',l:'화이트·아이보리',d:'깨끗하고 여백 있는',g:{minimal:3,control:1,calm:1}},
+    {i:'🤎',l:'베이지·브라운·오트밀',d:'따뜻하고 자연스러운',g:{natural:2,craft:2,warmth:1}},
+    {i:'🖤',l:'딥 그린·네이비·차콜',d:'깊고 무게감 있는',g:{luxe:2,calm:1,esteem:1}},
+    {i:'🎨',l:'포인트 컬러 하나',d:'강렬하게 개성을 드러내는',g:{flow:3,artistic:2,identity:1}}]},
 {s:3,n:'공사 없이도 소품의 모양과 재질로 방의 인상이 달라져요',
  t:'가장 끌리는 [[em]]소품 스타일[[/em]]은?',
  o:[{i:'🏺',l:'도자기·핸드메이드 오브제',d:'손의 온기가 담긴 것들',g:{craft:3,natural:1,warmth:1}},
@@ -1094,19 +1144,7 @@ const QS=[
     {i:'🖼️',l:'아트워크·빈티지 포스터',d:'벽을 이야기로 채우는',g:{gallery:3,artistic:1,identity:1}},
     {i:'🌿',l:'드라이플라워·식물',d:'자연에서 온 장식',g:{patina:2,craft:1,warmth:1}}]},
 
-{s:3,n:'패브릭은 방에서 몸이 가장 넓게 닿는 소재예요',
- t:'선택하고 싶은 [[em]]패브릭·쿠션 스타일[[/em]]은?',
- o:[{i:'🤍',l:'화이트·베이지 린넨',d:'정갈하고 담백한',g:{minimal:3,calm:1,natural:1}},
-    {i:'🤎',l:'부클레·양털·두꺼운 니트',d:'부드럽고 포근한',g:{cozy:3,safety:2,warmth:2}},
-    {i:'🌈',l:'컬러풀·패턴 패브릭',d:'개성과 에너지를 표현하는',g:{flow:3,artistic:1,energy:1}},
-    {i:'🖤',l:'딥 컬러·벨벳·가죽',d:'럭셔리하고 세련된',g:{luxe:3,esteem:2}}]},
 
-{s:3,n:'러그 하나로 넓은 거실 안에 머무는 자리의 경계가 생겨요',
- t:'거실에 깔고 싶은 [[em]]러그 스타일[[/em]]은?',
- o:[{i:'🟫',l:'무지·심플 러그',d:'배경이 되는 깔끔한 것',g:{minimal:3,control:2}},
-    {i:'🟩',l:'빈티지·패턴 러그',d:'공간의 포인트가 되는',g:{patina:2,artistic:2,identity:1}},
-    {i:'🤍',l:'롱파일·셰기 러그',d:'발이 폭 빠지는 두꺼운',g:{cozy:3,warmth:2,safety:1}},
-    {i:'🪴',l:'황마·사이잘 천연 러그',d:'자연 소재의 거친 질감',g:{natural:3,craft:1}}]},
 
 // ── 라이프스타일 (4문항)
 {s:4,n:'반복되는 하루의 장면이 필요한 자리를 알려 줘요',
@@ -1115,6 +1153,12 @@ const QS=[
     {i:'🍳',l:'가족·파트너와 함께 브런치',d:'함께하는 따뜻한 아침',g:{family:3,warmth:2,cozy:1}},
     {i:'🎨',l:'그림·글·만들기 등 창작',d:'무언가를 만드는 시간',g:{flow:3,artistic:1,energy:1}},
     {i:'🧘',l:'스트레칭·요가·청소',d:'몸과 공간을 정비하는',g:{control:2,calm:1,minimal:1}}]},
+{s:4,n:'하루가 끝난 뒤 가장 먼저 찾는 것이, 집에서 채우고 싶은 욕구예요',
+ t:'지친 날 [[em]]집에 들어와 가장 먼저[[/em]] 하는 일은?',
+ o:[{i:'🌙',l:'불을 낮추고 혼자 조용히 있기',d:'자극을 끄는 것이 먼저다',g:{safety:3,solo:2,calm:1}},
+    {i:'🪟',l:'창을 열고 바깥 공기 들이기',d:'답답함부터 풀고 싶다',g:{open:3,natural:1,energy:1}},
+    {i:'💬',l:'함께 사는 사람과 오늘 얘기하기',d:'말을 나눠야 하루가 풀린다',g:{family:3,warmth:2}},
+    {i:'🧹',l:'어질러진 것부터 정리하기',d:'주변이 정돈돼야 쉴 수 있다',g:{control:3,energy:2}}]},
 
 {s:4,n:'듣고 싶은 말에는 집이 나를 어떻게 보여 주길 바라는지가 담겨요',
  t:'손님이 내 집에서 [[em]]했으면 하는 말[[/em]]은?',
@@ -1282,7 +1326,7 @@ const TYPES=[
    bars:{회복욕구:70,자아표현:55,감각민감도:65,공간통제:95},
    desire:'인더스트리얼 : 블랙스틸·콘크리트·모듈',
    insight:'공간이 시스템처럼 돌아갈 때 삶도 효율적으로 돌아가는 타입이에요. <strong>설계된 공간이 곧 삶의 태도</strong>입니다.',
-   weight:{energy:3, control:2}},
+   weight:{control:3, energy:1}},
 
   {id:'cozy_hearth',
    name:'따뜻하고 폭신한 게 [[hl]]없으면 못 쉬는[[/hl]] 유형',
@@ -1756,6 +1800,34 @@ function openResultGate(from){
   try{ trackEvent('quiz_result_gate_shown',{result_type:_pendingResult?_pendingResult.type.id:'',from:from||''}); }catch(e){}
 }
 // 인테리어 공간욕구검사 안내: 12월 1일 정식 출시 후 항상 보이기 (정식판 1회 59,900원)
+// 결과 화면: 상황을 고르면 그 상황에 맞는 다음 행동을 먼저 보여 준다 (채점과 무관)
+const SITUATION_CHECKS={
+  sanctuary:['창을 닫았을 때 도로와 이웃 소리가 얼마나 들리는지','침실 창으로 가로등이나 간판 빛이 직접 들어오는지','물건을 보이지 않게 넣어 둘 수납이 충분한지'],
+  nature:['거실에 해가 드는 방향과 시간대','창밖으로 나무나 하늘이 보이는지','화분을 둘 창가나 베란다 자리가 있는지'],
+  luxe:['바닥, 몰딩, 문 같은 기본 마감의 상태와 색','간접 조명이나 스포트 조명으로 바꿀 수 있는 천장인지','아끼는 가구나 작품을 둘 벽면과 여백'],
+  artistic:['그림과 선반을 걸 수 있는 벽인지','가구 배치를 바꿔 볼 여유 면적이 있는지','벽 색이나 조명을 바꿔도 되는 계약 조건인지'],
+  minimal:['밖에 나오는 물건이 없을 만큼 수납이 충분한지','벽과 바닥 선이 반듯하고 콘센트 위치가 정돈돼 있는지','가구를 벽에 딱 맞게 둘 수 있는 치수인지'],
+  cozy:['소파와 식탁을 넉넉히 둘 거실과 주방 크기','겨울 난방과 외풍, 바닥의 온기','함께 모이는 자리와 혼자 쉬는 자리가 나뉘는지']
+};
+function pickSituation(sit){
+  const body=document.getElementById('sitBody'); if(!body) return;
+  document.querySelectorAll('.sit-chip').forEach(b=>{const on=b.dataset.sit===sit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  const t=resultType||{}; const plain=t.plain||'내 유형';
+  let h='';
+  if(sit==='move'){
+    const list=SITUATION_CHECKS[t.group]||SITUATION_CHECKS.cozy;
+    h='<strong>'+plain+'이라면, 집을 볼 때 이것부터 확인하세요</strong><ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>정밀 검사에서는 8개 영역 점수와 거실·침실·주방별 처방까지 받아, 이사 갈 집에 바로 적용할 수 있어요.</p><a class="sit-go" href="skopos_sample_result.html" onclick="trackEvent(\'sample_preview_click\',{location:\'situation_move\'})">정밀 검사 결과지 샘플 먼저 보기 →</a>';
+  }else if(sit==='interior'){
+    h='<strong>상담 전에 내 집의 기준부터 정리하세요</strong><p>공사는 한 번 하면 되돌리기 어렵습니다. SDTI 인테리어 공간욕구검사는 8개 영역의 기준점과 지금 집을 비교하고, 공간별 공사 범위와 조건을 정리해 상담 실장님과 함께 볼 결과지를 만들어 드려요. 56문항, 15분 안팎, 1회 59,900원.</p><a class="sit-go" href="/interior-beta" onclick="trackEvent(\'interior_cta_click\',{location:\'situation_interior\'})">인테리어 검사 안내 보기 →</a>';
+  }else if(sit==='together'){
+    h='<strong>취향 싸움이 아니라 욕구 차이일 수 있어요</strong><p>먼저 이 검사를 함께 살 분에게 보내 서로의 유형을 확인해 보세요. 3분이면 됩니다. 두 사람 모두 정밀 검사를 마치면 커플 진단에서 8개 영역을 나란히 비교하고 먼저 합의할 공간을 알려 드려요.</p><a class="sit-go" href="javascript:void(0)" onclick="shareKakao()">카카오톡으로 검사 보내기 →</a><br><a class="sit-go" style="margin-top:6px" href="payment.html?plan=couple" onclick="trackEvent(\'couple_cta_click\',{location:\'situation_together\'})">커플 진단 안내 보기 · 2인 49,900원 →</a>';
+  }else{
+    h='<strong>내 유형, 주변 사람과 비교해 보세요</strong><p>같이 사는 사람이나 친구의 유형을 알면 서로 편안한 공간이 왜 다른지 보입니다.</p><a class="sit-go" href="javascript:void(0)" onclick="shareKakao()">카카오톡으로 결과 공유하기 →</a><br><a class="sit-go" style="margin-top:6px" href="skopos_sample_result.html" onclick="trackEvent(\'sample_preview_click\',{location:\'situation_curious\'})">정밀 검사는 무엇이 다른지 샘플 보기 →</a>';
+  }
+  body.innerHTML=h; body.hidden=false;
+  try{localStorage.setItem('skopos_situation',sit);}catch(e){}
+  try{ trackEvent('situation_select',{situation:sit,result_type:t.id||''}); }catch(e){}
+}
 function showInteriorNext(){
   const el=document.getElementById('nsInterior');if(el)el.hidden=false;
 }
@@ -1815,6 +1887,7 @@ function startQuiz(){
   let ack=false; try{ ack=sessionStorage.getItem('skopos_inapp_ack')==='1'; }catch(e){}
   if(isInAppBrowser() && !_authed && !ack){ openInappNotice(); return; }
   try{ trackEvent('quiz_start',{authed:_authed}); }catch(e){}
+  try{ window.SkoposTrack && SkoposTrack.event('free_quiz_start', {}); }catch(e){}
   cur=0;ans={};_resultRunning=false;
   clearPending();
   show('sq');
@@ -2012,6 +2085,7 @@ function runResult(){
       result_type: type.id,
       authed: _authed
     });
+    try{ window.SkoposTrack && SkoposTrack.event('free_quiz_questions_done', { result_type: type.id }); }catch(e){}
     if(_authed){
       revealResult();
     }else{
@@ -2100,7 +2174,7 @@ function renderResult(t, sub, unlocked){
 
     <!-- 캐릭터 -->
     <div style="display:flex;flex-direction:column;align-items:center;margin:28px 0 32px">
-      <p style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:14px">나의 공간 캐릭터</p>
+      <p style="font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:14px">나의 공간 캐릭터</p>
       <div class="char-box" style="width:168px;height:168px;filter:drop-shadow(0 6px 16px rgba(59,47,69,.12));animation:charIn .8s var(--ez) both">${charSVG}</div>
       <p class="char-name">${cm.n}</p>
       <p class="char-sub">${dec(subPlain)} · ${cm.a}</p>
@@ -2130,7 +2204,7 @@ function renderResult(t, sub, unlocked){
     </div>
     <div class="iblk">
       <p class="ittl">💡 나에게 맞는 소품·소재 처방</p>
-      <p class="ibdy">핵심 키워드: <strong>${t.keys.join(' · ')}</strong><br><br>
+      <p class="ibdy">핵심 키워드: <strong>${t.keys.join(', ')}</strong><br><br>
       위 키워드를 중심으로 가구·소품·조명·소재를 선택하면
       지금보다 훨씬 나답고 편안한 공간이 완성됩니다.</p>
     </div>
@@ -2173,12 +2247,12 @@ function renderResult(t, sub, unlocked){
 <table class="mk-cmp">
   <thead><tr><th></th><th>무료</th><th class="mk-pro">정밀 검사</th></tr></thead>
   <tbody>
-    <tr><th>시간</th><td class="mk-free">22문항<br>3분 이내</td><td class="mk-pro">144문항<br>35분 내외</td></tr>
-    <tr><th>결과</th><td class="mk-free">대표 유형</td><td class="mk-pro">8개 영역 강도<br>TOP 3 핵심 욕구</td></tr>
-    <tr><th>처방</th><td class="mk-free">키워드</td><td class="mk-pro">공간별 소품·소재·조명<br>5색 팔레트</td></tr>
-    <tr><th>실행</th><td class="mk-free">없음</td><td class="mk-pro">간격 재기 · 90일 플랜<br>예산대별 가이드</td></tr>
-    <tr><th>보관</th><td class="mk-free">화면</td><td class="mk-pro">22쪽 PDF · 영구 열람</td></tr>
-    <tr><th>가격</th><td class="mk-free">무료</td><td class="mk-pro">29,900원 · 1회</td></tr>
+    <tr><th>시간</th><td class="mk-free">22문항<br>3분 이내</td><td class="mk-pro"><span>144문항</span><span>35분 내외</span></td></tr>
+    <tr><th>결과</th><td class="mk-free">대표 유형</td><td class="mk-pro"><span>8개 영역 강도</span><span><i class="nb">TOP 3</i> 핵심 욕구</span></td></tr>
+    <tr><th>처방</th><td class="mk-free">키워드</td><td class="mk-pro"><span>공간별 <i class="nb">소품·소재·조명</i></span><span>5색 팔레트</span></td></tr>
+    <tr><th>실행</th><td class="mk-free mk-none">없음</td><td class="mk-pro"><span>간격 재기</span><span>90일 플랜</span><span>예산대별 가이드</span></td></tr>
+    <tr><th>보관</th><td class="mk-free">화면</td><td class="mk-pro"><span>22쪽 PDF</span><span>영구 열람</span></td></tr>
+    <tr class="mk-price"><th>가격</th><td class="mk-free">무료</td><td class="mk-pro">29,900원 <small>1회 결제</small></td></tr>
   </tbody>
 </table>
       </div>
@@ -2216,7 +2290,14 @@ function renderResult(t, sub, unlocked){
 
     <!-- 상황별 다음 행동 -->
     <div class="ns-wrap">
-      <p class="ns-head">✦ 상황에 맞게 이어서 해 보세요</p>
+      <p class="ns-head">✦ 지금 어떤 상황이신가요?</p>
+      <div class="sit-chips" role="group" aria-label="지금 상황 선택">
+        <button type="button" class="sit-chip" data-sit="move" onclick="pickSituation('move')">이사·집 구하는 중</button>
+        <button type="button" class="sit-chip" data-sit="interior" onclick="pickSituation('interior')">인테리어 예정</button>
+        <button type="button" class="sit-chip" data-sit="together" onclick="pickSituation('together')">함께 살 집 준비</button>
+        <button type="button" class="sit-chip" data-sit="curious" onclick="pickSituation('curious')">그냥 궁금해서</button>
+      </div>
+      <div id="sitBody" class="sit-body" hidden></div>
       <a class="ns-card" id="nsInterior" href="/interior-beta" hidden onclick="trackEvent('interior_cta_click',{location:'free_result'})">
         <span class="ns-ico">🏠</span>
         <span class="ns-txt"><strong>이사·인테리어를 앞두고 있다면</strong><small>SDTI 인테리어 공간욕구검사로 상담 전에 내 집의 기준을 정리해 보세요 · 1회 59,900원</small></span>
@@ -2231,7 +2312,7 @@ function renderResult(t, sub, unlocked){
 
     <!-- 카카오톡 공유 버튼 -->
     <div style="margin-top:36px;padding-top:28px;border-top:1px solid rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;gap:14px">
-      <p style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700">✦ 결과 공유하기</p>
+      <p style="font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);font-weight:700">✦ 결과 공유하기</p>
       <button class="kk-share-btn" onclick="shareKakao()" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;padding:14px 24px;background:#FEE500;color:#191919;border:none;cursor:pointer;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:.92rem;font-weight:800;letter-spacing:.01em;transition:transform .2s var(--ez),box-shadow .2s var(--ez);border-radius:50px;box-shadow:0 4px 12px rgba(254,229,0,.3)">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.28 1.38 4.28 3.46 5.48l-.88 3.24a.3.3 0 0 0 .45.32L9.1 15.1c.3.03.6.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#191919"/></svg>
         카카오톡으로 공유하기

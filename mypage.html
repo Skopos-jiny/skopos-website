@@ -401,7 +401,7 @@ function makeResultCard(r){
   const isPrem = r.quiz_type && r.quiz_type.includes('정밀');
   const resultUrl = isPrem
     ? `skopos_premium_quiz.html?r=${btoa(encodeURIComponent(r.result_type))}`
-    : `skopos_quiz.html`;
+    : `skopos_quiz.html?r=${btoa(encodeURIComponent(r.result_type))}`;
   const pdfBtn = isPrem
     ? `<button class="btn-sm btn-pdf" data-type="${esc(r.result_type)}" onclick="redownloadPDF(this.dataset.type,'',this)" title="PDF 리포트 다운로드">📄 PDF 저장</button>`
     : '';
