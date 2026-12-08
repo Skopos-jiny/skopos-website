@@ -907,6 +907,8 @@ em{font-style:normal;}
     <div style="text-align:center"><div class="sv">3<span style="font-size:1rem">분</span></div><div class="sl">총 소요 시간</div></div>
     <div style="text-align:center"><div class="sv">12</div><div class="sl">욕구 유형</div></div>
   </div>
+  <div id="coupleNote" hidden style="max-width:520px;margin:0 auto 18px;padding:14px 18px;border:1px solid rgba(233,30,140,.25);border-radius:16px;background:rgba(233,30,140,.05);font-size:.86rem;line-height:1.7;color:var(--gray);position:relative;z-index:1"><strong style="display:block;color:#0F0F1A;font-size:.92rem">커플 진단을 찾아오셨나요?</strong>먼저 3분 무료 검사로 내 공간 유형을 확인해 보세요. 결과 화면에서 커플 진단으로 이어갈 수 있어요.<a href="payment.html?plan=couple" onclick="trackEvent('couple_cta_click',{location:'quiz_intro'})" style="display:inline-block;margin-top:6px;color:#E91E8C;font-weight:700;text-decoration:underline">커플 진단 안내 먼저 보기</a></div>
+  <script>try{if(new URLSearchParams(location.search).get('utm_campaign')==='couple')document.getElementById('coupleNote').hidden=false;}catch(e){}</script>
   <button class="bstart" onclick="startQuiz()">무료로 시작하기 · 3분</button>
   <div class="mk-steps" style="max-width:560px;margin:22px auto 0;position:relative;z-index:1">
     <div class="mk-step"><b>STEP 1</b><strong>22문항 응답</strong><span>문항당 8초<br>3분 이내</span></div>
