@@ -64,6 +64,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
 .prod-box{background:#F7F8FC;border-radius:12px;padding:18px;margin-bottom:20px}
 .prod-name{font-size:.95rem;font-weight:800;color:#0F0F1A;margin-bottom:4px}
 .prod-desc{font-size:.78rem;color:#6B7286;line-height:1.6}
+.prod-sample{display:inline-block;margin-top:10px;padding:6px 0;font-size:.8rem;font-weight:800;color:#E91E8C;text-decoration:none}
+.prod-sample:hover{text-decoration:underline}
 .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.06)}
 .price-label{font-size:.82rem;color:#6B7286}
 .price-val{font-size:1.4rem;font-weight:900;color:#E91E8C}
@@ -154,7 +156,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
     <div class="pv-price"><b id="pvPrice">₩29,900</b><span id="pvSub">1회 결제 · 기간 제한 없이 열람</span></div>
     <ul class="pv-list" id="pvList"></ul>
     <div class="pv-links">
-      <a href="skopos_sample_result.html" onclick="if(window.gtag)gtag('event','pay_preview_sample_click')">결과지 샘플 보기</a>
+      <a id="pvSample" href="skopos_sample_result.html" onclick="trackSampleClick('preview')">결과지 샘플 보기</a>
       <a class="free" href="skopos_quiz.html" onclick="if(window.gtag)gtag('event','pay_preview_free_click')">무료 검사 먼저 하기</a>
     </div>
     <div class="pv-note">공간심리학 기반 SDTI · 한국저작권위원회 정식 등록 검사 도구</div>
@@ -208,6 +210,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
       <div class="prod-box">
         <div class="prod-name" id="prodName">SKOPOS SDTI 정밀 검사</div>
         <div class="prod-desc" id="prodDesc">SDTI 144문항 · 12가지 욕구 유형 · 8영역 분석<br>소품 처방 + 컬러 팔레트 + 22페이지 PDF 리포트</div>
+        <a class="prod-sample" id="prodSample" href="skopos_sample_result.html" onclick="trackSampleClick('pay_panel')">결과지 샘플 보기 →</a>
         <div class="price-row"><span class="price-label">기본 금액</span><span class="price-val" id="prodPrice">₩29,900</span></div>
       </div>
       <div class="invite-box" id="inviteBox">
@@ -306,11 +309,39 @@ function setPlan(p){
   document.getElementById('inviteBox').classList.toggle('show', couple);
   document.getElementById('inviteLink').style.display = couple ? 'none' : '';
   renderPreview(couple);
+  renderSampleLinks(couple);
+  syncPlanUrl();
   document.getElementById('payNotice').innerHTML = couple
     ? '결제 후 파트너 초대 링크와 6자리 코드가 발급돼요 · 파트너는 링크로 들어오거나 이 화면에서 코드를 입력하면 바로 검사 가능<br>1회 결제 · 기간 제한 없이 열람 (커플 진단은 쿠폰과 함께 쓸 수 없어요)'
     : '1회 결제 · 기간 제한 없이 열람 · 언제든 다시 확인 가능<br>결제 완료 후 즉시 진단이 시작됩니다';
   if(couple){ try{ document.getElementById('couponCode').value=''; showCouponMessage('',''); document.getElementById('couponMsg').className='coupon-msg'; }catch(e){} }
   resetCoupon();
+}
+// 샘플 링크: 커플은 두 사람의 결과지 샘플, 1인은 기존 정밀 검사 샘플
+const SAMPLE_LINKS = {
+  single:{href:'skopos_sample_result.html', text:'결과지 샘플 보기'},
+  couple:{href:'skopos_couple_sample.html', text:'두 사람의 결과지 샘플 보기'}
+};
+function renderSampleLinks(couple){
+  const m = SAMPLE_LINKS[couple?'couple':'single'];
+  const pv = document.getElementById('pvSample'), pp = document.getElementById('prodSample');
+  if(pv){ pv.href = m.href; pv.textContent = m.text; }
+  if(pp){ pp.href = m.href; pp.textContent = m.text + ' →'; }
+}
+function trackSampleClick(where){ try{ if(window.gtag) gtag('event','pay_preview_sample_click',{plan:currentPlan,location:where}); }catch(e){} }
+// 고른 상품을 주소(?plan=couple)에 남긴다. 샘플을 보고 뒤로 오거나 새로고침해도 같은 상품이 선택된다.
+// plan 외의 값(초대 코드, 결제 복귀 값)은 건드리지 않는다.
+function syncPlanUrl(){
+  try{
+    const q = new URLSearchParams(location.search);
+    // 결제창에서 돌아온 주소(결제 번호·플랜·쿠폰·금액)는 결제 확인이 읽을 때까지 그대로 둔다
+    if(q.has('imp_uid') || q.has('imp_success')) return;
+    const had = q.get('plan');
+    if(currentPlan==='couple'){ if(had==='couple') return; q.set('plan','couple'); }
+    else { if(had!=='couple') return; q.delete('plan'); }
+    const qs = q.toString();
+    history.replaceState(history.state, '', location.pathname + (qs?'?'+qs:'') + location.hash);
+  }catch(e){}
 }
 function renderPreview(couple){
   var el = document.getElementById('preview');
