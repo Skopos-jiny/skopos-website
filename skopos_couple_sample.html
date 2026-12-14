@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>두 사람의 결과지 샘플 | SKOPOS 커플 진단</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="커플 진단을 결제하기 전에, 두 사람이 받게 될 커플 솔루션 결과지의 일부를 가상 사례로 미리 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKOPOS 스코포스">
+<meta property="og:title" content="두 사람의 결과지 샘플 | SKOPOS 커플 진단">
+<meta property="og:description" content="두 사람의 공통점, 차이, 그 차이를 집 안의 결정에 쓰는 방법을 가상 사례로 보여 드려요.">
+<meta property="og:image" content="https://skopos.kr/og-couple.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 색·카드·막대·해설 상자는 커플 결과지(couple.html)와 같은 값을 쓴다 */
+:root{--pink:#E91E8C;--pink2:#DC1478;--a:#E91E8C;--b:#2F80ED;--dark:#0F0F1A;--mid:#3A3A4C;--gray:#6B7286;--line:#ECEAF2;--cream:#FBF6EC;--bg:#F7F8FC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06);height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px}
+.logo{font-weight:900;font-size:1.05rem;color:var(--dark);text-decoration:none}.logo span{color:var(--pink)}
+.nav-r{font-size:.84rem;font-weight:700;color:var(--gray);text-decoration:none;padding:10px 0}
+.wrap{max-width:640px;margin:0 auto;padding:22px 16px 72px}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;margin-bottom:16px;border-radius:14px;background:#FFF7E0;border:1px solid #F0DFA8;font-size:.86rem;color:#5C4A12;line-height:1.6}
+.flag b{flex:none;font-size:.78rem;font-weight:900;letter-spacing:.02em;color:#fff;background:#B7791F;border-radius:50px;padding:3px 10px;margin-top:1px}
+.intro{padding:6px 4px 18px}
+.intro h1{font-size:1.5rem;font-weight:900;letter-spacing:-.03em;line-height:1.38}
+.intro p{margin-top:10px;font-size:.95rem;color:var(--mid);line-height:1.7}
+.card{background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 4px 24px rgba(0,0,0,.06);margin-bottom:16px}
+.step{display:inline-block;font-size:.8rem;font-weight:900;color:var(--pink2);background:#FDE7F1;border-radius:50px;padding:4px 11px;margin-bottom:10px}
+h2{font-size:1.14rem;font-weight:900;letter-spacing:-.02em;line-height:1.45;margin-bottom:6px}
+.muted{color:var(--gray);font-size:.86rem;line-height:1.65}
+.hero{background:linear-gradient(135deg,#1A1A2E,#3A2350);color:#fff}
+.hero .meta{font-size:.8rem;font-weight:800;letter-spacing:.04em;color:#D9D0EA;margin-bottom:10px}
+.hero h2{font-size:1.3rem;line-height:1.4;margin-bottom:0}
+.hero .sub{color:#D9D0EA;font-size:.92rem;margin-top:10px;line-height:1.7}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pcard{border-radius:16px;padding:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.pcard .who{font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.pcard .who.a{color:#FF8CC6}.pcard .who.b{color:#8EC1FF}
+.pcard .em{font-size:1.8rem;margin:6px 0 2px}
+.pcard .tn{font-size:1rem;font-weight:900}
+.pcard .tl{font-size:.82rem;color:#D9D0EA;margin-top:4px;line-height:1.55}
+.dom-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px}
+.dom-n{font-weight:800;font-size:.95rem}
+.chip{flex:none;font-size:.8rem;font-weight:800;border-radius:50px;padding:3px 10px}
+.chip.far{background:#FDE7F1;color:var(--pink2)}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0}
+.bar .nm{width:40px;font-size:.8rem;color:var(--gray);flex:none}
+.bar .tr{flex:1;height:10px;background:#F1EFF6;border-radius:6px;overflow:hidden}
+.bar .fl{display:block;height:100%;border-radius:6px}
+.bar .v{width:28px;text-align:right;font-size:.82rem;font-weight:800}
+.ins{border-radius:16px;padding:16px;margin-top:12px;background:var(--cream)}
+.ins h3{font-size:1rem;font-weight:900;margin-bottom:6px;line-height:1.45}
+.ins p{font-size:.92rem;color:var(--mid);line-height:1.7}
+.ins p + p{margin-top:8px}
+.ins .tip{margin-top:10px;padding-top:10px;border-top:1px dashed #E3D7C1;font-size:.92rem;color:var(--mid);line-height:1.7}
+.ins .tip b{color:var(--pink2);margin-right:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:.92rem;color:var(--mid);line-height:1.6}
+.chk i{flex:none;width:18px;height:18px;margin-top:2px;border:2px solid #C8C3D6;border-radius:5px}
+.more{list-style:none;margin-top:10px}
+.more li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--mid);line-height:1.6}
+.more li:last-child{border:0}
+.more li:before{content:'';position:absolute;left:3px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.more b{color:var(--dark)}
+.cta{text-align:center;padding:26px 20px 24px}
+.cta h2{font-size:1.2rem;margin-bottom:14px}
+.btn-p{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;padding:15px 16px;background:var(--pink);color:#fff;font-weight:900;font-size:1.02rem;text-decoration:none;box-shadow:0 8px 24px rgba(233,30,140,.28)}
+.cta-note{margin-top:12px;font-size:.9rem;font-weight:700;color:var(--mid)}
+.cta-sub{margin-top:6px;font-size:.82rem;color:var(--gray);line-height:1.65}
+.cta-back{display:inline-block;margin-top:14px;padding:8px 6px;font-size:.86rem;font-weight:700;color:var(--gray);text-decoration:underline}
+.foot{text-align:center;font-size:.78rem;color:var(--gray);margin-top:18px;line-height:1.7}
+@media (max-width:360px){.pair{grid-template-columns:1fr}.intro h1{font-size:1.36rem}}
+</style>
+<script src="/skopos-track.js" defer></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<script src="/skopos-typo.js?v=20261203" defer></script>
+</head>
+<body>
+<nav><a class="logo" href="index.html">SKO<span>POS</span></a><a class="nav-r" href="payment.html?plan=couple" data-cta="nav">← 커플 진단 결제 화면</a></nav>
+
+<!-- 가상 커플의 점수. 아래 본문의 data-rpt 문장은 이 점수를 커플 결과지(couple.html)에 넣었을 때 나오는 문장과 같아야 한다 (tests/couple-sample.test.cjs) -->
+<script id="sampleData">window.SKOPOS_COUPLE_SAMPLE = {"an":"지우","bn":"민재","A":{"type":"sanctuary_deep","scores":{"sensory":82,"spatial":64,"objects":41,"color":58,"life":72,"social":38,"identity":47,"restore":88}},"B":{"type":"cozy_family","scores":{"sensory":55,"spatial":58,"objects":55,"color":61,"life":76,"social":84,"identity":52,"restore":60}}};</script>
+
+<main class="wrap">
+  <div class="flag" role="note"><b>가상 사례</b><span>아래 지우님과 민재님은 설명을 위해 만든 가상의 두 사람이에요. 실제 고객의 결과가 아닙니다.</span></div>
+
+  <header class="intro">
+    <h1>두 사람의 결과지,<br>이렇게 받아요</h1>
+    <p>두 분이 각자 정밀 검사를 마치면 개인 결과지와 커플 솔루션 결과지, 2부가 발급돼요. 그중 커플 솔루션 결과지에서 세 가지만 골라 보여 드릴게요.</p>
+  </header>
+
+  <section class="card hero" aria-label="가상 커플 소개">
+    <div class="meta">커플 솔루션 결과지 · 샘플</div>
+    <h2 data-rpt>지우님 × 민재님의 공간 솔루션</h2>
+    <p class="sub" data-rpt>안식 계열과 온기 계열의 조합이에요. 집에서 채우고 싶은 것이 서로 달라, 미리 역할을 나누면 오히려 서로 부족한 부분을 채워 줄 수 있어요.</p>
+    <div class="pair">
+      <div class="pcard"><div class="who a">지우</div><div class="em" aria-hidden="true">🌙</div><div class="tn" data-rpt>고요한 회복형</div><div class="tl" data-rpt>집에 오면 조용히 긴장을 풀고 싶은 유형</div></div>
+      <div class="pcard"><div class="who b">민재</div><div class="em" aria-hidden="true">🏡</div><div class="tn" data-rpt>함께하는 공간형</div><div class="tl" data-rpt>사람이 모일 때 집이 더 따뜻해지는 유형</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="common">
+    <span class="step">하나. 공통점</span>
+    <h2 data-rpt>우리 집의 공통 기반</h2>
+    <p class="muted" data-rpt>두 분이 비슷하게 원하는 영역은 결정이 쉬운 출발점이에요.</p>
+    <div class="ins">
+      <h3 data-rpt>집에서 보내는 시간</h3>
+      <p data-rpt>두 분 모두 이 욕구가 강해요. 주방과 작업 공간부터 함께 고르면 합의가 빨라요.</p>
+    </div>
+    <div class="dom-h"><span class="dom-n">집에서 보내는 시간</span></div>
+    <div class="bar"><span class="nm">지우</span><span class="tr"><span class="fl" style="width:72%;background:var(--a)"></span></span><span class="v">72</span></div>
+    <div class="bar"><span class="nm">민재</span><span class="tr"><span class="fl" style="width:76%;background:var(--b)"></span></span><span class="v">76</span></div>
+  </section>
+
+  <section class="card" id="diff">
+    <span class="step">둘. 차이</span>
+    <h2 data-rpt>부딪히기 쉬운 영역과 솔루션</h2>
+    <p class="muted" data-rpt>누가 맞고 틀린 게 아니라, 집에 바라는 것이 다른 지점이에요.</p>
+    <div class="dom-h"><span class="dom-n" data-rpt>함께 사는 방식</span><span class="chip far" data-rpt>차이 46</span></div>
+    <div class="bar"><span class="nm">지우</span><span class="tr"><span class="fl" style="width:38%;background:var(--a)"></span></span><span class="v">38</span></div>
+    <div class="bar"><span class="nm">민재</span><span class="tr"><span class="fl" style="width:84%;background:var(--b)"></span></span><span class="v">84</span></div>
+    <div class="ins">
+      <p data-rpt><b>민재</b>님(84점)은 함께 있는 시간과 손님 초대에서 집의 의미를 느껴요. <b>지우</b>님(38점)은 집은 사람보다 나를 위한 공간이길 바라요. 이 욕구는 민재님 쪽이 46점 더 강해요.</p>
+      <p data-rpt><b>이런 장면에서</b> 주말 손님 초대, 거실 소파 배치를 두고 "모이는 집"과 "숨는 집"이 부딪힐 수 있어요.</p>
+    </div>
+  </section>
+
+  <section class="card" id="use">
+    <span class="step">셋. 집 안의 결정에 쓰기</span>
+    <h2>거실 배치를 정할 때, 이렇게 써요</h2>
+    <p class="muted">결과지는 차이를 알려 주는 데서 끝나지 않고, 그 차이를 어떻게 나눠 쓸지까지 적어 드려요.</p>
+    <div class="ins">
+      <div class="tip" style="margin-top:0;padding-top:0;border-top:0" data-rpt><b>솔루션</b> 모이는 거실과 별도로 문을 닫을 수 있는 혼자만의 코너를 하나 지정해, 두 욕구가 같은 집 안에서 공존하게 해 주세요.</div>
+      <div class="tip" data-rpt><b>역할 나누기</b> 이 욕구가 더 강한 민재님이 기준안을 먼저 내고, 지우님은 예산·관리 측면에서 조정해 주세요.</div>
+    </div>
+    <div class="chk"><i aria-hidden="true"></i><span data-rpt>거실 배치와 손님 동선에서 지킬 기준 한 가지를 함께 정했어요</span></div>
+    <p class="muted" style="margin-top:8px">결과지의 합의 체크리스트에 들어가는 항목이에요.</p>
+  </section>
+
+  <section class="card" id="more">
+    <h2>실제 결과지에는 이만큼 더 들어 있어요</h2>
+    <p class="muted">위 세 가지는 일부예요. 두 분의 점수에 맞춰 아래 내용이 모두 채워져요.</p>
+    <ul class="more">
+      <li><b>8개 영역 나란히 보기</b> 두 분의 점수와 영역별 차이</li>
+      <li><b>부딪히기 쉬운 영역</b> 차이가 큰 순서로 최대 3곳, 장면과 솔루션</li>
+      <li><b>공간별 솔루션 플랜</b> 거실, 침실, 주방·식탁, 현관·수납, 개인 코너</li>
+      <li><b>30일 실천 플랜과 합의 체크리스트</b></li>
+      <li><b>함께 나눠 볼 대화 3가지</b></li>
+      <li><b>개인 결과지</b> 각자의 유형, 8개 영역, 핵심 욕구 3가지와 공간 처방</li>
+    </ul>
+  </section>
+
+  <section class="card cta" id="start">
+    <h2>두 분의 결과로 받아 보세요</h2>
+    <a class="btn-p" id="ctaStart" href="payment.html?plan=couple" data-cta="bottom">커플 검사 시작하기 · 2인 49,900원</a>
+    <p class="cta-note">한 분이 결제하면 파트너는 초대로 참여해요</p>
+    <p class="cta-sub">두 분 모두 정밀 검사(144문항)를 마치면 결과지가 열려요.<br>커플 진단은 쿠폰과 함께 쓸 수 없어요.</p>
+    <a class="cta-back" href="skopos_quiz.html" data-cta="free">3분 무료 검사 먼저 해 보기</a>
+  </section>
+
+  <p class="foot">SDTI 결과는 경향을 보여 주는 참고 자료예요. 두 분의 대화를 위한 출발점으로 활용해 주세요.<br>© SKOPOS · SDTI 검사 문항·해석 체계와 검사 엔진은 한국저작권위원회에 정식 등록되어 법적으로 보호받고 있습니다</p>
+</main>
+
+<script>
+// 측정: 새 이벤트 이름을 만들지 않고 기존 GA 이벤트를 그대로 쓴다
+//   sample_page_view (기존 개인 샘플과 같은 이름, sample=couple 로 구분)
+//   couple_cta_click (무료 검사 결과 화면과 같은 이름, location 으로 구분)
+window.addEventListener('DOMContentLoaded', function(){
+  try{ if(window.gtag) gtag('event','sample_page_view',{page_title:'커플 결과지 샘플',sample:'couple'}); }catch(e){}
+  document.querySelectorAll('a[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var where = a.getAttribute('data-cta');
+      try{
+        if(!window.gtag) return;
+        if(where==='free') gtag('event','sample_to_free_click',{sample:'couple'});
+        else gtag('event','couple_cta_click',{location:'couple_sample_'+where});
+      }catch(e){}
+    });
+  });
+});
+</script>
+</body>
+</html>
