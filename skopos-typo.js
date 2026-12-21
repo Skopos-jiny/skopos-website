@@ -1,6 +1,6 @@
 /* SKOPOS 공통 정렬 규칙 (2026-11)
    가운데: 머리말·짧은 안내처럼 원래 가운데 정렬된 글은 그대로 둔다
-   양쪽 맞춤: 원래 왼쪽 정렬이면서 폭 480px 이상, 60자 이상인 문단 (모바일 좁은 칸은 단어 사이가 벌어져 왼쪽 정렬)
+   양쪽 맞춤: 원래 왼쪽 정렬이면서 폭 480px 이상이면서 한 줄에 38자 이상 들어가는, 60자 이상인 문단 (모바일 좁은 칸은 단어 사이가 벌어져 왼쪽 정렬)
    가운데 정렬 문단이 두 줄 이상이면 줄 길이를 고르게(sk-balance) 해 마지막 줄에 한두 단어만 남지 않게 한다
    왼쪽: 좁은 칸, 직접 줄바꿈한 문단, 큰 글씨, 표·버튼·입력·메뉴·출처 */
 (function(){
@@ -26,8 +26,11 @@
         var cs=getComputedStyle(el);
         var align=el.classList.contains('sk-justify') ? 'start' : cs.textAlign;   // 원래 정렬 기준
         var w=el.clientWidth, fs=parseFloat(cs.fontSize)||15;
-        // 줄바꿈(<br>)을 직접 넣은 문단·큰 글씨(히어로)·한 줄에 24자 안팎도 안 들어가는 좁은 칸은 제외
-        var ok=(align==='left'||align==='start') && w>=MIN_W && fs<16.5 && (w/fs)>=23.5 && !el.querySelector('br');
+        // 줄바꿈(<br>)을 직접 넣은 문단·큰 글씨(히어로)·한 줄에 38자 안팎이 안 들어가는 칸은 제외(단어 사이가 벌어져 보임, 2026-12-22 조정)
+        var lh=parseFloat(cs.lineHeight)||fs*1.7;
+        // 두 줄 이하 문단은 맞출 줄이 한 줄뿐이라 단어 사이만 벌어져 보이므로 왼쪽 정렬로 둔다
+        var lines=Math.round(el.getBoundingClientRect().height/lh);
+        var ok=(align==='left'||align==='start') && w>=MIN_W && fs<16.5 && (w/fs)>=38 && lines>=3 && !el.querySelector('br');
         if(ok) el.classList.add('sk-justify');
         else el.classList.remove('sk-justify');
       }

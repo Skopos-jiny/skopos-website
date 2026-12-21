@@ -351,7 +351,7 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .nav-pill-price{font-size:.82rem;font-weight:900;letter-spacing:-.02em;margin-top:2px;display:flex;align-items:center;gap:6px}
 
 /* ── HERO ── */
-.hero{min-height:100vh;display:flex;align-items:center;padding:88px 24px 60px;position:relative;overflow:hidden}
+.hero{min-height:min(100vh,800px);display:flex;align-items:center;padding:88px 24px 60px;position:relative;overflow:hidden}
 .hero-mesh{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hero-mesh svg{width:100%;height:100%}
 .hero-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;position:relative;z-index:1}
@@ -510,7 +510,7 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .step-desc{font-size:.88rem;color:var(--gray);line-height:1.75}
 
 /* ── TIERS ── */
-.tier-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:800px;margin:0 auto;align-items:stretch}
+.tier-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:880px;margin:0 auto;align-items:stretch}
 .tier{display:flex;flex-direction:column}.tier .tier-feats{flex:1}.tier .tier-tag{align-self:flex-start}
 .tier{border-radius:24px;padding:38px 32px 34px;transition:transform .25s}
 .tier.premium,.tier.couple{padding:62px 32px 34px}
@@ -554,13 +554,13 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .tier.couple .tier-btn:hover{box-shadow:0 10px 32px rgba(220,20,120,.45);transform:translateY(-2px)}
 .tier-was{font-size:.95rem;font-weight:700;color:var(--gray);text-decoration:line-through;margin-left:8px;vertical-align:middle}
 @media(max-width:1024px){.tier-wrap{grid-template-columns:1fr;max-width:520px}}
-.tier-interior{max-width:1180px;margin:22px auto 0;display:flex;gap:28px;align-items:center;border-radius:24px;padding:30px 32px;background:linear-gradient(135deg,#FFF8EC,#FFFFFF 60%);border:1.5px solid rgba(240,160,20,.35);box-shadow:var(--sh)}
+.tier-interior{max-width:880px;margin:22px auto 0;display:flex;gap:28px;align-items:center;border-radius:24px;padding:30px 32px;background:linear-gradient(135deg,#FFF8EC,#FFFFFF 60%);border:1.5px solid rgba(240,160,20,.35);box-shadow:var(--sh)}
 .tier-interior .ti-main{flex:1;min-width:0}
 .tier-interior .tier-tag{background:rgba(240,160,20,.16);color:#B86E00}
 .tier-interior .ti-desc{font-size:.9rem;color:var(--mid);line-height:1.65;margin:4px 0 12px;word-break:keep-all}
 .tier-interior .ti-chips{display:flex;flex-wrap:wrap;gap:8px}
 .tier-interior .ti-chips span{font-size:.76rem;font-weight:700;color:#8A5A00;background:rgba(240,160,20,.12);padding:5px 11px;border-radius:50px}
-.tier-interior .ti-buy{flex:0 0 260px;text-align:center}
+.tier-interior .ti-buy{flex:0 0 240px;text-align:center}
 .tier-interior .tier-note{margin-bottom:16px}
 .tier-interior .tier-btn{background:linear-gradient(135deg,var(--orange),#FFB74D);color:var(--dark);box-shadow:0 6px 20px rgba(240,160,20,.3)}
 @media(max-width:1024px){.tier-interior{max-width:520px;flex-direction:column;align-items:stretch;padding:28px 24px;gap:18px}.tier-interior .ti-buy{flex:none}}
@@ -982,7 +982,8 @@ em{font-style:normal}
 .nav-auth{display:flex;align-items:center}
 .nav-login-btn{font-size:.78rem;font-weight:700;color:var(--dark);margin-left:8px;border:1.5px solid rgba(15,15,26,.15);border-radius:50px;padding:7px 16px;text-decoration:none;transition:all .2s;white-space:nowrap}
 .nav-login-btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
-.nav-login-btn.logged-in{background:var(--pink);color:#fff;border-color:var(--pink)}
+.nav-login-btn.logged-in{background:#fff;color:var(--pink);border-color:rgba(220,20,120,.45)}
+.nav-login-btn.logged-in:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
 .nav-login-btn .nl-name{font-weight:600;opacity:.85;margin-right:6px;max-width:7em;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
 .nav-login-btn .nl-go::after{content:' ›'}
 @media(max-width:640px){.nav-login-btn .nl-name{display:none}}
@@ -1011,7 +1012,7 @@ em{font-style:normal}
 </style>
 <script src="/skopos-track.js" defer></script>
 <link rel="stylesheet" href="/skopos-typo.css?v=20261203">
-<script src="/skopos-typo.js?v=20261203" defer></script>
+<script src="/skopos-typo.js?v=20261222" defer></script>
 <style id="sk-readability">
 /* 가독성 보정 (2026-12-09): 작은 글씨 키우기, 좁은 칸 줄바꿈 줄이기, 구역 간격 정리 */
 .btn-price-note{text-wrap:balance}
@@ -1373,7 +1374,6 @@ em{font-style:normal}
         </div>
         <p class="sci-note">SDTI는 응답을 바탕으로 공간 욕구의 경향을 보여 주는 자기 보고식 검사이며, 의학적·심리학적 진단이 아닙니다.</p>
       </div>
-      </div>
       <div>
         <p class="sci-quote">소파를 고르기 전에,<br>조명을 바꾸기 전에,<br><strong>나의 욕구를 먼저 아는 것</strong>이<br>시작입니다.</p>
         <div class="sci-story">
@@ -1390,7 +1390,7 @@ em{font-style:normal}
 <!-- ═══════════════════════════════════════════════
      정밀 검사 결과물 미리보기 (신규 섹션)
      ═══════════════════════════════════════════════ -->
-<div class="section-wrap fade-up">
+<div class="section-wrap alt fade-up">
   <div class="inner">
     <div class="s-head">
       <div class="s-eye">정밀 검사로 받는 것</div>
