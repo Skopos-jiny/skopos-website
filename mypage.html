@@ -209,9 +209,9 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
     </div>
     <div class="section">
       <div class="section-tag">START</div>
-      <div class="section-title">3분 무료 검사로 내 공간 유형부터 확인해 보세요</div>
-      <p style="font-size:.84rem;color:#5A5A6E;line-height:1.7;margin:8px 0 14px">22문항으로 12가지 공간 유형 중 내 유형을 알려 드려요. 결과는 이 계정에 저장돼 결과지 확인에서 다시 볼 수 있어요.</p>
-      <a class="btn-cta" href="skopos_quiz.html">무료 검사 시작</a>
+      <div class="section-title">정밀 검사 결과지가 어떤 형태인지 먼저 확인해 보세요</div>
+      <p style="font-size:.84rem;color:#5A5A6E;line-height:1.7;margin:8px 0 14px">22쪽 결과지의 구성과 형식을 약식 샘플로 보여 드려요. 검사 결과는 이 계정에 저장돼 결과지 확인에서 다시 볼 수 있어요.</p>
+      <a class="btn-cta" href="skopos_sample_result.html">결과지 샘플 보기</a>
     </div>
   </div>
 
@@ -219,8 +219,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
   <div class="panel" id="panelTests">
     <div class="pg-head"><div><h2>검사하기</h2><p>목적에 맞는 검사를 골라 시작해 보세요.</p></div></div>
     <div class="tests">
-      <div class="test main"><span class="tag">무료</span><h3>SDTI 기초 검사</h3><p>22문항, 3분 안팎. 12가지 공간 유형 중 내 유형과 캐릭터를 확인해요.</p><a href="skopos_quiz.html">무료 검사 시작</a></div>
-      <div class="test"><span class="tag">29,900원</span><h3>SDTI 정밀 검사</h3><p>144문항, 35분 내외. 8개 영역 분석과 TOP 3 핵심 욕구, 22페이지 PDF 리포트를 받아요.</p><a href="payment.html">정밀 검사 알아보기</a></div>
+      <div class="test main"><span class="tag">29,900원</span><h3>SDTI 정밀 검사</h3><p>144문항, 35분 내외. 8개 영역 분석과 TOP 3 핵심 욕구, 22페이지 PDF 리포트를 받아요.</p><a href="payment.html">정밀 검사 알아보기</a></div>
       <div class="test"><span class="tag">인테리어 준비</span><h3>SDTI 인테리어 공간욕구검사</h3><p>56문항, 15분 안팎. 상담 전에 내 집의 기준과 공사 범위를 정리한 결과지를 만들어요.</p><a href="/interior-beta">인테리어 검사 알아보기</a></div>
     </div>
   </div>
@@ -376,8 +375,8 @@ async function renderResults(user){
     if(!premId && !freeId){
       area.innerHTML = `<div class="empty">
         <div class="empty-icon">🔍</div>
-        <div class="empty-text">아직 완료한 검사가 없어요<br>지금 바로 내 공간 욕구 유형을 확인해보세요!</div>
-        <a class="btn-cta" href="skopos_quiz.html">SDTI 기초 검사 (무료)</a>
+        <div class="empty-text">아직 완료한 검사가 없어요<br>결과지가 어떤 형태인지 샘플로 먼저 확인해 보세요.</div>
+        <a class="btn-cta" href="skopos_sample_result.html">결과지 샘플 보기</a>
       </div>`;
       setResultCount('quiz',0);
       return;

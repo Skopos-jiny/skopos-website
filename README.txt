@@ -9,7 +9,7 @@ skopos.kr
 
 ■ 주요 페이지
 - /                     홈
-- /skopos_quiz          SDTI 기초 검사 (무료)
+- /skopos_quiz          SDTI 기초 검사 (2026-12-22 신규 검사 종료. ?r= 저장 결과 보기만 동작, 그 밖에는 샘플 결과지로 이동)
 - /skopos_premium_quiz  SDTI 정밀 검사
 - /payment              결제 (정밀 검사, 커플 진단)
 - /couple               커플 진단 결과지
