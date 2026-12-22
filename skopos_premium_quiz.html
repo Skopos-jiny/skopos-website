@@ -3513,7 +3513,7 @@ const KAKAO_APP_KEY='YOUR_KAKAO_JS_APP_KEY';
 // ── 연령대별 문항 응답 시간(초) ──────────────────────────────
 const AGE_TIMES={ young:12.5, mid:14.5, senior:18.0 };
 const QUIZ_VERSION='P1.0';            // 문항 세트 버전. 문항을 교체하면 올린다
-const SCORING_VERSION='2026-12-03';   // 채점 방식 버전 (12/03: 유형 판정 합성 표준화, 영역 동점 정렬)
+const SCORING_VERSION='2026-12-22';   // 채점 방식 버전 (12/22: 응답 습관 보정, 가구 형태 문항 반영 비율, 영역 문항 수 보정)
 const CONSENT_KEY='skopos_research_consent';
 let _runConsent=false;   // 이번 검사 회차에서 선택한 연구 활용 동의 (창마다 따로 유지)
 let _runId='';           // 이번 검사 회차 ID (임시 저장 구분용)
@@ -4014,7 +4014,6 @@ function nextQ(){
 }
 
 // ── COMPUTE ──────────────────────────────────────────────────────
-// ── 태그 평균·표준편차 자동 계산 (문항이 바뀌어도 자동 적응) ──
 // 영역별 채점 문항 (문항 번호: +1 그렇다일수록 이 영역 욕구가 큼, -1 반대 뜻 문항)
 // 함께 사는 방식은 높을수록 "관계 중심", 낮을수록 "혼자만의 공간 중시"라 혼자 지향 문항을 뒤집는다.
 const SEC_ITEM_DIR={
@@ -4027,90 +4026,124 @@ const SEC_ITEM_DIR={
   6:{108:1,109:1,112:1,115:1,118:1,120:1,121:1,123:1,124:1},
   7:{126:1,127:1,129:1,130:1,133:1,135:1,136:1,139:1,141:1},
 };
-let _TAG_STATS=null;
-function tagStats(){
-  if(_TAG_STATS) return _TAG_STATS;
-  const tags=new Set();
-  QS.forEach(q=>{
-    if(q.type==='scale'){
-      if(q.keys&&q.keys.A) Object.keys(q.keys.A).forEach(k=>tags.add(k));
-      if(q.keys&&q.keys.D) Object.keys(q.keys.D).forEach(k=>tags.add(k));
-    } else if(q.o){ q.o.forEach(o=>Object.keys(o.g||{}).forEach(k=>tags.add(k))); }
+// ── 응답 습관 보정값 (2026-12-22, 가상 응답 시뮬레이션으로 정한 값) ──
+// 사람마다 "그렇다"를 고르는 빈도가 다르다. 이 습관이 유형과 영역 순위를 좌우하지 않도록 아래 값으로 덜어낸다.
+// 값을 바꾸면 SCORING_VERSION도 함께 올린다. 근거와 시뮬레이션 조건: 프로젝트 문서 scoring-calibration-2026-12-22
+const CAL={
+  shift:0.75,     // 유형: 내 척도 평균이 3(보통)에서 벗어난 만큼의 4분의 3을 각 답에서 덜어낸다
+  own:1,          // 유형: 기대값과 표준편차를 낼 때 내 답 분포를 쓰는 정도 (0이면 모든 답이 같은 확률, 1이면 내 분포)
+  household:0.25, // 유형: 누구와 사는지를 묻는 문항(HOUSEHOLD_ITEMS)이 유형 점수에 들어가는 비율
+  level:0.5,      // 영역: 내 평균이 3에서 벗어난 만큼의 절반을 표시 수준에서 덜어낸다 (순위에는 영향 없음)
+  kappa:10,       // 영역: 문항 수가 적은 영역이 더 크게 출렁이는 것을 줄이는 값
+  nRef:10         // 영역: 기준 문항 수 (문항이 10개인 영역은 그대로)
+};
+// 가구 형태(혼자, 둘, 아이 있는 가족)에 따라 답이 정해지는 문항. 0부터 센 문항 번호이며 화면 번호로는 73, 79, 93, 96, 97, 99, 104, 105번.
+const HOUSEHOLD_ITEMS=[72,78,92,95,96,98,103,104];
+
+// 한 문항에서 고른 답이 주는 태그 (recordAns와 같은 규칙)
+function tagsFor(q,idx){
+  let t={};
+  if(q.type==='scale'){
+    const score=5-idx;
+    if(score>=4&&q.keys&&q.keys.A) Object.entries(q.keys.A).forEach(([k,v])=>{t[k]=(t[k]||0)+Math.round(v*(score/5));});
+    if(score<=2&&q.keys&&q.keys.D) Object.entries(q.keys.D).forEach(([k,v])=>{t[k]=(t[k]||0)+Math.round(v*((5-score)/5));});
+  } else { t=(q.o&&q.o[idx]&&q.o[idx].g)||{}; }
+  return t;
+}
+// 유형별로 문항의 각 답이 유형 점수에 보태는 값 (유형 가중치×태그). 문항이 바뀌어도 자동으로 다시 계산된다.
+let _TYPE_C=null;
+function typeContrib(){
+  if(_TYPE_C) return _TYPE_C;
+  _TYPE_C=TYPES.map(t=>QS.map((q,qi)=>{
+    const n=q.type==='scale'?5:(q.o?q.o.length:4);
+    const w=HOUSEHOLD_ITEMS.includes(qi)?CAL.household:1;
+    const arr=[];
+    for(let idx=0;idx<n;idx++){
+      const tg=tagsFor(q,idx); let val=0;
+      Object.entries(t.weight).forEach(([k,wt])=>{ val+=(tg[k]||0)*wt; });
+      arr.push(val*w);
+    }
+    return arr;
+  }));
+  return _TYPE_C;
+}
+// 내 척도 응답 요약: 답 분포(매우 그렇다부터 전혀 아니다까지)와 평균(1~5). 시간이 지나 넘어간 문항은 뺀다.
+function scaleStyle(){
+  const f=[0,0,0,0,0]; let n=0,sum=0;
+  QS.forEach((q,qi)=>{
+    if(q.type!=='scale') return;
+    const a=ans[qi];
+    if(!a||!Number.isInteger(a.idx)||a.idx<0||a.idx>4) return;
+    f[a.idx]++; n++; sum+=5-a.idx;
   });
-  // 각 문항에서 선택지별로 해당 태그가 얼마나 공급되는지로 기대값·분산 산출
-  const tagFor=(q,idx)=>{
-    let t={};
-    if(q.type==='scale'){
-      const score=5-idx;
-      if(score>=4&&q.keys&&q.keys.A) Object.entries(q.keys.A).forEach(([k,v])=>{t[k]=(t[k]||0)+Math.round(v*(score/5));});
-      if(score<=2&&q.keys&&q.keys.D) Object.entries(q.keys.D).forEach(([k,v])=>{t[k]=(t[k]||0)+Math.round(v*((5-score)/5));});
-    } else { t=(q.o&&q.o[idx]&&q.o[idx].g)||{}; }
-    return t;
-  };
-  const mean={}, varr={};
-  tags.forEach(k=>{
-    let m=0, vv=0;
-    QS.forEach(q=>{
-      const n=q.type==='scale'?5:(q.o?q.o.length:4);
-      let em=0, eq=0;
-      for(let idx=0;idx<n;idx++){ const val=(tagFor(q,idx))[k]||0; em+=val; eq+=val*val; }
-      em/=n; eq/=n;
-      m+=em; vv+=(eq-em*em);
-    });
-    mean[k]=m; varr[k]=Math.max(vv,0.01);
-  });
-  const sd={}; tags.forEach(k=>sd[k]=Math.sqrt(varr[k]));
-  // 유형별 합성 점수(Σ 가중치×태그)의 기대값·표준편차. 한 문항 안의 태그끼리 함께 움직이는 것까지 반영한다.
-  const typeMean={}, typeSd={};
-  TYPES.forEach(t=>{
-    let m=0, vv=0;
-    QS.forEach(q=>{
-      const n=q.type==='scale'?5:(q.o?q.o.length:4);
-      let em=0, eq=0;
-      for(let idx=0;idx<n;idx++){
-        const tg=tagFor(q,idx); let val=0;
-        Object.entries(t.weight).forEach(([k,w])=>{ val+=(tg[k]||0)*w; });
-        em+=val; eq+=val*val;
-      }
-      em/=n; eq/=n; m+=em; vv+=(eq-em*em);
-    });
-    typeMean[t.id]=m; typeSd[t.id]=Math.sqrt(Math.max(vv,0.01));
-  });
-  _TAG_STATS={mean,sd,typeMean,typeSd}; return _TAG_STATS;
+  return {f,n,mean:n?sum/n:3};
 }
 
 function compute(){
   const c={};
   Object.values(ans).forEach(a=>Object.entries(a.tags||{}).forEach(([k,v])=>{c[k]=(c[k]||0)+v;}));
+  const st=scaleStyle();
   // 8개 영역 점수 계산 (0~100)
-  // 영역마다 그 영역을 직접 묻는 척도 문항(5점)의 응답을 평균해 0~100으로 환산한다.
-  // 반대 뜻 문항은 점수를 뒤집는다(6-점수). 시간이 지나 넘어간 문항은 빠진다.
-  // 선택형 문항과 영역 성격이 다른 척도 문항은 유형 판정(태그)에만 쓴다.
+  // 영역마다 그 영역을 직접 묻는 척도 문항(5점)의 답이 내 평균보다 얼마나 높은지를 본다. 반대 뜻 문항은 방향을 뒤집는다.
+  // 내 평균과 비교하므로 "그렇다"를 자주 고르는 습관이 영역 순위를 바꾸지 않는다.
+  // 문항 수가 적은 영역은 점수가 더 크게 출렁이므로 CAL.kappa로 줄인다.
+  // 표시 수준은 내 평균이 3(보통)에서 벗어난 만큼의 절반(CAL.level)만 반영한다.
+  // 시간이 지나 넘어간 문항은 빠진다. 선택형 문항과 영역 성격이 다른 척도 문항은 유형 판정(태그)에만 쓴다.
   const secScores={};
+  const base=3+(1-CAL.level)*(st.mean-3);
   SECS.forEach((sec,i)=>{
-    let sum=0,n=0;
+    let dsum=0,n=0;
     Object.entries(SEC_ITEM_DIR[i]||{}).forEach(([qi,dir])=>{
       const a=ans[qi];
       if(!a||!Number.isInteger(a.idx)) return;
       const v=5-a.idx; // idx 0=매우 그렇다(5점) ~ 4=전혀 아니다(1점)
       if(v<1||v>5) return;
-      sum+=(dir<0?6-v:v); n++;
+      dsum+=(dir<0?-1:1)*(v-st.mean); n++;
     });
-    secScores[sec.label]=n>=3?Math.round((sum/n-1)/4*100):50;
+    if(n<3){ secScores[sec.label]=50; return; }
+    const r=(n/(n+CAL.kappa))/(CAL.nRef/(CAL.nRef+CAL.kappa));
+    secScores[sec.label]=Math.max(0,Math.min(100,Math.round(25*(base-1)+25*r*(dsum/n))));
   });
-  // 유형 매칭 — 합성 표준화 (2026-12-03)
-  // 유형마다 가중치×태그 합계를 먼저 만들고, 그 합계를 무작위 응답 기준 기대값·표준편차로 표준화한다.
-  // 이전 방식(태그마다 따로 표준화 후 평균)은 1~3문항에만 나오는 태그 하나가 유형을 좌우해
-  // 같은 사람이 다시 검사했을 때 유형이 바뀌는 일이 잦았다. 12유형 고른 분포는 그대로 유지된다.
-  const {typeMean,typeSd}=tagStats();
-  let best=TYPES[0],top=-Infinity;
-  TYPES.forEach(t=>{
-    let raw=0;
-    Object.entries(t.weight).forEach(([k,w])=>{ raw+=(c[k]||0)*w; });
-    const score=(raw-(typeMean[t.id]||0))/(typeSd[t.id]||1);
+  // 유형 매칭: 2단 보정 (2026-12-22)
+  // 1단: 내 척도 평균이 3에서 벗어난 만큼(CAL.shift 비율)을 각 답에서 덜어낸 위치로 옮기고, 그 위치의 유형 점수를 양옆 답 사이에서 비례로 구한다.
+  // 2단: 유형마다 "내 답 분포로 아무 문항에나 답했을 때"의 기대값과 표준편차를 내어 실제 합계를 표준화한다.
+  // 12/03 방식은 모든 답이 같은 확률이라는 기준을 썼기 때문에 "그렇다"를 자주 고르는 사람이 일부 유형으로 몰렸다.
+  // 선택형 문항은 보기마다 같은 확률을 기준으로 둔다. 시간이 지나 넘어간 문항은 기대값에서도 뺀다.
+  const shift=CAL.shift*(st.mean-3);
+  const fs=st.f.map(x=>CAL.own*(st.n?x/st.n:0.2)+(1-CAL.own)*0.2);
+  const mix=[0,1,2,3,4].map(idx=>{
+    const s=Math.max(1,Math.min(5,(5-idx)-shift)); const fl=Math.floor(s);
+    return {lo:5-fl, hi:5-Math.min(5,fl+1), w:s-fl};
+  });
+  const TC=typeContrib();
+  let best=TYPES[0],top=-Infinity; const typeScores={};
+  TYPES.forEach((t,ti)=>{
+    let S=0,E=0,V=0;
+    QS.forEach((q,qi)=>{
+      const a=ans[qi];
+      if(!a||!Number.isInteger(a.idx)) return;
+      const cq=TC[ti][qi]; const n=cq.length;
+      if(a.idx<0||a.idx>=n) return;
+      if(q.type==='scale'){
+        let em=0,eq=0,mine=0;
+        for(let v=0;v<5;v++){
+          const m=mix[v]; const cv=cq[m.lo]*(1-m.w)+cq[m.hi]*m.w;
+          if(v===a.idx) mine=cv;
+          em+=fs[v]*cv; eq+=fs[v]*cv*cv;
+        }
+        S+=mine; E+=em; V+=eq-em*em;
+      } else {
+        let em=0,eq=0;
+        for(let v=0;v<n;v++){ em+=cq[v]; eq+=cq[v]*cq[v]; }
+        em/=n; eq/=n;
+        S+=cq[a.idx]; E+=em; V+=eq-em*em;
+      }
+    });
+    const score=(S-E)/Math.sqrt(Math.max(V,0.01));
+    typeScores[t.id]=score;
     if(score>top){top=score;best=t;}
   });
-  return{type:best,scores:secScores,counts:c};
+  return{type:best,scores:secScores,counts:c,typeScores,style:{mean:st.mean,n:st.n}};
 }
 
 // ── LOADING ──────────────────────────────────────────────────────
