@@ -87,12 +87,13 @@ test('공유 이미지는 글마다 1200x630 JPEG 로 있다',()=>{
   }
 });
 
+// 견적·시공은 마케팅 기준 문서(claude/marketing-strategy.md)의 언급 금지 규칙을 따른 것
 test('문구 규칙: 줄표 없음, 근거 없는 표현 없음, 유형 개수와 종료된 무료 검사를 적지 않음',()=>{
   const files=slugs.map(s=>`guide/${s}.html`).concat(['guide/index.html','rss.xml']);
   for(const f of files){
     const h=read(f);
     assert.ok(!/[\u2014\u2013]/.test(h),`${f} 줄표`);
-    for(const w of ['국내 최초','세계 최초','유일한','특허','100%','무료 검사','무료 진단','12가지','10가지','과학적으로 입증','완벽']) assert.ok(!h.includes(w),`${f} 에 "${w}"`);
+    for(const w of ['국내 최초','세계 최초','유일한','특허','100%','무료 검사','무료 진단','12가지','10가지','과학적으로 입증','완벽','견적','시공','셀인하자','굿파트너']) assert.ok(!h.includes(w),`${f} 에 "${w}"`);
   }
   for(const s of slugs){
     const h=read(`guide/${s}.html`);
