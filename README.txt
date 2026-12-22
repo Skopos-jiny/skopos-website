@@ -20,3 +20,8 @@ skopos.kr
 - 비밀번호, API 키 등 비밀 정보는 이 저장소에 적지 않습니다 (공개 저장소).
 - 서버 비밀 값은 Supabase 대시보드의 Edge Function Secrets 에서 관리합니다.
 - _redirects, _headers 는 Cloudflare Pages 설정 파일입니다.
+- 정밀 검사 유형은 2026-12-22 개편으로 10가지입니다 (문항 세트 P2.0, 채점 버전 2026-12-22-t10).
+  예전 12가지 가운데 합쳐진 유형 id(sanctuary_zen, minimal_grid)로 저장된 결과는 지우거나 다시 계산하지 않고,
+  각 화면의 TYPE_ALIAS(이어받은 유형 연결)로 고요한 회복형, 깔끔 정돈형에 이어서 보여 줍니다.
+  유형을 바꿀 때는 skopos_premium_quiz.html, couple.html, mypage.html, interior-beta.js, skopos-characters.js,
+  skopos_quiz.html, index.html 을 함께 고치고 tests/scoring-calibration.test.cjs 의 기준값을 갱신합니다.

@@ -293,18 +293,19 @@ const SECS = [
 ];
 const TYPES = {
   sanctuary_deep:{n:'고요한 회복형',e:'🌙',g:'sanctuary',l:'집에 오면 조용히 긴장을 풀고 싶은 유형'},
-  sanctuary_zen:{n:'비움 추구형',e:'🤍',g:'sanctuary',l:'비울수록 마음이 가벼워지는 유형'},
   nature_forest:{n:'초록 충전형',e:'🌿',g:'nature',l:'식물 없으면 뭔가 허전한 유형'},
   nature_earth:{n:'핸드메이드 감성형',e:'🪴',g:'nature',l:'손으로 만든 것에서 따뜻함을 느끼는 유형'},
   luxe_royal:{n:'품격 감각형',e:'✨',g:'luxe',l:'좋은 소재와 마감에 마음이 가는 유형'},
   luxe_gallery:{n:'갤러리 큐레이터형',e:'🖼️',g:'luxe',l:'집 안에도 전시처럼 머무는 장면이 필요한 유형'},
   artistic_wild:{n:'개성 표현형',e:'🎨',g:'artistic',l:'내 집에 내 취향이 분명히 보여야 하는 유형'},
   artistic_indie:{n:'빈티지 스토리형',e:'🕰️',g:'artistic',l:'오래된 것에서 아름다움을 발견하는 유형'},
-  minimal_pure:{n:'순수 미니멀형',e:'◻️',g:'minimal',l:'물건을 덜어낼수록 마음이 맑아지는 유형'},
-  minimal_grid:{n:'구조·정렬 추구형',e:'⬛',g:'minimal',l:'가구와 수납이 제자리에 있을 때 편한 유형'},
+  minimal_pure:{n:'깔끔 정돈형',e:'◻️',g:'minimal',l:'정리하고 덜어낼수록 마음이 맑아지는 유형'},
   cozy_hearth:{n:'포근한 회복형',e:'🛋️',g:'cozy',l:'따뜻하고 폭신한 것에서 하루가 풀리는 유형'},
   cozy_family:{n:'함께하는 공간형',e:'🏡',g:'cozy',l:'사람이 모일 때 집이 더 따뜻해지는 유형'},
 };
+// 2026-12-22 유형 개편(12가지에서 10가지): 합쳐진 예전 유형 id는 이어받은 유형으로 본다. 저장된 결과는 그대로 두고 화면에서만 연결한다.
+const TYPE_ALIAS = {sanctuary_zen:'sanctuary_deep', minimal_grid:'minimal_pure'};
+const canonType = id => TYPE_ALIAS[id] || id;
 const GROUP = {sanctuary:'안식',nature:'자연',luxe:'품격',artistic:'표현',minimal:'질서',cozy:'온기'};
 // 영역별 해석: hi=점수 높은 쪽 경향, lo=낮은 쪽 경향, scene=부딪히기 쉬운 장면, tip=조율 방법, room=먼저 합의할 공간
 const DOM = {
@@ -522,7 +523,7 @@ function coupleHTML(){
   const closest = rows.slice().sort((x,y)=>x.d-y.d).slice(0,2);
   const avg = Math.round(rows.reduce((s,x)=>s+x.d,0)/rows.length);
   const cnt = {same:0,mid:0,far:0}; rows.forEach(x=>cnt[band(x.d)[0]]++);
-  const sameType = A.type===B.type, sameGroup = ta.g && ta.g===tb.g;
+  const sameType = canonType(A.type)===canonType(B.type), sameGroup = ta.g && ta.g===tb.g;
   const pairLine = sameType ? `두 분은 같은 <b>${esc(ta.n)}</b>이에요. 원하는 집의 방향이 같아 결정이 빠른 대신, 둘 다 약한 부분은 집에서도 비어 있기 쉬워요.`
     : sameGroup ? `두 분은 같은 <b>${esc(GROUP[ta.g])}</b> 계열 안에서 결이 조금 다른 조합이에요. 큰 방향은 맞고 디테일에서 취향이 갈려요.`
     : `<b>${esc(GROUP[ta.g]||'')}</b> 계열과 <b>${esc(GROUP[tb.g]||'')}</b> 계열의 조합이에요. 집에서 채우고 싶은 것이 서로 달라, 미리 역할을 나누면 오히려 서로 부족한 부분을 채워 줄 수 있어요.`;
@@ -618,7 +619,7 @@ function a4Couple(){
   const avg=Math.round(rows.reduce((s,x)=>s+x.d,0)/rows.length);
   const cnt={same:0,mid:0,far:0}; rows.forEach(x=>cnt[band(x.d)[0]]++);
   const who=x=>x.a>=x.b?[an,bn]:[bn,an];
-  const pairLine=A.type===B.type?`두 분은 같은 <b>${esc(ta.n)}</b>이에요. 원하는 집의 방향이 같아 결정이 빠른 대신, 둘 다 약한 부분은 집에서도 비어 있기 쉬워요.`
+  const pairLine=canonType(A.type)===canonType(B.type)?`두 분은 같은 <b>${esc(ta.n)}</b>이에요. 원하는 집의 방향이 같아 결정이 빠른 대신, 둘 다 약한 부분은 집에서도 비어 있기 쉬워요.`
     :(ta.g&&ta.g===tb.g)?`두 분은 같은 <b>${esc(GROUP[ta.g])}</b> 계열 안에서 결이 조금 다른 조합이에요. 큰 방향은 맞고 디테일에서 취향이 갈려요.`
     :`<b>${esc(GROUP[ta.g]||'')}</b> 계열과 <b>${esc(GROUP[tb.g]||'')}</b> 계열의 조합이에요. 집에서 채우고 싶은 것이 서로 달라, 미리 역할을 나누면 오히려 서로 부족한 부분을 채워 줄 수 있어요.`;
   const rooms=ROOMS.map(rm=>{const ds=rm.d.map(k=>byKey[k]);return{rm,base:ds.slice().sort((x,y)=>(y.a+y.b)-(x.a+x.b))[0],gap:ds.slice().sort((x,y)=>y.d-x.d)[0]};}).sort((x,y)=>y.gap.d-x.gap.d);
@@ -730,7 +731,7 @@ function viewReport(r){
   const A=r.me, B=r.partner, c=r.couple||{};
   window.__couple = c; if(typeof stopPoll==='function') stopPoll();
   RPT = { A, B, an:A.name||'나', bn:B.name||'파트너',
-    ta:TYPES[A.type]||{n:A.type,e:'🏠',g:'',l:''}, tb:TYPES[B.type]||{n:B.type,e:'🏠',g:'',l:''},
+    ta:TYPES[canonType(A.type)]||{n:A.type,e:'🏠',g:'',l:''}, tb:TYPES[canonType(B.type)]||{n:B.type,e:'🏠',g:'',l:''},
     code:c.code||'', role:c.role||'owner' };
   app.innerHTML = `
   <div class="tabs no-print" role="tablist" aria-label="결과지 선택">

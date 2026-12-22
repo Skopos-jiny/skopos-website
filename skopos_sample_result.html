@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="정밀 검사 결과지 샘플 | SKOPOS">
 <meta property="og:description" content="정밀 검사 결과지가 어떤 형태로 제공되는지 약식 샘플로 확인하세요. 22페이지 PDF · TOP 3 핵심 욕구 · 8개 영역 분석.">
-<meta property="og:image" content="https://skopos.kr/og-image-v2.jpg">
+<meta property="og:image" content="https://skopos.kr/og-image-v3.jpg">
 <meta property="og:url" content="https://skopos.kr/skopos_sample_result">
 <meta property="og:locale" content="ko_KR">
 
@@ -121,6 +121,15 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .result-desc{position:relative;z-index:1;font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.85;max-width:480px;margin:0 auto 20px;font-weight:500;word-break:keep-all}
 .result-keys{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .result-key{padding:5px 14px;border:1px solid rgba(201,169,110,.4);background:rgba(201,169,110,.06);color:var(--gold);font-size:.72rem;font-weight:700;border-radius:50px}
+
+/* ── 그다음으로 가까운 유형 ── */
+.near-card{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--sh)}
+.near-tag{font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--pink);margin-bottom:10px}
+.near-row{display:flex;align-items:center;gap:12px}
+.near-row img{width:56px;height:56px;object-fit:contain;flex:none}
+.near-name{font-size:1rem;font-weight:800;color:var(--dark);letter-spacing:-.01em}
+.near-line{font-size:.78rem;color:var(--gray);margin-top:2px;line-height:1.5}
+.near-note{font-size:.84rem;color:#4A4E63;line-height:1.75;margin:12px 0 0;word-break:keep-all}
 
 /* ── 8개 영역 점수 (시각 척도) ── */
 .scores-card{
@@ -597,14 +606,24 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
     <span class="result-prefix">집에 오면</span>
     <h2 class="result-name"><span class="hl">조용히 긴장을 풀고 싶은</span> 유형</h2>
     <div class="result-plain">고요한 회복형</div>
-    <p class="result-desc">하루 동안 쌓인 자극을 집에서 천천히 내려놓고 싶은 타입이에요. 소음, 밝은 빛, 어수선한 물건이 줄어들수록 마음이 더 빨리 편안해집니다.</p>
+    <p class="result-desc">하루 동안 쌓인 자극을 집에서 천천히 내려놓고 싶은 타입이에요. 소음, 밝은 빛, 눈에 걸리는 물건이 줄어들수록, 그리고 혼자 조용히 머무는 시간이 넉넉할수록 마음이 더 빨리 편안해집니다.</p>
     <div class="result-keys">
       <span class="result-key">어둑한 간접 조명</span>
       <span class="result-key">방음 커튼</span>
       <span class="result-key">린넨·양모 소재</span>
-      <span class="result-key">히든 수납</span>
-      <span class="result-key">딥 베이지·오트밀</span>
+      <span class="result-key">물건을 덜어낸 여백</span>
+      <span class="result-key">혼자 머무는 조용한 자리</span>
     </div>
+  </div>
+
+  <!-- 그다음으로 가까운 유형 (2026-12-22 결과지 개편: 가장 가까운 유형과 함께 보여 준다) -->
+  <div class="near-card">
+    <div class="near-tag">그다음으로 가까운 유형</div>
+    <div class="near-row">
+      <img src="quiz/chars/m_pure.webp" alt="단정, 단정한 펭귄" width="512" height="512" loading="lazy" decoding="async">
+      <div><div class="near-name">깔끔 정돈형</div><div class="near-line">정리하고 덜어낼수록 마음이 맑아지는 유형</div></div>
+    </div>
+    <p class="near-note"><strong>고요한 회복형</strong>이 가장 가깝고, <strong>깔끔 정돈형</strong>의 성향도 함께 가지고 있어요. 실제 결과지에서는 두 유형이 얼마나 가까운지에 따라 이 안내가 달라집니다.</p>
   </div>
 
   <!-- 8개 영역 점수 -->

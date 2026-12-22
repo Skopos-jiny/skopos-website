@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="SKOPOS 스코포스">
 <meta property="og:title" content="SKOPOS 정밀 진단 시작하기">
 <meta property="og:description" content="144문항 SDTI 정밀 검사로 나에게 맞는 공간을 찾아보세요. 커플 진단은 두 분의 결과를 비교해 함께 쓰는 공간의 해법을 드려요.">
-<meta property="og:image" content="https://skopos.kr/og-image-v2.jpg">
+<meta property="og:image" content="https://skopos.kr/og-image-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>
@@ -206,7 +206,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
       <button type="button" class="invite-link" id="inviteLink" onclick="openInvite()">파트너에게 초대 코드를 받으셨나요? →</button>
       <div class="prod-box">
         <div class="prod-name" id="prodName">SKOPOS SDTI 정밀 검사</div>
-        <div class="prod-desc" id="prodDesc">SDTI 144문항 · 12가지 욕구 유형 · 8영역 분석<br>소품 처방 + 컬러 팔레트 + 22페이지 PDF 리포트</div>
+        <div class="prod-desc" id="prodDesc">SDTI 144문항 · 10가지 욕구 유형 · 8영역 분석<br>소품 처방 + 컬러 팔레트 + 22페이지 PDF 리포트</div>
         <div class="price-row"><span class="price-label">기본 금액</span><span class="price-val" id="prodPrice">₩29,900</span></div>
       </div>
       <div class="invite-box" id="inviteBox">
@@ -299,7 +299,7 @@ function setPlan(p){
   document.getElementById('prodName').textContent = couple ? 'SKOPOS SDTI 커플 진단 (2인)' : 'SKOPOS SDTI 정밀 검사';
   document.getElementById('prodDesc').innerHTML = couple
     ? '두 분 각자 정밀 검사(144문항) + 각자 22페이지 PDF 리포트<br><strong>개인 결과지 + 커플 솔루션 결과지</strong> 2부 발급 · 초대 링크나 코드로 파트너 연결'
-    : 'SDTI 144문항 · 12가지 욕구 유형 · 8영역 분석<br>소품 처방 + 컬러 팔레트 + 22페이지 PDF 리포트';
+    : 'SDTI 144문항 · 10가지 욕구 유형 · 8영역 분석<br>소품 처방 + 컬러 팔레트 + 22페이지 PDF 리포트';
   document.getElementById('prodPrice').textContent = formatWon(BASE_AMOUNT);
   document.getElementById('couponBox').style.display = couple ? 'none' : '';
   document.getElementById('inviteBox').classList.toggle('show', couple);
@@ -324,7 +324,7 @@ function renderPreview(couple){
        '8개 영역을 나란히 비교하고, 부딪히기 쉬운 영역 TOP 3와 해법을 알려드려요',
        '한 분만 결제하면 파트너는 초대 코드로 추가 결제 없이 참여해요',
        '신혼집·첫 동거·리모델링 전에 가구를 고르기 좋아요']
-    : ['144문항으로 12가지 공간 욕구 유형과 8개 영역을 분석해요',
+    : ['144문항으로 10가지 공간 욕구 유형과 8개 영역을 분석해요',
        '22페이지 PDF 리포트를 받아 평생 보관할 수 있어요',
        '거실·침실·주방별 소품 처방과 5색 컬러 팔레트를 드려요',
        '예산대별 쇼핑 가이드와 30일 실천 플랜이 들어 있어요'];
