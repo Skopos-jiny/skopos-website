@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>스코포스 공간 가이드</title>
+  <link>https://skopos.kr/guide/</link>
+  <description>이사, 신혼집, 인테리어를 앞두고 무엇부터 정할지 정리한 스코포스 공간 가이드. 상담 준비, 취향 찾기, 가구 살 순서를 다룹니다.</description>
+  <language>ko</language>
+  <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <atom:link href="https://skopos.kr/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>인테리어 상담 전에 정리할 5가지</title>
+    <link>https://skopos.kr/guide/interior-consultation-prep</link>
+    <guid isPermaLink="true">https://skopos.kr/guide/interior-consultation-prep</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <description>인테리어 상담 전에 정리해 두면 좋은 5가지. 바꾸려는 이유, 우선순위, 생활 모습, 빛과 소리의 기준을 한 장 메모로 준비하는 법.</description>
+  </item>
+  <item>
+    <title>인테리어 취향 찾는 법: 사진을 모으기 전에 볼 것</title>
+    <link>https://skopos.kr/guide/find-interior-taste</link>
+    <guid isPermaLink="true">https://skopos.kr/guide/find-interior-taste</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <description>사진은 많이 모았는데 내 집에 옮기기 어렵다면. 보기에 좋은 것과 지내기에 편한 것을 가르는 질문 6개와 내 기준을 찾는 방법.</description>
+  </item>
+  <item>
+    <title>신혼집 인테리어, 취향이 다를 때 정하는 순서</title>
+    <link>https://skopos.kr/guide/newlywed-home-different-tastes</link>
+    <guid isPermaLink="true">https://skopos.kr/guide/newlywed-home-different-tastes</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <description>신혼집 인테리어에서 두 사람의 취향이 다를 때. 취향 차이와 욕구 차이를 나누고 거실, 침실, 각자의 자리를 정하는 순서를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>이사 전 가구 살 순서와 미뤄도 되는 것</title>
+    <link>https://skopos.kr/guide/moving-furniture-order</link>
+    <guid isPermaLink="true">https://skopos.kr/guide/moving-furniture-order</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <description>이사할 때 가구를 한꺼번에 사면 후회하기 쉽습니다. 이사 전에 확인할 치수, 먼저 살 것, 살아 본 뒤에 살 것을 나눠 정리했습니다.</description>
+  </item>
+  <item>
+    <title>집에 있어도 쉰 것 같지 않을 때 점검할 3가지</title>
+    <link>https://skopos.kr/guide/home-not-restful</link>
+    <guid isPermaLink="true">https://skopos.kr/guide/home-not-restful</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <description>집에 있었는데 더 피곤하다면 집이 주는 자극을 살펴보세요. 눈에 보이는 것, 빛, 소리 세 가지로 나눠 점검하는 방법을 정리했습니다.</description>
+  </item>
+</channel>
+</rss>

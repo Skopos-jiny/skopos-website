@@ -1,0 +1,123 @@
+/* SKOPOS 공간 가이드 공통 스타일 (2026-12-22)
+   가이드 글(/guide/...)과 목록(/guide/)이 함께 쓴다. 색과 글꼴은 사이트 공통 값과 같다. */
+:root{
+  --pink:#DC1478;--pink-lt:#FCE4F0;--pink-2:#E91E8C;
+  --dark:#0F0F1A;--navy:#1A1A2E;--mid:#3D3D5C;--gray:#6B7286;
+  --line:rgba(15,15,26,.09);--bg:#F7F8FC;--cream:#FDF8F3;--white:#FFFFFF;--gold:#C9A96E;
+  --radius:18px;--sh:0 4px 24px rgba(15,15,26,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+
+/* 위쪽 메뉴 */
+.g-nav{position:sticky;top:0;z-index:50;background:rgba(247,248,252,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.g-nav-in{max-width:1040px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.g-logo{font-weight:900;font-size:1.14rem;letter-spacing:.03em;color:#0F0F1A;text-decoration:none}
+.g-logo span{color:#E91E8C}
+.g-nav-links{display:flex;align-items:center;gap:16px}
+.g-nav-txt{font-size:.88rem;font-weight:700;color:var(--mid);text-decoration:none}
+.g-nav-txt:hover{color:var(--pink)}
+.g-nav-cta{display:inline-flex;align-items:center;padding:9px 16px;border-radius:50px;background:linear-gradient(135deg,#DC1478,#FF6B9D);color:#fff;font-size:.82rem;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(220,20,120,.2);white-space:nowrap}
+
+/* 본문 틀 */
+.g-wrap{max-width:720px;margin:0 auto;padding:26px 22px 76px}
+.g-wrap-wide{max-width:960px}
+.g-crumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:.8rem;color:var(--gray);margin-bottom:26px}
+.g-crumb a{text-decoration:none;color:var(--gray)}
+.g-crumb a:hover{color:var(--pink)}
+.g-crumb b{font-weight:600;color:var(--mid)}
+
+/* 머리말 */
+.g-eyebrow{display:inline-block;font-size:.8rem;font-weight:800;color:var(--pink);background:var(--pink-lt);padding:5px 13px;border-radius:50px;margin-bottom:16px}
+.g-head h1{font-size:clamp(1.62rem,5.4vw,2.3rem);line-height:1.34;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.g-lead{font-size:1.06rem;line-height:1.86;color:var(--mid)}
+.g-meta{margin-top:18px;font-size:.82rem;color:var(--gray)}
+
+/* 요점 상자 */
+.g-summary{margin:30px 0 6px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--sh)}
+.g-summary h2{font-size:.92rem;font-weight:800;color:var(--pink);margin-bottom:12px}
+.g-summary ul{list-style:none}
+.g-summary li{position:relative;padding-left:1.1em;font-size:.98rem;line-height:1.75;color:#23233A;margin-bottom:.45em}
+.g-summary li:last-child{margin-bottom:0}
+.g-summary li::before{content:"";position:absolute;left:.1em;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+
+/* 본문 */
+.g-body h2{font-size:1.36rem;line-height:1.42;font-weight:800;letter-spacing:-.015em;margin:2.5em 0 .8em}
+.g-body h3{font-size:1.1rem;line-height:1.5;font-weight:800;margin:1.9em 0 .6em}
+.g-body p{font-size:1.03rem;line-height:1.92;color:#23233A;margin:0 0 1.15em}
+.g-body a{color:var(--pink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.g-body strong{font-weight:800;color:var(--dark)}
+.g-body ul,.g-body ol{list-style:none;margin:0 0 1.35em}
+.g-body ul>li{position:relative;padding-left:1.15em;font-size:1.03rem;line-height:1.86;color:#23233A;margin-bottom:.6em}
+.g-body ul>li::before{content:"";position:absolute;left:.12em;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.g-body ol{counter-reset:gstep}
+.g-body ol>li{counter-increment:gstep;position:relative;padding-left:2.2em;font-size:1.03rem;line-height:1.86;color:#23233A;margin-bottom:.7em}
+.g-body ol>li::before{content:counter(gstep);position:absolute;left:0;top:.2em;width:1.55em;height:1.55em;border-radius:50%;background:var(--pink-lt);color:var(--pink);font-weight:800;font-size:.84em;display:flex;align-items:center;justify-content:center}
+.g-check{background:var(--cream);border:1px solid rgba(201,169,110,.38);border-radius:var(--radius);padding:22px 24px;margin:1.4em 0 1.6em}
+.g-check h3{font-size:1rem;margin:0 0 12px}
+.g-check ul{margin:0}
+.g-check ul>li{padding-left:1.9em;margin-bottom:.5em}
+.g-check ul>li:last-child{margin-bottom:0}
+.g-check ul>li::before{left:0;top:.42em;width:1.05em;height:1.05em;border-radius:5px;background:#fff;border:1.5px solid var(--gold)}
+.g-body p.g-note{font-size:.94rem;line-height:1.8;color:var(--mid);background:var(--white);border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:14px 18px;margin:1.5em 0}
+
+/* 안내 상자 */
+.g-cta{margin:2.8em 0 0;background:linear-gradient(135deg,#FFF0F7 0%,#FFF8EE 100%);border:1px solid rgba(220,20,120,.14);border-radius:22px;padding:28px 26px}
+.g-cta h2{font-size:1.2rem;line-height:1.45;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.g-cta p{font-size:.98rem;line-height:1.82;color:var(--mid);margin-bottom:18px}
+.g-cta-btns{display:flex;flex-wrap:wrap;gap:10px}
+.g-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:50px;font-weight:800;font-size:.93rem;text-decoration:none;transition:transform .2s}
+.g-btn:hover{transform:translateY(-1px)}
+.g-btn.p{background:linear-gradient(135deg,#DC1478,#FF6B9D);color:#fff;box-shadow:0 8px 22px rgba(220,20,120,.22)}
+.g-btn.s{background:var(--white);color:var(--dark);border:1px solid rgba(15,15,26,.16)}
+
+/* 참고한 연구 */
+.g-refs{margin-top:2.6em;padding-top:1.5em;border-top:1px solid var(--line)}
+.g-refs h2{font-size:.9rem;font-weight:800;color:var(--gray);margin-bottom:10px}
+.g-refs ul{list-style:none;margin-bottom:12px}
+.g-refs li{font-size:.82rem;line-height:1.7;color:var(--gray);margin-bottom:.45em;overflow-wrap:anywhere}
+.g-refs p{font-size:.82rem;line-height:1.75;color:var(--gray)}
+
+/* 글 카드 */
+.g-related{margin-top:3.2em}
+.g-related>h2{font-size:1.15rem;font-weight:800;margin-bottom:16px}
+.g-list{margin-top:34px}
+.g-cards{display:grid;grid-template-columns:1fr;gap:14px}
+.g-card{display:flex;flex-direction:column;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;text-decoration:none;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.g-card:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(15,15,26,.11)}
+.g-card-eye{font-size:.76rem;font-weight:800;color:var(--pink)}
+.g-card strong{font-size:1.08rem;line-height:1.5;font-weight:800;letter-spacing:-.01em;color:var(--dark)}
+.g-card-desc{font-size:.92rem;line-height:1.7;color:var(--mid)}
+.g-card-more{margin-top:4px;font-size:.84rem;font-weight:800;color:var(--pink)}
+.g-card-more::after{content:" →"}
+
+/* 아래쪽 */
+.g-foot{background:var(--navy);color:rgba(255,255,255,.72);padding:40px 22px 46px}
+.g-foot-in{max-width:960px;margin:0 auto}
+.g-logo-foot{color:#fff;font-size:1.2rem}
+.g-foot-tag{margin:10px 0 20px;font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.72)}
+.g-foot-links,.g-foot-legal{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+.g-foot-links a{font-size:.88rem;font-weight:700;color:rgba(255,255,255,.9);text-decoration:none}
+.g-foot-legal a{font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:none}
+.g-foot a:hover{color:#fff;text-decoration:underline}
+.g-foot-copy{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:6px}
+
+@media (min-width:640px){
+  .g-wrap{padding-top:34px}
+  .g-cards{grid-template-columns:1fr 1fr}
+  .g-related .g-cards{grid-template-columns:1fr 1fr 1fr}
+  .g-related .g-card{padding:18px 18px 16px}
+  .g-related .g-card strong{font-size:.98rem}
+  .g-cta{padding:34px 34px}
+}
+@media (max-width:380px){
+  .g-nav-in{padding:10px 16px}
+  .g-nav-links{gap:10px}
+  .g-nav-txt{font-size:.82rem}
+  .g-nav-cta{padding:8px 13px;font-size:.78rem}
+  .g-wrap{padding-left:18px;padding-right:18px}
+  .g-summary,.g-check{padding:18px 18px}
+  .g-cta{padding:24px 20px}
+}
