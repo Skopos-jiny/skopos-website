@@ -88,7 +88,8 @@
    if(rows.length)await client.from('funnel_events').insert(rows);
   }catch(_){}
  });
- const TYPE_NAMES={sanctuary_deep:'고요한 회복형',sanctuary_zen:'비움 추구형',nature_forest:'초록 충전형',nature_earth:'핸드메이드 감성형',luxe_royal:'품격 감각형',luxe_gallery:'갤러리 큐레이터형',artistic_wild:'개성 표현형',artistic_indie:'빈티지 스토리형',minimal_pure:'순수 미니멀형',minimal_grid:'구조·정렬 추구형',cozy_hearth:'포근한 회복형',cozy_family:'함께하는 공간형'};
+ // 2026-12-22 유형 개편: 예전 비움 추구형은 고요한 회복형, 순수 미니멀형과 구조·정렬 추구형은 깔끔 정돈형으로 보여 준다
+ const TYPE_NAMES={sanctuary_deep:'고요한 회복형',sanctuary_zen:'고요한 회복형',nature_forest:'초록 충전형',nature_earth:'핸드메이드 감성형',luxe_royal:'품격 감각형',luxe_gallery:'갤러리 큐레이터형',artistic_wild:'개성 표현형',artistic_indie:'빈티지 스토리형',minimal_pure:'깔끔 정돈형',minimal_grid:'깔끔 정돈형',cozy_hearth:'포근한 회복형',cozy_family:'함께하는 공간형'};
  // 검사 화면에서 '정밀검사 결과 불러오기'를 누르면 로그인한 본인의 최근 정밀검사 결과만 전달 (서버에 새로 저장하지 않음)
  window.addEventListener('message',async function(e){
   if(e.source!==frame.contentWindow||!e.data||e.data.type!=='sdti-premium-request')return;

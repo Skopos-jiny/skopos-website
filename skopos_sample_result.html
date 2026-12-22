@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="정밀 검사 결과지 샘플 | SKOPOS">
 <meta property="og:description" content="정밀 검사 결과지가 어떤 형태로 제공되는지 약식 샘플로 확인하세요. 22페이지 PDF · TOP 3 핵심 욕구 · 8개 영역 분석.">
-<meta property="og:image" content="https://skopos.kr/og-image-v2.jpg">
+<meta property="og:image" content="https://skopos.kr/og-image-v3.jpg">
 <meta property="og:url" content="https://skopos.kr/skopos_sample_result">
 <meta property="og:locale" content="ko_KR">
 
@@ -121,6 +121,30 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 .result-desc{position:relative;z-index:1;font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.85;max-width:480px;margin:0 auto 20px;font-weight:500;word-break:keep-all}
 .result-keys{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .result-key{padding:5px 14px;border:1px solid rgba(201,169,110,.4);background:rgba(201,169,110,.06);color:var(--gold);font-size:.72rem;font-weight:700;border-radius:50px}
+
+/* ── 그다음으로 가까운 유형 ── */
+.near-card{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--sh)}
+.near-tag{font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--pink);margin-bottom:10px}
+.near-row{display:flex;align-items:center;gap:12px}
+.near-row img{width:56px;height:56px;object-fit:contain;flex:none}
+.near-name{font-size:1rem;font-weight:800;color:var(--dark);letter-spacing:-.01em}
+.near-line{font-size:.78rem;color:var(--gray);margin-top:2px;line-height:1.5}
+.near-note{font-size:.84rem;color:#4A4E63;line-height:1.75;margin:12px 0 0;word-break:keep-all}
+.near-cn{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:700;color:#5A5E73;background:#F4F4F8;border-radius:999px;padding:1px 9px;vertical-align:middle;line-height:1.6}
+.near-pair{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FFF6FA;border:1px solid rgba(233,30,140,.14)}
+.near-pair b{display:block;font-size:.78rem;font-weight:800;color:var(--dark);margin-bottom:4px}
+.near-pair span{font-size:.8rem;color:#4A4E63;line-height:1.7;word-break:keep-all}
+/* 나의 공간 캐릭터 카드 (2026-12-22) */
+.char-card{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--sh)}
+.char-head{display:flex;align-items:center;gap:14px}
+.char-head img{width:76px;height:76px;object-fit:contain;flex:none}
+.char-tag{font-size:.64rem;font-weight:800;letter-spacing:.14em;color:#5546B0;margin-bottom:4px}
+.char-name{font-size:1.2rem;font-weight:800;color:var(--dark);line-height:1.3}
+.char-name small{display:block;font-size:.76rem;font-weight:600;color:var(--gray);margin-top:2px}
+.char-line{margin-top:14px;padding:13px 16px;border-radius:14px;background:#E7E2F5;color:#5546B0;font-size:.93rem;font-weight:700;line-height:1.6;word-break:keep-all}
+.char-traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.char-traits span{font-size:.74rem;font-weight:700;color:#5546B0;background:#fff;border:1px solid #E7E2F5;border-radius:999px;padding:5px 11px}
+.char-foot{font-size:.74rem;color:var(--gray);line-height:1.6;margin:12px 2px 0}
 
 /* ── 8개 영역 점수 (시각 척도) ── */
 .scores-card{
@@ -579,7 +603,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
       <li><b>CHAPTER 02</b><span>TOP 3 핵심 욕구 정밀 분석</span><i class="open">1순위만 공개</i></li>
       <li><b>CHAPTER 03</b><span>내 공간 만드는 법: 조명·가구·소재·수납 처방, 5색 팔레트</span><i class="open">조명만 공개</i></li>
       <li><b>CHAPTER 04 ~ 05</b><span>바꾸는 순서와 예산 처방: 30 / 60 / 90일 플랜, 예산대별 쇼핑 가이드</span><i class="lock">내 결과지</i></li>
-      <li><b>그 밖에</b><span>지금 집과 내 욕구의 간격 재기, 공간별 소품 처방, 소재·조명 사전, 계절별 공간 변화, 함께 사는 사람과의 조율, 30일 후 점검표, 사기 전 체크리스트</span><i class="lock">내 결과지</i></li>
+      <li><b>그 밖에</b><span>한 장 요약과 검사 정보(PDF), 지금 집과 내 욕구의 간격 재기, 공간별 소품 처방, 소재·조명 사전, 계절별 공간 변화, 함께 사는 사람과의 조율, 30일 후 점검표, 사기 전 체크리스트</span><i class="lock">내 결과지</i></li>
     </ol>
   </div>
 
@@ -593,18 +617,40 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
   <!-- 결과 히어로 카드 (다크) -->
   <div class="result-hero">
     <div class="result-hero-tag">✦ SDTI 정밀 검사 결과 · 내 집 취향 리포트</div>
-    <div class="result-char"><img src="quiz/chars/s_deep.webp" alt="포근, 이불 속 치즈 고양이" width="512" height="512" decoding="async"><div class="result-char-name">포근<small>이불 속 치즈 고양이</small></div></div>
+    <div class="result-char"><img src="quiz/chars/s_deep.webp" alt="고요, 이불 속 치즈 고양이" width="512" height="512" decoding="async"><div class="result-char-name">고요<small>이불 속 치즈 고양이</small></div></div>
     <span class="result-prefix">집에 오면</span>
     <h2 class="result-name"><span class="hl">조용히 긴장을 풀고 싶은</span> 유형</h2>
     <div class="result-plain">고요한 회복형</div>
-    <p class="result-desc">하루 동안 쌓인 자극을 집에서 천천히 내려놓고 싶은 타입이에요. 소음, 밝은 빛, 어수선한 물건이 줄어들수록 마음이 더 빨리 편안해집니다.</p>
+    <p class="result-desc">하루 동안 쌓인 자극을 집에서 천천히 내려놓고 싶은 타입이에요. 소음, 밝은 빛, 눈에 걸리는 물건이 줄어들수록, 그리고 혼자 조용히 머무는 시간이 넉넉할수록 마음이 더 빨리 편안해집니다.</p>
     <div class="result-keys">
       <span class="result-key">어둑한 간접 조명</span>
       <span class="result-key">방음 커튼</span>
       <span class="result-key">린넨·양모 소재</span>
-      <span class="result-key">히든 수납</span>
-      <span class="result-key">딥 베이지·오트밀</span>
+      <span class="result-key">물건을 덜어낸 여백</span>
+      <span class="result-key">혼자 머무는 조용한 자리</span>
     </div>
+  </div>
+
+  <!-- 그다음으로 가까운 유형 (2026-12-22 결과지 개편: 가장 가까운 유형과 함께 보여 준다) -->
+  <div class="near-card">
+    <div class="near-tag">그다음으로 가까운 유형</div>
+    <div class="near-row">
+      <img src="quiz/chars/m_pure.webp" alt="단정, 단정한 펭귄" width="512" height="512" loading="lazy" decoding="async">
+      <div><div class="near-name">깔끔 정돈형<span class="near-cn">단정</span></div><div class="near-line">정리하고 덜어낼수록 마음이 맑아지는 유형</div></div>
+    </div>
+    <p class="near-note"><strong>고요한 회복형</strong>이 가장 가깝고, <strong>깔끔 정돈형</strong>의 성향도 함께 가지고 있어요. 실제 결과지에서는 두 유형이 얼마나 가까운지에 따라 이 안내가 달라집니다.</p>
+    <div class="near-pair"><b>고요와 단정이 함께 사는 집</b><span>물건을 덜어 낸 조용한 방에서 가장 잘 쉬는 조합이에요. 안이 보이지 않는 수납과 낮은 조명부터 챙기세요.</span></div>
+  </div>
+
+  <!-- 나의 공간 캐릭터 (2026-12-22 캐릭터 고도화: 실제 결과지의 캐릭터 카드를 줄여서 보여 준다) -->
+  <div class="char-card">
+    <div class="char-head">
+      <img src="quiz/chars/s_deep.webp" alt="" aria-hidden="true" width="512" height="512" loading="lazy" decoding="async">
+      <div><div class="char-tag">나의 공간 캐릭터</div><div class="char-name">고요<small>이불 속 치즈 고양이 · 고요한 회복형</small></div></div>
+    </div>
+    <div class="char-line">“불 좀 낮추고, 조금만 조용히 있을게요.”</div>
+    <div class="char-traits"><span>조용한 구석을 먼저 찾아요</span><span>혼자 있는 시간에 충전돼요</span><span>빛과 소리에 섬세해요</span></div>
+    <p class="char-foot">실제 결과지에서는 캐릭터가 기운 나는 순간과 금방 지치는 순간도 함께 보여 드려요.</p>
   </div>
 
   <!-- 8개 영역 점수 -->
@@ -694,10 +740,10 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
       <div class="top-icon">🌙</div>
       <div class="top-label">가장 강한 욕구</div>
       <h3 class="top-title">쉼·회복 욕구</h3>
-      <p class="top-body"><strong>회복 최우선형</strong> 외부 자극에 깊이 영향받고 회복에 많은 시간과 정성이 필요한 매우 예민한 타입이에요. 집은 단순한 거주지가 아니라 일상을 다시 정돈하게 해주는 회복 시스템이고, 그 시스템이 무너지면 일과 관계, 컨디션 모두에 영향을 줄 수 있습니다. 충분히 쉬는 건 게으름이 아니라 나를 돌보는 방식이에요.</p>
+      <p class="top-body"><strong>쉼이 가장 먼저인 편</strong> 집에서 충분히 쉬는 일을 무엇보다 먼저 챙기는 편이에요. 집은 단순한 거주지가 아니라 일상을 다시 정돈하게 해 주는 곳이고, 쉬는 환경이 흐트러지면 일과 관계, 컨디션에도 영향이 갈 수 있어요. 충분히 쉬는 건 게으름이 아니라 나를 돌보는 방식이에요.</p>
       <div class="top-behavior">
         <span class="top-behavior-label">📌 일상 행동 패턴</span>
-        외부 활동 후 1~2일은 의도적으로 집에 머물며 회복합니다. 다른 사람보다 회복에 시간이 더 필요해요.
+        바깥 활동이 많았던 뒤에는 집에 머물며 쉬는 시간을 따로 두려는 경향이 있어요. 쉬는 시간이 넉넉해야 다음 일정이 편해질 수 있어요.
       </div>
       <div class="top-impl">
         <span class="top-impl-label">💡 인테리어 시사점</span>

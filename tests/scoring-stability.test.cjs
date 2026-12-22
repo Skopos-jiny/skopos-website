@@ -1,5 +1,5 @@
 // 채점 안정성 점검 (2026-12-03)
-// 1) 정밀검사 유형 판정: 무작위 응답에서 12유형이 고르게 나오는지 (합성 표준화)
+// 1) 정밀검사 유형 판정: 무작위 응답에서 10유형이 고르게 나오는지 (합성 표준화. 2026-12-22 개편으로 12유형에서 10유형)
 // 2) 정밀검사 영역 동점 정렬: 동점이면 유형 대표 프로파일이 높은 영역이 앞, 그다음 영역 순서
 // 3) 인테리어 검사: 동점이면 "매우 그렇다"가 많은 영역이 앞, 무작위 응답에서 1위가 한 영역에 쏠리지 않는지
 const {test} = require('node:test');
@@ -26,17 +26,18 @@ function loadPremium(){
 // 재현 가능한 난수
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 
-test('정밀검사: 무작위 응답 6,000명에서 12유형이 모두 5%~12% 안에 분포', ()=>{
+test('정밀검사: 무작위 응답 6,000명에서 10유형이 모두 7%~14% 안에 분포', ()=>{
   const a=loadPremium(), r=rng(7), N=6000, d={};
   for(let i=0;i<N;i++){
     a.reset();
     a.QS.forEach((q,qi)=>a.recordAns(qi,Math.floor(r()*(q.type==='scale'?5:q.o.length))));
     const id=a.compute().type.id; d[id]=(d[id]||0)+1;
   }
-  assert.equal(Object.keys(d).length,12);
+  assert.equal(a.TYPES.length,10);
+  assert.equal(Object.keys(d).length,10);
   for(const [id,c] of Object.entries(d)){
     const p=c/N*100;
-    assert.ok(p>=5&&p<=12,`${id} ${p.toFixed(1)}%`);
+    assert.ok(p>=7&&p<=14,`${id} ${p.toFixed(1)}%`);
   }
 });
 
