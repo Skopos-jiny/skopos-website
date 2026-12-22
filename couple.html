@@ -63,6 +63,8 @@ h2{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
 .pcard .who{font-size:.75rem;font-weight:800;letter-spacing:.04em}
 .pcard .who.a{color:#FF8CC6}.pcard .who.b{color:#8EC1FF}
 .pcard .em{font-size:1.9rem;margin:6px 0 2px}
+.pcard .cn{font-size:.72rem;font-weight:800;color:#F1D48B;letter-spacing:.02em;margin:0 0 2px}
+.pcard .em img,.ptype .em img{border-radius:50%}
 .pcard .tn{font-size:1.02rem;font-weight:900}
 .pcard .tl{font-size:.8rem;color:#D9D0EA;margin-top:4px;line-height:1.5}
 .legend{display:flex;gap:14px;font-size:.78rem;font-weight:700;margin:10px 0 4px}
@@ -158,6 +160,9 @@ h2{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
 #printArea .pc.a .nm{color:var(--a)}
 #printArea .pc.b .nm{color:var(--b)}
 #printArea .pc .em{font-size:20pt;line-height:1;margin:3mm 0 2mm}
+#printArea .pc .cn{font-size:7.6pt;font-weight:800;color:var(--sub);margin:0 0 1mm}
+#printArea .pc .em img{width:15mm;height:15mm;border-radius:50%}
+#printArea .ptc .em img{width:18mm;height:18mm;border-radius:50%}
 #printArea .pc .tn{font-size:14pt;font-weight:900;letter-spacing:-.02em}
 #printArea .pc .tl{font-size:8.6pt;color:var(--sub);margin-top:1mm}
 #printArea .pc .gp{display:inline-block;margin-top:3mm;font-size:7.4pt;font-weight:700;color:var(--sub);background:#fff;border:.25mm solid var(--line);border-radius:5mm;padding:.6mm 2.6mm}
@@ -279,6 +284,7 @@ h2{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
 <div id="printArea" aria-hidden="true"></div>
 <div class="wrap" id="app"><div class="loading">불러오는 중...</div></div>
 
+<script src="/skopos-characters.js"></script>
 <script>
 const FN = 'https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/couple';
 const SECS = [
@@ -306,6 +312,12 @@ const TYPES = {
 // 2026-12-22 유형 개편(12가지에서 10가지): 합쳐진 예전 유형 id는 이어받은 유형으로 본다. 저장된 결과는 그대로 두고 화면에서만 연결한다.
 const TYPE_ALIAS = {sanctuary_zen:'sanctuary_deep', minimal_grid:'minimal_pure'};
 const canonType = id => TYPE_ALIAS[id] || id;
+// 유형 캐릭터 (2026-12-22): 이름과 그림은 skopos-characters.js 한 곳에서 읽는다. 읽지 못하면 예전처럼 이모지를 쓴다.
+Object.keys(TYPES).forEach(k => { TYPES[k].id = k; });
+const charInfo = t => (t && t.id && window.SkoposCharacters && SkoposCharacters.get(t.id)) || null;
+const chr = (t, size) => charInfo(t) ? SkoposCharacters.html(t.id, size, {decor:true}) : ((t && t.e) || '');
+const chrCap = t => { const c = charInfo(t); return c ? `<div class="cn">${esc(c.name)}</div>` : ''; };
+const chrTail = t => { const c = charInfo(t); return c ? ` · 캐릭터 ${esc(c.name)}` : ''; };
 const GROUP = {sanctuary:'안식',nature:'자연',luxe:'품격',artistic:'표현',minimal:'질서',cozy:'온기'};
 // 영역별 해석: hi=점수 높은 쪽 경향, lo=낮은 쪽 경향, scene=부딪히기 쉬운 장면, tip=조율 방법, room=먼저 합의할 공간
 const DOM = {
@@ -491,7 +503,7 @@ function personalHTML(w){
       <button class="sw ${w==='me'?'on':''}" onclick="setPerson('me')">${esc(r.an)}님 (나)</button>
       <button class="sw ${w==='partner'?'on':''}" onclick="setPerson('partner')">${esc(r.bn)}님</button>
     </div>
-    <div class="ptype"><div class="em">${t.e}</div><div><div class="muted">${esc(pn)}님의 공간 욕구 유형</div><h1>${esc(t.n)}</h1><p class="sub">${esc(t.l)}${t.g?` · ${esc(GROUP[t.g])} 계열`:''}</p></div></div>
+    <div class="ptype"><div class="em">${chr(t,60)}</div><div><div class="muted">${esc(pn)}님의 공간 욕구 유형${chrTail(t)}</div><h1>${esc(t.n)}</h1><p class="sub">${esc(t.l)}${t.g?` · ${esc(GROUP[t.g])} 계열`:''}</p></div></div>
   </div>
 
   <div class="card"><h2>8개 영역 프로파일</h2><p class="muted">점수는 우열이 아니라 그 욕구가 얼마나 강한지를 뜻해요.</p>
@@ -540,8 +552,8 @@ function coupleHTML(){
     <h1>${esc(an)}님 × ${esc(bn)}님의<br>공간 솔루션</h1>
     <p class="sub">${pairLine}</p>
     <div class="pair">
-      <div class="pcard"><div class="who a">${esc(an)}</div><div class="em">${ta.e}</div><div class="tn">${esc(ta.n)}</div><div class="tl">${esc(ta.l)}</div></div>
-      <div class="pcard"><div class="who b">${esc(bn)}</div><div class="em">${tb.e}</div><div class="tn">${esc(tb.n)}</div><div class="tl">${esc(tb.l)}</div></div>
+      <div class="pcard"><div class="who a">${esc(an)}</div><div class="em">${chr(ta,60)}</div>${chrCap(ta)}<div class="tn">${esc(ta.n)}</div><div class="tl">${esc(ta.l)}</div></div>
+      <div class="pcard"><div class="who b">${esc(bn)}</div><div class="em">${chr(tb,60)}</div>${chrCap(tb)}<div class="tn">${esc(tb.n)}</div><div class="tl">${esc(tb.l)}</div></div>
     </div>
   </div>
 
@@ -631,8 +643,8 @@ function a4Couple(){
    <h1 class="title">${an}님<span class="x">×</span>${bn}님의<br>공간 솔루션</h1>
    <p class="lead">${pairLine}</p>
    <div class="duo">
-    <div class="pc a"><div class="nm">${an}</div><div class="em">${ta.e}</div><div class="tn">${esc(ta.n)}</div><div class="tl">${esc(ta.l)}</div>${ta.g?`<span class="gp">${g(ta.g)} 계열</span>`:''}</div>
-    <div class="pc b"><div class="nm">${bn}</div><div class="em">${tb.e}</div><div class="tn">${esc(tb.n)}</div><div class="tl">${esc(tb.l)}</div>${tb.g?`<span class="gp">${g(tb.g)} 계열</span>`:''}</div>
+    <div class="pc a"><div class="nm">${an}</div><div class="em">${chr(ta,60)}</div>${chrCap(ta)}<div class="tn">${esc(ta.n)}</div><div class="tl">${esc(ta.l)}</div>${ta.g?`<span class="gp">${g(ta.g)} 계열</span>`:''}</div>
+    <div class="pc b"><div class="nm">${bn}</div><div class="em">${chr(tb,60)}</div>${chrCap(tb)}<div class="tn">${esc(tb.n)}</div><div class="tl">${esc(tb.l)}</div>${tb.g?`<span class="gp">${g(tb.g)} 계열</span>`:''}</div>
    </div>
    <div class="sec"><div class="sec-t"><span class="no">SUMMARY</span><h2>한눈에 보는 요약</h2></div>
     <div class="kpi"><div><b>${avg}점</b><span>8개 영역 평균 차이</span></div><div class="g"><b>${cnt.same}</b><span>비슷해요</span></div><div class="o"><b>${cnt.mid}</b><span>조금 달라요</span></div><div class="p"><b>${cnt.far}</b><span>많이 달라요</span></div></div>
@@ -700,7 +712,7 @@ function a4Personal(w){
   h+=a4Page(1,T,N,docNo,W,`
    <div class="eyebrow">PERSONAL SPACE PROFILE</div>
    <h1 class="title" style="font-size:22pt">${pn}님의 공간 욕구 프로파일</h1>
-   <div class="ptc" style="background:linear-gradient(180deg,${tint},#fff 75%)"><div class="em" style="background:#fff">${t.e}</div><div><div class="nm" style="color:${col}">공간 욕구 유형</div><div class="tn">${esc(t.n)}</div><div class="tl">${esc(t.l)}${t.g?` · ${esc(GROUP[t.g])} 계열`:''}</div></div></div>
+   <div class="ptc" style="background:linear-gradient(180deg,${tint},#fff 75%)"><div class="em" style="background:#fff">${chr(t,68)}</div><div><div class="nm" style="color:${col}">공간 욕구 유형${chrTail(t)}</div><div class="tn">${esc(t.n)}</div><div class="tl">${esc(t.l)}${t.g?` · ${esc(GROUP[t.g])} 계열`:''}</div></div></div>
    <div class="sec" style="margin-bottom:0"><div class="sec-t"><span class="no">01</span><h2>8개 영역 프로파일</h2><p>강함 70 이상 · 보통 50~69 · 약함 50 미만</p></div>
     <table class="pf"><thead><tr><th>영역</th><th>점수</th><th>수준</th><th>해석</th></tr></thead><tbody>
     ${rows.map(x=>{const[c,lb]=level(x.v);const txt=x.v>=60?DOM[x.s.key].hi:x.v<50?DOM[x.s.key].lo:'상황에 따라 유연하게 반응하는 편이에요';return`<tr><td class="lb">${esc(x.s.label)}</td><td class="bars">${a4Bar(x.v,col)}</td><td class="lv"><span class="lvc ${c}">${lb}</span></td><td class="it">${esc(txt)}.</td></tr>`;}).join('')}
@@ -723,7 +735,9 @@ function printDoc(doc){
   setDoc(doc);
   const pa=document.getElementById('printArea');
   if(pa && RPT){ pa.innerHTML = doc==='couple' ? a4Couple() : a4Personal(personWho); document.body.classList.add('a4'); }
-  setTimeout(()=>window.print(), 300);
+  const imgs = pa ? [...pa.querySelectorAll('img')] : [];
+  Promise.all(imgs.map(im => im.complete ? 1 : new Promise(r => { im.addEventListener('load', r, {once:true}); im.addEventListener('error', r, {once:true}); setTimeout(r, 2500); })))
+    .then(() => setTimeout(() => window.print(), 300));
 }
 window.addEventListener('afterprint',()=>{ document.body.classList.remove('a4'); });
 

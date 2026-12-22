@@ -370,6 +370,38 @@ nav{position:sticky;top:0;left:0;right:0;z-index:200;height:60px;display:flex;al
 .near-type .nt-desc{font-size:.8rem;color:#4A4E63;line-height:1.75;margin:10px 0 0;padding:12px 14px;background:#FAFAFC;border:1px solid #EEEEF4;border-radius:12px}
 .near-type .nt-q{font-size:.78rem;color:#4A4E63;line-height:1.7;margin:12px 0 0;padding-top:12px;border-top:1px dashed #E6E6EE}
 .typemap-chip.near{border-style:dashed;border-color:rgba(233,30,140,.55)}
+/* 캐릭터 고도화 (2026-12-22): 결과 카드의 캐릭터 이름, 캐릭터 카드, 두 유형 조합 안내 */
+.r-emoji .sdti-character{animation:charFloat 4.5s ease-in-out infinite}
+@keyframes charFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.r-emoji .sdti-character{animation:none}}
+.r-char-name{display:inline-flex;align-items:baseline;gap:8px;margin:0 auto 16px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);position:relative;z-index:1}
+.r-char-name b{font-size:.98rem;font-weight:800;color:#fff;letter-spacing:.01em}
+.r-char-name span{font-size:.72rem;color:rgba(255,255,255,.7)}
+.char-card{background:var(--white);border-radius:var(--radius);padding:22px;margin:0 0 16px;box-shadow:var(--sh);border:1px solid rgba(0,0,0,.05)}
+.char-card .cc-head{display:flex;align-items:center;gap:14px}
+.char-card .cc-img{flex:none;line-height:0}
+.char-card .cc-tag{font-size:.62rem;font-weight:800;letter-spacing:.14em;color:var(--ci,var(--pink));margin-bottom:4px}
+.char-card .cc-name{font-size:1.25rem;font-weight:800;color:var(--dark);line-height:1.3}
+.char-card .cc-name small{display:block;font-size:.76rem;font-weight:600;color:var(--gray);margin-top:2px}
+.char-card .cc-line{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--ct,#F4F1FA);color:var(--ci,#4A3F8F);font-size:.95rem;font-weight:700;line-height:1.6;word-break:keep-all}
+.char-card .cc-mean{font-size:.74rem;color:var(--gray);margin:8px 2px 0;line-height:1.6}
+.char-card .cc-traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.char-card .cc-traits span{font-size:.74rem;font-weight:700;color:var(--ci,#4A3F8F);background:#fff;border:1px solid var(--ct,#E7E2F5);border-radius:999px;padding:5px 11px}
+.char-card .cc-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.char-card .cc-col{background:#FAFAFC;border:1px solid #EEEEF4;border-radius:12px;padding:12px 14px}
+.char-card .cc-col b{display:block;font-size:.74rem;font-weight:800;color:var(--dark);margin-bottom:6px}
+.char-card .cc-col ul{margin:0;padding:0}
+.char-card .cc-col li{font-size:.78rem;color:#4A4E63;line-height:1.6;list-style:none;padding-left:10px;position:relative;margin-top:3px;word-break:keep-all}
+.char-card .cc-col li::before{content:'';position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--ci,var(--pink))}
+.char-card .cc-foot{font-size:.72rem;color:var(--gray);line-height:1.6;margin:12px 2px 0}
+@media (max-width:480px){.char-card .cc-cols{grid-template-columns:1fr}}
+.near-type .nt-nm{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.near-type .nt-cn{font-size:.7rem;font-weight:700;color:#5A5E73;background:#F4F4F8;border-radius:999px;padding:2px 9px;line-height:1.5}
+.near-type .nt-pair{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FFF6FA;border:1px solid rgba(233,30,140,.14)}
+.near-type .nt-pair b{display:block;font-size:.78rem;font-weight:800;color:var(--dark);margin-bottom:4px}
+.near-type .nt-pair span{font-size:.8rem;color:#4A4E63;line-height:1.7;word-break:keep-all}
+.typemap-chip .sdti-character,.compat-chip .sdti-character{flex:none;border-radius:50%}
+.compat-chip{display:inline-flex;align-items:center;gap:6px}
 .fit-ask{background:linear-gradient(145deg,#FFFAFC,#F8F0F5);border:1px solid rgba(233,30,140,.12);border-radius:var(--radius);padding:20px 18px;margin-bottom:16px;text-align:center}
 .fit-ask .fa-q{font-size:.95rem;font-weight:800;color:var(--dark);margin:0 0 4px}
 .fit-ask .fa-s{font-size:.76rem;color:var(--gray);margin:0 0 14px;line-height:1.6}
@@ -1009,7 +1041,7 @@ html{scroll-behavior:smooth}
 /* 컬러 팔레트 */
 .pdf-palette{display:flex;gap:12px;margin-top:4px;flex-wrap:wrap}
 .pdf-palette-item{display:flex;flex-direction:column;align-items:center;gap:6px}
-.pdf-palette-chip{width:72px;height:72px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.pdf-palette-chip{width:72px;height:72px;border-radius:12px;border:1px solid #DDDDE6;box-sizing:border-box;box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .pdf-palette-hex{font-size:10px;color:#8890A4;font-weight:600;font-family:monospace}
 
 /* 인사이트 박스 */
@@ -1019,7 +1051,7 @@ html{scroll-behavior:smooth}
 
 /* 궁합 */
 .pdf-compat{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.pdf-compat-chip{border:1px solid #e8dcc8;border-radius:50px;padding:6px 14px;font-size:11px;font-weight:700;color:#1A1A2E;background:#FBF6EC}
+.pdf-compat-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #e8dcc8;border-radius:50px;padding:6px 14px;font-size:11px;font-weight:700;color:#1A1A2E;background:#FBF6EC}
 
 /* 행동패턴 */
 .pdf-behavior-box{background:#fbf9f4;border:1px solid #eee4d2;border-radius:12px;padding:20px;margin-top:4px}
@@ -2761,6 +2793,63 @@ TYPES.forEach(t => { TYPE_MAP[t.id] = t; });
 const TYPE_ALIAS = {sanctuary_zen:'sanctuary_deep', minimal_grid:'minimal_pure'};
 function canonTypeId(id){ return TYPE_ALIAS[id] || id; }
 function linkTypeAlias(){ Object.keys(TYPE_ALIAS).forEach(k => { TYPE_MAP[k] = TYPE_MAP[TYPE_ALIAS[k]]; }); }
+// ── 두 유형이 함께 나타날 때의 안내 (2026-12-22 캐릭터 고도화) ──────────────
+// 가장 가까운 유형과 그다음 유형의 점수 차이가 작을 때(중간, 근접 단계) 결과 카드 아래에 보여 준다.
+// 10가지 유형의 모든 조합 45쌍. 유형 정의(판정 재료)가 바뀌면 함께 고친다.
+const PAIR_TIPS={
+  'sanctuary_deep+nature_forest':'볕 드는 창가에 식물을 두고, 그 곁에 혼자 조용히 쉬는 자리를 만들면 두 성향이 함께 채워져요.',
+  'sanctuary_deep+nature_earth':'손맛 나는 소재를 쓰되 물건 수는 줄여서, 조용하고 온기 있는 방으로 만들면 좋아요.',
+  'sanctuary_deep+luxe_royal':'좋은 소재 몇 가지만 남기고 빛과 소리를 낮춘, 차분하고 품위 있는 방이 잘 맞아요.',
+  'sanctuary_deep+luxe_gallery':'좋아하는 작품은 한두 점만 걸고 나머지 벽은 비워 두면, 눈도 쉬고 취향도 살아요.',
+  'sanctuary_deep+artistic_wild':'좋아하는 색은 벽 한 면이나 한 코너에 모으고, 쉬는 자리는 차분하게 남겨 두세요.',
+  'sanctuary_deep+artistic_indie':'사연 있는 물건은 선반 한 곳에 모아 두고, 침실은 자극 없이 비워 두면 좋아요.',
+  'sanctuary_deep+minimal_pure':'물건을 덜어 낸 조용한 방에서 가장 잘 쉬는 조합이에요. 안이 보이지 않는 수납과 낮은 조명부터 챙기세요.',
+  'sanctuary_deep+cozy_hearth':'조명은 낮추고 감촉은 폭신하게 하세요. 혼자 파묻혀 쉬는 아늑한 구석이 가장 중요해요.',
+  'sanctuary_deep+cozy_family':'함께 모이는 거실과 문을 닫고 쉬는 내 자리, 두 곳을 분명히 나눠 두면 편해요.',
+  'nature_forest+nature_earth':'식물과 원목, 흙빛 소재가 어우러진 자연스러운 집이 잘 맞아요.',
+  'nature_forest+luxe_royal':'볕과 초록을 바탕으로 두고, 원목과 돌처럼 좋은 천연 소재에 힘을 주면 좋아요.',
+  'nature_forest+luxe_gallery':'식물도 작품처럼 자리를 잡아 주세요. 볕 드는 곳에 화분과 그림을 함께 두면 잘 어울려요.',
+  'nature_forest+artistic_wild':'초록을 바탕색으로 삼고, 화분이나 천에 과감한 색을 더해 보세요.',
+  'nature_forest+artistic_indie':'오래된 나무 가구와 식물이 함께 있는, 시간이 쌓인 듯한 집이 잘 맞아요.',
+  'nature_forest+minimal_pure':'물건은 줄이고 큰 식물 몇 개만 두는, 밝고 정돈된 집이 잘 맞아요.',
+  'nature_forest+cozy_hearth':'볕 드는 창가에 폭신한 자리를 만들고 식물을 곁에 두면 두 성향이 함께 채워져요.',
+  'nature_forest+cozy_family':'볕 잘 드는 넓은 식탁 둘레에 식물을 두고, 사람들이 모이는 자리로 만들어 보세요.',
+  'nature_earth+luxe_royal':'손으로 만든 것 가운데서도 잘 만든 것을 고르는 조합이에요. 수를 줄이고 하나하나에 힘을 주세요.',
+  'nature_earth+luxe_gallery':'도자기나 공예품을 작품처럼 놓아 보세요. 선반 한 칸에 하나씩이면 충분해요.',
+  'nature_earth+artistic_wild':'손으로 만든 것들을 색과 무늬를 가리지 않고 섞어 두는, 자유로운 집이 잘 맞아요.',
+  'nature_earth+artistic_indie':'손때 묻은 가구와 손으로 빚은 그릇처럼, 만든 이와 쓴 이의 이야기가 담긴 물건을 중심에 두세요.',
+  'nature_earth+minimal_pure':'좋아하는 그릇과 소품 몇 가지만 남기고, 나머지는 보이지 않게 넣어 두면 좋아요.',
+  'nature_earth+cozy_hearth':'나무와 흙, 양모처럼 따뜻한 천연 소재를 겹쳐 쓰는 집이 잘 맞아요.',
+  'nature_earth+cozy_family':'손으로 만든 그릇을 꺼내 함께 밥을 먹는 식탁이 집의 중심이 되면 좋아요.',
+  'luxe_royal+luxe_gallery':'좋은 소재와 작품이 서로 돋보이도록, 조명과 여백에 공을 들이면 좋아요.',
+  'luxe_royal+artistic_wild':'과감한 색을 쓰되 소재와 마감은 제대로 고르는, 힘 있는 집이 잘 맞아요.',
+  'luxe_royal+artistic_indie':'오래될수록 멋이 드는 물건을 고르세요. 잘 만든 빈티지 가구 한 점이 중심이 돼요.',
+  'luxe_royal+minimal_pure':'가구 수는 줄이고 소재와 마감에 예산을 모으는, 간결하고 단단한 집이 잘 맞아요.',
+  'luxe_royal+cozy_hearth':'벨벳이나 양모처럼 고급스러우면서 포근한 소재에 힘을 주면 두 성향이 함께 채워져요.',
+  'luxe_royal+cozy_family':'여럿이 오래 앉아도 편한, 좋은 식탁과 의자에 먼저 투자해 보세요.',
+  'luxe_gallery+artistic_wild':'벽을 캔버스처럼 쓰는 조합이에요. 좋아하는 것들을 과감하게 걸되 한 면에 모으면 정돈돼 보여요.',
+  'luxe_gallery+artistic_indie':'모아 온 물건을 전시하듯 놓아 보세요. 선반과 조명만 갖추면 집이 작은 전시장이 돼요.',
+  'luxe_gallery+minimal_pure':'보여 줄 것 몇 가지만 남기고 나머지는 숨기는, 전시장 같은 집이 잘 맞아요.',
+  'luxe_gallery+cozy_hearth':'좋아하는 작품이 보이는 자리에 폭신한 의자를 두면, 보는 즐거움과 쉼이 함께 와요.',
+  'luxe_gallery+cozy_family':'사람들이 모이는 자리에 이야깃거리가 될 작품이나 소품을 두어 보세요.',
+  'artistic_wild+artistic_indie':'색과 시대를 가리지 않고 섞는 조합이에요. 좋아하는 것들로 채운 나만의 집이 잘 맞아요.',
+  'artistic_wild+minimal_pure':'바탕은 깨끗하게 비우고, 포인트 색 하나를 과감하게 쓰면 두 성향이 함께 살아요.',
+  'artistic_wild+cozy_hearth':'좋아하는 색을 쿠션과 담요처럼 폭신한 것에 입혀 보세요.',
+  'artistic_wild+cozy_family':'사람들이 모이는 자리를 가장 나다운 색과 물건으로 꾸며 보세요.',
+  'artistic_indie+minimal_pure':'사연 있는 물건만 골라 남기고 나머지는 정리하는 조합이에요. 수가 적을수록 이야기가 또렷해져요.',
+  'artistic_indie+cozy_hearth':'오래 쓴 가구에 담요와 쿠션을 더한, 편안하고 정든 집이 잘 맞아요.',
+  'artistic_indie+cozy_family':'함께한 시간이 보이는 집이 잘 맞아요. 사진과 기념품을 모두가 오가는 자리에 두어 보세요.',
+  'minimal_pure+cozy_hearth':'물건은 줄이고 감촉은 더하세요. 정돈된 방에 폭신한 것 한두 가지면 충분해요.',
+  'minimal_pure+cozy_family':'여럿이 써도 금방 정리되도록, 함께 쓰는 공간의 수납을 넉넉히 갖추면 편해요.',
+  'cozy_hearth+cozy_family':'여럿이 둘러앉아도 폭신하고 따뜻한 거실이 잘 맞아요. 큰 소파와 낮은 조명부터 챙기세요.',
+};
+function pairTip(a,b){ a=canonTypeId(a); b=canonTypeId(b); return PAIR_TIPS[a+'+'+b] || PAIR_TIPS[b+'+'+a] || ''; }
+function charOf(id){ return (typeof SkoposCharacters!=='undefined' && SkoposCharacters.get(id)) || null; }
+// '고요와 단정이 함께 사는 집' 같은 제목. 두 캐릭터 이름의 받침에 맞춰 조사를 붙인다.
+function pairHeading(a,b){
+  const ca=charOf(a), cb=charOf(b); if(!ca||!cb) return '';
+  return `${SkoposCharacters.withJosa(ca.name,'과','와')} ${SkoposCharacters.withJosa(cb.name,'이','가')} 함께 사는 집`;
+}
 linkTypeAlias();
 
 
@@ -4189,6 +4278,7 @@ function buildMainTOC(){
       sub:'결과 카드와 집 취향 점수표',
       items:[
         {id:'sec-hero',    label:'결과 카드'},
+        {id:'sec-char',    label:'나의 공간 캐릭터'},
         {id:'sec-about',   label:'리포트 읽는 법'},
         {id:'sec-typemap', label:'10유형 지도'},
         {id:'sec-radar',   label:'8개 영역 프로파일'},
@@ -4712,17 +4802,45 @@ function unansweredNote(){
   if(!Number.isInteger(un)||un/QS.length<0.15) return '';
   return `<p class="nt-q">이번 검사에서는 시간이 지나 답하지 못한 문항이 ${un}개 있었어요. 그만큼 결과가 평소 성향과 다를 수 있으니, 여유 있을 때 다시 검사해 보시면 더 정확합니다.</p>`;
 }
+// ── 캐릭터 (2026-12-22 고도화): 이름과 설정은 skopos-characters.js 에서 읽는다 ──
+function buildCharName(t){
+  const c=charOf(t.id); if(!c) return '';
+  return `<div class="r-char-name"><b>${c.name}</b><span>${c.look}</span></div>`;
+}
+function buildCharacterCard(t){
+  const c=charOf(t.id); if(!c) return '';
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return `<div class="char-card" data-anchor id="sec-char" data-toc-label="나의 공간 캐릭터" style="--ct:${c.tint};--ci:${c.ink}">
+    <div class="cc-head">
+      <span class="cc-img">${SkoposCharacters.html(t.id,84,{decor:true})}</span>
+      <div><div class="cc-tag">나의 공간 캐릭터</div><div class="cc-name">${c.name}<small>${c.look} · ${krText(t.plain)}</small></div></div>
+    </div>
+    <div class="cc-line">“${c.line}”</div>
+    <p class="cc-mean">이름에 담은 뜻: ${c.mean}</p>
+    <div class="cc-traits">${c.traits.map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="cc-cols">
+      <div class="cc-col"><b>이럴 때 기운이 나요</b><ul>${li(c.likes)}</ul></div>
+      <div class="cc-col"><b>이럴 때 금방 지쳐요</b><ul>${li(c.hard)}</ul></div>
+    </div>
+    <p class="cc-foot">캐릭터는 ${krText(t.plain)}의 특징을 기억하기 쉽게 옮긴 모습이에요. 나와 다른 부분이 있어도 괜찮아요.</p>
+  </div>`;
+}
 function buildNearTypeBlock(t){
   const m=resultMeta; const s=m&&TYPE_MAP[m.t2];
   if(!s||s.id===t.id) return '';
   const band=clarityBand(m.d);
+  const cs=charOf(s.id);
+  // 두 유형이 가깝게 나온 경우(중간, 근접 단계)에만 두 성향을 함께 살리는 방법을 한 줄 더 보여 준다.
+  const tip=(band==='clear')?'':pairTip(t.id,s.id);
+  const head=tip?pairHeading(t.id,s.id):'';
   return `<div class="near-type" id="sec-near" data-band="${band}">
     <div class="nt-tag">${band==='close'?'거의 비슷하게 가까운 유형':'그다음으로 가까운 유형'}</div>
     <div class="nt-row">
-      <span class="nt-ch">${SkoposCharacters.html(s.id,56)}</span>
-      <div><div class="nt-name">${krText(s.plain)}</div><div class="nt-line">${typeLine(s)}</div></div>
+      <span class="nt-ch">${SkoposCharacters.html(s.id,56,{decor:!!cs})}</span>
+      <div><div class="nt-nm"><span class="nt-name">${krText(s.plain)}</span>${cs?`<span class="nt-cn">${cs.name}</span>`:''}</div><div class="nt-line">${typeLine(s)}</div></div>
     </div>
     <p class="nt-note">${nearTypeNote(t,s,band)}</p>
+    ${tip&&head?`<div class="nt-pair"><b>${head}</b><span>${tip}</span></div>`:''}
     ${band==='clear'?'':`<div class="nt-desc">${dec(krText(s.desc||''))}</div>`}
     ${unansweredNote()}
   </div>`;
@@ -4773,7 +4891,7 @@ function renderResult(t,scores){
   const compatData = getTypeField(t,'compat');
   const compatChips=compatData.map(id=>{
     const ct=TYPE_MAP[id];
-    return ct?`<div class="compat-chip">${ct.emoji} ${krText(ct.plain)}</div>`:'';
+    return ct?`<div class="compat-chip">${SkoposCharacters.html(ct.id,24,{decor:true})} ${krText(ct.plain)}</div>`:'';
   }).join('') || '<div class="compat-chip">✨ 자신만의 고유한 길</div>';
   // 예산 배분 — 폴백 적용
   const budgetColors=['#E91E8C','#FF9800','#7CB342','#29B6F6'];
@@ -4800,6 +4918,7 @@ function renderResult(t,scores){
       <div class="r-hero-tag">✦ SDTI 정밀 검사 결과 · 내 집 취향 리포트</div>
       <span class="r-user-greeting" id="rUserGreeting"></span>
       <span class="r-emoji">${SkoposCharacters.html(t.id,144)}</span>
+      ${buildCharName(t)}
       ${(()=>{
         const parts = splitTypeName(t.name);
         return `
@@ -4817,6 +4936,8 @@ function renderResult(t,scores){
     </div>
 
     ${buildNearTypeBlock(t)}
+
+    ${buildCharacterCard(t)}
 
     ${buildMainTOC()}
 
@@ -4850,7 +4971,7 @@ function renderResult(t,scores){
           const near=resultMeta&&resultMeta.t2;
           return `<div class="typemap-row">
             <div class="typemap-group">${krText(gn)}</div>
-            <div class="typemap-chips">${pair.map(tp=>`<div class="typemap-chip${tp.id===t.id?' me':''}${(tp.id===near&&tp.id!==t.id)?' near':''}">${tp.emoji} ${krText(tp.plain)}${tp.id===t.id?' · 나':((tp.id===near)?' · 그다음':'')}</div>`).join('')}</div>
+            <div class="typemap-chips">${pair.map(tp=>`<div class="typemap-chip${tp.id===t.id?' me':''}${(tp.id===near&&tp.id!==t.id)?' near':''}">${SkoposCharacters.html(tp.id,24,{decor:true})} ${krText(tp.plain)}${tp.id===t.id?' · 나':((tp.id===near)?' · 그다음':'')}</div>`).join('')}</div>
           </div>`;
         }).join('');
       })()}
@@ -5528,7 +5649,8 @@ async function saveResult(id){
 function sharePremium(){
   const url=getShareUrl();
   const plain=resultType?resultType.plain:'';
-  const txt=`[SKOPOS 정밀 진단]\n\n나의 공간 취향 유형: ${plain}\n144문항 정밀 분석 결과예요 👉 ${url}\n\n#스코포스 #공간심리학 #인테리어취향`;
+  const ch=resultType?charOf(resultType.id):null;
+  const txt=`[SKOPOS 정밀 진단]\n\n나의 공간 취향 유형: ${plain}${ch?`\n나의 공간 캐릭터: ${ch.name} (${ch.look})`:''}\n144문항 정밀 분석 결과예요 👉 ${url}\n\n#스코포스 #공간심리학 #인테리어취향`;
   if(navigator.share){
     navigator.share({title:'SKOPOS 정밀 진단 결과',text:txt,url}).catch(()=>fallback(txt));
   } else {
@@ -5692,7 +5814,8 @@ function buildInstaCardHTML(t, scores, userName){
 
       <!-- 메인 결과 영역 -->
       <div style="position:relative;z-index:1;text-align:center;margin-bottom:22px;flex:0 0 auto">
-        <div style="display:inline-flex;align-items:center;justify-content:center;width:108px;height:108px;border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.11);box-shadow:0 14px 32px rgba(0,0,0,.24);font-size:64px;line-height:1;margin-bottom:18px">${SkoposCharacters.html(t.id,100)}</div>
+        <div style="line-height:0;margin-bottom:8px">${SkoposCharacters.html(t.id,128)}</div>
+        ${(()=>{const c=charOf(t.id);return c?`<div style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:14px">${c.name}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.64);margin-left:10px">${c.look}</span></div>`:'';})()}
         <div style="font-size:15px;color:rgba(201,169,110,.86);letter-spacing:.22em;font-weight:900;text-transform:uppercase;margin-bottom:12px">${personLabel}</div>
         <div style="font-size:60px;font-weight:900;line-height:1.1;letter-spacing:0;color:#fff;margin-bottom:14px;text-shadow:0 10px 34px rgba(0,0,0,.22)">${typeName}</div>
         <div style="font-size:22px;color:#F1D48B;font-weight:800;letter-spacing:0;line-height:1.45">${shortCopy}</div>
@@ -5717,7 +5840,7 @@ function buildInstaCardHTML(t, scores, userName){
         ${top3.map(b=>`
           <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
             <span style="font-size:22px;width:28px;line-height:1;text-align:center">${b.icon}</span>
-            <span style="font-size:18px;font-weight:900;color:#fff;width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${krText(b.label)}</span>
+            <span style="font-size:18px;font-weight:900;color:#fff;width:176px;flex:none;white-space:nowrap">${krText(b.label)}</span>
             <div style="flex:1;height:9px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden">
               <div style="height:100%;width:${b.val}%;background:${b.color};border-radius:4px"></div>
             </div>
@@ -6048,31 +6171,31 @@ async function _renderInstaCardCanvas(t, scores, userName){
   ctx.textBaseline = 'middle';
   ctx.fillText(badgeText, badgeX + badgeW/2, badgeY + badgeH/2 + 1);
 
-  // ══════ 7. 메인 이모지 박스 ══════
+  // ══════ 7. 캐릭터 (그림에 원형 바탕이 들어 있어 상자 없이 그린다) + 이름 ══════
   const emojiCx = W/2;
-  const emojiCy = 270;
-  const emojiBoxW = 108;
-  const emojiBoxH = 108;
-  // 박스 그라데이션
-  const emojiBgGrad = ctx.createLinearGradient(emojiCx - 54, emojiCy - 54, emojiCx + 54, emojiCy + 54);
-  emojiBgGrad.addColorStop(0, 'rgba(255,255,255,0.16)');
-  emojiBgGrad.addColorStop(1, 'rgba(255,255,255,0.04)');
-  ctx.fillStyle = emojiBgGrad;
-  _drawRoundRect(ctx, emojiCx - 54, emojiCy - 54, emojiBoxW, emojiBoxH, 32);
-  ctx.fill();
-  // 테두리
-  ctx.strokeStyle = 'rgba(255,255,255,0.11)';
-  ctx.lineWidth = 1;
-  _drawRoundRect(ctx, emojiCx - 54, emojiCy - 54, emojiBoxW, emojiBoxH, 32);
-  ctx.stroke();
-  // 이모지
-  ctx.font = `64px ${FONT_KR_EMOJI}`;
+  const emojiCy = 268;
+  const charSize = 128;
+  const characterImage = await SkoposCharacters.load(t.id);
+  const charInfo = SkoposCharacters.get(t.id);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#fff';
-  const characterImage = await SkoposCharacters.load(t.id);
-  if(characterImage) ctx.drawImage(characterImage,emojiCx-50,emojiCy-50,100,100);
-  else {ctx.font=`18px ${FONT_KR_EMOJI}`;ctx.fillText(SkoposCharacters.get(t.id)?.name||'SDTI',emojiCx,emojiCy+4);}
+  if(characterImage){
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12;
+    ctx.drawImage(characterImage, emojiCx - charSize/2, emojiCy - charSize/2, charSize, charSize);
+    ctx.restore();
+  }
+  if(charInfo){
+    // 이름(굵게)과 생김새(옅게)를 한 줄 가운데에
+    const gap = 10;
+    ctx.font = `800 20px ${FONT_KR}`; const wN = ctx.measureText(charInfo.name).width;
+    ctx.font = `600 15px ${FONT_KR}`; const wL = ctx.measureText(charInfo.look).width;
+    const x0 = emojiCx - (wN + gap + wL)/2;
+    ctx.textAlign = 'left';
+    ctx.font = `800 20px ${FONT_KR}`; ctx.fillStyle = '#fff'; ctx.fillText(charInfo.name, x0, emojiCy + 90);
+    ctx.font = `600 15px ${FONT_KR}`; ctx.fillStyle = 'rgba(255,255,255,0.64)'; ctx.fillText(charInfo.look, x0 + wN + gap, emojiCy + 91);
+    ctx.textAlign = 'center';
+  }
 
   // ══════ 8. 사용자 라벨 ══════
   ctx.fillStyle = 'rgba(201,169,110,0.86)';
@@ -6080,7 +6203,7 @@ async function _renderInstaCardCanvas(t, scores, userName){
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   // letter-spacing 효과 (수동)
-  _drawSpacedText(ctx, personLabel, emojiCx, emojiCy + 90, 0.22);
+  _drawSpacedText(ctx, personLabel, emojiCx, emojiCy + 126, 0.22);
 
   // ══════ 9. 타입명 (메인 헤딩) ══════
   ctx.fillStyle = '#fff';
@@ -6093,7 +6216,7 @@ async function _renderInstaCardCanvas(t, scores, userName){
   ctx.shadowOffsetY = 10;
   // 길면 두 줄로 분할
   const typeLines = _wrapText(ctx, typeName, W - 120);
-  let typeY = emojiCy + 140;
+  let typeY = emojiCy + 174;
   typeLines.forEach((line, idx)=>{
     ctx.fillText(line, emojiCx, typeY + idx * 68);
   });
@@ -6200,11 +6323,10 @@ async function _renderInstaCardCanvas(t, scores, userName){
     ctx.font = `900 18px ${FONT_KR}`;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fff';
-    const labelText = b.label.length > 7 ? b.label.slice(0,7) + '…' : b.label;
-    ctx.fillText(labelText, cardX + 62, rowY);
-    // 바 배경
-    const barX = cardX + 218;
-    const barW = cardW - 218 - 80;
+    ctx.fillText(b.label, cardX + 62, rowY);
+    // 바 배경 (영역 이름이 가장 긴 '빛·소리·촉감 민감도'도 잘리지 않게 자리를 둔다)
+    const barX = cardX + 262;
+    const barW = cardW - 262 - 80;
     const barH = 9;
     ctx.fillStyle = 'rgba(255,255,255,0.09)';
     _drawRoundRect(ctx, barX, rowY - barH/2, barW, barH, 999);
@@ -6569,6 +6691,28 @@ async function downloadPDF(){
     }
 
     // ── 공통 내지 헤더 / 푸터 (25p 샘플 스타일) ──────────────
+    // 캐릭터 카드 (6쪽 아래). 이름과 설정은 skopos-characters.js 에서 읽는다.
+    function pdfCharCard(tp){
+      const c = charOf(tp.id); if(!c) return '';
+      const li = a => a.map(x=>`<div style="font-size:11.5px;color:#3a3a52;line-height:1.75">· ${x}</div>`).join('');
+      return `<div style="margin-top:26px;border:1px solid #eee4d2;border-radius:14px;padding:22px 24px;background:#fff">
+        <div style="display:flex;align-items:center;gap:18px">
+          <span style="flex:none;line-height:0">${SkoposCharacters.html(tp.id,96,{decor:true})}</span>
+          <div style="flex:1">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.16em;color:${c.ink};margin-bottom:5px">나의 공간 캐릭터</div>
+            <div style="font-size:21px;font-weight:900;color:#1A1A2E;line-height:1.3">${c.name}<span style="font-size:12px;font-weight:600;color:#6b6b80;margin-left:10px">${c.look} · ${krText(tp.plain)}</span></div>
+            <div style="margin-top:8px;font-size:13.5px;font-weight:800;color:${c.ink};line-height:1.5">“${c.line}”</div>
+            <div style="margin-top:4px;font-size:10.5px;color:#6b6b80">이름에 담은 뜻: ${c.mean}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${c.traits.map(x=>`<span style="font-size:11px;font-weight:700;color:${c.ink};background:${c.tint};border-radius:999px;padding:5px 12px">${x}</span>`).join('')}</div>
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <div style="flex:1;background:#fbf9f4;border:1px solid #eee4d2;border-radius:10px;padding:13px 15px"><div style="font-size:11.5px;font-weight:800;color:#1A1A2E;margin-bottom:5px">이럴 때 기운이 나요</div>${li(c.likes)}</div>
+          <div style="flex:1;background:#fbf9f4;border:1px solid #eee4d2;border-radius:10px;padding:13px 15px"><div style="font-size:11.5px;font-weight:800;color:#1A1A2E;margin-bottom:5px">이럴 때 금방 지쳐요</div>${li(c.hard)}</div>
+        </div>
+        <div style="margin-top:11px;font-size:10.5px;color:#6b6b80;line-height:1.6">캐릭터는 ${krText(tp.plain)}의 특징을 기억하기 쉽게 옮긴 모습이에요. 나와 다른 부분이 있어도 괜찮아요.</div>
+      </div>`;
+    }
     function innerHeader(pageNum, totalPages){
       return `<div class="pdf-inner-header">
         <div class="pdf-inner-brand">SKO<span>POS</span> · SDTI REPORT</div>
@@ -6585,6 +6729,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // 25p 샘플형 표지: 딥 네이비 + 로고 + 핑크 레터링 + "OOO님의 정밀 리포트"
     const coverName = currentUserName ? `${currentUserName}님의` : '당신의';
+    const coverChar = charOf(t.id);
     const coverHtml = `<div class="pdf-page">
       <div class="pdf-cover">
         <img src="logo.png" style="width:64px;position:absolute;top:60px;left:64px" alt="">
@@ -6593,12 +6738,14 @@ async function downloadPDF(){
           <div style="font-size:12px;letter-spacing:.25em;color:#E91E8C;font-weight:800;margin-bottom:26px">SPACE DESIRE TYPE INVENTORY</div>
           <div style="font-size:34px;font-weight:900;line-height:1.5;color:#fff">${coverName}<br>SDTI 공간 욕구<br>정밀 리포트입니다.</div>
           <div style="margin-top:26px;font-size:12.5px;color:rgba(255,255,255,.65)">검사일 ${today} · 144문항 정밀 검사 · 전 ${PDF_TOTAL}페이지</div>
-          <div style="margin-top:18px;display:inline-block;border:1.5px solid #E91E8C;border-radius:40px;padding:9px 26px;font-size:13px;font-weight:800;color:#FF9BCB">${t.emoji||'✨'} 당신의 유형 · ${krText(t.plain)}</div>
+          <div style="margin-top:18px;display:inline-block;border:1.5px solid #E91E8C;border-radius:40px;padding:9px 26px;font-size:13px;font-weight:800;color:#FF9BCB">당신의 유형 · ${krText(t.plain)}</div>
         </div>
-        <div style="position:absolute;left:0;right:0;bottom:200px;text-align:center">
+        <div style="position:absolute;left:0;right:0;bottom:${coverChar?132:200}px;text-align:center">
           <div style="display:inline-flex;align-items:center;justify-content:center;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(233,30,140,.22),rgba(233,30,140,.08) 60%,transparent 75%)">
             <span style="line-height:1">${SkoposCharacters.html(t.id,260)}</span>
           </div>
+          ${coverChar?`<div style="margin-top:6px;font-size:21px;font-weight:900;color:#fff;line-height:1.4">${coverChar.name}<span style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,.62);margin-left:10px">${coverChar.look}</span></div>
+          <div style="margin-top:6px;font-size:13px;font-weight:700;color:#FF9BCB;line-height:1.5">“${coverChar.line}”</div>`:''}
         </div>
         <div style="position:absolute;bottom:52px;left:64px;right:64px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.45)">
           <span><b style="color:#fff">SKO</b><b style="color:#E91E8C">POS</b> 공간 욕구 유형 검사</span>
@@ -6678,7 +6825,7 @@ async function downloadPDF(){
       const chips = pair.map(tp=>{
         const me = tp.id===t.id;
         return `<div style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;${me?'background:#DC1478;color:#fff;box-shadow:0 2px 8px rgba(220,20,120,.25)':'background:#fbf9f4;border:1px solid #eee4d2;color:#3a3a52'}">
-          <span style="font-size:17px">${tp.emoji}</span>
+          <span style="flex:none;line-height:0">${SkoposCharacters.html(tp.id,26,{decor:true})}</span>
           <span style="font-size:12.5px;font-weight:${me?'800':'600'}">${krText(tp.plain)}${me?' · 나':''}</span>
         </div>`;
       }).join('');
@@ -6697,10 +6844,10 @@ async function downloadPDF(){
       <div class="pdf-section-sub">SDTI의 10가지 유형은 6개의 큰 그룹으로 묶여요. 그룹마다 한두 가지 유형이 있어요. ${typePlaceHtml(t)}</div>
       <div style="margin:10px 0 20px">${typeMapRows}</div>
       ${siblingType?`<div class="pdf-behavior-box">
-        <div class="pdf-behavior-text">같은 그룹의 <strong>${krText(siblingType.plain)}</strong>과(와)는 큰 뿌리를 공유하지만, 그 뿌리가 공간에서 드러나는 방식이 달라요. 유형 이름이 비슷해 보여도 8개 영역 점수의 조합이 다르면 맞는 처방도 달라집니다. 다음 페이지부터는 10가지 중에서도 ${krText(t.plain)}에게 맞춘 분석과 처방만 담았어요.</div>
+        <div class="pdf-behavior-text">같은 그룹의 <strong>${krText(siblingType.plain)}</strong>과는 큰 뿌리를 공유하지만, 그 뿌리가 공간에서 드러나는 방식이 달라요. 유형 이름이 비슷해 보여도 8개 영역 점수의 조합이 다르면 맞는 처방도 달라집니다. 다음 페이지부터는 10가지 중에서도 ${krText(t.plain)}에게 맞춘 분석과 처방만 담았어요.</div>
       </div>`:''}
       ${nearPdf?`<div class="pdf-behavior-box" style="margin-top:12px">
-        <div class="pdf-behavior-text"><strong>그다음으로 가까운 유형: ${krText(nearPdf.plain)}</strong><br>${nearTypeNote(t,nearPdf,clarityBand(resultMeta.d))}</div>
+        <div class="pdf-behavior-text"><strong>그다음으로 가까운 유형: ${krText(nearPdf.plain)}${charOf(nearPdf.id)?' ('+charOf(nearPdf.id).name+')':''}</strong><br>${nearTypeNote(t,nearPdf,clarityBand(resultMeta.d))}${(clarityBand(resultMeta.d)!=='clear'&&pairTip(t.id,nearPdf.id))?`<br><strong>${pairHeading(t.id,nearPdf.id)}:</strong> ${pairTip(t.id,nearPdf.id)}`:''}</div>
       </div>`:''}
       <div class="pdf-insight" style="margin-top:18px">
         <div class="pdf-insight-icon">🤝</div>
@@ -6841,6 +6988,7 @@ async function downloadPDF(){
           <div class="pdf-insight-icon">💡</div>
           <div class="pdf-insight-text"><strong>활용 팁:</strong> 좋은 점은 살리고, 챙길 점은 가볍게 보완하고, 의외의 팁은 한 가지만 먼저 시도해보세요. 작은 변화만으로도 ${krText(t.plain)} 공간의 만족도가 훨씬 올라갑니다.</div>
         </div>
+        ${pdfCharCard(t)}
       </div></div>`;
       let c3a = makeContainer(p3Html);
       const img3a = await capturePage(c3a.firstChild);
@@ -7294,7 +7442,7 @@ async function downloadPDF(){
 
     const compatChipsP18 = getTypeField(t,'compat').map(id=>{
       const ct = TYPE_MAP[id];
-      return ct ? `<div class="pdf-compat-chip">${ct.emoji} ${krText(ct.plain)}</div>` : '';
+      return ct ? `<div class="pdf-compat-chip">${SkoposCharacters.html(ct.id,20,{decor:true})} ${krText(ct.plain)}</div>` : '';
     }).join('');
 
     const pTogetherHtml = `<div class="pdf-page"><div class="pdf-inner">
@@ -7358,7 +7506,7 @@ async function downloadPDF(){
     const pdfCompatData = getTypeField(t,'compat');
     const compatHtml = pdfCompatData.map(id=>{
       const ct = TYPE_MAP[id];
-      return ct ? `<div class="pdf-compat-chip">${ct.emoji} ${krText(ct.plain)}</div>` : '';
+      return ct ? `<div class="pdf-compat-chip">${SkoposCharacters.html(ct.id,20,{decor:true})} ${krText(ct.plain)}</div>` : '';
     }).join('') || '<div class="pdf-compat-chip">✨ 자신만의 고유한 길</div>';
 
     const p5Html = `<div class="pdf-page"><div class="pdf-inner">
@@ -7402,7 +7550,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const pBackHtml = `<div class="pdf-page" style="padding:0">
       <div style="background:#fff;width:100%;min-height:1123px;display:flex;flex-direction:column;justify-content:center;padding:90px 72px;box-sizing:border-box;position:relative">
-        <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#C9A96E;font-weight:800;margin-bottom:44px"><span style="color:#fff;font-weight:900">SKO</span><span style="color:#E91E8C;font-weight:900">POS</span> · SDTI REPORT</div>
+        <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#C9A96E;font-weight:800;margin-bottom:44px"><span style="color:#1A1A2E;font-weight:900">SKO</span><span style="color:#E91E8C;font-weight:900">POS</span> · SDTI REPORT</div>
         <div style="font-size:30px;font-weight:900;color:#DC1478;line-height:1.4;margin-bottom:24px">나의 공간 다짐</div>
         <div style="font-size:13.5px;color:#3a3a52;line-height:1.9;margin-bottom:40px">리포트를 덮기 전에, 한 문장만 남겨 보세요.<br>계절이 바뀔 때마다 이 문장을 다시 꺼내 보게 될 거예요.</div>
         <div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:16px;padding:40px 36px;margin-bottom:52px">

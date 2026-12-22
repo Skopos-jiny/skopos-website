@@ -51,6 +51,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
 .result-card{border:1.5px solid rgba(0,0,0,.07);border-radius:14px;padding:18px;margin-bottom:12px;display:flex;align-items:center;gap:14px;transition:all .2s}
 .result-card:hover{border-color:rgba(233,30,140,.2);transform:translateX(2px)}
 .result-emoji{font-size:2rem;flex-shrink:0}
+.result-char{display:inline-block;margin-left:7px;font-size:.68rem;font-weight:700;color:#5A5E73;background:#F4F4F8;border-radius:999px;padding:1px 9px;vertical-align:middle;line-height:1.6}
 .result-info{flex:1;min-width:0}
 .result-type{font-size:.95rem;font-weight:800;color:#0F0F1A;margin-bottom:3px}
 .result-meta{font-size:.72rem;color:#6B7286}
@@ -397,6 +398,7 @@ async function renderResults(user){
 function makeResultCard(r){
   const t   = TYPE_INFO[r.result_type] || {name: r.result_name||r.result_type, emoji:'✨'};
   const date = r.created_at ? new Date(r.created_at).toLocaleDateString('ko-KR') : '';
+  const ch = (window.SkoposCharacters && SkoposCharacters.get(r.result_type)) || null; // 유형 캐릭터 이름 (예전 유형 id는 이어받은 유형의 캐릭터)
   const isPrem = r.quiz_type && r.quiz_type.includes('정밀');
   const resultUrl = isPrem
     ? `skopos_premium_quiz.html?r=${btoa(encodeURIComponent(r.result_type))}`
@@ -405,9 +407,9 @@ function makeResultCard(r){
     ? `<button class="btn-sm btn-pdf" data-type="${esc(r.result_type)}" onclick="redownloadPDF(this.dataset.type,'',this)" title="PDF 리포트 다운로드">📄 PDF 저장</button>`
     : '';
   return `<div class="result-card">
-    <span class="result-emoji">${SkoposCharacters.html(r.result_type,64)}</span>
+    <span class="result-emoji">${SkoposCharacters.html(r.result_type,64,{decor:!!ch})}</span>
     <div class="result-info">
-      <div class="result-type">${esc(t.name)}</div>
+      <div class="result-type">${esc(t.name)}${ch?`<span class="result-char">${esc(ch.name)}</span>`:''}</div>
       <div class="result-meta">${esc(r.quiz_type||'기초')} 검사 · ${date}</div>
     </div>
     <div class="result-actions">

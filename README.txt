@@ -25,3 +25,8 @@ skopos.kr
   각 화면의 TYPE_ALIAS(이어받은 유형 연결)로 고요한 회복형, 깔끔 정돈형에 이어서 보여 줍니다.
   유형을 바꿀 때는 skopos_premium_quiz.html, couple.html, mypage.html, interior-beta.js, skopos-characters.js,
   skopos_quiz.html, index.html 을 함께 고치고 tests/scoring-calibration.test.cjs 의 기준값을 갱신합니다.
+- 유형 캐릭터 10종의 이름, 생김새, 성격 설정은 skopos-characters.js 한 곳에서 관리합니다 (2026-12-22 정리).
+  고요한 회복형의 캐릭터 이름은 '고요'입니다 (예전 이름 '포근'은 포근한 회복형과 겹쳐서 바꿨습니다).
+  홈(index.html)의 유형 카드, 샘플 결과지, 예전 기초 검사 페이지에는 같은 이름이 글로 적혀 있으니 함께 고칩니다.
+  두 유형이 가깝게 나왔을 때 보여 주는 조합 안내 45쌍은 skopos_premium_quiz.html 의 PAIR_TIPS 에 있습니다.
+  tests/characters.test.cjs 가 화면마다 이름이 같은지, 45쌍이 모두 있는지 확인합니다.
