@@ -7,6 +7,8 @@
  * 사용: SkoposTrack.event('free_quiz_complete', { result_type: 'A1' })
  *   이벤트: free_quiz_complete, premium_quiz_complete, checkout_view, purchase, free_redeem
  * 5) 광고·외부 유입 랜딩: landing_view 이벤트 (세션당 출처별 1회)
+ *    주소에 utm 이 없으면 들어온 곳(referrer)으로 나눈다: 검색은 매체 organic(naver·google·bing·daum),
+ *    AI 답변은 ai, 네이버 블로그·카페는 blog·cafe, 그 밖은 referral. 로그인·결제 화면에서 돌아온 것은 출처로 보지 않는다
  * 6) 로그인 시 계정에 첫 유입 출처 저장 (user_attribution) + 신규 가입이면 signup 이벤트
  */
 (function (w, d) {
@@ -73,18 +75,37 @@
   }
 
   // ── 유입 출처 ──
-  function refSource(ref) {
+  // 로그인·결제 화면에서 돌아올 때의 주소는 유입 출처가 아니다.
+  // (이 주소가 마지막 출처를 덮어쓰면 가입·결제의 출처가 '네이버'나 '카카오'로 바뀐다)
+  var NOT_A_SOURCE = /^(?:nid\.naver\.com|accounts\.kakao\.com|kauth\.kakao\.com|logins\.daum\.net|accounts\.google\.com|appleid\.apple\.com|localhost|127\.0\.0\.1)$|(?:^|\.)(?:supabase\.co|portone\.io|iamport\.kr|iamport\.co|kcp\.co\.kr|inicis\.com|tosspayments\.com|nicepay\.co\.kr|kakaopay\.com|payco\.com)$/;
+  // 외부 주소 → [출처, 매체]. 검색은 organic, AI 답변은 ai, 네이버 블로그·카페는 blog·cafe, 그 밖은 referral
+  function refInfo(ref) {
     try {
-      var h = new URL(ref).hostname;
-      if (h.indexOf('skopos') !== -1) return null;
-      if (/daangn|karrot/.test(h)) return 'daangn';
-      if (/instagram/.test(h)) return 'instagram';
-      if (/facebook|fb\./.test(h)) return 'facebook';
-      if (/naver/.test(h)) return 'naver';
-      if (/google/.test(h)) return 'google';
-      if (/kakao/.test(h)) return 'kakao';
-      if (/frip/.test(h)) return 'frip';
-      return h.replace(/^www\./, '');
+      var h = new URL(ref).hostname.toLowerCase();
+      if (!h || h.indexOf('skopos') !== -1 || NOT_A_SOURCE.test(h)) return null;
+      if (/(?:^|\.)search\.naver\.com$/.test(h)) return ['naver', 'organic'];
+      if (/^(?:www\.|m\.)?google\.[a-z.]{2,6}$/.test(h) || h === 'com.google.android.googlequicksearchbox') return ['google', 'organic'];
+      if (/(?:^|\.)bing\.com$/.test(h)) return ['bing', 'organic'];
+      if (/(?:^|\.)search\.daum\.net$/.test(h)) return ['daum', 'organic'];
+      if (/(?:^|\.)duckduckgo\.com$/.test(h)) return ['duckduckgo', 'organic'];
+      if (/(?:^|\.)search\.yahoo\.(?:com|co\.jp)$/.test(h)) return ['yahoo', 'organic'];
+      if (/(?:^|\.)search\.zum\.com$/.test(h)) return ['zum', 'organic'];
+      if (/(?:^|\.)(?:chatgpt\.com|chat\.openai\.com)$/.test(h)) return ['chatgpt', 'ai'];
+      if (/(?:^|\.)perplexity\.ai$/.test(h)) return ['perplexity', 'ai'];
+      if (h === 'gemini.google.com') return ['gemini', 'ai'];
+      if (h === 'copilot.microsoft.com') return ['copilot', 'ai'];
+      if (/(?:^|\.)claude\.ai$/.test(h)) return ['claude', 'ai'];
+      if (/(?:^|\.)blog\.naver\.com$/.test(h)) return ['naver', 'blog'];
+      if (/(?:^|\.)cafe\.naver\.com$/.test(h)) return ['naver', 'cafe'];
+      if (/daangn|karrot/.test(h)) return ['daangn', 'referral'];
+      if (/instagram/.test(h)) return ['instagram', 'referral'];
+      if (/facebook|fb\./.test(h)) return ['facebook', 'referral'];
+      if (/naver|com\.nhn\./.test(h)) return ['naver', 'referral'];
+      if (/google/.test(h)) return ['google', 'referral'];
+      if (/kakao/.test(h)) return ['kakao', 'referral'];
+      if (/daum\.net$/.test(h)) return ['daum', 'referral'];
+      if (/frip/.test(h)) return ['frip', 'referral'];
+      return [h.replace(/^www\./, ''), 'referral'];
     } catch (e) { return null; }
   }
   var landing = null; // 이번 페이지에서 새로 잡힌 유입 출처 (landing_view 기록용)
@@ -99,9 +120,10 @@
       };
     } else if (p.get('fbclid')) {
       a = { source: 'meta', medium: 'paid_social', campaign: null, content: null, ts: now };
-    } else if (d.referrer) {
-      var rs = refSource(d.referrer);
-      if (rs) a = { source: rs, medium: 'referral', campaign: null, content: null, ts: now };
+    } else if (d.referrer && !/[?&](?:imp_uid|merchant_uid|paymentId)=/.test(w.location.search)) {
+      // 결제를 마치고 돌아온 주소(결제 번호가 붙은 주소)에서는 결제 화면을 출처로 보지 않는다
+      var ri = refInfo(d.referrer);
+      if (ri) a = { source: ri[0], medium: ri[1], campaign: null, content: null, ts: now };
     }
     if (a) {
       ls('skopos_attr_last', a);
