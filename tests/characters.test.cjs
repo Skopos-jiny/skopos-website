@@ -120,7 +120,7 @@ test('정밀 검사 결과 화면과 PDF: 캐릭터 이름, 캐릭터 카드, �
   // PDF: 표지 이름, 6쪽 캐릭터 카드, 유형 지도와 궁합 칩
   assert.match(premium,/const coverChar = charOf\(t\.id\);/);
   assert.match(premium,/\$\{pdfCharCard\(t\)\}/);
-  assert.equal((premium.match(/class="pdf-compat-chip">\$\{SkoposCharacters\.html\(ct\.id,20,\{decor:true\}\)\}/g)||[]).length,2);
+  assert.equal((premium.match(/class="pdf-compat-chip">\$\{SkoposCharacters\.html\(ct\.id,20,\{decor:true\}\)\}/g)||[]).length,1);   // 조율 가이드 쪽 한 곳 (예전 21쪽은 없앴다)
   // 유형을 보여 주는 자리에 이모지가 남아 있지 않다
   assert.doesNotMatch(premium,/\$\{tp\.emoji\}|\$\{ct\.emoji\}|\$\{t\.emoji\|\|/);
   // 공유 문구와 공유 카드에 캐릭터 이름

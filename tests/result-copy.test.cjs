@@ -88,3 +88,12 @@ test('PDF 검사일은 검사한 날, 발급일은 PDF를 만든 날이다', ()=
   assert.equal(b.qv,''); assert.equal(b.answered,null); assert.equal(b.total,144); assert.equal(b.re,0); assert.equal(b.id,'5');
   const c=c2.f({}); assert.equal(c.date,null); assert.equal(c.id,'');
 });
+
+test('샘플 결과지의 TOP 1 해설이 정밀 검사의 영역 해설과 같은 글이다', ()=>{
+  const sample = fs.readFileSync(path.join(__dirname,'..','skopos_sample_result.html'),'utf8');
+  const x=SECTION_INSIGHTS.restore.veryhigh;
+  assert.ok(sample.includes('<strong>'+x.headline+'</strong> '+x.body),'제목과 본문');
+  assert.ok(sample.includes(x.behavior),'일상 행동 패턴');
+  assert.ok(sample.includes(x.impl),'인테리어 시사점');
+  for(const w of ['회복 최우선형','다른 사람보다 회복']) assert.ok(!sample.includes(w),w);
+});

@@ -5198,7 +5198,7 @@ function renderResult(t,scores){
       <div class="analysis-block" data-anchor id="sec-deep-dive" data-toc-label="내 핵심 욕구 TOP 3">
         <div class="ab-tag">🔍 내 공간 욕구 깊이 읽기</div>
         <div class="ab-title">가장 뚜렷한 욕구 TOP 3, 한 자리씩 깊이</div>
-        <p style="font-size:.85rem;color:var(--gray);margin-bottom:22px;line-height:1.75">8가지 영역 중 가장 강한 욕구 3가지를 골랐어요. 이 세 가지가 당신의 공간 의사결정에서 가장 큰 비중을 차지하는 핵심 코드예요. 한 영역씩 깊이 들여다볼게요.</p>
+        <p style="font-size:.85rem;color:var(--gray);margin-bottom:22px;line-height:1.75">8가지 영역 중 내 안에서 가장 뚜렷하게 나온 3가지를 골랐어요. 집을 고르고 꾸밀 때 먼저 살펴볼 만한 영역이에요. 한 영역씩 깊이 들여다볼게요.</p>
 
         <div class="sdd-grid">${top3Html}</div>
 
@@ -5325,7 +5325,7 @@ function renderResult(t,scores){
       <div class="ab-tag">💡 결과를 일상에서 쓰는 네 가지 장면</div>
       <div class="ab-title">리포트는 읽고 덮는 것이 아니라 생활의 기준이에요</div>
       <div class="quad-grid">
-        <div class="quad-card"><div class="qd-ic">🔋</div><b>내가 살아나는 공간</b><p>${((t.keys&&t.keys.length)?t.keys:[]).slice(0,3).map(krText).join(', ')||'내 취향의 요소들'}이(가) 중심이 되는 공간에서 짧게 쉬어도 깊게 회복돼요. 집에 들어선 첫 30초의 느낌이 기준입니다.</p></div>
+        <div class="quad-card"><div class="qd-ic">🔋</div><b>내가 살아나는 공간</b><p>${SkoposCharacters.withJosa(((t.keys&&t.keys.length)?t.keys:[]).slice(0,3).map(krText).join(', ')||'내 취향의 요소들','이','가')} 중심이 되는 공간에서 더 편하게 쉴 수 있어요. 집에 들어선 첫 30초의 느낌이 기준입니다.</p></div>
         <div class="quad-card"><div class="qd-ic">⚠️</div><b>방전 신호 알아차리기</b><p>집에 와도 쉰 것 같지 않은 날이 이어지면 공간을 점검해 보세요. ${getAvoidItems(t).slice(0,2).map(krText).join(', ')||'내 결과 맞지 않는 요소'} 같은 요소가 시야와 동선에 쌓여 있지 않은지 확인하는 것이 시작이에요.</p></div>
         <div class="quad-card"><div class="qd-ic">🛒</div><b>쇼핑과 배치에서의 활용</b><p>구매 전에 위의 어울림 기준과 아래 소재·조명 사전을 함께 확인하세요. 디자인이 끌려도 소재와 빛이 내 기준과 어긋나면 만족은 오래가지 않습니다.</p></div>
         <div class="quad-card"><div class="qd-ic">🤝</div><b>함께 사는 사람과</b><p>유형이 다른 가족과 살더라도, 나의 회복 코너 한 곳은 협상 없이 확보하는 것이 서로에게 좋아요. 자세한 조율법은 아래 섹션에 담았습니다.</p></div>
@@ -5462,7 +5462,7 @@ function renderResult(t,scores){
       return `<div class="analysis-block" data-anchor id="sec-shopping" data-toc-label="가격대별 추천">
         <div class="ab-tag">🛒 가격대별 추천</div>
         <div class="ab-title">작게 시작해도 충분해요</div>
-        <p style="font-size:.82rem;color:var(--gray);margin-bottom:18px;line-height:1.7">가격대별로 가장 효과적인 ${krText(t.plain)} 추천 아이템을 정리했어요. 1만 원부터 시작해 천천히 늘려가셔도 충분합니다.</p>
+        <p style="font-size:.82rem;color:var(--gray);margin-bottom:18px;line-height:1.7">가격대별로 시작하기 좋은 ${krText(t.plain)} 추천 아이템을 정리했어요. 1만 원부터 시작해 천천히 늘려가셔도 충분합니다.</p>
         <div class="budget-tier-grid">
           ${guide.map(g=>`
             <div class="budget-tier-card" style="--tier-color:${g.color}">
@@ -6757,7 +6757,9 @@ async function downloadPDF(){
     const today = new Date().toLocaleDateString('ko-KR');   // PDF를 만든 날 (발급일)
     // 검사일은 검사를 마친 날이다. 나중에 다시 내려받아도 바뀌지 않는다.
     const testDay = (resultInfo && resultInfo.date instanceof Date && !isNaN(resultInfo.date)) ? resultInfo.date.toLocaleDateString('ko-KR') : today;
-    const PDF_TOTAL = 22; // 총 페이지 수 (확장 완전판 + 욕구×현실 체크)
+    const PDF_TOTAL = 22; // 총 페이지 수
+    // 쪽 번호. 본문에서 다른 쪽을 가리킬 때도 이 값을 쓴다 (쪽 순서를 바꾸면 여기만 고친다).
+    const PG = {cover:1, summary:2, about:3, map:4, areas:5, gap:6, points:7, top:8, psy:11, guide:12, rooms:13, dict:14, plan:15, season:16, fit:17, price:18, use:19, together:20, feedback:21, back:22};
 
     // ── 페이지별 HTML 생성 함수 ──────────────────────────────
     function makeContainer(innerHtml){
@@ -6877,7 +6879,101 @@ async function downloadPDF(){
     let c1 = makeContainer(coverHtml);
     const img1 = await capturePage(c1.firstChild);
     document.body.removeChild(c1);
-    await addPage(img1, 1, PDF_TOTAL);
+    await addPage(img1, PG.cover, PDF_TOTAL);
+
+    // PDF에서 쓰는 가까운 유형 안내. 화면용 문구(nearTypeNote)는 "아래 설명"을 가리키므로, PDF에서는 쪽 번호로 알려 준다.
+    function pdfNearNote(tp, s, band){
+      const a=krText(tp.plain), b=krText(s.plain);
+      if(band==='clear') return `가장 가까운 유형이 <strong>${a}</strong>으로 뚜렷하게 나왔어요. 리포트는 ${a} 기준으로 읽으시면 되고, ${b}은 그다음으로 가까운 유형으로 참고만 해 주세요.`;
+      if(band==='mid') return `<strong>${a}</strong>이 가장 가깝고, <strong>${b}</strong>의 성향도 함께 가지고 있어요. ${b}에서 참고할 것은 ${PG.use}페이지에 적어 두었어요.`;
+      return `<strong>${a}</strong>과 <strong>${b}</strong>이 거의 비슷하게 나왔어요. 한쪽으로 정해졌다기보다 두 성향을 함께 가진 경우예요. 리포트는 ${a} 기준으로 쓰였고, ${b}에서 참고할 것은 ${PG.use}페이지에 적어 두었어요.`;
+    }
+
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // PAGE 2 , 한 장 요약 + 검사 정보
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    const sumTop = SECS.map((sec,i)=>({sec, originalIndex:i, val:getSectionScore(t, scores, sec)})).sort(bySecScore(t)).slice(0,3);
+    const sumNear = (resultMeta && TYPE_MAP[resultMeta.t2] && TYPE_MAP[resultMeta.t2].id!==t.id) ? TYPE_MAP[resultMeta.t2] : null;
+    const sumBand = sumNear ? clarityBand(resultMeta.d) : '';
+    const sumBandLabel = {clear:'유형이 뚜렷하게 나온 편', mid:'두 유형의 성향을 함께 가진 편', close:'두 유형이 거의 비슷하게 나온 편'}[sumBand] || '';
+    // 먼저 해 볼 3가지: 유형 플랜의 첫 단계 + 가장 뚜렷한 두 영역의 "바로 해 볼 것" 첫 줄
+    const sumPlan = typePlan(t);
+    const sumTry = [];
+    if(sumPlan && sumPlan[0]) sumTry.push({from:`${krText(t.plain)} 플랜의 첫 단계 (${PG.plan}페이지)`, text:krText(sumPlan[0].title)});
+    sumTop.slice(0,2).forEach((x,i)=>{ const sp=(typeof SECTION_SPACE!=='undefined')&&SECTION_SPACE[x.sec.key]; if(sp&&sp.tips&&sp.tips[0]) sumTry.push({from:`${krText(x.sec.label)} (${PG.top+i}페이지)`, text:krText(sp.tips[0])}); });
+    const sumAvoid = getAvoidItems(t).slice(0,3);
+    const sumKeys = ((t.keys&&t.keys.length)?t.keys:[]).slice(0,3);
+    const info = resultInfo || {};
+    const infoKnown = Number.isInteger(info.answered);
+    const infoCells = [
+      ['검사', 'SDTI 정밀 검사'],
+      ['검사일', testDay],
+      ['발급일', today],
+      ['결과 번호', info.id ? `No. ${info.id}` : '저장 전'],
+      ['문항 세트', info.qv ? `${info.qv} (${info.total||QS.length}문항)` : '기록 없음'],
+      ['채점 버전', info.sv || '기록 없음'],
+      ['답한 문항', infoKnown ? `${info.answered} / ${info.total}` : '기록 없음'],
+      ['다시 물은 문항', infoKnown ? `${info.re||0}개` : '기록 없음'],
+    ];
+    const pSumHtml = `<div class="pdf-page"><div class="pdf-inner">
+      ${innerHeader(PG.summary,PDF_TOTAL)}
+      <div class="pdf-section-tag">SUMMARY</div>
+      <div class="pdf-section-title">한 장으로 보는 나의 결과</div>
+      <div class="pdf-section-sub" style="margin-bottom:16px">리포트의 핵심을 한 장에 모았어요. 인테리어 상담을 받거나 함께 사는 사람과 이야기할 때 이 장을 먼저 보여 주세요.</div>
+
+      <div style="display:flex;gap:16px;align-items:center;border:1px solid #F3D3E4;background:#FDF0F6;border-radius:14px;padding:18px 20px">
+        <span style="flex:none;line-height:0">${SkoposCharacters.html(t.id,76,{decor:true})}</span>
+        <div style="flex:1">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.14em;color:#B07D3C;margin-bottom:4px">나의 유형${coverChar?` · ${coverChar.name}`:''}</div>
+          <div style="font-size:21px;font-weight:900;color:#DC1478;line-height:1.3">${krText(t.plain)}</div>
+          <div style="font-size:12px;color:#3a3a52;line-height:1.6;margin-top:3px">${typeLine(t)}</div>
+          ${sumKeys.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">${sumKeys.map(k=>`<span style="font-size:10.5px;font-weight:700;color:#1A1A2E;background:#fff;border:1px solid #F3D3E4;border-radius:999px;padding:4px 11px">${krText(k)}</span>`).join('')}</div>`:''}
+        </div>
+      </div>
+
+      ${sumNear?`<div style="margin-top:10px;border:1px solid #eee4d2;background:#fbf9f4;border-radius:12px;padding:13px 18px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#B07D3C">그다음으로 가까운 유형</span>
+          <span style="font-size:13px;font-weight:900;color:#1A1A2E">${krText(sumNear.plain)}${charOf(sumNear.id)?` (${charOf(sumNear.id).name})`:''}</span>
+          ${sumBandLabel?`<span style="font-size:10px;font-weight:800;color:#DC1478;background:#fff;border:1px solid #F3D3E4;border-radius:999px;padding:3px 10px">${sumBandLabel}</span>`:''}
+        </div>
+        <div style="font-size:11.5px;color:#3a3a52;line-height:1.7;margin-top:5px">${pdfNearNote(t,sumNear,sumBand)}</div>
+      </div>`:''}
+
+      <div style="margin-top:16px">
+        <div class="pdf-section-tag" style="margin-bottom:6px">가장 뚜렷한 영역 TOP 3</div>
+        ${sumTop.map((x,i)=>{ const sc=getScoreScale(x.val); const ins=getSectionInsight(x.sec.key,x.val); return `<div style="display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid #f0e9db">
+          <span style="flex:none;width:22px;height:22px;border-radius:50%;background:#DC1478;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center">${i+1}</span>
+          <span style="flex:none;width:150px;font-size:13px;font-weight:800;color:#1A1A2E">${krText(x.sec.label)}</span>
+          <span style="flex:none;width:128px;font-size:10.5px;font-weight:800;color:#DC1478"><span style="letter-spacing:.12em">${sc.dots}</span> ${sc.label}</span>
+          <span style="flex:1;font-size:11.5px;color:#3a3a52">${ins?krText(ins.headline):''}</span>
+        </div>`; }).join('')}
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+        <div style="border:1px solid #eee4d2;background:#fbf9f4;border-radius:12px;padding:15px 17px">
+          <div style="font-size:12px;font-weight:900;color:#DC1478;margin-bottom:8px">먼저 해 볼 3가지</div>
+          ${sumTry.map((x,i)=>`<div style="display:flex;gap:8px;margin-bottom:8px"><span style="flex:none;font-size:11px;font-weight:900;color:#B07D3C;line-height:1.55">${i+1}</span><div><div style="font-size:11.5px;font-weight:700;color:#1A1A2E;line-height:1.55">${x.text}</div><div style="font-size:9.5px;color:#6b6b80;margin-top:1px">${x.from}</div></div></div>`).join('')}
+        </div>
+        <div style="border:1px solid #f3d9d9;background:#fdf3f3;border-radius:12px;padding:15px 17px">
+          <div style="font-size:12px;font-weight:900;color:#C0392B;margin-bottom:8px">덜 맞을 수 있는 것 3가지</div>
+          ${sumAvoid.map(a=>`<div style="display:flex;gap:8px;margin-bottom:8px"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:#C0392B;margin-top:6px"></span><div style="font-size:11.5px;color:#3a3a52;line-height:1.55">${krText(a)}</div></div>`).join('')}
+          <div style="font-size:9.5px;color:#6b6b80;margin-top:2px">자세한 기준은 ${PG.fit}페이지에 있어요.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;border:1px solid #e8dcc8;border-radius:12px;padding:13px 16px">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.14em;color:#B07D3C;margin-bottom:8px">검사 정보</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px">
+          ${infoCells.map(([k,v])=>`<div><div style="font-size:9.5px;color:#6b6b80">${k}</div><div style="font-size:11.5px;font-weight:800;color:#1A1A2E;margin-top:1px">${v}</div></div>`).join('')}
+        </div>
+        <div style="font-size:9.5px;color:#6b6b80;line-height:1.6;margin-top:8px">답한 문항은 제한 시간 안에 답한 문항 수, 다시 물은 문항은 시간이 지나 한 번 더 물은 문항 수예요. 점수 읽는 법은 ${PG.areas}페이지, 검사의 성격과 참고한 연구는 ${PG.back}페이지에 있습니다.</div>
+      </div>
+    </div></div>`;
+    let cSum = makeContainer(pSumHtml);
+    const imgSum = await capturePage(cSum.firstChild);
+    document.body.removeChild(cSum);
+    await addPage(imgSum, PG.summary, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 2 , 🆕 SDTI 소개 + 리포트의 네 가지 언어
@@ -6886,7 +6982,7 @@ async function downloadPDF(){
       {icon:'🌊', name:'공간 욕구', en:'Space Desire', body:'공간에 대해, 의식하든 못하든 끌리는 마음이에요. 유행을 따라 바뀌는 취향보다 오래 이어지는 경향이 있지만, 이사나 결혼처럼 삶의 조건이 바뀌면 함께 달라질 수 있어요. 욕구가 채워지는 공간에서는 쉬기가 한결 수월해집니다.'},
       {icon:'🗣️', name:'공간 언어', en:'Space Language', body:'욕구를 실제 공간으로 번역한 결과물이에요. 소재, 조명, 색, 배치, 수납 방식이 모두 공간 언어입니다. 같은 욕구라도 집의 조건에 따라 다른 공간 언어로 표현될 수 있어요.'},
       {icon:'🧭', name:'공간 욕구 유형', en:'Space Type', body:'144문항 전체의 답에서 가장 두드러진 결에 붙인 이름이에요. 8개 영역 점수와는 따로 계산해서, 유형과 TOP 3 영역이 조금 다르게 보일 수 있어요. 6개의 큰 그룹 아래 10가지 유형이 있고, 유형은 당신을 규정하는 틀이 아니라 선택을 빠르게 만드는 나침반이에요.'},
-      {icon:'📏', name:'욕구와 현실의 간격', en:'Gap', body:'내 욕구와 지금 집의 상태 사이 간격이에요. 간격이 큰 영역이 나를 조용히 지치게 하는 영역입니다. 이 리포트의 처방은 그 간격을 좁히는 순서로 설계되어 있어요. 간격은 5페이지에서 직접 체크해 볼 수 있어요.'},
+      {icon:'📏', name:'욕구와 현실의 간격', en:'Gap', body:'내 욕구와 지금 집의 상태 사이 간격이에요. 간격이 큰 영역이 나를 조용히 지치게 하는 영역입니다. 이 리포트의 처방은 그 간격을 좁히는 순서로 설계되어 있어요. 간격은 '+PG.gap+'페이지에서 직접 체크해 볼 수 있어요.'},
     ].map(c=>`
       <div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:14px;padding:20px 22px">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
@@ -6900,7 +6996,7 @@ async function downloadPDF(){
       </div>`).join('');
 
     const pIntroHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(2,PDF_TOTAL)}
+      ${innerHeader(PG.about,PDF_TOTAL)}
       <div class="pdf-section-tag">ABOUT SDTI</div>
       <div class="pdf-section-title">SDTI는 무엇을 측정하나요?</div>
       <div class="pdf-section-sub">SDTI(Space Desire Type Inventory)는 "어떤 집이 예쁜가"가 아니라 "어떤 공간에서 내가 회복되는가"를 측정하는 검사예요. 사람마다 자극을 처리하는 방식, 안전하다고 느끼는 조건, 머물고 싶어지는 공간의 조건이 다릅니다. SDTI는 144문항의 답을 8개 영역 점수와 10가지 공간 욕구 유형, 두 가지로 정리해 보여 드려요.</div>
@@ -6934,7 +7030,7 @@ async function downloadPDF(){
     let cN1 = makeContainer(pIntroHtml);
     const imgN1 = await capturePage(cN1.firstChild);
     document.body.removeChild(cN1);
-    await addPage(imgN1, 2, PDF_TOTAL);
+    await addPage(imgN1, PG.about, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 3 , 10가지 유형 지도 + 나의 자리
@@ -6959,7 +7055,7 @@ async function downloadPDF(){
     const nearPdf = (resultMeta && TYPE_MAP[resultMeta.t2] && TYPE_MAP[resultMeta.t2].id!==t.id) ? TYPE_MAP[resultMeta.t2] : null;
 
     const pMapHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(3,PDF_TOTAL)}
+      ${innerHeader(PG.map,PDF_TOTAL)}
       <div class="pdf-section-tag">TYPE MAP</div>
       <div class="pdf-section-title">10가지 유형 지도, 그리고 나의 자리</div>
       <div class="pdf-section-sub">SDTI의 10가지 유형은 6개의 큰 그룹으로 묶여요. 그룹마다 한두 가지 유형이 있어요. ${typePlaceHtml(t)}</div>
@@ -6968,17 +7064,17 @@ async function downloadPDF(){
         <div class="pdf-behavior-text">같은 그룹의 <strong>${krText(siblingType.plain)}</strong>과는 큰 뿌리를 공유하지만, 그 뿌리가 공간에서 드러나는 방식이 달라요. 같은 그룹이어도 144문항의 답에서 두드러진 결이 다르면 맞는 처방도 달라집니다. 다음 페이지부터는 10가지 중에서도 ${krText(t.plain)}에게 맞춘 분석과 처방만 담았어요.</div>
       </div>`:''}
       ${nearPdf?`<div class="pdf-behavior-box" style="margin-top:12px">
-        <div class="pdf-behavior-text"><strong>그다음으로 가까운 유형: ${krText(nearPdf.plain)}${charOf(nearPdf.id)?' ('+charOf(nearPdf.id).name+')':''}</strong><br>${nearTypeNote(t,nearPdf,clarityBand(resultMeta.d))}${(clarityBand(resultMeta.d)!=='clear'&&pairTip(t.id,nearPdf.id))?`<br><strong>${pairHeading(t.id,nearPdf.id)}:</strong> ${pairTip(t.id,nearPdf.id)}`:''}</div>
+        <div class="pdf-behavior-text"><strong>그다음으로 가까운 유형: ${krText(nearPdf.plain)}${charOf(nearPdf.id)?' ('+charOf(nearPdf.id).name+')':''}</strong><br>${pdfNearNote(t,nearPdf,clarityBand(resultMeta.d))}${(clarityBand(resultMeta.d)!=='clear'&&pairTip(t.id,nearPdf.id))?`<br><strong>${pairHeading(t.id,nearPdf.id)}:</strong> ${pairTip(t.id,nearPdf.id)}`:''}</div>
       </div>`:''}
       <div class="pdf-insight" style="margin-top:18px">
         <div class="pdf-insight-icon">🤝</div>
-        <div class="pdf-insight-text">유형 지도는 함께 사는 사람을 이해하는 데에도 쓰여요. 가족이나 동거인의 유형이 나와 어디쯤 떨어져 있는지 보이면, 취향 논쟁이 욕구 이해로 바뀝니다. 유형 조율 가이드는 19페이지에서 다룹니다.</div>
+        <div class="pdf-insight-text">유형 지도는 함께 사는 사람을 이해하는 데에도 쓰여요. 가족이나 동거인의 유형이 나와 어디쯤 떨어져 있는지 보이면, 취향 논쟁이 욕구 이해로 바뀝니다. 유형 조율 가이드는 ${PG.together}페이지에서 다룹니다.</div>
       </div>
     </div></div>`;
     let cN2 = makeContainer(pMapHtml);
     const imgN2 = await capturePage(cN2.firstChild);
     document.body.removeChild(cN2);
-    await addPage(imgN2, 3, PDF_TOTAL);
+    await addPage(imgN2, PG.map, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 2 , 8영역 레이더 바 차트 + 행동패턴
@@ -7005,28 +7101,32 @@ async function downloadPDF(){
 
     // 샘플 10p 형태의 8각 레이더 (웹 결과지와 동일 엔진 재사용)
     const pdfRadarSvg = (typeof buildRadarSVG === 'function')
-      ? `<div style="display:flex;justify-content:center;margin:6px 0 18px"><div style="width:350px">${buildRadarSVG(t, scores)}</div></div>`
+      ? `<div style="display:flex;justify-content:center;margin:0 0 8px"><div style="width:310px">${buildRadarSVG(t, scores)}</div></div>`
       : '';
 
     const bpText = krText((typeof BEHAVIOR_PROFILES !== 'undefined' && BEHAVIOR_PROFILES[t.id]) || t.desc || '');
     const bpShort = bpText.split('\n\n').slice(0,1).join('\n\n');
 
     const p2Html = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(4,PDF_TOTAL)}
+      ${innerHeader(PG.areas,PDF_TOTAL)}
       <div class="pdf-section-tag">SECTION 01</div>
       <div class="pdf-section-title">한눈에 보는 8가지 공간 성향</div>
-      <div class="pdf-section-sub" style="margin-bottom:12px">8가지 영역에서 어느 쪽이 더 뚜렷한 욕구인지 5단계로 보여드려요. 높고 낮음에 좋고 나쁨은 없어요. 모두 당신의 고유한 색이에요.</div>
+      <div class="pdf-section-sub" style="margin-bottom:6px">8가지 영역에서 어느 쪽이 더 뚜렷한 욕구인지 5단계로 보여드려요. 높고 낮음에 좋고 나쁨은 없어요. 모두 당신의 고유한 색이에요.</div>
       ${pdfRadarSvg}
-      <div style="margin-bottom:18px">${barsHtml}</div>
-      <div class="pdf-insight" style="margin-top:0">
-        <div class="pdf-insight-icon">💡</div>
+      <div style="margin-bottom:10px">${barsHtml.replace(/class="pdf-radar-row"/g,'class="pdf-radar-row" style="margin-bottom:11px"')}</div>
+      <div class="pdf-insight" style="margin-top:0;padding:12px 16px">
         <div class="pdf-insight-text">${krText(t.insight||'')}</div>
+      </div>
+      <div style="margin-top:10px;border:1px solid #eee4d2;border-radius:12px;padding:12px 16px;background:#fff">
+        <div style="font-size:12px;font-weight:900;color:#DC1478;margin-bottom:5px">점수 읽는 법</div>
+        <div style="font-size:11px;color:#3a3a52;line-height:1.75">영역 점수(0~100)는 다른 사람과 비교한 값이 아니에요. 내가 전체 문항에 답한 평균을 기준으로, 그 영역의 답이 평균보다 얼마나 높거나 낮은지를 주로 반영합니다. 그래서 "내 안에서 어느 영역이 더 뚜렷한가"를 보는 데 쓰고, 점수 차이가 작은 영역끼리는 순서에 큰 뜻을 두지 않아도 됩니다. 유형은 영역 점수와 따로, 144문항 전체의 답으로 계산해요.</div>
+        <div style="font-size:9.5px;color:#6b6b80;line-height:1.65;margin-top:5px">영역 점수를 계산하는 문항 수: ${SECS.map((sec,i)=>`<span style="white-space:nowrap">${String(sec.short||sec.label).replace('|',' ')} ${Object.keys(SEC_ITEM_DIR[i]||{}).length}</span>`).join(' · ')}</div>
       </div>
     </div></div>`;
     let c2 = makeContainer(p2Html);
     const img2 = await capturePage(c2.firstChild);
     document.body.removeChild(c2);
-    await addPage(img2, 4, PDF_TOTAL);
+    await addPage(img2, PG.areas, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 5 , 🆕 욕구 × 현실 간격 재기 (셀프 체크 워크시트)
@@ -7052,7 +7152,7 @@ async function downloadPDF(){
     }).join('');
 
     const pGapHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(5,PDF_TOTAL)}
+      ${innerHeader(PG.gap,PDF_TOTAL)}
       <div class="pdf-section-tag">SECTION 02 · DESIRE × REALITY</div>
       <div class="pdf-section-title">나의 욕구와 지금 내 집, 간격 재기</div>
       <div class="pdf-section-sub">욕구는 검사로 측정했지만, 현실은 당신이 가장 정확히 압니다. 영역별로 지금 집이 그 욕구를 얼마나 채워주고 있는지 1(거의 못 채움)~5(충분히 채움)로 직접 체크해 보세요. 왼쪽의 욕구 세기와 내가 체크한 칸 수의 차이가 곧 '간격'입니다.</div>
@@ -7071,7 +7171,7 @@ async function downloadPDF(){
     let cGap = makeContainer(pGapHtml);
     const imgGap = await capturePage(cGap.firstChild);
     document.body.removeChild(cGap);
-    await addPage(imgGap, 5, PDF_TOTAL);
+    await addPage(imgGap, PG.gap, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 6 , 🆕 나만 갖고 있는 3가지 인사이트
@@ -7099,7 +7199,7 @@ async function downloadPDF(){
         </div>`;
 
       const p3Html = `<div class="pdf-page"><div class="pdf-inner">
-        ${innerHeader(6,PDF_TOTAL)}
+        ${innerHeader(PG.points,PDF_TOTAL)}
         <div class="pdf-section-tag">SECTION 03</div>
         <div class="pdf-section-title">나만의 공간 포인트 3가지</div>
         <div class="pdf-section-sub">${krText(t.plain)}에게 잘 맞는 점, 조금만 챙기면 더 편해지는 점, 그리고 의외로 잘 어울리는 팁을 정리했어요. 자기 이해와 인테리어 선택에 모두 적용할 수 있는 핵심 코드예요.</div>
@@ -7107,14 +7207,14 @@ async function downloadPDF(){
 
         <div class="pdf-insight" style="margin-top:28px">
           <div class="pdf-insight-icon">💡</div>
-          <div class="pdf-insight-text"><strong>활용 팁:</strong> 좋은 점은 살리고, 챙길 점은 가볍게 보완하고, 의외의 팁은 한 가지만 먼저 시도해보세요. 작은 변화만으로도 ${krText(t.plain)} 공간의 만족도가 훨씬 올라갑니다.</div>
+          <div class="pdf-insight-text"><strong>활용 팁:</strong> 좋은 점은 살리고, 챙길 점은 가볍게 보완하고, 의외의 팁은 한 가지만 먼저 시도해보세요. 작은 변화로도 ${krText(t.plain)} 공간이 한결 편해질 수 있어요.</div>
         </div>
         ${pdfCharCard(t)}
       </div></div>`;
       let c3a = makeContainer(p3Html);
       const img3a = await capturePage(c3a.firstChild);
       document.body.removeChild(c3a);
-      await addPage(img3a, 6, PDF_TOTAL);
+      await addPage(img3a, PG.points, PDF_TOTAL);
     } else {
       // 그룹 매핑이 없는 경우 빈 페이지 방지를 위해 다음 페이지로 진행
       // (모든 유형이 6개 그룹에 매핑되어 있으므로 실제로는 항상 들어옴)
@@ -7135,7 +7235,7 @@ async function downloadPDF(){
       const insight = getSectionInsight(item.sec.key, item.val);
       if(!insight) continue;
       const scale = getScoreScale(item.val);
-      const pageNum = 7 + rankIdx; // 7, 8, 9
+      const pageNum = PG.top + rankIdx; // TOP 3은 세 쪽
       const rankLabel = ['첫 번째','두 번째','세 번째'][rankIdx];
       const rankBadge = ['#1','#2','#3'][rankIdx];
 
@@ -7145,7 +7245,7 @@ async function downloadPDF(){
         <div class="pdf-top-rank" style="background:${item.color}">${rankBadge} 핵심 욕구</div>
         <div class="pdf-section-tag" style="color:${inkOf(item.color)}">SECTION 0${3+rankIdx+1} · TOP ${rankIdx+1}</div>
         <div class="pdf-section-title">${rankLabel}로 뚜렷한 욕구</div>
-        <div class="pdf-section-sub">8가지 영역 중 ${rankIdx===0?'가장':rankIdx===1?'두 번째로':'세 번째로'} 강하게 드러나는 욕구예요.${rankIdx===0?' 이 한 가지가 당신의 공간 의사결정에서 가장 큰 비중을 차지합니다.':''}</div>
+        <div class="pdf-section-sub">8가지 영역 중 ${rankIdx===0?'가장':rankIdx===1?'두 번째로':'세 번째로'} 강하게 드러나는 욕구예요.${rankIdx===0?' 집을 고르고 꾸밀 때 가장 먼저 살펴볼 만한 영역이에요.':''}</div>
 
         <div class="pdf-top-card" style="border-left:6px solid ${item.color}">
           <div class="pdf-top-card-header">
@@ -7179,10 +7279,10 @@ async function downloadPDF(){
         <div class="pdf-top-tip" style="border-left:3px solid ${item.color}">
           <div class="pdf-top-tip-label" style="color:${inkOf(item.color)}">💎 우선순위 한 가지</div>
           <div class="pdf-top-tip-text">${rankIdx===0
-            ? `이 영역은 당신에게 <strong>가장 큰 영향력</strong>을 갖는 욕구예요. 예산이 한정되어 있다면, <strong>이 영역에 가장 먼저</strong> 투자하세요. 작은 변화도 만족도에 크게 작용합니다.`
+            ? `이 영역이 내 안에서 <strong>가장 뚜렷하게</strong> 나온 욕구예요. 예산이 한정되어 있다면 <strong>이 영역부터</strong> 살펴보세요. 작은 변화도 체감하기 쉬운 영역입니다.`
             : rankIdx===1
-            ? `두 번째로 강한 욕구는 <strong>첫 번째와 시너지를 이루는 영역</strong>일 가능성이 큽니다. 두 욕구를 동시에 만족시키는 방향을 우선 고려하세요.`
-            : `세 번째까지가 당신의 <strong>핵심 욕구 클러스터</strong>예요. 이 세 가지가 함께 작동하면 공간 만족도가 폭발적으로 올라갑니다.`}</div>
+            ? `두 번째로 뚜렷한 욕구예요. <strong>첫 번째 욕구와 함께 채울 수 있는 방법</strong>이 있는지 먼저 살펴보세요.`
+            : `세 번째까지가 내 안에서 뚜렷하게 나온 욕구예요. 네 번째 영역과 점수 차이가 작을 수 있으니, <strong>${PG.areas}페이지의 전체 순서</strong>도 함께 보세요.`}</div>
         </div>
       </div></div>`;
 
@@ -7202,7 +7302,7 @@ async function downloadPDF(){
           <div class="pdf-psyche-inner">
             <div class="pdf-psyche-header">
               <div class="pdf-psyche-brand">SKO<span>POS</span> · SDTI REPORT</div>
-              <div class="pdf-psyche-pagenum">${krText(t.plain)} · 10 / ${PDF_TOTAL}</div>
+              <div class="pdf-psyche-pagenum">${krText(t.plain)} · ${PG.psy} / ${PDF_TOTAL}</div>
             </div>
             <div class="pdf-psyche-tag">🧬 SPACE PSYCHOLOGY</div>
             <div class="pdf-psyche-title">왜 이런 공간이<br><em>편하게 느껴질까요?</em></div>
@@ -7224,7 +7324,7 @@ async function downloadPDF(){
             </div>
 
             <div class="pdf-psyche-footer">
-              이 결과는 ${psyData.theory}을(를) 참고한 SKOPOS 공간 취향 분석 로직으로 정리되었습니다.<br>
+              이 결과는 ${SkoposCharacters.withJosa(psyData.theory,'을','를')} 참고한 SKOPOS 공간 취향 분석 로직으로 정리되었습니다.<br>
               144개 문항 · 8개 영역 · 10개 유형 매핑 시스템
             </div>
           </div>
@@ -7233,7 +7333,7 @@ async function downloadPDF(){
       let c4psy = makeContainer(p4PsyHtml);
       const img4psy = await capturePage(c4psy.firstChild);
       document.body.removeChild(c4psy);
-      await addPage(img4psy, 10, PDF_TOTAL);
+      await addPage(img4psy, PG.psy, PDF_TOTAL);
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -7250,8 +7350,8 @@ async function downloadPDF(){
     </div>`).join('');
 
     const faqs = [
-      {q:'두 유형 사이에 있는 것 같아요', a:'자연스러운 일이에요. 유형은 가장 강한 결을 대표로 보여주는 것이라, 4페이지의 8개 영역 점수를 함께 보면 나를 더 자세히 읽을 수 있어요. 경계에 있다면 두 유형의 처방 중 끌리는 쪽을 먼저 실험해 보세요.'},
-      {q:'가족과 유형이 달라요', a:'다른 것이 정상이에요. 19페이지의 조율 가이드를 함께 읽어 보세요. 상대의 결과지가 있다면 두 지도를 겹쳐 보는 것이 가장 빠른 대화법입니다.'},
+      {q:'두 유형 사이에 있는 것 같아요', a:'자연스러운 일이에요. 유형은 가장 강한 결을 대표로 보여주는 것이라, '+PG.areas+'페이지의 8개 영역 점수를 함께 보면 나를 더 자세히 읽을 수 있어요. 경계에 있다면 두 유형의 처방 중 끌리는 쪽을 먼저 실험해 보세요.'},
+      {q:'가족과 유형이 달라요', a:'다른 것이 정상이에요. '+PG.together+'페이지의 조율 가이드를 함께 읽어 보세요. 상대의 결과지가 있다면 두 지도를 겹쳐 보는 것이 가장 빠른 대화법입니다.'},
       {q:'결과가 매번 조금씩 다르게 나올 수 있나요', a:'그날의 컨디션과 상황에 따라 응답이 달라질 수 있어요. 점수 차이가 작은 영역끼리는 순서가 바뀔 수 있으니, 순위 하나하나보다 높게 나온 영역들을 묶어서 봐 주세요. 큰 변화가 느껴진다면 삶의 조건이 바뀌었다는 신호일 수 있어요.'},
     ].map(f=>`<div style="margin-bottom:12px">
       <div style="font-size:13px;font-weight:800;color:#DC1478;margin-bottom:4px">Q. ${f.q}</div>
@@ -7259,7 +7359,7 @@ async function downloadPDF(){
     </div>`).join('');
 
     const pGuideHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(11,PDF_TOTAL)}
+      ${innerHeader(PG.guide,PDF_TOTAL)}
       <div class="pdf-section-tag">HOW TO READ</div>
       <div class="pdf-section-title">해석 주의사항과 자주 묻는 질문</div>
       <div class="pdf-section-sub">이 리포트를 오래, 바르게 쓰기 위한 세 가지 원칙이에요. 뒤의 처방들을 읽기 전에 한 번만 짚고 가세요.</div>
@@ -7272,7 +7372,7 @@ async function downloadPDF(){
     let cN3 = makeContainer(pGuideHtml);
     const imgN3 = await capturePage(cN3.firstChild);
     document.body.removeChild(cN3);
-    await addPage(imgN3, 11, PDF_TOTAL);
+    await addPage(imgN3, PG.guide, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 5 , 공간별 소품 처방 (기존 PAGE 3)
@@ -7290,7 +7390,7 @@ async function downloadPDF(){
     const bpRest = bpText.split('\n\n').slice(0,6).join('\n\n');
 
     const p3Html = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(12,PDF_TOTAL)}
+      ${innerHeader(PG.rooms,PDF_TOTAL)}
       <div class="pdf-section-tag">SECTION 07</div>
       <div class="pdf-section-title">공간별 소품 처방</div>
       <div class="pdf-section-sub">내 유형에 맞게 거실·침실·주방·서재를 꾸미는 구체적인 방법이에요.</div>
@@ -7306,7 +7406,7 @@ async function downloadPDF(){
     let c3 = makeContainer(p3Html);
     const img3 = await capturePage(c3.firstChild);
     document.body.removeChild(c3);
-    await addPage(img3, 12, PDF_TOTAL);
+    await addPage(img3, PG.rooms, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 12 , 🆕 소재·조명 사전
@@ -7325,37 +7425,40 @@ async function downloadPDF(){
     </div>`).join('');
 
     const pDictHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(13,PDF_TOTAL)}
+      ${innerHeader(PG.dict,PDF_TOTAL)}
       <div class="pdf-section-tag">SECTION 08</div>
       <div class="pdf-section-title">소재·조명 사전</div>
-      <div class="pdf-section-sub">쇼핑 중에 마주칠 용어들을 공간 욕구의 기준으로 번역해 둔 사전이에요. 제품명이 아니라 소재와 수치를 보는 습관이 실패 없는 소비를 만듭니다.</div>
+      <div class="pdf-section-sub">쇼핑 중에 마주칠 용어들을 공간 욕구의 기준으로 번역해 둔 사전이에요. 제품명보다 소재와 수치를 보는 습관이 실패를 줄여 줍니다.</div>
       <div style="margin-top:4px">${dictRows}</div>
       <div class="pdf-insight" style="margin-top:20px">
         <div class="pdf-insight-icon">💡</div>
-        <div class="pdf-insight-text"><strong>활용법:</strong> 가구나 소품을 고를 때 이 페이지를 펼쳐두고, 상세 페이지의 소재·마감·색온도 표기를 위 기준과 대조해 보세요. ${krText(t.plain)}의 추천 키워드는 21페이지의 체크리스트와 함께 보면 더 정확해집니다.</div>
+        <div class="pdf-insight-text"><strong>활용법:</strong> 가구나 소품을 고를 때 이 페이지를 펼쳐두고, 상세 페이지의 소재·마감·색온도 표기를 위 기준과 대조해 보세요. ${krText(t.plain)}의 잘 맞는 요소는 ${PG.fit}페이지, 사기 전 체크리스트는 ${PG.price}페이지에 있어요.</div>
       </div>
     </div></div>`;
     let cN4 = makeContainer(pDictHtml);
     const imgN4 = await capturePage(cN4.firstChild);
     document.body.removeChild(cN4);
-    await addPage(imgN4, 13, PDF_TOTAL);
+    await addPage(imgN4, PG.dict, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 6 — 🆕 30 / 60 / 90일 액션 플랜
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const planData = typePlan(t);
     if(planData){
-      const timelineHtml = planData.map(p=>`
+      // html2canvas가 ::before를 실제 요소로 바꿔 그리면서 nth-child 순서가 하나씩 밀린다. 그래서 단계 색은 직접 준다.
+      // (전에는 이 때문에 "90일 안에" 표시가 흰 바탕에 흰 글씨로 보이지 않았다.)
+      const planColors = ['#DC1478','#1A1A2E','#8A5A1F'];
+      const timelineHtml = planData.map((p,i)=>`
         <div class="pdf-timeline-item">
-          <div class="pdf-timeline-dot">${p.day}</div>
-          <span class="pdf-timeline-day">${p.day}일 안에</span>
+          <div class="pdf-timeline-dot" style="color:${planColors[i%3]}">${p.day}</div>
+          <span class="pdf-timeline-day" style="background:${planColors[i%3]}">${p.day}일 안에</span>
           <div class="pdf-timeline-title">${krText(p.title)}</div>
           <div class="pdf-timeline-desc">${krText(p.desc)}</div>
         </div>
       `).join('');
 
       const p6Html = `<div class="pdf-page"><div class="pdf-inner">
-        ${innerHeader(14,PDF_TOTAL)}
+        ${innerHeader(PG.plan,PDF_TOTAL)}
         <div class="pdf-section-tag">SECTION 09</div>
         <div class="pdf-section-title">30 / 60 / 90일 액션 플랜</div>
         <div class="pdf-section-sub">한 번에 바꾸려 하지 마세요. 작은 변화 → 중간 투자 → 큰 결정 순서로, 가장 적은 비용과 후회로 ${krText(t.plain)} 공간을 완성하는 방법이에요.</div>
@@ -7363,13 +7466,32 @@ async function downloadPDF(){
 
         <div class="pdf-insight" style="margin-top:24px">
           <div class="pdf-insight-icon">💡</div>
-          <div class="pdf-insight-text"><strong>핵심:</strong> 90일은 짧지만 충분합니다. 30일 단계만 완료해도 집에 들어왔을 때의 첫 느낌이 분명히 달라져요. 무리해서 한 번에 다 하려 하지 마시고, 한 단계씩, 자신의 변화도 함께 관찰해보세요.</div>
+          <div class="pdf-insight-text"><strong>핵심:</strong> 한 번에 다 하려 하지 말고 한 단계씩 해 보세요. 30일 단계만 마쳐도 집에 들어왔을 때의 첫 느낌이 달라질 수 있어요. 단계를 마칠 때마다 아래 표에 날짜와 달라진 점을 적어 두면, 무엇이 나에게 맞았는지 나중에 돌아보기 쉽습니다.</div>
+        </div>
+
+        <div style="margin-top:22px">
+          <div class="pdf-section-tag">MY RECORD</div>
+          <div style="font-size:15px;font-weight:900;color:#1A1A2E;margin-bottom:8px">실천 기록</div>
+          <div style="border:1px solid #eee4d2;border-radius:12px;overflow:hidden">
+            <div style="display:flex;background:#fbf9f4;font-size:10px;font-weight:800;color:#6b6b80">
+              <div style="width:92px;padding:9px 12px">단계</div>
+              <div style="width:116px;padding:9px 12px;border-left:1px solid #f0e9db">시작한 날</div>
+              <div style="width:116px;padding:9px 12px;border-left:1px solid #f0e9db">마친 날</div>
+              <div style="flex:1;padding:9px 12px;border-left:1px solid #f0e9db">해 보니 달라진 점</div>
+            </div>
+            ${planData.map(p=>`<div style="display:flex;border-top:1px solid #f0e9db;height:46px">
+              <div style="width:92px;padding:0 12px;font-size:11.5px;font-weight:800;color:#1A1A2E;display:flex;align-items:center">${p.day}일 안에</div>
+              <div style="width:116px;border-left:1px solid #f0e9db"></div>
+              <div style="width:116px;border-left:1px solid #f0e9db"></div>
+              <div style="flex:1;border-left:1px solid #f0e9db"></div>
+            </div>`).join('')}
+          </div>
         </div>
       </div></div>`;
       let c6 = makeContainer(p6Html);
       const img6 = await capturePage(c6.firstChild);
       document.body.removeChild(c6);
-      await addPage(img6, 14, PDF_TOTAL);
+      await addPage(img6, PG.plan, PDF_TOTAL);
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -7414,7 +7536,7 @@ async function downloadPDF(){
       }).join('');
 
       const p7Html = `<div class="pdf-page"><div class="pdf-inner">
-        ${innerHeader(15,PDF_TOTAL)}
+        ${innerHeader(PG.season,PDF_TOTAL)}
         <div class="pdf-section-tag">SECTION 10</div>
         <div class="pdf-section-title">계절별 공간 변화 가이드</div>
         <div class="pdf-section-sub">같은 ${krText(t.plain)} 공간도 계절마다 강조하는 부분이 달라야 해요. 1년 내내 이 페이지를 펼쳐보며 계절 전환을 준비하세요.</div>
@@ -7423,7 +7545,7 @@ async function downloadPDF(){
       let c7 = makeContainer(p7Html);
       const img7 = await capturePage(c7.firstChild);
       document.body.removeChild(c7);
-      await addPage(img7, 15, PDF_TOTAL);
+      await addPage(img7, PG.season, PDF_TOTAL);
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -7440,6 +7562,14 @@ async function downloadPDF(){
         <div class="pdf-match-dot"></div><span>${krText(a)}</span>
       </div>`).join('');
 
+    // 컬러 팔레트 (예전에는 뒤쪽 21쪽에 따로 있었다)
+    const pdfPaletteData = getTypeField(t,'palette');
+    const paletteHtml = pdfPaletteData.map(hex=>`
+      <div class="pdf-palette-item">
+        <div class="pdf-palette-chip" style="background:${hex}"></div>
+        <div class="pdf-palette-hex">${hex}</div>
+      </div>`).join('');
+
     const pdfBudgetData = getTypeField(t,'budget');
     const budgetHtml = Object.entries(pdfBudgetData).map(([name,pct],i)=>`
       <div class="pdf-budget-row">
@@ -7451,7 +7581,7 @@ async function downloadPDF(){
       </div>`).join('');
 
     const p4Html = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(16,PDF_TOTAL)}
+      ${innerHeader(PG.fit,PDF_TOTAL)}
       <div class="pdf-section-tag">SECTION 11</div>
       <div class="pdf-section-title">잘 맞는 요소 vs 덜 맞을 수 있는 요소</div>
       <div class="pdf-section-sub">구매 전 한 번 살펴보세요. 좋고 나쁨이 아니라 내 집에서 오래 봐도 편한지 확인하는 기준이에요.</div>
@@ -7465,17 +7595,23 @@ async function downloadPDF(){
           ${badItems || '<div class="pdf-match-item"><div class="pdf-match-dot"></div><span>내 취향과 결이 다른 가구 구성</span></div>'}
         </div>
       </div>
-      <div style="margin-top:28px">
+      <div style="margin-top:24px">
         <div class="pdf-section-tag">SECTION 12</div>
         <div class="pdf-section-title">인테리어 예산 배분 가이드</div>
-        <div class="pdf-section-sub">내 유형의 성향에 맞춰 권하는 비율이에요. 실제 견적이 아니라, 어디에 먼저 예산을 쓸지 정하는 기준으로 참고하세요.</div>
+        <div class="pdf-section-sub" style="margin-bottom:14px">내 유형의 성향에 맞춰 권하는 비율이에요. 실제 견적이 아니라, 어디에 먼저 예산을 쓸지 정하는 기준으로 참고하세요.</div>
         <div style="margin-top:8px">${budgetHtml}</div>
+      </div>
+      <div style="margin-top:24px">
+        <div class="pdf-section-tag">SECTION 13</div>
+        <div class="pdf-section-title">나의 공간 컬러 팔레트</div>
+        <div class="pdf-section-sub" style="margin-bottom:14px">이 색들을 기준으로 삼으면 고르기가 쉬워져요. 가장 큰 면적(벽·소파)엔 첫 번째, 포인트(소품·쿠션)엔 세 번째 색을 추천해요.</div>
+        <div class="pdf-palette">${paletteHtml}</div>
       </div>
     </div></div>`;
     let c4 = makeContainer(p4Html);
     const img4 = await capturePage(c4.firstChild);
     document.body.removeChild(c4);
-    await addPage(img4, 16, PDF_TOTAL);
+    await addPage(img4, PG.fit, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 8 , 🆕 예산대별 쇼핑 가이드
@@ -7495,21 +7631,35 @@ async function downloadPDF(){
       `).join('');
 
       const p8Html = `<div class="pdf-page"><div class="pdf-inner">
-        ${innerHeader(17,PDF_TOTAL)}
-        <div class="pdf-section-tag">SECTION 13</div>
+        ${innerHeader(PG.price,PDF_TOTAL)}
+        <div class="pdf-section-tag">SECTION 14</div>
         <div class="pdf-section-title">예산별 시작 가이드</div>
-        <div class="pdf-section-sub">가격대별로 가장 효과적인 ${krText(t.plain)} 추천 아이템을 정리했어요. 1만 원부터 시작해 천천히 늘려가셔도 충분합니다.</div>
+        <div class="pdf-section-sub" style="margin-bottom:16px">가격대별로 시작하기 좋은 ${krText(t.plain)} 추천 아이템을 정리했어요. 1만 원부터 시작해 천천히 늘려가셔도 충분합니다.</div>
         <div class="pdf-shopping-grid">${tiersHtml}</div>
 
         <div class="pdf-insight" style="margin-top:24px">
           <div class="pdf-insight-icon">💡</div>
           <div class="pdf-insight-text"><strong>구매 순서 추천:</strong> 가볍게 시작 → 집 분위기 바꾸기 → 눈에 보이는 변화 → 오래 쓰는 투자. 작은 것부터 한 단계씩 늘려가면 부담 없이 내 취향을 확인할 수 있습니다.</div>
         </div>
+
+        <div style="margin-top:22px">
+          <div class="pdf-section-tag">SECTION 15</div>
+          <div class="pdf-section-title" style="font-size:17px">사기 전에 한 번 더 보는 체크리스트</div>
+          <div class="pdf-behavior-box" style="margin-top:8px;padding:16px 20px">
+            <div class="pdf-behavior-text">1. 내 유형에 잘 맞는 요소와 어울리는가? (잘 맞는 요소: ${((t.keys&&t.keys.length)?t.keys:['우드','린넨','면']).slice(0,3).map(krText).join(', ')})
+2. 색이 내 팔레트(${pdfPaletteData.slice(0,2).join(', ')})와 어울리는가?
+3. 우리 집 동선과 수납에 잘 맞는가?
+4. 5년 뒤에도 좋아할 수 있는가?
+5. 지금 집에 있는 것들과 톤이 맞는가?
+
+대부분 "그렇다"라면 사도 좋아요. 망설여지는 항목이 많다면 하루만 더 두고 보세요.</div>
+          </div>
+        </div>
       </div></div>`;
       let c8 = makeContainer(p8Html);
       const img8 = await capturePage(c8.firstChild);
       document.body.removeChild(c8);
-      await addPage(img8, 17, PDF_TOTAL);
+      await addPage(img8, PG.price, PDF_TOTAL);
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -7519,9 +7669,9 @@ async function downloadPDF(){
     const useAvoid = getAvoidItems(t).slice(0,2).map(krText).join(', ');
     const useCompatNames = getTypeField(t,'compat').map(id=>TYPE_MAP[id]).filter(Boolean).map(ct=>krText(ct.plain)).join(', ');
     const quadrants = [
-      {icon:'🔋', title:'내가 살아나는 공간', body:`${useKeys||'내 취향의 요소들'}이(가) 중심이 되는 공간에서 당신은 짧게 쉬어도 깊게 회복돼요. 집에 들어선 첫 30초의 느낌이 그 기준입니다.`},
+      {icon:'🔋', title:'내가 살아나는 공간', body:`${SkoposCharacters.withJosa(useKeys||'내 취향의 요소들','이','가')} 중심이 되는 공간에서 당신은 더 편하게 쉴 수 있어요. 집에 들어선 첫 30초의 느낌이 그 기준입니다.`},
       {icon:'⚠️', title:'방전 신호 알아차리기', body:`집에 와도 쉰 것 같지 않은 날이 이어지면 공간을 점검해 보세요. ${useAvoid||'내 결과 맞지 않는 요소'} 같은 요소가 시야와 동선에 쌓여 있지 않은지 확인하는 것이 시작이에요.`},
-      {icon:'🛒', title:'쇼핑과 배치에서의 활용', body:'구매 전에 16페이지의 어울림 기준과 13페이지의 소재·조명 사전을 함께 확인하세요. 디자인이 끌려도 소재와 빛이 내 기준과 어긋나면 만족은 오래가지 않습니다.'},
+      {icon:'🛒', title:'쇼핑과 배치에서의 활용', body:'구매 전에 '+PG.fit+'페이지의 어울림 기준과 '+PG.dict+'페이지의 소재·조명 사전을 함께 확인하세요. 디자인이 끌려도 소재와 빛이 내 기준과 어긋나면 만족은 오래가지 않습니다.'},
       {icon:'🤝', title:'함께 사는 사람과', body:`${useCompatNames?`${useCompatNames} 유형과는 결이 잘 맞는 편이에요. `:''}유형이 다른 가족과 살더라도, 나의 회복 코너 한 곳은 협상 없이 확보하는 것이 서로에게 좋습니다. 자세한 조율법은 다음 페이지에 담았어요.`},
     ].map(qd=>`<div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:14px;padding:20px 22px">
       <div style="font-size:22px;margin-bottom:8px">${qd.icon}</div>
@@ -7529,9 +7679,14 @@ async function downloadPDF(){
       <div style="font-size:12px;line-height:1.75;color:#3a3a52">${qd.body}</div>
     </div>`).join('');
 
+    // 그다음으로 가까운 유형에서 참고할 것 (가까운 유형이 계산된 결과에만 나온다)
+    const nearKeys = nearPdf ? ((nearPdf.keys&&nearPdf.keys.length)?nearPdf.keys:[]).slice(0,3).map(krText).join(', ') : '';
+    const nearUse = !nearPdf ? '' : (clarityBand(resultMeta.d)==='clear'
+      ? `결과가 ${krText(t.plain)}으로 뚜렷하게 나왔으니 참고로만 보세요. ${krText(nearPdf.plain)}에게 잘 맞는 요소(${nearKeys}) 가운데 끌리는 것이 있다면 작은 소품으로 먼저 시도해 보세요.`
+      : `${krText(nearPdf.plain)}의 성향도 함께 가지고 있어요. ${krText(t.plain)}의 처방을 바탕으로 하되, ${krText(nearPdf.plain)}에게 잘 맞는 요소(${nearKeys}) 가운데 끌리는 것을 한두 가지 섞어 보세요. 두 유형을 함께 살리는 방법은 ${PG.map}페이지에 적어 두었어요.`);
     const pUseHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(18,PDF_TOTAL)}
-      <div class="pdf-section-tag">SECTION 14</div>
+      ${innerHeader(PG.use,PDF_TOTAL)}
+      <div class="pdf-section-tag">SECTION 16</div>
       <div class="pdf-section-title">결과를 일상에서 쓰는 네 가지 장면</div>
       <div class="pdf-section-sub">리포트는 읽고 덮는 것이 아니라 생활의 기준으로 쓰는 것이에요. ${krText(t.plain)}의 결과를 네 가지 장면으로 요약했어요.</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">${quadrants}</div>
@@ -7539,11 +7694,19 @@ async function downloadPDF(){
         <div class="pdf-insight-icon">📌</div>
         <div class="pdf-insight-text"><strong>한 가지만 기억한다면:</strong> 공간이 바뀌기 전에 나를 먼저 아는 것. 무엇을 사고 어떻게 배치할지 망설여질 때마다 이 네 장면으로 돌아오세요.</div>
       </div>
+      ${nearPdf?`<div style="margin-top:14px;border:1px solid #eee4d2;border-radius:12px;padding:16px 20px;background:#fff;display:flex;gap:14px;align-items:flex-start">
+        <span style="flex:none;line-height:0">${SkoposCharacters.html(nearPdf.id,52,{decor:true})}</span>
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#B07D3C;margin-bottom:4px">그다음으로 가까운 유형에서 참고할 것</div>
+          <div style="font-size:13.5px;font-weight:900;color:#1A1A2E;margin-bottom:5px">${krText(nearPdf.plain)}${charOf(nearPdf.id)?` · ${charOf(nearPdf.id).name}`:''}</div>
+          <div style="font-size:12px;line-height:1.75;color:#3a3a52">${nearUse}</div>
+        </div>
+      </div>`:''}
     </div></div>`;
     let cN5 = makeContainer(pUseHtml);
     const imgN5 = await capturePage(cN5.firstChild);
     document.body.removeChild(cN5);
-    await addPage(imgN5, 18, PDF_TOTAL);
+    await addPage(imgN5, PG.use, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 18 , 🆕 함께 사는 사람과: 유형 조율 가이드
@@ -7567,20 +7730,21 @@ async function downloadPDF(){
     }).join('');
 
     const pTogetherHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(19,PDF_TOTAL)}
-      <div class="pdf-section-tag">SECTION 15</div>
+      ${innerHeader(PG.together,PDF_TOTAL)}
+      <div class="pdf-section-tag">SECTION 17</div>
       <div class="pdf-section-title">함께 사는 사람과: 유형 조율 가이드</div>
       <div class="pdf-section-sub">집은 혼자만의 공간이 아닐 때 더 어려워요. ${krText(t.plain)}인 당신이 다른 유형의 사람과 살 때 쓸 수 있는 조율의 원칙을 담았어요.</div>
       ${adjustCards}
       ${compatChipsP18?`<div style="margin-top:14px">
         <div class="pdf-section-tag">나와 결이 잘 맞는 유형</div>
         <div class="pdf-compat" style="margin-top:10px">${compatChipsP18}</div>
+        <div style="font-size:11.5px;color:#3a3a52;line-height:1.75;margin-top:10px">함께 사는 분도 검사해 보세요. 유형이 같으면 편한 지점이 비슷하고, 다르면 어떤 공간을 각자에게 맞춰 나눌지 정하기 쉬워요.</div>
       </div>`:''}
     </div></div>`;
     let cN6 = makeContainer(pTogetherHtml);
     const imgN6 = await capturePage(cN6.firstChild);
     document.body.removeChild(cN6);
-    await addPage(imgN6, 19, PDF_TOTAL);
+    await addPage(imgN6, PG.together, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 19 , 🆕 30일 후, 나에게 보내는 피드백
@@ -7600,87 +7764,74 @@ async function downloadPDF(){
     </div>`).join('');
 
     const pFeedbackHtml = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(20,PDF_TOTAL)}
-      <div class="pdf-section-tag">SECTION 16</div>
+      ${innerHeader(PG.feedback,PDF_TOTAL)}
+      <div class="pdf-section-tag">SECTION 18</div>
       <div class="pdf-section-title">30일 후, 나에게 보내는 피드백</div>
       <div class="pdf-section-sub">리포트의 처방이 실제로 작동했는지 확인하는 페이지예요. 한 달 뒤 달력에 알림을 맞춰 두고 돌아와 체크해 보세요. 5개 이상이면 처방이 잘 맞고 있는 거예요.</div>
       <div style="margin:6px 0 18px">${fbItems}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div style="border:1px solid #eee4d2;border-radius:12px;padding:14px 16px;height:132px;box-sizing:border-box">
+          <div style="font-size:11.5px;font-weight:800;color:#DC1478">한 달 동안 가장 달라진 것</div>
+        </div>
+        <div style="border:1px solid #eee4d2;border-radius:12px;padding:14px 16px;height:132px;box-sizing:border-box">
+          <div style="font-size:11.5px;font-weight:800;color:#DC1478">다음 한 달에 해 볼 것</div>
+        </div>
+      </div>
       <div class="pdf-behavior-box">
-        <div class="pdf-behavior-text">체크가 4개 이하라면 실패가 아니라 데이터예요. 핵심 욕구 1순위(7페이지) 하나만 남기고 나머지 실천을 잠시 멈춘 뒤, 그 하나에 2주를 더 써보세요. 그래도 변화가 없다면 욕구 구조가 변했을 수 있으니 재검사로 지도를 갱신하는 것을 권해요.</div>
+        <div class="pdf-behavior-text">체크가 4개 이하라면 실패가 아니라 데이터예요. 핵심 욕구 1순위(${PG.top}페이지) 하나만 남기고 나머지 실천을 잠시 멈춘 뒤, 그 하나에 2주를 더 써보세요. 그래도 변화가 없다면 욕구 구조가 변했을 수 있으니 재검사로 지도를 갱신하는 것을 권해요.</div>
       </div>
     </div></div>`;
     let cN7 = makeContainer(pFeedbackHtml);
     const imgN7 = await capturePage(cN7.firstChild);
     document.body.removeChild(cN7);
-    await addPage(imgN7, 20, PDF_TOTAL);
+    await addPage(imgN7, PG.feedback, PDF_TOTAL);
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // PAGE 9 , 컬러 팔레트 + 궁합 + 체크리스트 (뒷표지)
+    // 마지막 쪽 , 나의 공간 다짐 + 이 검사에 대하여 + 참고한 연구 + 저작권 고지
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const pdfPaletteData = getTypeField(t,'palette');
-    const paletteHtml = pdfPaletteData.map(hex=>`
-      <div class="pdf-palette-item">
-        <div class="pdf-palette-chip" style="background:${hex}"></div>
-        <div class="pdf-palette-hex">${hex}</div>
-      </div>`).join('');
-
-    const pdfCompatData = getTypeField(t,'compat');
-    const compatHtml = pdfCompatData.map(id=>{
-      const ct = TYPE_MAP[id];
-      return ct ? `<div class="pdf-compat-chip">${SkoposCharacters.html(ct.id,20,{decor:true})} ${krText(ct.plain)}</div>` : '';
-    }).join('') || '<div class="pdf-compat-chip">✨ 자신만의 고유한 길</div>';
-
-    const p5Html = `<div class="pdf-page"><div class="pdf-inner">
-      ${innerHeader(21,PDF_TOTAL)}
-      <div class="pdf-section-tag">SECTION 17</div>
-      <div class="pdf-section-title">나의 공간 컬러 팔레트</div>
-      <div class="pdf-section-sub">이 색들을 기준으로 고르면 실패 확률이 줄어듭니다. 가장 큰 면적(벽·소파)엔 첫 번째, 포인트(소품·쿠션)엔 세 번째 색을 추천해요.</div>
-      <div class="pdf-palette">${paletteHtml}</div>
-
-      <div style="margin-top:32px">
-        <div class="pdf-section-tag">SECTION 18</div>
-        <div class="pdf-section-title">함께 사는 사람과의 유형 궁합</div>
-        <div class="pdf-section-sub">같이 사는 분도 진단해보세요. 유형이 같으면 편한 지점이 비슷하고, 다르면 어떤 공간을 각자에게 맞춰 나눌지 정하기 쉬워요.</div>
-        <div class="pdf-compat">${compatHtml||'<div class="pdf-compat-chip">진단 후 확인 가능</div>'}</div>
-      </div>
-
-      <div style="margin-top:32px">
-        <div class="pdf-section-tag">SECTION 19</div>
-        <div class="pdf-section-title">사기 전에 한 번 더 보는 체크리스트</div>
-        <div class="pdf-behavior-box" style="margin-top:8px">
-          <div class="pdf-behavior-text">사기 전에 한 번만 체크해보세요.
-
-1. 이 소품의 소재가 내 유형에 맞는가? (추천 소재: ${((t.keys&&t.keys.length)?t.keys:['우드','린넨','면']).slice(0,3).map(krText).join(', ')})
-2. 이 색상이 내 팔레트(${pdfPaletteData.slice(0,2).join(', ')})와 어울리는가?
-3. 이 가구가 우리 집 동선과 수납에 잘 맞는가?
-4. 5년 후에도 좋아할 수 있는가?
-5. 지금 집에 있는 것들과 톤이 맞는가?
-
-이 5가지에 대부분 YES라면 구매해도 좋아요. 망설여지는 항목이 많다면 하루만 더 두고 보세요.</div>
-        </div>
-      </div>
-
-    </div></div>`;
-    let c5 = makeContainer(p5Html);
-    const img5 = await capturePage(c5.firstChild);
-    document.body.removeChild(c5);
-    await addPage(img5, 21, PDF_TOTAL);
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // PAGE 21 , 🆕 나의 공간 다짐 + 뒤표지
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // 문항과 해설을 쓸 때 참고한 연구. 2026-12-22에 서지(저자, 연도, 제목, 학술지, 권·쪽)를 원문 기록과 대조한 것만 싣는다.
+    const REFS_COMMON = [
+      'Ulrich, R. S. (1984). View through a window may influence recovery from surgery. Science, 224(4647), 420-421.',
+      'Kaplan, S. (1995). The restorative benefits of nature: Toward an integrative framework. Journal of Environmental Psychology, 15(3), 169-182.',
+      'Appleton, J. (1975). The experience of landscape. Wiley.',
+      'Aron, E. N., & Aron, A. (1997). Sensory-processing sensitivity and its relation to introversion and emotionality. Journal of Personality and Social Psychology, 73(2), 345-368.',
+      'Gosling, S. D., Ko, S. J., Mannarelli, T., & Morris, M. E. (2002). A room with a cue: Personality judgments based on offices and bedrooms. Journal of Personality and Social Psychology, 82(3), 379-398.',
+      'Saxbe, D. E., & Repetti, R. (2010). No place like home: Home tours correlate with daily patterns of mood and cortisol. Personality and Social Psychology Bulletin, 36(1), 71-81.',
+      'Graham, L. T., Gosling, S. D., & Travis, C. K. (2015). The psychology of home environments: A call for research on residential space. Perspectives on Psychological Science, 10(3), 346-356.',
+    ];
+    // 그룹 해설(PG.psy쪽)에서 이름을 빌린 이론의 출처. 조용한 회복형 그룹의 주의회복이론은 위 목록(Kaplan, 1995)에 있다.
+    const REF_BY_GROUP = {
+      nature: 'Wilson, E. O. (1984). Biophilia. Harvard University Press.',
+      luxe: 'Sirgy, M. J. (1982). Self-concept in consumer behavior: A critical review. Journal of Consumer Research, 9(3), 287-300.',
+      artistic: 'Belk, R. W. (1988). Possessions and the extended self. Journal of Consumer Research, 15(2), 139-168.',
+      cozy: 'Bowlby, J. (1988). A secure base: Parent-child attachment and healthy human development. Basic Books.',
+    };
+    const pdfRefs = REFS_COMMON.concat(REF_BY_GROUP[t.group] ? [REF_BY_GROUP[t.group]] : []).sort();   // 저자 이름 순서
     const pBackHtml = `<div class="pdf-page" style="padding:0">
-      <div style="background:#fff;width:100%;min-height:1123px;display:flex;flex-direction:column;justify-content:center;padding:90px 72px;box-sizing:border-box;position:relative">
-        <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#C9A96E;font-weight:800;margin-bottom:44px"><span style="color:#1A1A2E;font-weight:900">SKO</span><span style="color:#E91E8C;font-weight:900">POS</span> · SDTI REPORT</div>
-        <div style="font-size:30px;font-weight:900;color:#DC1478;line-height:1.4;margin-bottom:24px">나의 공간 다짐</div>
-        <div style="font-size:13.5px;color:#3a3a52;line-height:1.9;margin-bottom:40px">리포트를 덮기 전에, 한 문장만 남겨 보세요.<br>계절이 바뀔 때마다 이 문장을 다시 꺼내 보게 될 거예요.</div>
-        <div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:16px;padding:40px 36px;margin-bottom:52px">
-          <div style="font-size:17px;color:#1A1A2E;line-height:2.2;font-weight:600">"이 집에서 나는,</div>
-          <div style="border-bottom:1.5px solid #E91E8C;height:44px;margin:8px 0 10px"></div>
-          <div style="font-size:17px;color:#1A1A2E;text-align:right;font-weight:600">하고 싶다."</div>
+      <div style="background:#fff;width:100%;min-height:1123px;display:flex;flex-direction:column;padding:60px 72px 52px;box-sizing:border-box;position:relative">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:34px">
+          <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#C9A96E;font-weight:800"><span style="color:#1A1A2E;font-weight:900">SKO</span><span style="color:#E91E8C;font-weight:900">POS</span> · SDTI REPORT</div>
+          <div style="font-size:11px;color:#6b6b80;font-weight:600">${krText(t.plain)} · ${PG.back} / ${PDF_TOTAL}</div>
         </div>
-        <div style="font-size:14px;color:#1A1A2E;line-height:1.9;margin-bottom:40px;font-weight:600">공간이 바뀌기 전에, 나를 먼저 아는 것.<br>이 리포트는 끝이 아니라 기준입니다.<br>이사, 결혼, 새로운 시작 앞에서 언제든 다시 꺼내 보세요.</div>
-        <div style="border-top:2px solid #E91E8C;padding-top:22px">
+        <div style="font-size:28px;font-weight:900;color:#DC1478;line-height:1.4;margin-bottom:12px">나의 공간 다짐</div>
+        <div style="font-size:13px;color:#3a3a52;line-height:1.85;margin-bottom:22px">리포트를 덮기 전에, 한 문장만 남겨 보세요.<br>계절이 바뀔 때마다 이 문장을 다시 꺼내 보게 될 거예요.</div>
+        <div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:16px;padding:26px 32px;margin-bottom:22px">
+          <div style="font-size:16px;color:#1A1A2E;line-height:2;font-weight:600">"이 집에서 나는,</div>
+          <div style="border-bottom:1.5px solid #E91E8C;height:40px;margin:6px 0 10px"></div>
+          <div style="font-size:16px;color:#1A1A2E;text-align:right;font-weight:600">하고 싶다."</div>
+        </div>
+        <div style="font-size:13px;color:#1A1A2E;line-height:1.85;margin-bottom:28px;font-weight:600">공간이 바뀌기 전에, 나를 먼저 아는 것. 이 리포트는 끝이 아니라 기준입니다.<br>이사, 결혼, 새로운 시작 앞에서 언제든 다시 꺼내 보세요.</div>
+
+        <div style="border-top:1px solid #eee4d2;padding-top:20px">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.15em;color:#C9A96E;margin-bottom:6px">ABOUT THIS TEST</div>
+          <div style="font-size:15px;font-weight:900;color:#1A1A2E;margin-bottom:8px">이 검사에 대하여</div>
+          <div style="font-size:11px;color:#3a3a52;line-height:1.85">SDTI는 스스로 답하는 방식(자기 보고식)의 검사로, 집과 공간에 대한 취향과 욕구의 경향을 보여 줍니다. 의학적 진단이나 심리 평가를 대신하지 않으며, 결과는 답할 때의 상태와 사는 조건에 따라 달라질 수 있어요. 검사의 신뢰도와 타당도를 확인하는 연구는 아직 준비 단계이고, 채점이 한쪽으로 치우치지 않는지는 가상 응답 시뮬레이션으로 점검했습니다.</div>
+          <div style="font-size:11px;font-weight:800;color:#1A1A2E;margin:14px 0 6px">문항과 해설을 쓸 때 참고한 연구</div>
+          <div style="font-size:9px;color:#6b6b80;line-height:1.65">${pdfRefs.map(r=>`<div style="padding-left:12px;text-indent:-12px;margin-bottom:3px">${r}</div>`).join('')}</div>
+          <div style="font-size:9.5px;color:#6b6b80;line-height:1.7;margin-top:6px">위 연구는 문항과 해설에 참고한 자료이며, SDTI 검사 자체를 검증한 연구가 아닙니다.</div>
+        </div>
+
+        <div style="margin-top:auto;border-top:2px solid #E91E8C;padding-top:16px">
           <div style="font-size:10px;color:#6b6b80;line-height:1.9">SDTI의 검사 문항과 검사 엔진은 한국저작권위원회에 저작권 등록되어 법적으로 보호받고 있습니다.<br>검사 엔진 등록 제 C-2026-029862 호 (컴퓨터프로그램저작물) · 검사지(문항·해석 체계) 등록 제 C-2026-031790 호 (어문저작물)<br>© 2026 SKOPOS 스코포스 · 본 검사지의 무단 복제·배포·상업적 이용을 금합니다 · skopos.kr</div>
         </div>
       </div>
@@ -7688,7 +7839,7 @@ async function downloadPDF(){
     let cN8 = makeContainer(pBackHtml);
     const imgN8 = await capturePage(cN8.firstChild);
     document.body.removeChild(cN8);
-    await addPage(imgN8, 22, PDF_TOTAL);
+    await addPage(imgN8, PG.back, PDF_TOTAL);
 
     // ── 저장 (iOS·Android·Desktop 모두 호환) ────────────────
     const filename = `SKOPOS_${t.plain}_정밀진단리포트_${today.replace(/\. /g,'-').replace('.','')}.pdf`;

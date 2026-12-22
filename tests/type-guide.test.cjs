@@ -67,7 +67,7 @@ test('결과 화면과 PDF가 유형 기준 안내를 읽는다', ()=>{
   assert.equal((page.match(/GROUP_INSIGHTS\[t\.group\]/g)||[]).length,1);       // typeInsights 안 한 곳
   assert.equal((page.match(/GROUP_ACTION_PLAN\[t\.group\]/g)||[]).length,1);    // typePlan 안 한 곳
   assert.equal((page.match(/= typeInsights\(t\);/g)||[]).length,2);             // 화면, PDF
-  assert.equal((page.match(/= typePlan\(t\);/g)||[]).length,2);
+  assert.equal((page.match(/= typePlan\(t\);/g)||[]).length,3);                 // 화면, PDF 플랜 쪽, PDF 한 장 요약
   assert.ok(!page.includes('가장 만족도 높은 투자 비율'));
   assert.ok(!page.includes('만족도가 높은 투자 비율'));
 });
