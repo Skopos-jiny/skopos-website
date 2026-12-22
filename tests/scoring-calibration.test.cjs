@@ -1,4 +1,4 @@
-// 채점 보정값 점검 (2026-12-22, 같은 날 10유형 개편에 맞춰 기준값 갱신)
+// 채점 보정값 점검 (2026-12-22, 같은 날 10유형 개편과 문항 2차 개정에 맞춰 기준값 갱신)
 // 1) "그렇다"를 자주 고르는 응답 습관이 유형과 영역 순위를 좌우하지 않는지
 // 2) 누구와 사는지를 묻는 문항이 유형을 좌우하지 않는지
 // 3) 고정 응답의 결과가 사이트 코드와 따로 만든 계산(시뮬레이션 엔진)으로 낸 값과 같은지
@@ -97,11 +97,11 @@ test('고정 응답 5건의 유형, 그다음으로 가까운 유형, 점수 차
   const a=loadPremium();
   // 기대값은 사이트 코드와 별개로 만든 시뮬레이션 엔진(개편 설계: P2.0 문항과 10유형 판정 재료)에서 낸 값
   const cases=[
-    {seed:101,p:[.2,.2,.2,.2,.2],miss:0,type:'artistic_indie',second:'nature_earth',margin:0.0614,scores:[38,47,77,36,34,38,50,45]},
-    {seed:202,p:AGREE,miss:0,type:'luxe_gallery',second:'nature_earth',margin:0.6748,scores:[68,71,72,65,57,63,70,52]},
-    {seed:303,p:DISAGREE,miss:0,type:'cozy_family',second:'nature_forest',margin:0.3981,scores:[42,35,45,40,26,37,38,30]},
-    {seed:404,p:[.45,.40,.10,.04,.01],miss:13,type:'nature_earth',second:'minimal_pure',margin:0.0921,scores:[65,69,68,63,64,70,61,63]},
-    {seed:505,p:[.05,.15,.60,.15,.05],miss:0,type:'sanctuary_deep',second:'nature_earth',margin:0.6697,scores:[49,50,55,44,53,47,56,48]},
+    {seed:101,p:[.2,.2,.2,.2,.2],miss:0,type:'nature_earth',second:'artistic_indie',margin:0.0036,scores:[38,45,77,36,34,40,50,45]},
+    {seed:202,p:AGREE,miss:0,type:'luxe_gallery',second:'nature_earth',margin:0.6355,scores:[68,73,72,65,57,65,70,52]},
+    {seed:303,p:DISAGREE,miss:0,type:'cozy_family',second:'artistic_wild',margin:0.7631,scores:[42,32,45,40,26,40,38,30]},
+    {seed:404,p:[.45,.40,.10,.04,.01],miss:13,type:'nature_earth',second:'minimal_pure',margin:0.1082,scores:[65,67,68,63,64,68,61,63]},
+    {seed:505,p:[.05,.15,.60,.15,.05],miss:0,type:'sanctuary_deep',second:'nature_earth',margin:0.6174,scores:[49,48,55,44,53,47,56,48]},
   ];
   for(const c of cases){
     const res=score(a,sample(a,rng(c.seed),c.p,c.miss));

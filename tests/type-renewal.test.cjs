@@ -68,9 +68,12 @@ test('정밀 검사: 문항 세트와 채점 버전, 문구가 바뀐 문항의 
   const ctx=vm.createContext({});
   vm.runInContext(between(premium,'const P2_ITEMS=','function buildResponses(')+'globalThis.api={qid,P2_ITEMS};',ctx);
   const {qid,P2_ITEMS}=ctx.api;
-  assert.equal(P2_ITEMS.size,29);
+  assert.equal(P2_ITEMS.size,63);        // 1차 개정 29문항 + 2차 개정에서 새로 바뀐 34문항
   assert.equal(qid({},0),'P1-001');       // 문구가 그대로인 문항은 예전 ID를 유지한다
+  assert.equal(qid({},4),'P1-005');
   assert.equal(qid({},3),'P2-004');       // 문구가 바뀐 문항
+  assert.equal(qid({},6),'P2-007');
+  assert.equal(qid({},141),'P2-142');
   assert.equal(qid({},43),'P2-044');
   assert.equal(qid({},143),'P1-144');
   assert.equal(qid({id:'X-1'},3),'X-1');
@@ -143,8 +146,9 @@ test('결과 화면: 그다음으로 가까운 유형과 공감 문항이 결과
   assert.match(render,/\$\{buildNearTypeBlock\(t\)\}/);
   assert.match(render,/\$\{buildFitAsk\(t\)\}/);
   const restore=between(premium,'const renderSharedResult = async','if(window.SkoposAuth){');
-  assert.match(restore,/select\('id,scores,responses,scoring_version'\)/);
+  assert.match(restore,/select\('id,scores,responses,scoring_version,quiz_version,created_at'\)/);   // 검사일과 문항 세트를 결과지에 적는다
   assert.match(restore,/resultMeta = metaFromStored\(data\[0\], id\)/);
+  assert.match(restore,/resultInfo = infoFromStored\(data\[0\]\)/);
   // 안내 기준과 문구 고르기
   const ctx=vm.createContext({});
   vm.runInContext(between(premium,'const CLARITY=','// 저장된 결과(responses.m)')+'globalThis.api={CLARITY,clarityBand};',ctx);

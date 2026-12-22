@@ -209,7 +209,7 @@ nav{position:sticky;top:0;left:0;right:0;z-index:200;height:60px;display:flex;al
 
 /* ── 25p 확장 웹 결과지 ── */
 .radar-figure{display:flex;justify-content:center;margin:6px 0 22px}
-.radar-svg{width:min(320px,86vw);height:auto}
+.radar-svg{width:min(380px,92vw);height:auto}
 .rg-formula{display:flex;align-items:stretch;gap:8px;margin:14px 0 18px}
 .rg-f{flex:1;border-radius:12px;padding:12px 10px;text-align:center}
 .rg-f b{display:block;font-size:.8rem;margin-bottom:4px}
@@ -1303,7 +1303,7 @@ html{scroll-behavior:smooth}
 
     <div class="features-grid">
       <div class="feat"><div class="feat-icon">🧠</div><div class="feat-title">144문항 정밀 분석</div><div class="feat-desc">8개 영역을 각 18문항으로 깊이 측정해요</div></div>
-      <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">8영역 레이더 차트</div><div class="feat-desc">감각·공간·소품·컬러·라이프·관계·정체성·회복</div></div>
+      <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">8영역 레이더 차트</div><div class="feat-desc">빛·소리·촉감부터 쉼·회복까지 8개 영역을 한눈에</div></div>
       <div class="feat"><div class="feat-icon">🎯</div><div class="feat-title">10가지 공간 취향 유형</div><div class="feat-desc">8개 영역 심층 분석으로 내 유형 정밀 매칭</div></div>
       <div class="feat"><div class="feat-icon">🛋️</div><div class="feat-title">공간별 소품 처방</div><div class="feat-desc">거실·침실·주방·서재 각각 다른 처방 제공</div></div>
       <div class="feat"><div class="feat-icon">❌</div><div class="feat-title">구매 실패 방지 리스트</div><div class="feat-desc">내 유형이 사면 후회하는 것들</div></div>
@@ -1595,9 +1595,9 @@ const SECTION_INSIGHTS = {
       impl:'조명(특히 색온도)과 소재 선택에 가장 큰 비용을 투자하세요. 디머 조명, 간접등, 천연 섬유 패브릭은 사치가 아니라 회복의 필수 도구입니다.'
     },
     veryhigh:{
-      headline:'고감각 회복형',
+      headline:'감각이 매우 섬세한 편',
       body:'환경의 작은 자극도 깊게 느끼는 매우 섬세한 감각을 가지고 있어요. 미세한 소음, 색온도의 약한 차이, 소재의 거친 정도까지 분명하게 인지하는 편입니다. 이건 약점이 아니라 공간을 더 풍부하게 경험한다는 의미이고, 동시에 회복을 위해 조금 더 정돈된 환경이 필요한 타입이에요.',
-      behavior:'호텔에 들어서면 1분 안에 그 공간이 편한지 불편한지 판단합니다. 식당, 카페에서 자리에 따라 만족도가 크게 달라져요.',
+      behavior:'처음 들어선 공간이 편한지 불편한지를 빨리 알아채는 편이에요. 식당이나 카페에서도 자리에 따라 만족도가 크게 달라질 수 있어요.',
       impl:'집은 외부 자극을 잠시 내려놓는 "회복 캡슐"이 되어야 합니다. 방음 커튼, 디머 조명, 부드러운 패브릭, 향기 관리에 투자하세요. 이는 사치라기보다 컨디션을 지키는 생활 장치에 가깝습니다.'
     }
   },
@@ -1616,14 +1616,14 @@ const SECTION_INSIGHTS = {
     },
     high:{
       headline:'정돈된 구조 선호',
-      body:'가구의 라인, 동선의 효율성, 수납의 시스템화에 강한 만족을 느끼는 정돈형 타입이에요. 비대칭이거나 어수선한 배치를 보면 "정리해야지"라는 본능적 욕구가 일어나고, 잘 정돈된 공간에서 비로소 마음이 안정됩니다. 공간이 잘 짜여 있으면 머리도 잘 정리되는 사람이에요.',
+      body:'가구의 라인, 동선의 효율성, 수납의 시스템화에 강한 만족을 느끼는 편이에요. 비대칭이거나 어수선한 배치를 보면 "정리해야지"라는 본능적 욕구가 일어나고, 잘 정돈된 공간에서 비로소 마음이 안정됩니다. 공간이 잘 짜여 있으면 머리도 잘 정리되는 사람이에요.',
       behavior:'가구를 배치할 때 줄을 맞추고, 책장의 책 높이를 통일하려 하고, 매일 같은 자리에 같은 물건을 둡니다. "정리 = 휴식"인 사람입니다.',
       impl:'빌트인 수납, 시스템 가구, 균일한 높이의 책장에 적극 투자하세요. 잡동사니를 시야에서 차단하는 히든 수납이 만족도를 크게 올립니다.'
     },
     veryhigh:{
-      headline:'그리드 마스터형',
+      headline:'정돈된 구조가 꼭 필요한 편',
       body:'공간의 구조와 정렬에 대한 선호가 강한 타입이에요. 가구 사이의 간격, 벽과의 거리, 액자의 수평까지 자연스럽게 눈에 들어옵니다. 이는 까다로움이라기보다 시각적 질서에서 깊은 안정감을 얻는 감각이고, 동시에 디자인과 배치에 대한 안목이 좋다는 뜻이기도 해요.',
-      behavior:'가구 배치 후에 줄자로 거리를 재거나, 액자 수평계로 맞춥니다. 다른 사람 집에 갔을 때 어수선한 배치가 거슬려요.',
+      behavior:'가구 사이 간격이나 액자의 수평이 조금만 어긋나도 금방 눈에 들어오고, 맞춰 두어야 마음이 놓이는 편이에요.',
       impl:'모듈러 수납 시스템, 빌트인 가구, 시스템 책장에 큰 투자가 합리적입니다. 평수가 작아도 구조가 잘 잡힌 공간이 큰 평수의 어수선한 공간보다 훨씬 만족도가 높아요.'
     }
   },
@@ -1647,9 +1647,9 @@ const SECTION_INSIGHTS = {
       impl:'정기적으로 소품을 교체할 수 있도록, 디스플레이용 선반이나 콘솔 테이블 자리를 미리 마련하세요. 빈티지 마켓, 플리마켓, 여행지 쇼핑이 가장 큰 즐거움이 될 것입니다.'
     },
     veryhigh:{
-      headline:'오브제 마스터형',
-      body:'소품 하나하나에 깊은 의미와 이야기를 부여하는 진정한 큐레이터형이에요. 그저 예쁜 것이 아니라, 어디서 누가 어떻게 만들었는지, 그것이 왜 좋은지에 대한 명확한 기준이 있습니다. 공간은 단순한 거주지가 아니라 자신만의 박물관 같은 곳이에요.',
-      behavior:'도자기, 빈티지 가구, 작가의 작품, 손으로 만든 것 등에 안목이 있고 콜렉션이 점점 늘어납니다. 친구들이 인테리어 조언을 자주 구해요.',
+      headline:'소품 고르기에 공을 많이 들이는 편',
+      body:'소품 하나하나를 의미와 이야기를 따져 고르는 편이에요. 그저 예쁜 것이 아니라, 어디서 누가 어떻게 만들었는지, 그것이 왜 좋은지에 대한 명확한 기준이 있습니다. 공간은 단순한 거주지가 아니라 자신만의 박물관 같은 곳이에요.',
+      behavior:'도자기, 빈티지 가구, 작가의 작품, 손으로 만든 것에 눈이 가고, 마음에 드는 것을 하나씩 모으는 일을 즐기는 경향이 있어요.',
       impl:'작가 작품, 빈티지 원작, 핸드메이드 도자기 등 시간이 지나도 가치가 유지되는 아이템에 투자하세요. 이건 인테리어가 아니라 미술 컬렉션입니다.'
     }
   },
@@ -1673,9 +1673,9 @@ const SECTION_INSIGHTS = {
       impl:'처음 인테리어 계획 시 3~5색 팔레트를 정하고, 그 안에서 모든 가구, 소품을 선택하세요. 색감 통일이 공간의 격을 가장 빠르게 올려줍니다.'
     },
     veryhigh:{
-      headline:'컬러리스트형',
-      body:'색감과 소재의 결을 거의 화가 수준으로 감지하고 조율하는 타고난 감각의 소유자예요. 같은 화이트라도 웜화이트인지 쿨화이트인지, 같은 우드라도 오크인지 월넛인지 한눈에 파악합니다. 컬러와 소재가 조화롭지 않은 공간에 있으면 머무는 자체가 힘들어요.',
-      behavior:'인테리어 잡지, 핀터레스트를 보면서 무드보드를 만들고, 페인트 컬러칩을 모으는 것이 일상의 즐거움입니다. 친구들이 컬러 추천을 자주 구해요.',
+      headline:'색과 소재를 까다롭게 고르는 편',
+      body:'색감과 소재의 결을 아주 세밀하게 살피고 맞추는 편이에요. 같은 화이트라도 웜화이트인지 쿨화이트인지, 같은 우드라도 오크인지 월넛인지를 구분해서 고르려 합니다. 색과 소재가 어울리지 않는 공간에서는 오래 머물기 불편할 수 있어요.',
+      behavior:'인테리어 사진을 모아 무드보드를 만들거나 컬러칩을 비교해 보는 일을 즐기는 경향이 있어요.',
       impl:'인테리어를 계획할 때 컬러 전문가처럼 5~7색 팔레트를 먼저 짜고, 모든 구매를 그 안에서 결정하세요. 무드보드와 컬러 핀터레스트는 사치가 아니라 효율 도구입니다.'
     }
   },
@@ -1699,9 +1699,9 @@ const SECTION_INSIGHTS = {
       impl:'변신 가능한 가구(접이식 책상, 슬라이딩 파티션, 모듈러 소파)에 적극 투자하세요. 멀티 사용을 위한 조명(밝기 조절 가능한 디머)도 핵심입니다.'
     },
     veryhigh:{
-      headline:'공간 최대 활용형',
+      headline:'집을 여러 쓰임으로 꽉 채워 쓰는 편',
       body:'집을 단순히 살아가는 곳이 아니라, 일과 휴식, 창작, 관계 모든 활동의 베이스캠프로 디자인하는 타입이에요. 공간의 모든 구석을 의도적으로 활용하고, 시간대마다 다른 동선을 만듭니다. 집이 곧 라이프스타일 그 자체인 사람입니다.',
-      behavior:'새벽엔 책상이 명상 공간, 오전엔 작업실, 저녁엔 와인바, 주말엔 친구 모임 장소가 됩니다. 같은 공간이 변신해요.',
+      behavior:'같은 자리를 아침에는 작업 공간으로, 저녁에는 쉬는 자리로, 주말에는 모임 자리로 바꿔 쓰는 식의 활용을 좋아하는 편이에요.',
       impl:'빌트인 멀티펑션 가구, 무드 조명 시스템, 가변형 파티션 등 라이프스타일 디자인 자체에 투자하는 것이 의미 있습니다. 인테리어 컨설팅을 받는 것도 좋은 선택이에요.'
     }
   },
@@ -1725,9 +1725,9 @@ const SECTION_INSIGHTS = {
       impl:'확장형 식탁, 편안한 손님용 의자, 잘 보이지 않는 게스트 침구 보관 공간에 투자하세요. 거실 좌석도 모두 한 방향이 아닌 마주 보는 배치가 좋습니다.'
     },
     veryhigh:{
-      headline:'관계 중심형',
-      body:'집의 핵심 가치가 사람과의 연결이고, 함께 보내는 시간이 곧 삶의 핵심인 타입이에요. 손님이 자주 오는 것이 부담이 아니라 일상이고, 공간 설계 자체가 "여러 명이 함께 모일 수 있도록" 짜여 있습니다. 집은 자신만의 것이 아닌 모두의 공간이에요.',
-      behavior:'거의 매주 누군가를 초대하거나 모임이 있습니다. 가족, 친구가 부담 없이 들를 수 있는 분위기를 만드는 데 능숙해요.',
+      headline:'함께하는 시간이 중심인 편',
+      body:'집에서 가장 중요하게 여기는 것이 사람과 함께 보내는 시간인 편이에요. 손님이 오는 일이 부담보다 즐거움에 가깝고, 여러 명이 함께 모일 수 있는 구조를 바라는 경향이 있어요. 집을 나만의 곳보다 함께 쓰는 곳으로 여깁니다.',
+      behavior:'집에 사람을 초대하거나 함께 모이는 자리를 자주 만들고 싶어 하는 편이에요. 가족이나 친구가 부담 없이 들를 수 있는 분위기를 중요하게 여깁니다.',
       impl:'대형 식탁, 빌트인 게스트 베드, 여분 의자 보관 공간, 부엌과 다이닝의 오픈 구조에 적극 투자하세요. 손님이 함께 부엌에 머물 수 있는 아일랜드 테이블이 핵심 자산입니다.'
     }
   },
@@ -1747,13 +1747,13 @@ const SECTION_INSIGHTS = {
     high:{
       headline:'공간이 곧 나의 이야기',
       body:'공간 하나하나가 자기 정체성의 표현이고, 누가 와도 "이건 너답다"는 말을 들을 만한 독자적 색을 가진 타입이에요. 인테리어는 자기 자신을 알아가는 과정이자 표현 도구이고, 다른 사람과 똑같은 공간에 살고 싶지 않습니다.',
-      behavior:'친구들이 인테리어를 추천해달라고 자주 부탁합니다. 자기 집을 보여주는 것이 즐겁고, 사진 찍는 것도 좋아해요.',
+      behavior:'집에 온 사람에게 공간을 소개하는 일이 즐겁고, 마음에 드는 구석을 사진으로 남기기도 하는 편이에요.',
       impl:'다른 곳에서는 찾기 어려운 빈티지, 작가의 한정판, 직접 DIY한 가구에 투자하세요. 흔한 대량생산 아이템보다 빈티지 마켓, 작가 작품이 만족도가 큽니다.'
     },
     veryhigh:{
-      headline:'자기 표현 강한 큐레이터형',
-      body:'공간이 곧 자신의 정체성이고, 인테리어를 통해 자기 자신을 세상에 알리는 강한 표현 욕구를 가진 타입이에요. 다른 사람과 똑같은 공간은 견딜 수 없고, 자기만의 색이 명확히 드러나는 공간에서 비로소 살아있음을 느낍니다. 공간이 곧 작품이에요.',
-      behavior:'인테리어 SNS 운영, 블로그 포스팅, 잡지 인터뷰 같은 활동에 자연스럽게 참여합니다. 자기 집이 콘텐츠가 되는 것을 즐겨요.',
+      headline:'집에 나를 뚜렷이 드러내는 편',
+      body:'집을 통해 나를 표현하고 싶은 마음이 뚜렷한 편이에요. 어디서나 볼 수 있는 공간보다 자기만의 색이 분명히 드러나는 공간에서 더 큰 만족을 느끼는 경향이 있어요. 집을 하나의 작품처럼 가꾸고 싶어 합니다.',
+      behavior:'집을 꾸미는 과정과 결과를 기록하고 다른 사람과 나누는 일을 즐기는 경향이 있어요. 집이 나를 소개하는 방법이 되기를 바랍니다.',
       impl:'갤러리 월, 작가의 원작, 한정판 빈티지, 컬렉션 디스플레이에 큰 비용을 들여도 충분히 가치 있습니다. 집을 매개로 한 사회적 활동(브런치 모임, 인테리어 컨설팅 등)도 즐겁게 할 수 있어요.'
     }
   },
@@ -1777,9 +1777,9 @@ const SECTION_INSIGHTS = {
       impl:'매트리스, 침구, 거실 소파, 무드 조명에 큰 비용을 투자하는 것이 합리적입니다. 회복은 사치가 아니라 다음 주의 생산성을 위한 필수 인프라예요.'
     },
     veryhigh:{
-      headline:'회복 최우선형',
-      body:'외부 자극에 깊이 영향받고 회복에 많은 시간과 정성이 필요한 매우 예민한 타입이에요. 집은 단순한 거주지가 아니라 일상을 다시 정돈하게 해주는 회복 시스템이고, 그 시스템이 무너지면 일과 관계, 컨디션 모두에 영향을 줄 수 있습니다. 충분히 쉬는 건 게으름이 아니라 나를 돌보는 방식이에요.',
-      behavior:'외부 활동 후 1~2일은 의도적으로 집에 머물며 회복합니다. 다른 사람보다 회복에 시간이 더 필요해요.',
+      headline:'쉼이 가장 먼저인 편',
+      body:'집에서 충분히 쉬는 일을 무엇보다 먼저 챙기는 편이에요. 집은 단순한 거주지가 아니라 일상을 다시 정돈하게 해 주는 곳이고, 쉬는 환경이 흐트러지면 일과 관계, 컨디션에도 영향이 갈 수 있어요. 충분히 쉬는 건 게으름이 아니라 나를 돌보는 방식이에요.',
+      behavior:'바깥 활동이 많았던 뒤에는 집에 머물며 쉬는 시간을 따로 두려는 경향이 있어요. 쉬는 시간이 넉넉해야 다음 일정이 편해질 수 있어요.',
       impl:'매트리스, 침구, 방음, 디머 조명, 향기 관리, 부드러운 패브릭 모두에 적극 투자하세요. 이는 사치가 아니라 다음 일주일의 모든 활동을 가능하게 하는 기반 투자입니다.'
     }
   }
@@ -1789,11 +1789,12 @@ const SECTION_INSIGHTS = {
 // 영역별 공간심리학 해설 (2026-11-18 추가, 채점과 무관)
 const SECTION_SPACE = {"sensory":{"view":"같은 빛과 소리도 사람마다 받아들이는 세기가 다릅니다. 자극을 깊게 받아들이는 사람은 불편도 빨리 느끼지만, 잘 맞는 환경에서 얻는 편안함도 큽니다. 예민함은 고칠 점이 아니라 공간을 고르는 기준입니다.","tips":["저녁에는 천장등 대신 낮은 위치의 조명 하나만 켜 보기","가장 오래 앉는 자리에서 들리는 소리와 보이는 빛을 적어 보기","손이 자주 닿는 곳의 소재 하나 바꾸기"]},"spatial":{"view":"눈에 들어오는 물건이 많으면 쉬는 동안에도 주의가 계속 쓰입니다. 물건의 자리가 정해져 있고 내가 그 질서를 정했다는 느낌(통제감)이 안정감을 만듭니다. 천장과 가구의 높이도 영향을 줍니다. 낮고 아늑한 공간은 안정감을, 높고 트인 공간은 해방감을 주는 경향이 있습니다.","tips":["소파에 앉았을 때 보이는 면부터 비우기","자주 다니는 길에 걸리는 가구 하나 옮기기","키 큰 가구는 한쪽 벽으로 모아 시야 열기"]},"objects":{"view":"사람은 아끼는 물건을 자기의 일부처럼 느낍니다. 기억이 담긴 물건은 낯선 집을 내 집으로 바꾸는 역할을 합니다. 물건이 많은 것보다, 보여 줄 것과 넣어 둘 것이 나뉘지 않은 것이 불편의 원인인 경우가 많습니다.","tips":["가장 아끼는 물건 세 개의 자리를 먼저 정하기","보여 주는 선반은 한두 곳으로 모으기","모서리가 둥근 소품 하나로 방의 인상을 부드럽게 해 보기"]},"color":{"view":"사람은 나무, 돌, 식물처럼 자연을 떠올리게 하는 색과 소재에서 편안함을 느끼는 경향이 있습니다(생명친화 가설). 색의 효과는 사람과 상황에 따라 다르므로, 유행하는 색보다 내가 오래 봐도 편한 색이 기준입니다.","tips":["마음에 드는 공간 사진 다섯 장에서 반복되는 색 세 가지 찾기","샘플은 낮과 저녁에 각각 보기","넓은 면은 차분하게, 바꾸기 쉬운 패브릭에 색 쓰기"]},"life":{"view":"자리는 행동을 부릅니다. 일하는 자리와 쉬는 자리가 같으면 쉬어도 일이 떠오르기 쉽습니다. 내 마음대로 쓸 수 있는 자리(슈필라움)가 작게라도 있을 때 집에서 보내는 시간이 지겹지 않습니다.","tips":["하루를 시간순으로 적고 활동마다 자리를 짝지어 보기","일하는 자리에서 침대가 보이지 않게 방향 바꾸기","취미 도구를 꺼내는 데 걸리는 단계 줄이기"]},"social":{"view":"사람은 상대와의 거리로 편안함을 조절합니다(프록시믹스). 가까운 사이라도 늘 가까이 있고 싶은 것은 아닙니다. 함께 있을 때와 혼자 있을 때를 스스로 고를 수 있을 때 관계도 편해집니다(프라이버시 조절).","tips":["식탁과 소파에서 서로 앉는 거리와 방향 살펴보기(마주 보기, 나란히, 비스듬히)","각자 방해받지 않는 자리와 시간 정하기","함께 사는 사람과 서로의 결과를 놓고 다른 점 이야기하기"]},"identity":{"view":"집은 내가 어떤 사람인지를 확인하는 장소입니다(장소 정체성). 남의 기준으로 꾸민 집은 예뻐도 내 집 같지 않을 수 있습니다. 비싼 것으로 채우는 것보다 내 취향과 관심이 드러나는 것이 내 집이라는 느낌을 만듭니다.","tips":["집에서 가장 나다운 곳 한 곳과 가장 남의 집 같은 곳 한 곳 고르기","싫은 것부터 적고 하나씩 줄이기","바꾸기 쉬운 벽 한 면이나 선반 하나를 내 취향 자리로 정하기"]},"restore":{"view":"사람은 등 뒤가 막혀 있고 앞이 트인 자리에서 편안함을 느끼는 경향이 있습니다(조망-은신 이론). 나무나 하늘처럼 애쓰지 않아도 눈이 가는 풍경은 지친 주의를 쉬게 합니다(주의회복이론).","tips":["소파나 침대를 벽에 등지고 문이나 창이 보이는 방향으로 놓기","쉬는 자리에서 보이는 곳에 식물이나 창밖 풍경 두기","잠자리에서 보이는 물건 줄이기"]}};
 
+// 단계 이름(getScoreScale)과 같은 점수에서 나눈다: 잔잔한 편 → low, 은은한 정도·균형 잡힌 → mid, 뚜렷한 욕구 → high, 매우 강한 욕구 → veryhigh
 function getScoreLevel(score){
   const v = Number(score) || 0;
-  if(v <= 30) return 'low';
+  if(v <= 20) return 'low';
   if(v <= 60) return 'mid';
-  if(v <= 85) return 'high';
+  if(v <= 80) return 'high';
   return 'veryhigh';
 }
 
@@ -1819,14 +1820,14 @@ function getScoreScale(score){
 }
 
 const SECS=[
-  {key:'sensory', label:'빛·소리·촉감 민감도', legacyLabel:'감각·자극 처리', sub:'밝기·소음·소재가 편안함에 주는 영향',  color:'#E91E8C', icon:'🧠'},
-  {key:'spatial', label:'동선·정리 욕구', legacyLabel:'공간·구조 욕구', sub:'수납·가구 배치·이동 동선에 대한 선호', color:'#FF9800', icon:'📐'},
-  {key:'objects', label:'소품·살림 취향', legacyLabel:'소품·오브제 취향',sub:'집 안 물건을 고르고 놓는 기준',   color:'#7CB342', icon:'🏺'},
-  {key:'color',   label:'색감·소재 취향', legacyLabel:'컬러·소재 언어', sub:'색·질감·패턴을 느끼는 방식',    color:'#29B6F6', icon:'🎨'},
-  {key:'life',    label:'집에서 보내는 시간', legacyLabel:'라이프스타일',   sub:'집에서 쉬고 일하고 먹는 생활 패턴',   color:'#AB47BC', icon:'☕'},
-  {key:'social',  label:'함께 사는 방식', legacyLabel:'관계·소속 욕구', sub:'가족·파트너·손님과 공간을 나누는 방식',    color:'#FF7043', icon:'🏡'},
-  {key:'identity',label:'나를 드러내는 취향', legacyLabel:'자아표현·정체성',sub:'집에 나다운 분위기를 담는 방식',       color:'#26A69A', icon:'✨'},
-  {key:'restore', label:'쉼·회복 욕구', legacyLabel:'회복·안정 욕구', sub:'집에서 에너지를 되찾는 방식',     color:'#5C6BC0', icon:'🌙'},
+  {key:'sensory', short:'빛·소리·촉감', label:'빛·소리·촉감 민감도', legacyLabel:'감각·자극 처리', sub:'밝기·소음·소재가 편안함에 주는 영향',  color:'#E91E8C', icon:'🧠'},
+  {key:'spatial', short:'동선·정리', label:'동선·정리 욕구', legacyLabel:'공간·구조 욕구', sub:'수납·가구 배치·이동 동선에 대한 선호', color:'#FF9800', icon:'📐'},
+  {key:'objects', short:'소품·살림', label:'소품·살림 취향', legacyLabel:'소품·오브제 취향',sub:'집 안 물건을 고르고 놓는 기준',   color:'#7CB342', icon:'🏺'},
+  {key:'color', short:'색감·소재',   label:'색감·소재 취향', legacyLabel:'컬러·소재 언어', sub:'색·질감·패턴을 느끼는 방식',    color:'#29B6F6', icon:'🎨'},
+  {key:'life', short:'집에서 보내는 시간',    label:'집에서 보내는 시간', legacyLabel:'라이프스타일',   sub:'집에서 쉬고 일하고 먹는 생활 패턴',   color:'#AB47BC', icon:'☕'},
+  {key:'social', short:'함께 사는|방식',  label:'함께 사는 방식', legacyLabel:'관계·소속 욕구', sub:'가족·파트너·손님과 공간을 나누는 방식',    color:'#FF7043', icon:'🏡'},
+  {key:'identity', short:'나를 드러내는|취향',label:'나를 드러내는 취향', legacyLabel:'자아표현·정체성',sub:'집에 나다운 분위기를 담는 방식',       color:'#26A69A', icon:'✨'},
+  {key:'restore', short:'쉼·회복', label:'쉼·회복 욕구', legacyLabel:'회복·안정 욕구', sub:'집에서 에너지를 되찾는 방식',     color:'#5C6BC0', icon:'🌙'},
 ];
 
 // ═══════════════════════════════════════
@@ -1847,25 +1848,25 @@ const QS=[
  t:'형광등 아래 오래 있으면 이유 없이 피곤해진다.',
  keys:{A:{sensory_low:2,restore:1},D:{sensory_high:1}}},
 {s:0,type:'scale',
- t:'가구나 침구를 살 때는 직접 만져 보고 촉감이 마음에 들어야 고른다.',
+ t:'까슬하거나 차가운 소재가 살에 닿으면 금방 신경이 쓰인다.',
  keys:{A:{material:2,cozy:1},D:{minimal_m:1}}},
 {s:0,type:'scale',
  t:'소파나 침구를 고를 때 촉감이 디자인보다 중요하다.',
  keys:{A:{material:2,cozy:1},D:{aesthetic:1}}},
 {s:0,type:'choice',
  t:'집에서 가장 신경 쓰이는 감각 자극은?',
- o:[{l:'빛 (너무 밝거나 흐린 것)',g:{sensory_low:2,light:2}},
+ o:[{l:'빛 (너무 밝거나 흐린 것)',g:{sensory_low:2}},
     {l:'소리 (소음·잡음·울림)',g:{sensory_low:2,sound:2}},
     {l:'촉감 (거칠거나 차가운 소재)',g:{material:2,cozy:1}},
     {l:'시각 (어수선함·색깔 충돌)',g:{visual:2,minimal_m:1}}]},
 {s:0,type:'scale',
- t:'공간에 아무런 소리도 없는 완전한 고요함이 불편하기보다 오히려 편하다.',
+ t:'아무 소리도 없는 완전히 고요한 공간이 편하다.',
  keys:{A:{sensory_low:2,solo:1},D:{social_s:1,energy:1}}},
 {s:0,type:'scale',
  t:'해가 잘 드는 날과 흐린 날, 집에서 느끼는 기분 차이가 큰 편이다.',
  keys:{A:{light:2,natural_n:1},D:{sensory_high:2}}},
 {s:0,type:'scale',
- t:'향기(아로마·캔들·섬유유연제 등)가 공간의 분위기를 크게 바꾼다고 생각한다.',
+ t:'집에서 좋아하는 향이 나면 기분이 눈에 띄게 좋아진다.',
  keys:{A:{material:1,cozy:1,restore:1},D:{minimal_m:1}}},
 {s:0,type:'choice',
  t:'가장 선호하는 조명 환경은?',
@@ -1880,49 +1881,49 @@ const QS=[
  t:'공간의 색감이 너무 강렬하거나 원색이면 오래 있기 불편하다.',
  keys:{A:{sensory_low:2,neutral:1},D:{art:2,bold:1}}},
 {s:0,type:'scale',
- t:'카페나 식당에서 조명·소음·온도 때문에 자리를 옮기거나 일찍 나온 적이 있다.',
+ t:'카페나 식당에서 조명·소음·온도 때문에 자리를 옮기거나 일찍 나오는 편이다.',
  keys:{A:{sensory_low:3},D:{sensory_high:2}}},
 {s:0,type:'choice',
  t:'같은 공간에 있는데 남들보다 더 예민하게 반응하는 것은?',
  o:[{l:'온도 (조금만 춥거나 더워도 신경 쓰임)',g:{sensory_low:2,cozy:1}},
-    {l:'빛 (창문 각도·형광등 색깔까지)',g:{sensory_low:2,light:2}},
+    {l:'빛 (창문 각도·형광등 색깔까지)',g:{sensory_low:2}},
     {l:'소리 (백색소음·에어컨 소리도 들림)',g:{sensory_low:3}},
     {l:'별로 없다 (웬만한 건 다 괜찮다)',g:{sensory_high:3,adaptable:2}}]},
 {s:0,type:'scale',
- t:'새로 이사한 공간이 아직 낯설어도 소재가 좋으면 금방 편해진다.',
- keys:{A:{material:2,sensory_low:1},D:{visual:1}}},
+ t:'낯선 숙소에서도 침구나 수건의 감촉이 좋으면 금방 마음이 놓인다.',
+ keys:{A:{material:2,sensory_low:1},D:{}}},
 {s:0,type:'scale',
  t:'집에 있을 때는 음악이나 TV 소리가 있는 편이 좋다.',
  keys:{A:{social_s:1,energy:1},D:{solo:2,sensory_low:1}}},
 {s:0,type:'choice',
  t:'소파를 고를 때 가장 먼저 확인하는 것은?',
  o:[{l:'패브릭 (앉았을 때 촉감)',g:{material:3,cozy:2}},
-    {l:'디자인 (공간과의 어울림)',g:{aesthetic:2,visual:2}},
+    {l:'디자인 (공간과의 어울림)',g:{aesthetic:2}},
     {l:'크기·기능 (눕기 좋은지)',g:{function:2,cozy:1}},
     {l:'소재 내구성 (오래 쓸 수 있는지)',g:{function:2,minimal_m:1}}]},
 {s:0,type:'scale',
- t:'카페에서 자리를 고를 때 빛이 드는 창가보다 벽을 등진 조용한 구석 자리로 먼저 간다.',
- keys:{A:{sensory_low:2,solo:1},D:{natural_n:1,social_s:1}}},
+ t:'카페에서는 사람이 오가는 자리보다 벽을 등진 조용한 구석 자리를 먼저 찾는다.',
+ keys:{A:{sensory_low:2,solo:1},D:{social_s:1}}},
 
 // ── 영역 2: 공간·구조 욕구 (Q19~Q36) ──────────────────────────
 {s:1,type:'scale',
  t:'가구 배치가 살짝 어긋나 있으면 눈에 거슬려서 직접 옮겨야 직성이 풀린다.',
  keys:{A:{control:3,grid:2},D:{flow:2}}},
 {s:1,type:'scale',
- t:'물건이 조금 나와 있거나 어질러져 있어도 크게 신경 쓰이지 않는다.',
+ t:'물건이 조금 나와 있어야 오히려 사람 사는 집 같아 편하다.',
  keys:{A:{adaptable:2},D:{control:2,minimal_m:1}}},
 {s:1,type:'scale',
  t:'히든 수납(문 달린 수납, 붙박이장)이 오픈 선반보다 훨씬 더 좋다.',
  keys:{A:{minimal_m:2,control:2},D:{display:2,art:1}}},
 {s:1,type:'choice',
  t:'이상적인 거실 레이아웃은?',
- o:[{l:'소파 +TV 중심 (편안한 영상 공간)',g:{cozy:2,function:2}},
+ o:[{l:'소파 + TV 중심 (편안한 영상 공간)',g:{cozy:2,function:2}},
     {l:'소파 없이 러그·쿠션 (바닥 생활)',g:{natural_n:2,free:1}},
-    {l:'소파 +작은 테이블 (미니멀)',g:{minimal_m:2,control:1}},
-    {l:'소파 +다양한 오브제 (풍성한 연출)',g:{display:2,art:2}}]},
+    {l:'소파 + 작은 테이블 (미니멀)',g:{minimal_m:2,control:1}},
+    {l:'소파 + 다양한 오브제 (풍성한 연출)',g:{display:2,art:2}}]},
 {s:1,type:'scale',
  t:'천장이 낮은 공간에 오래 있으면 답답해진다.',
- keys:{A:{open:2,luxe:1},D:{cozy:1}}},
+ keys:{A:{open:2},D:{cozy:1}}},
 {s:1,type:'scale',
  t:'방으로 나뉜 구조보다 거실과 주방이 벽 없이 이어진 트인 구조가 좋다.',
  keys:{A:{open:2,social_s:2},D:{solo:2,sensory_low:1}}},
@@ -1933,7 +1934,7 @@ const QS=[
     {l:'분위기 (요리하고 싶어지는 인테리어)',g:{aesthetic:2,cozy:1}},
     {l:'청소 편의성 (쉽게 닦이는 소재)',g:{function:2,minimal_m:1}}]},
 {s:1,type:'scale',
- t:'침실에 TV나 모니터 없이 순수한 수면 공간으로만 쓰는 게 이상적이다.',
+ t:'침실은 TV나 모니터 없이 잠만 자는 공간으로 쓰고 싶다.',
  keys:{A:{sensory_low:2,restore:2},D:{function:1,cozy:1}}},
 {s:1,type:'scale',
  t:'홈오피스·서재 공간이 따로 있어야 집에서 집중이 된다.',
@@ -1943,7 +1944,7 @@ const QS=[
  o:[{l:'전부 숨김 (아무것도 안 보이게)',g:{minimal_m:3,control:2}},
     {l:'자주 쓰는 건 오픈 (나머지는 숨김)',g:{function:2,organised:2}},
     {l:'오픈 선반 (보기 좋게 디스플레이)',g:{display:3,art:1}},
-    {l:'덜 소유하기 (수납 자체를 줄임)',g:{minimal_m:2,free:2}}]},
+    {l:'덜 소유하기 (수납 자체를 줄임)',g:{minimal_m:2}}]},
 {s:1,type:'scale',
  t:'공간에 동선이 막히거나 가구가 걸리는 느낌이 나면 답답하다.',
  keys:{A:{control:2,function:2},D:{cozy:1}}},
@@ -1958,9 +1959,9 @@ const QS=[
     {l:'미니멀한 정돈 (깔끔한 상태)',g:{minimal_m:2,control:2}}]},
 {s:1,type:'scale',
  t:'가구는 크고 묵직한 것보다 가볍고 이동하기 쉬운 것이 좋다.',
- keys:{A:{free:2,adaptable:2},D:{luxe:1,grid:1}}},
+ keys:{A:{free:2,adaptable:2},D:{luxe:1}}},
 {s:1,type:'scale',
- t:'욕실·드레스룸에 투자하는 것이 거실 인테리어만큼 중요하다고 생각한다.',
+ t:'욕실이나 옷방에도 거실만큼 공을 들이고 싶다.',
  keys:{A:{luxe:2,identity:2},D:{function:1}}},
 {s:1,type:'choice',
  t:'새 집으로 이사할 때 가장 먼저 설계하고 싶은 공간은?',
@@ -1969,7 +1970,7 @@ const QS=[
     {l:'주방 (요리·식사가 일상이니까)',g:{family:2,function:2}},
     {l:'서재·홈오피스 (집중 공간이 핵심)',g:{solo:2,control:2}}]},
 {s:1,type:'scale',
- t:'바닥 소재(원목/타일/카펫)가 집 전체 분위기를 결정한다고 생각한다.',
+ t:'집을 고친다면 다른 곳보다 바닥 소재부터 바꾸고 싶다.',
  keys:{A:{material:2,aesthetic:1},D:{function:1}}},
 {s:1,type:'scale',
  t:'수납이 조금 줄더라도 키 큰 수납장보다 낮은 가구로 시야를 열어 두고 싶다.',
@@ -1987,13 +1988,13 @@ const QS=[
  o:[{l:'스토리 (어디서 왔는지, 누가 만들었는지)',g:{story:3,earth:2}},
     {l:'디자인 (생김새와 아름다움)',g:{aesthetic:2,art:1}},
     {l:'기능 (실제로 쓸 수 있어야)',g:{function:3,minimal_m:1}},
-    {l:'분위기 (공간과 잘 어울리는지)',g:{aesthetic:2,visual:2}}]},
+    {l:'분위기 (공간과 잘 어울리는지)',g:{aesthetic:2}}]},
 {s:2,type:'scale',
  t:'여행에서 사온 소품이나 기념품을 집에 두고 가끔 꺼내보는 걸 좋아한다.',
  keys:{A:{story:2,identity:1},D:{minimal_m:2}}},
 {s:2,type:'scale',
  t:'핸드메이드 도자기·목공 제품처럼 약간의 불완전함이 있는 소품이 좋다.',
- keys:{A:{earth:3,story:2},D:{luxe:1,grid:1}}},
+ keys:{A:{earth:3,story:2},D:{luxe:1}}},
 {s:2,type:'choice',
  t:'벽면을 꾸민다면?',
  o:[{l:'아무것도 안 건다 (여백이 최고)',g:{minimal_m:3,blank:2}},
@@ -2001,22 +2002,22 @@ const QS=[
     {l:'사진·추억 소품 (나의 이야기)',g:{story:2,family:1,identity:2}},
     {l:'선반·식물 (기능과 자연을 함께)',g:{natural_n:2,function:1}}]},
 {s:2,type:'scale',
- t:'조명 기구 자체가 소품이자 예술품이 될 수 있다고 생각한다.',
+ t:'조명은 밝기만큼 생김새도 따져서 고른다.',
  keys:{A:{art:2,aesthetic:2},D:{function:2}}},
 {s:2,type:'scale',
  t:'새 물건보다 누군가 오래 쓴 중고·빈티지 가구나 소품에 더 마음이 간다.',
  keys:{A:{vintage:3,story:1},D:{luxe:1}}},
 {s:2,type:'choice',
- t:'오브제·소품에 가장 많이 쓰는 예산 범위는?',
- o:[{l:'개당 2만원 이하 (저렴하게 자주)',g:{cozy:1,free:1}},
-    {l:'개당 5~20만원 (선별해서 좋은 것)',g:{luxe:1,aesthetic:1}},
-    {l:'개당 30만원 이상 (적게 사지만 제대로)',g:{luxe:3,quality:2}},
-    {l:'소품보다 가구에 투자 (소품은 최소)',g:{minimal_m:2,function:2}}]},
+ t:'소품 하나를 산다면 어느 쪽에 가깝나요?',
+ o:[{l:'2만 원 이하로 가볍게, 자주',g:{cozy:1,free:1}},
+    {l:'5~20만 원으로 골라서 좋은 것',g:{luxe:1,aesthetic:1}},
+    {l:'30만 원 이상이라도 제대로 된 하나',g:{luxe:3,quality:2}},
+    {l:'소품보다 가구에 쓴다 (소품은 최소)',g:{minimal_m:2,function:2}}]},
 {s:2,type:'scale',
- t:'빈티지 소품이나 골동품에 매력을 느낀다.',
+ t:'벼룩시장이나 중고 가게에서 오래된 물건을 구경하는 일이 즐겁다.',
  keys:{A:{vintage:3,story:2},D:{minimal_m:1}}},
 {s:2,type:'scale',
- t:'캔들, 아로마 디퓨저, 향초 같은 향기 소품이 집에 꼭 있어야 한다.',
+ t:'캔들이나 디퓨저 같은 향기 소품이 집에 꼭 있어야 한다.',
  keys:{A:{cozy:2,sensory_low:1,restore:1},D:{minimal_m:1,sensory_high:1}}},
 {s:2,type:'choice',
  t:'쿠션과 러그를 고를 때 우선순위는?',
@@ -2031,13 +2032,13 @@ const QS=[
  t:'소품을 살 때 "이게 10년 뒤에도 좋아 보일까?"를 생각한다.',
  keys:{A:{quality:2,timeless:2},D:{free:1,art:1}}},
 {s:2,type:'choice',
- t:'드라이플라워, 프리저브드 플라워에 대한 생각은?',
- o:[{l:'너무 좋다 (집에 있거나 사고 싶다)',g:{natural_n:2,earth:2,cozy:1}},
-    {l:'생화가 더 좋다',g:{natural_n:2,story:1}},
-    {l:'관리가 편해서 좋다',g:{function:1,cozy:1}},
-    {l:'소품보다 화분이 낫다',g:{natural_n:2,function:1}}]},
+ t:'집에 두는 꽃과 식물은 어느 쪽이 좋은가요?',
+ o:[{l:'손이 덜 가는 말린 꽃',g:{natural_n:2,earth:2,cozy:1}},
+    {l:'철마다 바꾸는 생화',g:{natural_n:2,story:1}},
+    {l:'오래 키우는 화분',g:{natural_n:2,function:1}},
+    {l:'따로 두지 않는다',g:{minimal_m:1,function:1}}]},
 {s:2,type:'scale',
- t:'장식용 소품은 없어도 크게 아쉽지 않다.',
+ t:'장식용 소품은 되도록 두지 않는 편이 좋다.',
  keys:{A:{function:2,minimal_m:1},D:{aesthetic:2,display:2}}},
 {s:2,type:'scale',
  t:'집에 미술 작품(원화·판화·사진 작품)을 걸어 두고 싶다.',
@@ -2047,7 +2048,7 @@ const QS=[
  o:[{l:'다 정리하고 보이지 않게',g:{minimal_m:3,control:2}},
     {l:'예쁜 것만 선별해서 전시',g:{display:2,aesthetic:2}},
     {l:'좋아하는 것들 다 꺼내두기',g:{display:1,cozy:1,story:1}},
-    {l:'없애는 것이 답 (최소 보유)',g:{minimal_m:3,free:1}}]},
+    {l:'없애는 것이 답 (최소 보유)',g:{minimal_m:3}}]},
 
 // ── 영역 4: 컬러·소재 언어 (Q55~Q72) ──────────────────────────
 {s:3,type:'choice',
@@ -2057,7 +2058,7 @@ const QS=[
     {l:'차콜·딥 그린·네이비 (무게감 있는)',g:{luxe:2,bold:1}},
     {l:'원색 포인트 + 중성 배경',g:{art:2,bold:2,identity:1}}]},
 {s:3,type:'scale',
- t:'공간에 패턴(체크·스트라이프·플로럴 등)이 들어가면 오히려 생동감이 있다.',
+ t:'공간에 패턴(체크·스트라이프·플로럴 등)이 들어가면 생동감이 있어 좋다.',
  keys:{A:{bold:2,art:2},D:{minimal_m:2,neutral:2}}},
 {s:3,type:'scale',
  t:'소재를 여러 겹 겹쳐 쓰는 것(린넨 위에 니트 쿠션, 러그 위에 담요)을 좋아한다.',
@@ -2069,7 +2070,7 @@ const QS=[
     {l:'화이트 오크·애쉬 (결이 예쁜)',g:{aesthetic:2,natural_n:1}},
     {l:'나무 소재 잘 안 씀 (다른 소재 선호)',g:{industrial:1,minimal_m:1}}]},
 {s:3,type:'scale',
- t:'메탈 소재(황동·금·구리)가 들어간 소품이 공간을 고급스럽게 만든다고 생각한다.',
+ t:'황동이나 금빛 금속이 들어간 소품에 끌린다.',
  keys:{A:{luxe:3,aesthetic:1},D:{earth:1,natural_n:1}}},
 {s:3,type:'scale',
  t:'공간에 색상이 3가지 이상 들어가면 어수선하게 느껴진다.',
@@ -2078,17 +2079,17 @@ const QS=[
  t:'바닥 소재로 가장 원하는 것은?',
  o:[{l:'원목 마루 (따뜻하고 자연스러운)',g:{natural_n:3,cozy:2}},
     {l:'대리석·타일 (고급스럽고 선명한)',g:{luxe:3,aesthetic:1}},
-    {l:'콘크리트·에폭시 (산업적이고 모던)',g:{industrial:2,grid:2}},
+    {l:'콘크리트·에폭시 (산업적이고 모던)',g:{industrial:2}},
     {l:'카펫·카펫 타일 (부드럽고 따뜻한)',g:{cozy:2,material:2}}]},
 {s:3,type:'scale',
  t:'벽지나 커튼의 색과 소재는 무난하기만 하면 충분하다.',
  keys:{A:{function:1,neutral:1},D:{material:2,aesthetic:1}}},
 {s:3,type:'scale',
- t:'집에 블랙 또는 다크 컬러를 포인트로 쓰는 것이 세련되어 보인다.',
- keys:{A:{luxe:1,bold:1,grid:1},D:{cozy:1,natural_n:1}}},
+ t:'집에 검정이나 짙은 색을 포인트로 쓰고 싶다.',
+ keys:{A:{luxe:1,bold:1},D:{cozy:1,natural_n:1}}},
 {s:3,type:'choice',
  t:'가장 피하고 싶은 컬러·소재 조합은?',
- o:[{l:'원색 +원색 (너무 강렬함)',g:{neutral:2,sensory_low:1}},
+ o:[{l:'원색 + 원색 (너무 강렬함)',g:{neutral:2,sensory_low:1}},
     {l:'차갑고 딱딱한 소재들만 (온기 없는)',g:{cozy:2,material:2}},
     {l:'너무 밋밋한 무채색만 (개성 없는)',g:{bold:1,art:1,identity:1}},
     {l:'빈티지와 모던 섞인 (통일감 없는)',g:{control:2,minimal_m:1}}]},
@@ -2108,7 +2109,7 @@ const QS=[
  t:'그린 계열(세이지·포레스트·올리브) 컬러가 집에 있으면 마음이 편해진다.',
  keys:{A:{natural_n:2,restore:1},D:{bold:1}}},
 {s:3,type:'scale',
- t:'공간의 포인트 컬러 하나가 전체 개성을 결정한다고 생각한다.',
+ t:'집에 눈에 띄는 포인트 색 하나는 꼭 두고 싶다.',
  keys:{A:{bold:2,identity:2},D:{neutral:2,minimal_m:1}}},
 {s:3,type:'choice',
  t:'선호하는 벽 마감은?',
@@ -2120,7 +2121,7 @@ const QS=[
  t:'계절에 따라 컬러 포인트를 바꾸는 것(봄=핑크, 겨울=딥 블루)을 해보고 싶다.',
  keys:{A:{display:1,art:1,identity:1},D:{minimal_m:1,control:1}}},
 {s:3,type:'scale',
- t:'골드·황금색 소품이 하나 있으면 공간이 더 고급스러워 보인다.',
+ t:'대리석이나 벨벳처럼 묵직하고 고급스러운 소재에 끌린다.',
  keys:{A:{luxe:3,aesthetic:1},D:{earth:1,minimal_m:1}}},
 
 // ── 영역 5: 라이프스타일·루틴 (Q73~Q90) ──────────────────────────
@@ -2131,7 +2132,7 @@ const QS=[
     {l:'식구들과 함께 아침을 준비하고 먹기',g:{family:3,social_s:1}},
     {l:'나를 위해 제대로 차려 먹는 아침',g:{solo:1,cozy:2,function:1}}]},
 {s:4,type:'scale',
- t:'집에서 요리를 즐기고 주방 시간이 하루 중 중요한 루틴이다.',
+ t:'집에서 요리하는 시간이 즐겁다.',
  keys:{A:{family:2,cozy:2,function:2},D:{minimal_m:1,solo:1}}},
 {s:4,type:'scale',
  t:'집에서 일이나 공부에 집중할 수 있는 환경을 갖추는 것이 중요하다.',
@@ -2146,7 +2147,7 @@ const QS=[
  t:'집에 운동(홈트·요가·스트레칭)을 할 수 있는 자리가 따로 있으면 좋겠다.',
  keys:{A:{function:2,control:1,health:2},D:{cozy:1}}},
 {s:4,type:'scale',
- t:'반신욕·입욕제·향초처럼 욕실에서 보내는 시간을 중요하게 생각한다.',
+ t:'반신욕처럼 욕실에서 천천히 보내는 시간을 중요하게 생각한다.',
  keys:{A:{luxe:2,restore:2,cozy:1},D:{function:1,minimal_m:1}}},
 {s:4,type:'choice',
  t:'가장 바라는 저녁 시간의 모습은?',
@@ -2161,16 +2162,16 @@ const QS=[
  t:'잠들기 전 시간(독서·스트레칭·아로마 등)을 위한 환경을 갖추고 싶다.',
  keys:{A:{restore:2,sensory_low:1,cozy:1},D:{function:1,adaptable:1}}},
 {s:4,type:'choice',
- t:'집에서 가장 많은 시간을 보내는 활동은?',
+ t:'집에서 가장 공들이고 싶은 시간은?',
  o:[{l:'휴식·넷플릭스·유튜브',g:{cozy:2,restore:2}},
     {l:'요리·식사·음식 준비',g:{family:2,cozy:1,function:1}},
     {l:'일·공부·창작',g:{solo:2,control:2}},
     {l:'운동·스트레칭·헬스',g:{function:2,health:2}}]},
 {s:4,type:'scale',
- t:'집에 손님을 초대하는 것을 즐기고 그 준비 과정도 좋다.',
+ t:'집에 손님을 초대하는 일이 즐겁다.',
  keys:{A:{social_s:3,family:1},D:{solo:2,sensory_low:1}}},
 {s:4,type:'scale',
- t:'식물 관리(물주기·분갈이·가지치기)를 번거롭지 않게 즐긴다.',
+ t:'식물 돌보는 일(물 주기, 분갈이)이 번거롭기보다 즐겁다.',
  keys:{A:{natural_n:3,routine:2},D:{function:1,minimal_m:1}}},
 {s:4,type:'choice',
  t:'집에서 가장 피하고 싶은 상황은?',
@@ -2185,11 +2186,11 @@ const QS=[
  t:'반려동물과 함께 지내기 좋은 집이었으면 좋겠다.',
  keys:{A:{family:2,natural_n:1,cozy:1},D:{minimal_m:1,control:1}}},
 {s:4,type:'choice',
- t:'집 인테리어를 바꾸는 주기는?',
- o:[{l:'1~2년마다 (자주 바꾸는 편)',g:{art:1,identity:1,bold:1}},
-    {l:'3~5년마다 (어느 정도 정착 후)',g:{quality:1,timeless:1}},
-    {l:'한 번 정하면 10년 이상 (잘 안 바꿈)',g:{timeless:2,minimal_m:1}},
-    {l:'소품만 바꿈 (큰 것은 그대로)',g:{display:1,adaptable:2}}]},
+ t:'집 분위기를 얼마나 자주 바꾸고 싶은가요?',
+ o:[{l:'1~2년마다 새롭게',g:{art:1,identity:1,bold:1}},
+    {l:'3~5년마다 한 번씩',g:{quality:1,timeless:1}},
+    {l:'한 번 정하면 10년 이상 그대로',g:{timeless:2,minimal_m:1}},
+    {l:'큰 것은 두고 소품만 자주',g:{display:1,adaptable:2}}]},
 {s:4,type:'scale',
  t:'집 청소를 하면서 스트레스가 풀리고 개운한 느낌을 받는다.',
  keys:{A:{control:2,restore:1},D:{adaptable:1}}},
@@ -2202,14 +2203,14 @@ const QS=[
  t:'언제 손님이 와도 맞이할 수 있는 집이었으면 좋겠다.',
  keys:{A:{social_s:3,family:1},D:{solo:2,sensory_low:1}}},
 {s:5,type:'scale',
- t:'집에서는 함께 쓰는 공간(거실·식탁)이 각자의 개인 공간만큼 중요하다.',
+ t:'내 방보다 거실이나 식탁처럼 함께 쓰는 곳을 꾸미는 데 더 마음이 간다.',
  keys:{A:{family:2,social_s:2},D:{solo:2}}},
 {s:5,type:'choice',
  t:'이상적인 집의 형태는?',
  o:[{l:'혼자 쓰는 1인 공간 (완전한 나만의 것)',g:{solo:3,control:2}},
     {l:'파트너와 둘이 (선택된 한 사람)',g:{intimacy:3,cozy:1}},
     {l:'가족과 함께 (소음과 온기가 있는)',g:{family:3,social_s:1}},
-    {l:'커뮤니티 (친구들이 드나드는)',g:{social_s:3,open:1}}]},
+    {l:'커뮤니티 (친구들이 드나드는)',g:{social_s:3}}]},
 {s:5,type:'scale',
  t:'함께 사는 사람과 인테리어 취향이 다르다면, 내 취향을 조금 양보하고 맞춰 갈 수 있다.',
  keys:{A:{social_s:1,adaptable:2},D:{control:2,solo:1}}},
@@ -2220,7 +2221,7 @@ const QS=[
  t:'거실이 어떤 곳이었으면 하나요?',
  o:[{l:'혼자만의 시간을 보내는 곳',g:{solo:3,sensory_low:1}},
     {l:'둘이서 영상 보고 이야기하는 곳',g:{intimacy:3,cozy:1}},
-    {l:'식구가 모두 모이는 곳',g:{family:3,open:1}},
+    {l:'식구가 모두 모이는 곳',g:{family:3}},
     {l:'손님을 맞이하는 곳',g:{social_s:3,aesthetic:1}}]},
 {s:5,type:'scale',
  t:'집을 꾸밀 때 아이가 지내기 좋은 환경인지를 중요하게 본다.',
@@ -2236,12 +2237,12 @@ const QS=[
     {l:'이야기 나누고 게임하기',g:{social_s:2,family:2}}]},
 {s:5,type:'scale',
  t:'집에서 파티나 소모임을 여는 것을 좋아한다.',
- keys:{A:{social_s:3,open:1},D:{solo:2,sensory_low:1}}},
+ keys:{A:{social_s:3},D:{solo:2,sensory_low:1}}},
 {s:5,type:'scale',
  t:'집에 사람이 없을 때(혼자 있을 때)가 오히려 더 기운이 난다.',
  keys:{A:{solo:3,sensory_low:1},D:{family:2,social_s:2}}},
 {s:5,type:'choice',
- t:'손님에게 집을 보여줄 때 가장 신경 쓰이는 곳은?',
+ t:'손님에게 집을 보여줄 때 가장 신경 쓰이는 것은?',
  o:[{l:'전체적인 인테리어 스타일',g:{aesthetic:2,identity:1}},
     {l:'정돈·청결 상태',g:{control:2,minimal_m:1}},
     {l:'아늑하고 편안한 분위기',g:{cozy:2,social_s:1}},
@@ -2259,7 +2260,7 @@ const QS=[
     {l:'바 테이블·아일랜드 (캐주얼하게)',g:{social_s:2,function:1}},
     {l:'아예 없음 (소파에서 먹음)',g:{cozy:1,minimal_m:1,free:1}}]},
 {s:5,type:'scale',
- t:'집에서 혼자 밥 먹는 것도 나름 즐기고 나쁘지 않다.',
+ t:'집에서 혼자 먹는 밥도 충분히 즐겁다.',
  keys:{A:{solo:2,adaptable:1},D:{family:2,intimacy:1}}},
 {s:5,type:'scale',
  t:'함께 사는 사람이 있더라도 각자의 공간은 각자 취향대로 꾸미는 것이 좋다.',
@@ -2288,8 +2289,8 @@ const QS=[
  t:'인테리어 잡지·SNS를 자주 보고 거기서 영감을 많이 받는다.',
  keys:{A:{aesthetic:2,display:1,art:1},D:{identity:1,timeless:1}}},
 {s:6,type:'scale',
- t:'DIY·직접 만들거나 꾸미는 것에 매력을 느낀다.',
- keys:{A:{story:2,earth:2,identity:1},D:{luxe:1,quality:1}}},
+ t:'가구나 소품을 직접 만들거나 고쳐 쓰는 일에 매력을 느낀다.',
+ keys:{A:{story:2,earth:2,identity:1},D:{luxe:1}}},
 {s:6,type:'choice',
  t:'나에게 인테리어란?',
  o:[{l:'나를 표현하는 언어',g:{identity:3,art:1}},
@@ -2315,7 +2316,7 @@ const QS=[
  t:'빈티지·앤틱 가구를 모던 공간에 믹스하는 것이 매력적이다.',
  keys:{A:{vintage:2,art:2,identity:1},D:{minimal_m:1,control:1}}},
 {s:6,type:'choice',
- t:'10년 후 내 집에서 일어나는 일은?',
+ t:'10년 뒤 내 집에서 가장 바라는 장면은?',
  o:[{l:'조용히 혼자 사유하는 아침',g:{solo:3,sensory_low:1,restore:2}},
     {l:'사랑하는 사람들과 저녁 식사',g:{family:3,social_s:2}},
     {l:'무언가를 창조·작업하는 공간',g:{art:2,identity:3}},
@@ -2333,10 +2334,10 @@ const QS=[
     {l:'계절·기분에 따라 바꿈 (유동형)',g:{bold:1,identity:1,adaptable:1}},
     {l:'아직 나만의 스타일 찾는 중',g:{identity:1,adaptable:2}}]},
 {s:6,type:'scale',
- t:'집은 무난하고 깔끔하면 충분하고, 내 취향이 꼭 드러날 필요는 없다.',
+ t:'집은 취향을 드러내는 곳이라기보다 무난하고 깔끔하면 되는 곳이다.',
  keys:{A:{adaptable:1,minimal_m:1},D:{identity:2}}},
 {s:6,type:'scale',
- t:'집 인테리어가 내 직업·라이프스타일과 연결되어야 한다고 생각한다.',
+ t:'내가 하는 일이나 취미가 집 안에 자연스럽게 드러나 있으면 좋겠다.',
  keys:{A:{identity:2,control:1},D:{adaptable:1}}},
 {s:6,type:'choice',
  t:'인테리어 스타일에서 가장 중요하게 생각하는 가치는?',
@@ -2369,7 +2370,7 @@ const QS=[
  o:[{l:'옷 갈아입고 소파에 쓰러지기',g:{restore:3,cozy:2}},
     {l:'손 씻고 주방으로 (뭔가 만들기)',g:{cozy:2,family:1}},
     {l:'방 정리하고 환경 리셋',g:{control:2,restore:1}},
-    {l:'침대나 쿠션에 누워 핸드폰',g:{restore:2,cozy:1}}]},
+    {l:'따뜻한 물로 씻고 나오기',g:{restore:2,cozy:1}}]},
 {s:7,type:'scale',
  t:'공간이 어수선하면 아무리 피곤해도 정리를 먼저 하고 쉰다.',
  keys:{A:{control:3,restore:1},D:{cozy:1,adaptable:2}}},
@@ -2389,7 +2390,7 @@ const QS=[
  t:'집에서 제대로 쉬지 못한 날은 밖에서도 마음이 편하지 않다.',
  keys:{A:{restore:3,sensory_low:2},D:{adaptable:2,social_s:1}}},
 {s:7,type:'choice',
- t:'명절이나 가족 행사 후 집에 돌아왔을 때?',
+ t:'명절이나 큰 모임을 마치고 집에 돌아왔을 때 나는?',
  o:[{l:'너무 피곤해서 바로 쓰러짐',g:{restore:3,sensory_low:1}},
     {l:'집이 따뜻해서 기분 좋아짐',g:{cozy:3,restore:1}},
     {l:'정리부터 하고 싶어짐',g:{control:2,restore:1}},
@@ -2402,12 +2403,12 @@ const QS=[
  keys:{A:{restore:2,control:1,cozy:1},D:{free:1,adaptable:1}}},
 {s:7,type:'choice',
  t:'이상적인 침실의 조건은?',
- o:[{l:'완전한 암막 +방음 (감각 차단)',g:{sensory_low:3,restore:3}},
+ o:[{l:'완전한 암막 + 방음 (감각 차단)',g:{sensory_low:3,restore:3}},
     {l:'부드러운 소재 + 따뜻한 빛',g:{cozy:3,material:2,restore:1}},
-    {l:'자연광 +식물 (자연스러운 기상)',g:{natural_n:3,light:1,restore:1}},
+    {l:'자연광 + 식물 (자연스러운 기상)',g:{natural_n:3,light:1,restore:1}},
     {l:'미니멀하고 깔끔 (아무것도 없는)',g:{minimal_m:3,restore:1}}]},
 {s:7,type:'scale',
- t:'조명이나 배치, 정리를 바꾼 뒤 집에서 쉬는 느낌이 달라진 경험이 있다.',
+ t:'조명이나 가구 배치가 조금만 달라져도 쉬는 느낌이 크게 달라진다.',
  keys:{A:{restore:2,identity:2},D:{adaptable:1}}},
 {s:7,type:'scale',
  t:'집을 나설 때 잘 정돈된 상태로 두고 나가야 돌아올 때 기분이 좋다.',
@@ -3555,6 +3556,7 @@ let cur=0,ans={},qTimer=null,timerEl=null,elapsed=0;
 let _advanceT=null; // 선택 후 다음 문항 이동 예약 (한 번만)
 let resultType=null,isPaid=false;
 let resultMeta=null;   // 결과 부가 정보 {t2: 그다음으로 가까운 유형 id, d: 1·2순위 유형 점수 차이, un: 답하지 못한 문항 수, sv: 채점 버전}
+let resultInfo=null;   // 검사 정보 {date: 검사한 날, qv: 문항 세트, sv: 채점 버전, answered: 답한 문항 수, total: 전체 문항 수, re: 다시 물은 문항 수, id: 결과 번호}
 let retryPass=false;   // 시간이 지나 넘어간 문항을 다시 묻는 중인지
 let _reAsked=0;        // 다시 물은 문항 수
 let resultScores = {};
@@ -3887,7 +3889,7 @@ function startQuiz(paid){
 // 실제 검사를 시작하는 함수 (연령 선택 완료 후)
 function beginQuiz(paid){
   isPaid = paid||false;
-  cur=0;ans={};retryPass=false;_reAsked=0;resultMeta=null;
+  cur=0;ans={};retryPass=false;_reAsked=0;resultMeta=null;resultInfo=null;
   runResult._running = false; // 결과 실행 플래그 리셋
   clearProgress(); // 새로 시작하므로 이전 진행 상태 삭제
   show('sq');
@@ -3982,7 +3984,7 @@ function restoreAns(qi,idx){
 }
 
 // 응답 원본 (문항 ID: 문항에 id가 있으면 그것, 없으면 문항 번호. 문구가 P2.0에서 바뀐 문항만 P2-, 그대로인 문항은 P1-을 유지해 버전이 달라도 같은 문항끼리 이어 볼 수 있다)
-const P2_ITEMS=new Set([4,16,20,44,49,52,53,62,73,75,77,78,79,81,86,87,91,92,94,96,97,99,100,103,104,107,124,127,134]);
+const P2_ITEMS=new Set([4,7,9,13,15,16,18,20,22,26,33,35,43,44,45,46,47,49,51,52,53,56,59,62,63,64,69,72,73,74,75,77,78,79,81,82,83,84,86,87,88,91,92,94,96,97,99,100,102,103,104,106,107,113,120,124,125,127,132,134,138,141,142]);
 function qid(q,i){ return q.id || ((P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); }
 function buildResponses(){
   const items=QS.map((q,i)=>{
@@ -4074,11 +4076,11 @@ function nextQ(){
 // 함께 사는 방식은 높을수록 "관계 중심", 낮을수록 "혼자만의 공간 중시"라 혼자 지향 문항을 뒤집는다.
 const SEC_ITEM_DIR={
   0:{0:1,1:1,2:1,3:1,4:1,6:1,7:1,8:1,10:1,11:1,12:1,14:1,15:-1,17:1},
-  1:{18:1,19:-1,20:1,25:1,26:1,28:1,29:1},
+  1:{18:1,19:-1,20:1,25:1,26:1,28:1,29:1,132:1,142:1},
   2:{36:1,37:1,39:1,40:1,42:1,43:1,45:1,46:1,48:1,51:-1,52:1},
   3:{55:1,56:1,58:1,59:1,61:-1,62:1,64:1,67:1,68:1,70:1,71:1},
   4:{73:1,74:1,76:1,77:1,80:1,82:1,83:1,85:-1,86:1,88:1,89:1},
-  5:{90:1,91:1,93:1,94:1,96:1,97:-1,99:1,100:-1,102:-1,103:1,105:-1,106:-1},
+  5:{90:1,91:1,93:1,96:1,97:-1,99:1,100:-1,102:-1,103:1,105:-1,106:-1},
   6:{108:1,109:1,112:1,115:1,118:1,120:1,121:1,123:-1,124:1},
   7:{126:1,127:1,129:1,130:1,133:-1,135:1,136:1,139:1,141:1},
 };
@@ -4224,6 +4226,7 @@ function runResult(){
     const{type,scores}=res;
     resultType=type;
     resultMeta=(res.second&&Number.isFinite(res.margin))?{t2:res.second.id,d:res.margin,un:unansweredCount(),sv:SCORING_VERSION}:null;
+    resultInfo={date:new Date(),qv:QUIZ_VERSION,sv:SCORING_VERSION,answered:QS.length-unansweredCount(),total:QS.length,re:_reAsked,id:''};
     trackEvent('premium_quiz_complete',{result_type:type.id,paid:isPaid});
     try{ window.SkoposTrack && SkoposTrack.event('premium_quiz_complete',{result_type:type.id}); }catch(e){}
     saveResult(type.id);
@@ -4755,7 +4758,8 @@ function buildKoreanHomeBlock(t){
 
 // 8영역 레이더 차트 (25p 완전판 10페이지 반영)
 function buildRadarSVG(t,scores){
-  const labels=['감각','공간','소품','컬러','라이프','관계','정체성','회복'];
+  // 축 이름은 아래 점수표의 영역 이름과 같은 말을 쓴다 (SECS.short, "|"는 줄바꿈)
+  const labels=SECS.map(sec=>String(sec.short||sec.label).split('|'));
   const vals=SECS.map(sec=>getSectionScore(t, scores, sec, 50));
   const cx=150, cy=152, R=102, N=8;
   const pt=(i,r)=>{const a=-Math.PI/2 + i*2*Math.PI/N; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];};
@@ -4764,8 +4768,14 @@ function buildRadarSVG(t,scores){
   const axes=Array.from({length:N},(_,i)=>{const [x,y]=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#EFE8DC" stroke-width="1"/>`;}).join('');
   const poly=vals.map((v,i)=>pt(i,R*Math.max(8,v)/100).map(n=>n.toFixed(1)).join(',')).join(' ');
   const dots=vals.map((v,i)=>{const[x,y]=pt(i,R*Math.max(8,v)/100);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#E91E8C"/>`;}).join('');
-  const labelEls=labels.map((lb,i)=>{const [x,y]=pt(i,R+22);return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#3A3E53">${lb}</text>`;}).join('');
-  return `<svg class="radar-svg" viewBox="0 0 300 304" role="img" aria-label="8개 영역 욕구 프로파일 레이더 차트">${rings}${axes}<polygon points="${poly}" fill="rgba(233,30,140,.15)" stroke="#E91E8C" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labelEls}</svg>`;
+  // 위아래 축은 가운데 맞춤, 오른쪽 축은 왼쪽 맞춤, 왼쪽 축은 오른쪽 맞춤으로 그림 밖에 적는다
+  const labelEls=labels.map((lines,i)=>{
+    const [x,y]=pt(i,R+12);
+    const anchor=(i===0||i===4)?'middle':(i<4?'start':'end');
+    const y0=(i===0)?y-4-(lines.length-1)*14:(i===4)?y+13:y+4-(lines.length-1)*7;
+    return lines.map((ln,k)=>`<text x="${x.toFixed(1)}" y="${(y0+k*14).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#3A3E53">${ln}</text>`).join('');
+  }).join('');
+  return `<svg class="radar-svg" viewBox="-44 0 388 304" role="img" aria-label="8개 영역 욕구 프로파일 레이더 차트">${rings}${axes}<polygon points="${poly}" fill="rgba(233,30,140,.15)" stroke="#E91E8C" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labelEls}</svg>`;
 }
 
 // ── 그다음으로 가까운 유형과 뚜렷함 안내 ─────────────────────────────
@@ -4781,6 +4791,21 @@ function metaFromStored(row, mainId){
   const t2=TYPE_MAP[canonTypeId(String(m.t2||''))]; const d=Number(m.d);
   if(!t2||t2.id===canonTypeId(mainId)||!Number.isFinite(d)||d<0) return null;
   return {t2:t2.id, d, un:(Number.isInteger(m.un)&&m.un>0)?m.un:0, sv:String(row.scoring_version||resp.sv||'')};
+}
+// 저장된 결과에서 검사 정보를 읽는다. 검사일은 결과를 저장한 날짜(created_at)다.
+function infoFromStored(row){
+  const resp=(row&&row.responses&&typeof row.responses==='object')?row.responses:null;
+  const d=(row&&row.created_at)?new Date(row.created_at):null;
+  const items=(resp&&Array.isArray(resp.items))?resp.items:null;
+  return {
+    date:(d&&!isNaN(d))?d:null,
+    qv:String((row&&row.quiz_version)||(resp&&resp.v)||''),
+    sv:String((row&&row.scoring_version)||(resp&&resp.sv)||''),
+    answered:items?items.filter(x=>Array.isArray(x)&&x[1]!==null&&x[1]!==undefined).length:null,
+    total:items?items.length:QS.length,
+    re:(resp&&Number.isInteger(resp.re)&&resp.re>0)?resp.re:0,
+    id:(row&&row.id!=null)?String(row.id):''
+  };
 }
 function typeLine(tp){ return krText(String((tp&&tp.name)||'').replace(/\[\[\/?hl\]\]/g,'')); }
 // 유형 지도 안내 문장. 유형이 하나뿐인 그룹은 그룹 이름을 따로 말하지 않는다.
@@ -4944,18 +4969,18 @@ function renderResult(t,scores){
     <div class="analysis-block" data-anchor id="sec-about" data-toc-label="리포트 읽는 법">
       <div class="ab-tag">📖 ABOUT SDTI</div>
       <div class="ab-title">이 리포트를 읽는 법</div>
-      <p style="font-size:.82rem;color:var(--gray);line-height:1.7;margin-bottom:4px">SDTI는 "어떤 집이 예쁜가"가 아니라 "어떤 공간에서 내가 회복되는가"를 측정하는 검사예요. 보이지 않는 공간 욕구를 8개 영역으로 측정하고, 10가지 유형으로 구조화합니다.</p>
+      <p style="font-size:.82rem;color:var(--gray);line-height:1.7;margin-bottom:4px">SDTI는 "어떤 집이 예쁜가"가 아니라 "어떤 공간에서 내가 회복되는가"를 살펴보는 검사예요. 144문항의 답을 8개 영역 점수와 10가지 유형, 두 가지로 정리해 보여 드려요.</p>
       <div class="rg-formula">
-        <div class="rg-f" style="background:#F3F1FB"><b style="color:#5C4FD3">공간 욕구</b><span>8개 영역으로 측정되는<br>타고난 공간 성향</span></div>
+        <div class="rg-f" style="background:#F3F1FB"><b style="color:#5C4FD3">공간 욕구</b><span>8개 영역으로 살펴본<br>나의 공간 성향</span></div>
         <div class="rg-op">×</div>
         <div class="rg-f" style="background:#F1F7F3"><b style="color:#2E8B57">공간 환경</b><span>지금 내가 사는 집의<br>실제 조건</span></div>
         <div class="rg-op">=</div>
         <div class="rg-f" style="background:#FBF4EA"><b style="color:#B07D3C">회복과 몰입</b><span>맞으면 충전기,<br>어긋나면 방전기</span></div>
       </div>
       <div class="concept-grid">
-        <div class="concept-card"><b>🌊 공간 욕구</b><em>Space Desire</em><p>의식하든 못하든 공간에 강하게 끌리는 마음. 취향보다 깊은 층에 있어 유행이 바뀌어도 잘 변하지 않아요.</p></div>
+        <div class="concept-card"><b>🌊 공간 욕구</b><em>Space Desire</em><p>의식하든 못하든 공간에 끌리는 마음. 유행을 따라 바뀌는 취향보다 오래 이어지는 경향이 있지만, 삶의 조건이 바뀌면 함께 달라질 수 있어요.</p></div>
         <div class="concept-card"><b>🗣️ 공간 언어</b><em>Space Language</em><p>욕구를 실제 공간으로 번역한 결과물. 소재, 조명, 색, 배치, 수납 방식이 모두 공간 언어예요.</p></div>
-        <div class="concept-card"><b>🧭 공간 욕구 유형</b><em>Space Type</em><p>8개 영역 점수의 조합으로 나타나는 성향. 유형은 규정하는 틀이 아니라, 선택을 빠르게 만드는 나침반이에요.</p></div>
+        <div class="concept-card"><b>🧭 공간 욕구 유형</b><em>Space Type</em><p>유형은 144문항 전체의 답으로, 영역 점수는 영역을 직접 묻는 문항으로 따로 계산해요. 그래서 유형과 TOP 3 영역이 조금 다르게 보일 수 있어요. 유형은 규정하는 틀이 아니라, 선택을 빠르게 만드는 나침반이에요.</p></div>
         <div class="concept-card"><b>📏 욕구와 현실의 간격</b><em>Gap</em><p>내 욕구와 지금 집 사이의 간격. 간격이 큰 영역이 나를 조용히 지치게 하는 영역이에요.</p></div>
       </div>
     </div>
@@ -5173,11 +5198,11 @@ function renderResult(t,scores){
       <div class="principle-card"><div class="pc-no">원칙 3</div><b>욕구는 삶의 단계에 따라 변해요</b><p>이사, 결혼, 출산, 독립 같은 공간 전환기에는 욕구 구조가 재편되곤 합니다. 큰 전환기를 지난 뒤에는 재검사로 나의 지도를 갱신해 보세요.</p></div>
       <div class="faq-mini">
         <div class="fm-q">Q. 두 유형 사이에 있는 것 같아요</div>
-        <div class="fm-a">자연스러운 일이에요. 유형은 가장 강한 결을 대표로 보여주는 것이고, 위의 8개 영역 프로파일이 유형 이름보다 언제나 더 정확합니다. ${(resultMeta&&TYPE_MAP[resultMeta.t2])?`결과 카드 바로 아래에 그다음으로 가까운 유형(${krText(TYPE_MAP[resultMeta.t2].plain)})을 함께 적어 두었으니, 두 설명에서 나와 맞는 부분을 같이 참고해 보세요. `:''}경계에 있다면 두 유형의 처방 중 끌리는 쪽을 먼저 실험해 보세요.</div>
+        <div class="fm-a">자연스러운 일이에요. 유형은 가장 강한 결을 대표로 보여주는 것이라, 위의 8개 영역 점수를 함께 보면 나를 더 자세히 읽을 수 있어요. ${(resultMeta&&TYPE_MAP[resultMeta.t2])?`결과 카드 바로 아래에 그다음으로 가까운 유형(${krText(TYPE_MAP[resultMeta.t2].plain)})을 함께 적어 두었으니, 두 설명에서 나와 맞는 부분을 같이 참고해 보세요. `:''}경계에 있다면 두 유형의 처방 중 끌리는 쪽을 먼저 실험해 보세요.</div>
         <div class="fm-q">Q. 가족과 유형이 달라요</div>
         <div class="fm-a">다른 것이 정상이에요. 아래 "같이 살 때 조율" 섹션을 함께 읽어 보세요. 상대의 결과지가 있다면 두 지도를 겹쳐 보는 것이 가장 빠른 대화법입니다.</div>
         <div class="fm-q">Q. 결과가 매번 조금씩 다르게 나올 수 있나요</div>
-        <div class="fm-a">그날의 컨디션과 상황에 따라 응답이 달라질 수 있어요. 다만 핵심 욕구 상위권은 대체로 안정적으로 유지됩니다. 큰 변화가 느껴진다면 삶의 조건이 바뀌었다는 신호일 수 있어요.</div>
+        <div class="fm-a">그날의 컨디션과 상황에 따라 응답이 달라질 수 있어요. 점수 차이가 작은 영역끼리는 순서가 바뀔 수 있으니, 순위 하나하나보다 높게 나온 영역들을 묶어서 봐 주세요. 큰 변화가 느껴진다면 삶의 조건이 바뀌었다는 신호일 수 있어요.</div>
       </div>
     </div>
 
@@ -5567,6 +5592,7 @@ async function saveScores(typeId, scores, isRetry){
     clearProgress();
     showSaveRetry(false);
     if(isRetry) toast('결과를 계정에 저장했어요.', 3000);
+    if(savedId && resultInfo && !resultInfo.id && resultType?.id === typeId) resultInfo.id = String(savedId);   // 결과지에 적는 결과 번호
     if(savedId && resultType?.id === typeId){
       const url = new URL(window.location.href);
       url.searchParams.set('result_id', String(savedId));
@@ -6636,7 +6662,9 @@ async function downloadPDF(){
     const PINK_GRAD = 'linear-gradient(90deg,#DC1478,#E91E8C)';
     const secColors = Array(8).fill('#DC1478');
     const budgetColors = ['#DC1478','#DC1478','#DC1478','#DC1478'];
-    const today = new Date().toLocaleDateString('ko-KR');
+    const today = new Date().toLocaleDateString('ko-KR');   // PDF를 만든 날 (발급일)
+    // 검사일은 검사를 마친 날이다. 나중에 다시 내려받아도 바뀌지 않는다.
+    const testDay = (resultInfo && resultInfo.date instanceof Date && !isNaN(resultInfo.date)) ? resultInfo.date.toLocaleDateString('ko-KR') : today;
     const PDF_TOTAL = 22; // 총 페이지 수 (확장 완전판 + 욕구×현실 체크)
 
     // ── 페이지별 HTML 생성 함수 ──────────────────────────────
@@ -6737,7 +6765,8 @@ async function downloadPDF(){
         <div style="margin-top:160px;position:relative;z-index:1">
           <div style="font-size:12px;letter-spacing:.25em;color:#E91E8C;font-weight:800;margin-bottom:26px">SPACE DESIRE TYPE INVENTORY</div>
           <div style="font-size:34px;font-weight:900;line-height:1.5;color:#fff">${coverName}<br>SDTI 공간 욕구<br>정밀 리포트입니다.</div>
-          <div style="margin-top:26px;font-size:12.5px;color:rgba(255,255,255,.65)">검사일 ${today} · 144문항 정밀 검사 · 전 ${PDF_TOTAL}페이지</div>
+          <div style="margin-top:26px;font-size:12.5px;color:rgba(255,255,255,.65)">검사일 ${testDay} · 144문항 정밀 검사 · 전 ${PDF_TOTAL}페이지</div>
+          <div style="margin-top:5px;font-size:11px;color:rgba(255,255,255,.45)">발급일 ${today}</div>
           <div style="margin-top:18px;display:inline-block;border:1.5px solid #E91E8C;border-radius:40px;padding:9px 26px;font-size:13px;font-weight:800;color:#FF9BCB">당신의 유형 · ${krText(t.plain)}</div>
         </div>
         <div style="position:absolute;left:0;right:0;bottom:${coverChar?132:200}px;text-align:center">
@@ -6762,9 +6791,9 @@ async function downloadPDF(){
     // PAGE 2 , 🆕 SDTI 소개 + 리포트의 네 가지 언어
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const conceptCards = [
-      {icon:'🌊', name:'공간 욕구', en:'Space Desire', body:'공간에 대해, 의식하든 못하든 강하게 끌리는 마음이에요. 욕구는 취향보다 깊은 층에 있어서 유행이 바뀌어도 잘 변하지 않아요. 욕구가 충족되는 공간에서 사람은 빠르게 회복됩니다.'},
+      {icon:'🌊', name:'공간 욕구', en:'Space Desire', body:'공간에 대해, 의식하든 못하든 끌리는 마음이에요. 유행을 따라 바뀌는 취향보다 오래 이어지는 경향이 있지만, 이사나 결혼처럼 삶의 조건이 바뀌면 함께 달라질 수 있어요. 욕구가 채워지는 공간에서는 쉬기가 한결 수월해집니다.'},
       {icon:'🗣️', name:'공간 언어', en:'Space Language', body:'욕구를 실제 공간으로 번역한 결과물이에요. 소재, 조명, 색, 배치, 수납 방식이 모두 공간 언어입니다. 같은 욕구라도 집의 조건에 따라 다른 공간 언어로 표현될 수 있어요.'},
-      {icon:'🧭', name:'공간 욕구 유형', en:'Space Type', body:'8개 영역 점수의 조합으로 나타나는 당신의 공간 성향이에요. 6개의 큰 그룹 아래 모두 10가지 유형이 있습니다. 유형은 당신을 규정하는 틀이 아니라, 선택을 빠르게 만드는 나침반이에요.'},
+      {icon:'🧭', name:'공간 욕구 유형', en:'Space Type', body:'144문항 전체의 답에서 가장 두드러진 결에 붙인 이름이에요. 8개 영역 점수와는 따로 계산해서, 유형과 TOP 3 영역이 조금 다르게 보일 수 있어요. 6개의 큰 그룹 아래 10가지 유형이 있고, 유형은 당신을 규정하는 틀이 아니라 선택을 빠르게 만드는 나침반이에요.'},
       {icon:'📏', name:'욕구와 현실의 간격', en:'Gap', body:'내 욕구와 지금 집의 상태 사이 간격이에요. 간격이 큰 영역이 나를 조용히 지치게 하는 영역입니다. 이 리포트의 처방은 그 간격을 좁히는 순서로 설계되어 있어요. 간격은 5페이지에서 직접 체크해 볼 수 있어요.'},
     ].map(c=>`
       <div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:14px;padding:20px 22px">
@@ -6782,12 +6811,12 @@ async function downloadPDF(){
       ${innerHeader(2,PDF_TOTAL)}
       <div class="pdf-section-tag">ABOUT SDTI</div>
       <div class="pdf-section-title">SDTI는 무엇을 측정하나요?</div>
-      <div class="pdf-section-sub">SDTI(Space Desire Type Inventory)는 "어떤 집이 예쁜가"가 아니라 "어떤 공간에서 내가 회복되는가"를 측정하는 검사예요. 사람마다 자극을 처리하는 방식, 안전하다고 느끼는 조건, 머물고 싶어지는 공간의 조건이 다릅니다. SDTI는 이 보이지 않는 차이를 8개 욕구 영역으로 측정하고, 10가지 공간 욕구 유형으로 구조화합니다.</div>
+      <div class="pdf-section-sub">SDTI(Space Desire Type Inventory)는 "어떤 집이 예쁜가"가 아니라 "어떤 공간에서 내가 회복되는가"를 측정하는 검사예요. 사람마다 자극을 처리하는 방식, 안전하다고 느끼는 조건, 머물고 싶어지는 공간의 조건이 다릅니다. SDTI는 144문항의 답을 8개 영역 점수와 10가지 공간 욕구 유형, 두 가지로 정리해 보여 드려요.</div>
 
       <div style="display:flex;align-items:stretch;gap:10px;margin:6px 0 22px">
         <div style="flex:1;background:#FDF0F6;border:1px solid #F3D3E4;border-radius:12px;padding:16px;text-align:center">
           <div style="font-size:12px;font-weight:800;color:#DC1478;margin-bottom:6px">공간 욕구</div>
-          <div style="font-size:11px;color:#6b6b80;line-height:1.6">8개 영역으로 측정되는<br>나의 타고난 공간 성향</div>
+          <div style="font-size:11px;color:#6b6b80;line-height:1.6">8개 영역으로 살펴본<br>나의 공간 성향</div>
         </div>
         <div style="align-self:center;font-size:18px;font-weight:800;color:#C9A96E">×</div>
         <div style="flex:1;background:#FBF6EC;border:1px solid #e8dcc8;border-radius:12px;padding:16px;text-align:center">
@@ -6807,7 +6836,7 @@ async function downloadPDF(){
 
       <div class="pdf-insight" style="margin-top:20px">
         <div class="pdf-insight-icon">📚</div>
-        <div class="pdf-insight-text">SDTI는 환경심리학의 주의회복이론, 조망과 은신 이론, 감각 민감도 연구, 긍정심리학의 웰빙 이론을 참고해 설계되었으며, 검사 문항·해석 체계와 검사 엔진은 한국저작권위원회에 정식 등록된 검사 도구입니다.</div>
+        <div class="pdf-insight-text">SDTI는 환경심리학의 주의회복이론, 조망과 은신 이론, 감각 민감도 연구, 긍정심리학의 웰빙 이론을 참고해 설계한 자기 보고식 검사예요. SDTI의 검사 문항과 검사 엔진은 한국저작권위원회에 저작권 등록되어 법적으로 보호받고 있습니다.</div>
       </div>
     </div></div>`;
     let cN1 = makeContainer(pIntroHtml);
@@ -6844,7 +6873,7 @@ async function downloadPDF(){
       <div class="pdf-section-sub">SDTI의 10가지 유형은 6개의 큰 그룹으로 묶여요. 그룹마다 한두 가지 유형이 있어요. ${typePlaceHtml(t)}</div>
       <div style="margin:10px 0 20px">${typeMapRows}</div>
       ${siblingType?`<div class="pdf-behavior-box">
-        <div class="pdf-behavior-text">같은 그룹의 <strong>${krText(siblingType.plain)}</strong>과는 큰 뿌리를 공유하지만, 그 뿌리가 공간에서 드러나는 방식이 달라요. 유형 이름이 비슷해 보여도 8개 영역 점수의 조합이 다르면 맞는 처방도 달라집니다. 다음 페이지부터는 10가지 중에서도 ${krText(t.plain)}에게 맞춘 분석과 처방만 담았어요.</div>
+        <div class="pdf-behavior-text">같은 그룹의 <strong>${krText(siblingType.plain)}</strong>과는 큰 뿌리를 공유하지만, 그 뿌리가 공간에서 드러나는 방식이 달라요. 같은 그룹이어도 144문항의 답에서 두드러진 결이 다르면 맞는 처방도 달라집니다. 다음 페이지부터는 10가지 중에서도 ${krText(t.plain)}에게 맞춘 분석과 처방만 담았어요.</div>
       </div>`:''}
       ${nearPdf?`<div class="pdf-behavior-box" style="margin-top:12px">
         <div class="pdf-behavior-text"><strong>그다음으로 가까운 유형: ${krText(nearPdf.plain)}${charOf(nearPdf.id)?' ('+charOf(nearPdf.id).name+')':''}</strong><br>${nearTypeNote(t,nearPdf,clarityBand(resultMeta.d))}${(clarityBand(resultMeta.d)!=='clear'&&pairTip(t.id,nearPdf.id))?`<br><strong>${pairHeading(t.id,nearPdf.id)}:</strong> ${pairTip(t.id,nearPdf.id)}`:''}</div>
@@ -6884,7 +6913,7 @@ async function downloadPDF(){
 
     // 샘플 10p 형태의 8각 레이더 (웹 결과지와 동일 엔진 재사용)
     const pdfRadarSvg = (typeof buildRadarSVG === 'function')
-      ? `<div style="display:flex;justify-content:center;margin:6px 0 18px"><div style="width:270px">${buildRadarSVG(t, scores)}</div></div>`
+      ? `<div style="display:flex;justify-content:center;margin:6px 0 18px"><div style="width:350px">${buildRadarSVG(t, scores)}</div></div>`
       : '';
 
     const bpText = krText((typeof BEHAVIOR_PROFILES !== 'undefined' && BEHAVIOR_PROFILES[t.id]) || t.desc || '');
@@ -6943,7 +6972,7 @@ async function downloadPDF(){
         </div>
         <div class="pdf-insight" style="margin-top:0;background:#fbf9f4;border-color:#eee4d2">
           <div class="pdf-insight-icon">🗓️</div>
-          <div class="pdf-insight-text"><strong>활용 팁:</strong> 뒤의 처방들을 실천한 뒤 30일 후에 연필로 다시 체크해 보세요. 간격이 좁아진 영역이 눈에 보이면, 공간이 바뀌고 있다는 가장 확실한 증거입니다.</div>
+          <div class="pdf-insight-text"><strong>활용 팁:</strong> 뒤의 처방들을 실천한 뒤 30일 후에 연필로 다시 체크해 보세요. 간격이 좁아진 영역이 보이면, 공간이 나에게 맞게 바뀌고 있다는 신호로 볼 수 있어요.</div>
         </div>
       </div>
     </div></div>`;
@@ -7098,8 +7127,8 @@ async function downloadPDF(){
             </div>
 
             <div class="pdf-psyche-quote">
-              <div class="pdf-psyche-quote-text">"공간은 단순히 사람을 담는 그릇이 아니라, 사람을 만들어내는 도구다."</div>
-              <div style="font-size:10px;color:#B07D3C;margin-top:8px;letter-spacing:.05em;font-style:normal">Winston Churchill (1943)</div>
+              <div class="pdf-psyche-quote-text">"우리가 건물을 만들지만, 그 뒤에는 건물이 우리를 만든다."</div>
+              <div style="font-size:10px;color:#B07D3C;margin-top:8px;letter-spacing:.05em;font-style:normal">윈스턴 처칠, 1943년 영국 하원 연설</div>
             </div>
 
             <div class="pdf-psyche-footer">
@@ -7129,9 +7158,9 @@ async function downloadPDF(){
     </div>`).join('');
 
     const faqs = [
-      {q:'두 유형 사이에 있는 것 같아요', a:'자연스러운 일이에요. 유형은 가장 강한 결을 대표로 보여주는 것이고, 4페이지의 8개 영역 프로파일이 유형 이름보다 언제나 더 정확합니다. 경계에 있다면 두 유형의 처방 중 끌리는 쪽을 먼저 실험해 보세요.'},
+      {q:'두 유형 사이에 있는 것 같아요', a:'자연스러운 일이에요. 유형은 가장 강한 결을 대표로 보여주는 것이라, 4페이지의 8개 영역 점수를 함께 보면 나를 더 자세히 읽을 수 있어요. 경계에 있다면 두 유형의 처방 중 끌리는 쪽을 먼저 실험해 보세요.'},
       {q:'가족과 유형이 달라요', a:'다른 것이 정상이에요. 19페이지의 조율 가이드를 함께 읽어 보세요. 상대의 결과지가 있다면 두 지도를 겹쳐 보는 것이 가장 빠른 대화법입니다.'},
-      {q:'결과가 매번 조금씩 다르게 나올 수 있나요', a:'그날의 컨디션과 상황에 따라 응답이 달라질 수 있어요. 다만 핵심 욕구 상위권은 대체로 안정적으로 유지됩니다. 큰 변화가 느껴진다면 삶의 조건이 바뀌었다는 신호일 수 있어요.'},
+      {q:'결과가 매번 조금씩 다르게 나올 수 있나요', a:'그날의 컨디션과 상황에 따라 응답이 달라질 수 있어요. 점수 차이가 작은 영역끼리는 순서가 바뀔 수 있으니, 순위 하나하나보다 높게 나온 영역들을 묶어서 봐 주세요. 큰 변화가 느껴진다면 삶의 조건이 바뀌었다는 신호일 수 있어요.'},
     ].map(f=>`<div style="margin-bottom:12px">
       <div style="font-size:13px;font-weight:800;color:#DC1478;margin-bottom:4px">Q. ${f.q}</div>
       <div style="font-size:12px;line-height:1.75;color:#3a3a52;padding-left:2px">${f.a}</div>
@@ -7560,7 +7589,7 @@ async function downloadPDF(){
         </div>
         <div style="font-size:14px;color:#1A1A2E;line-height:1.9;margin-bottom:40px;font-weight:600">공간이 바뀌기 전에, 나를 먼저 아는 것.<br>이 리포트는 끝이 아니라 기준입니다.<br>이사, 결혼, 새로운 시작 앞에서 언제든 다시 꺼내 보세요.</div>
         <div style="border-top:2px solid #E91E8C;padding-top:22px">
-          <div style="font-size:10px;color:#6b6b80;line-height:1.9">SDTI는 검사 엔진과 문항·해석 체계가 한국저작권위원회에 정식 등록된 검사 도구입니다.<br>검사 엔진 등록 제 C-2026-029862 호 (컴퓨터프로그램저작물) · 검사지(문항·해석 체계) 등록 제 C-2026-031790 호 (어문저작물)<br>© 2026 SKOPOS 스코포스 · 본 검사지의 무단 복제·배포·상업적 이용을 금합니다 · skopos.kr</div>
+          <div style="font-size:10px;color:#6b6b80;line-height:1.9">SDTI의 검사 문항과 검사 엔진은 한국저작권위원회에 저작권 등록되어 법적으로 보호받고 있습니다.<br>검사 엔진 등록 제 C-2026-029862 호 (컴퓨터프로그램저작물) · 검사지(문항·해석 체계) 등록 제 C-2026-031790 호 (어문저작물)<br>© 2026 SKOPOS 스코포스 · 본 검사지의 무단 복제·배포·상업적 이용을 금합니다 · skopos.kr</div>
         </div>
       </div>
     </div>`;
@@ -7658,7 +7687,7 @@ function retryQuiz(){
   clearProgress(); // 진행 상태도 삭제
   _pendingSave = null; clearPendingSave(); showSaveRetry(false);
   runResult._running = false; // 결과 실행 플래그 리셋
-  cur=0; ans={}; resultType=null; resultScores={}; resultMeta=null; retryPass=false; _reAsked=0;
+  cur=0; ans={}; resultType=null; resultScores={}; resultMeta=null; resultInfo=null; retryPass=false; _reAsked=0;
   show('sp');
 }
 
@@ -7764,7 +7793,7 @@ function _initPremiumGate(){
         const type = TYPE_MAP[id];
         if(!type) return false;
         const sb = await SkoposAuth.getClient();
-        let query = sb.from('premium_results').select('id,scores,responses,scoring_version').eq('user_id', user.id).eq('result_type', id);
+        let query = sb.from('premium_results').select('id,scores,responses,scoring_version,quiz_version,created_at').eq('user_id', user.id).eq('result_type', id);
         const resultId = p.get('result_id');
         if(resultId && /^\d+$/.test(resultId)) query = query.eq('id', resultId);
         const {data, error} = await query.order('created_at', {ascending:false}).limit(1);
@@ -7774,6 +7803,7 @@ function _initPremiumGate(){
         if(!stored || !SECS.every(sec=>Number.isFinite(getSectionScore(type, stored, sec, NaN)))) return false;
         resultType = type;
         resultMeta = metaFromStored(data[0], id);   // 12/22 개편 이후 결과에만 있다 (예전 결과는 가까운 유형 안내 없이 열린다)
+        resultInfo = infoFromStored(data[0]);       // 검사일(저장한 날), 문항 세트, 채점 버전, 결과 번호
         const scores = stored;
         renderResult(type, scores);
         show('sr');
