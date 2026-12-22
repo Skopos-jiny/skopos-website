@@ -769,7 +769,7 @@ html{scroll-behavior:smooth}
 /* 예산 배분 */
 .budget-bars{display:flex;flex-direction:column;gap:12px;margin-top:16px}
 .budget-row{display:flex;align-items:center;gap:12px}
-.budget-label{font-size:.78rem;font-weight:700;width:60px;flex-shrink:0;color:var(--dark)}
+.budget-label{font-size:.78rem;font-weight:700;width:88px;flex-shrink:0;color:var(--dark);word-break:keep-all}
 .budget-track{flex:1;height:10px;background:rgba(0,0,0,.06);border-radius:5px;overflow:hidden}
 .budget-fill{height:10px;border-radius:5px;transition:width 1.2s var(--ez)}
 .budget-pct{font-size:.75rem;font-weight:800;width:36px;text-align:right;flex-shrink:0;color:var(--pink)}
@@ -1033,7 +1033,7 @@ html{scroll-behavior:smooth}
 
 /* 예산 배분 */
 .pdf-budget-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.pdf-budget-label{font-size:12px;font-weight:700;color:#0F0F1A;width:56px;flex-shrink:0}
+.pdf-budget-label{font-size:12px;font-weight:700;color:#0F0F1A;width:96px;flex-shrink:0;word-break:keep-all}
 .pdf-budget-track{flex:1;height:10px;background:#f0e9db;border-radius:5px;overflow:hidden}
 .pdf-budget-fill{height:10px;border-radius:5px}
 .pdf-budget-pct{font-size:11px;font-weight:800;color:#DC1478;width:34px;text-align:right;flex-shrink:0}
@@ -2629,10 +2629,13 @@ function getTypeField(type, field){
     if(typeof type[field]==='object' && type[field]!==null && Object.keys(type[field]).length>0) return type[field];
     if(typeof type[field]==='string' && type[field].length>0) return type[field];
   }
-  // 2순위: 그룹 폴백
+  // 2순위: 유형 기준 안내 (예산 비율, 공간별 추천)
+  const typeGuide = (typeof TYPE_GUIDE!=='undefined') && TYPE_GUIDE[type.id];
+  if(typeGuide && typeGuide[field]) return typeGuide[field];
+  // 3순위: 그룹 폴백
   const groupFallback = FALLBACK_BY_GROUP[type.group];
   if(groupFallback && groupFallback[field]) return groupFallback[field];
-  // 3순위: 기본값
+  // 4순위: 기본값
   if(field==='palette') return ['#F5F5F5','#D5D5D5','#A5A5A5','#555555','#1A1A1A'];
   if(field==='compat') return [];
   if(field==='budget') return {'가구':40,'조명':25,'패브릭':20,'소품':15};
@@ -3303,6 +3306,94 @@ const GROUP_ACTION_PLAN={
     {day:'90',title:'사람을 부르는 공간으로',desc:'대형 다이닝 테이블 또는 부클레(양털처럼 보송한 곱슬 짜임 패브릭) 소파로 사람들이 모일 수 있는 중심을 만드세요. 이 유형의 공간은 사람이 머물 때 더 따뜻해집니다.'},
   ],
 };
+
+// ═══════════════════════════════════════════════════════
+// 유형 기준 안내 (2026-12-22)
+// 한 그룹에 유형이 둘인 경우, 그룹 기준 안내(GROUP_INSIGHTS, GROUP_ACTION_PLAN, FALLBACK_BY_GROUP)는 한쪽 유형에 맞춰 쓰여 있었다.
+// 아래 4유형은 좋은 점·챙길 점·의외의 팁, 30/60/90일 플랜, 예산 비율, 공간별 추천을 유형 기준으로 따로 둔다.
+// 여기에 없는 유형과 항목(가격대별 추천, 계절 가이드, 컬러 팔레트, 궁합)은 그룹 기준 안내를 쓴다.
+// ═══════════════════════════════════════════════════════
+const TYPE_GUIDE={
+  nature_earth:{
+    insights:{
+      strength:{title:'손자국이 남은 물건의 온기를 알아봐요',body:'매끈하게 찍어낸 물건보다 조금 울퉁불퉁한 그릇, 결이 살아 있는 나무, 손으로 짠 천에 먼저 눈이 갑니다. 물건을 값이나 유행보다 만든 과정과 소재로 고르는 타입이라, 시간이 지나도 질리지 않는 집을 만들기 쉬워요.'},
+      caution:{title:'들이기 전에 놓을 자리부터',body:'마음에 드는 그릇과 소품을 하나씩 들이다 보면 선반이 금세 가득 찹니다. 새로 하나를 들이기 전에 어디에 둘지 먼저 정하고, 자리가 없으면 하나를 내보내는 규칙을 두면 좋아하는 물건이 더 잘 보여요.'},
+      surprise:{title:'매끈한 흰 벽 한 면',body:'흙빛과 거친 질감이 많은 공간일수록 아무것도 없는 흰 벽이나 매끈한 흰 선반 하나가 잘 어울립니다. 바탕이 단정하면 손맛 있는 물건의 결이 더 또렷하게 보여요.'},
+    },
+    plan:[
+      {day:'30',title:'매일 쓰는 것 하나를 손으로 만든 것으로',desc:'머그잔이나 밥그릇처럼 하루에 한 번은 손에 닿는 물건 하나를 핸드메이드 도자기로 바꿔 보세요. 장식장에 두는 것보다 매일 쓰는 물건에서 이 유형의 만족이 먼저 옵니다.'},
+      {day:'60',title:'바닥과 천을 자연 소재로',desc:'마로 짠 깔개, 린넨 커튼, 면이나 울 담요처럼 넓은 면적을 차지하는 천을 자연 소재로 바꿔 보세요. 색은 흙빛 계열 한두 가지로 맞추면 소품이 늘어도 어수선해 보이지 않아요.'},
+      {day:'90',title:'오래 쓸 원목 가구 한 점',desc:'식탁이나 수납장처럼 오래 쓰는 가구 하나를 원목으로, 가능하면 공방에서 만든 것으로 골라 보세요. 결과 마감을 직접 만져 보고 고르는 시간이 이 유형에게는 가장 즐거운 과정이에요.'},
+    ],
+    budget:{'원목 가구':35,'도자기·수공예':25,'자연 소재 천':25,'조명':15},
+    rooms:{
+      '거실':'마로 짠 깔개와 원목 테이블, 그 위에 손으로 만든 그릇 하나로 온기를',
+      '침실':'린넨·면 침구와 흙빛 담요로 살에 닿는 감촉부터',
+      '주방':'매일 쓰는 그릇과 도마를 보이는 선반에 두고 쓰는 주방',
+      '서재':'원목 책상 위에 도자기 연필꽂이 하나, 나머지는 비워 두기',
+    },
+  },
+  luxe_gallery:{
+    insights:{
+      strength:{title:'무엇을 어디에 둘지 고르는 눈이 있어요',body:'같은 물건도 놓는 자리와 비추는 빛에 따라 달라 보인다는 것을 잘 압니다. 많이 두기보다 골라서 보여 주는 타입이라, 작은 집에서도 시선이 머무는 장면을 만들 수 있어요.'},
+      caution:{title:'보여 주는 자리와 쉬는 자리를 나눠 주세요',body:'집 전체를 전시하듯 꾸미면 물건을 편하게 내려놓을 곳이 없어 피곤해질 수 있습니다. 작품을 두는 벽과 선반을 한두 곳으로 정하고, 나머지는 생활의 흔적이 남아도 괜찮은 자리로 남겨 두세요.'},
+      surprise:{title:'계절마다 바꿔 거는 한 점',body:'모든 작품을 한꺼번에 걸지 않고 일부는 보관해 두었다가 계절마다 바꿔 걸어 보세요. 새로 사지 않아도 집이 새로워지고, 한 점 한 점을 더 오래 보게 됩니다.'},
+    },
+    plan:[
+      {day:'30',title:'전시할 벽 한 면 정하기',desc:'집에서 가장 자주 눈이 가는 벽 한 면을 고르고, 그 벽에 붙어 있던 것을 모두 내려 보세요. 좋아하는 포스터나 사진 한 점만 눈높이에 다시 걸면 그 벽이 집의 중심이 됩니다.'},
+      {day:'60',title:'빛으로 장면 만들기',desc:'작품이나 선반을 비추는 스포트 조명이나 픽처 라이트(그림을 비추는 작은 조명)를 하나 달아 보세요. 천장등을 끄고 그 조명만 켰을 때의 분위기가 이 유형이 바라는 집의 모습에 가깝습니다.'},
+      {day:'90',title:'오래 볼 작품 한 점과 받침 가구',desc:'원화나 판화, 사진 작품 가운데 오래 보고 싶은 한 점을 고르고, 그 아래에 둘 콘솔이나 선반을 함께 정하세요. 액자와 가구의 선과 색을 맞추면 전시하듯 정돈된 자리가 완성됩니다.'},
+    ],
+    budget:{'작품·액자':35,'조명':25,'전시 가구':25,'소품':15},
+    rooms:{
+      '거실':'작품 한 점을 건 벽과 그 벽을 비추는 조명 하나로 시선의 중심을',
+      '침실':'침대 머리맡에 작은 그림 한 점, 나머지 벽은 비워서 눈이 쉬게',
+      '주방':'보이는 선반에는 고른 그릇 몇 개만, 나머지는 문 안으로',
+      '서재':'책상 옆 선반 한 칸을 바꿔 가며 채우는 작은 전시 자리로',
+    },
+  },
+  artistic_wild:{
+    insights:{
+      strength:{title:'색과 패턴을 겁내지 않아요',body:'남들이 무난한 쪽을 고를 때 마음에 드는 색과 무늬를 과감하게 고를 줄 압니다. 서로 다른 것을 섞어도 자기 눈에 맞게 풀어내는 타입이라, 어디에도 없는 집을 만들 수 있어요.'},
+      caution:{title:'강한 것끼리 부딪히지 않게',body:'포인트가 여러 곳에 있으면 서로 힘을 빼앗아 어수선해 보일 수 있습니다. 한 공간에서 가장 눈에 띄는 것 하나를 정하고, 나머지는 그 색을 조금씩 받아 주는 정도로 낮춰 보세요.'},
+      surprise:{title:'차분한 바탕색 한 가지',body:'벽이나 큰 가구 가운데 하나를 흰색이나 회색, 베이지 같은 차분한 색으로 두면 그 위의 색과 패턴이 더 선명하게 살아납니다. 개성을 줄이는 것이 아니라 돋보이게 하는 바탕이에요.'},
+    },
+    plan:[
+      {day:'30',title:'포인트 색 한 가지 정하기',desc:'좋아하는 색 한 가지를 정해서 쿠션, 포스터, 화병처럼 쉽게 바꿀 수 있는 것부터 그 색으로 들여 보세요. 집 여기저기에 같은 색이 반복되면 과감한 조합도 정돈되어 보입니다.'},
+      {day:'60',title:'벽 한 면을 내 작품으로',desc:'그림, 사진, 엽서, 직접 만든 것을 섞어 벽 한 면을 채워 보세요. 액자 크기와 간격을 일부러 맞추지 않아도 괜찮습니다. 바닥에 먼저 늘어놓고 배치를 정한 뒤 걸면 실패를 줄일 수 있어요.'},
+      {day:'90',title:'색이 있는 큰 가구 한 점',desc:'소파나 수납장, 의자 가운데 하나를 포인트 색이나 과감한 패턴으로 골라 보세요. 큰 가구 하나가 방향을 잡아 주면 소품은 그때그때 자유롭게 바꿔도 집의 인상이 흔들리지 않습니다.'},
+    ],
+    budget:{'포인트 가구':35,'그림·소품':30,'패브릭':20,'조명':15},
+    rooms:{
+      '거실':'색이 있는 소파 하나를 중심에 두고 벽 한 면을 내 그림으로',
+      '침실':'침구와 쿠션에서 패턴을 겹치되 벽은 차분하게 두어 잠은 편하게',
+      '주방':'색이 다른 그릇과 컵을 섞어 쓰고, 좋아하는 것은 보이는 곳에',
+      '서재':'책상 앞에 영감 보드를 두고 마음에 드는 것을 자유롭게 붙이기',
+    },
+  },
+  cozy_family:{
+    insights:{
+      strength:{title:'사람이 모이는 자리를 만들 줄 알아요',body:'누가 어디에 앉을지, 음식은 어디에 놓을지, 이야기가 끊기지 않으려면 의자를 어떻게 둘지를 자연스럽게 생각합니다. 집을 꾸미는 기준이 물건보다 함께 보내는 시간에 있는 타입이에요.'},
+      caution:{title:'나만의 자리 하나는 남겨 두세요',body:'집 전체를 함께 쓰는 공간으로만 만들면 혼자 쉬고 싶은 날에 갈 곳이 없습니다. 의자 하나와 작은 조명 하나면 충분하니, 방해받지 않는 자리를 한 곳 정해 두면 함께하는 시간도 더 편해져요.'},
+      surprise:{title:'여분 의자와 접이식 테이블',body:'평소에는 접어 두었다가 손님이 오면 펴는 의자와 테이블이 있으면 사람 수에 맞춰 자리를 바꾸기 쉽습니다. 큰 가구를 더 들이지 않고도 모일 수 있는 집이 됩니다.'},
+    },
+    plan:[
+      {day:'30',title:'식탁을 모이는 자리로',desc:'식탁 위에 쌓인 물건을 치우고, 조명을 따뜻한 색으로 바꾸고, 의자를 서로 마주 보게 놓아 보세요. 새로 사지 않아도 식탁에 둘러앉는 시간을 늘릴 수 있어요.'},
+      {day:'60',title:'마주 앉는 거실 만들기',desc:'소파와 의자가 TV만 보도록 놓여 있다면 서로 얼굴이 보이게 각도를 바꾸고, 가운데에 컵을 둘 수 있는 낮은 테이블을 두세요. 여분 방석이나 스툴을 두면 사람이 늘어도 자리가 생깁니다.'},
+      {day:'90',title:'넉넉한 식탁 또는 소파 정하기',desc:'함께 사는 사람 수보다 두 자리 넉넉한 식탁이나, 여럿이 앉을 수 있는 소파 가운데 우리 집에 더 필요한 하나를 정하세요. 이 유형의 집은 가구가 아니라 그 주위에 모이는 사람으로 완성됩니다.'},
+    ],
+    budget:{'식탁·의자':35,'소파·좌석':30,'조명':20,'수납·소품':15},
+    rooms:{
+      '거실':'서로 얼굴이 보이게 놓은 소파와 의자, 가운데에는 낮은 테이블',
+      '침실':'함께 쓰는 공간과 구분되는 조용한 침실로, 쉬는 자리는 따로',
+      '주방':'여럿이 함께 서서 준비할 수 있는 조리대와 넉넉한 식탁',
+      '서재':'혼자 쓰는 책상 대신 둘이 나란히 앉는 긴 책상도 좋아요',
+    },
+  },
+};
+// 유형 기준 안내가 있으면 그것을, 없으면 그룹 기준 안내를 쓴다
+function typeInsights(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.insights) || (t&&GROUP_INSIGHTS[t.group]) || null; }
+function typePlan(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.plan) || (t&&GROUP_ACTION_PLAN[t.group]) || null; }
 
 // ═══════════════════════════════════════════════════════
 // 계절별 공간 변화 가이드 — 6개 그룹 × 4계절
@@ -5143,7 +5234,7 @@ function renderResult(t,scores){
     ${buildFitAsk(t)}
 
     ${(()=>{
-      const ins = (typeof GROUP_INSIGHTS!=='undefined') && GROUP_INSIGHTS[t.group];
+      const ins = typeInsights(t);
       if(!ins) return '';
       return `<div class="analysis-block" data-anchor id="sec-insights" data-toc-label="좋은 점과 챙길 점">
         <div class="ab-tag">✦ 나만의 공간 포인트 3가지</div>
@@ -5254,7 +5345,7 @@ function renderResult(t,scores){
     </div>
 
     ${(()=>{
-      const plan = (typeof GROUP_ACTION_PLAN!=='undefined') && GROUP_ACTION_PLAN[t.group];
+      const plan = typePlan(t);
       if(!plan) return '';
       return `${chapterDivider('04','Chapter 04 · 변화 흐름','바꾸는 순서와 흐름','90일 로드맵 · 계절별 가이드')}
       <div class="analysis-block" data-anchor id="sec-plan" data-toc-label="90일 바꾸는 순서">
@@ -5360,7 +5451,8 @@ function renderResult(t,scores){
 
     <div class="analysis-block" data-anchor id="sec-budget" data-toc-label="돈 쓰는 비율">
       <div class="ab-tag">💰 돈 쓰는 순서</div>
-      <div class="ab-title">가장 만족도 높은 투자 비율</div>
+      <div class="ab-title">내 유형에 권하는 예산 비율</div>
+      <p style="font-size:.8rem;color:var(--gray);line-height:1.7;margin:6px 0 0">어디에 먼저 예산을 쓸지 정할 때 참고하는 기준이에요. 실제 견적은 집의 크기와 상태에 따라 달라집니다.</p>
       <div class="budget-bars">${budgetItems}</div>
     </div>
 
@@ -6984,7 +7076,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 6 , 🆕 나만 갖고 있는 3가지 인사이트
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const insightsData = (typeof GROUP_INSIGHTS !== 'undefined') && GROUP_INSIGHTS[t.group];
+    const insightsData = typeInsights(t);
     if(insightsData){
       const insightsHtml = `
         <div class="pdf-insight-card strength">
@@ -7251,7 +7343,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 6 — 🆕 30 / 60 / 90일 액션 플랜
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const planData = (typeof GROUP_ACTION_PLAN !== 'undefined') && GROUP_ACTION_PLAN[t.group];
+    const planData = typePlan(t);
     if(planData){
       const timelineHtml = planData.map(p=>`
         <div class="pdf-timeline-item">
@@ -7376,7 +7468,7 @@ async function downloadPDF(){
       <div style="margin-top:28px">
         <div class="pdf-section-tag">SECTION 12</div>
         <div class="pdf-section-title">인테리어 예산 배분 가이드</div>
-        <div class="pdf-section-sub">내 유형에서 만족도가 높은 투자 비율이에요. 어디에 먼저 예산을 써야 할지 정할 때 참고하세요.</div>
+        <div class="pdf-section-sub">내 유형의 성향에 맞춰 권하는 비율이에요. 실제 견적이 아니라, 어디에 먼저 예산을 쓸지 정하는 기준으로 참고하세요.</div>
         <div style="margin-top:8px">${budgetHtml}</div>
       </div>
     </div></div>`;
