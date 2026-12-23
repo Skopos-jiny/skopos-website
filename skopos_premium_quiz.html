@@ -65,8 +65,8 @@
 .nav-lang:hover{color:#0F0F1A;border-color:#0F0F1A}
 /* 좁은 화면에서는 머리띠가 좁아 전환 링크를 숨기고, 화면 아래쪽 링크(.lang-foot)로 대신한다 */
 @media(max-width:520px){.nav-lang{display:none}}
-.lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
-.lang-foot a{color:inherit;text-decoration:underline}
+.lang-foot{display:none;text-align:center;margin:6px 0 0;font-size:.78rem;color:#8890A4}
+.lang-foot a{display:inline-block;padding:10px 14px;color:inherit;text-decoration:underline}
 @media(max-width:520px){.lang-foot{display:block}}
 /* 브라우저 언어가 한국어가 아닌 좁은 화면에서만 보이는 영어판 안내 (머리띠의 전환 링크가 숨겨지는 폭에서 쓴다) */
 .lang-hint{display:none;font-size:.8rem;line-height:1.4;margin:0 0 14px}
@@ -1303,7 +1303,7 @@ html{scroll-behavior:smooth}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <script src="/skopos-track.js" defer></script>
-<script src="/skopos-premium-biz.js?v=20261117c" defer></script>
+<script src="/skopos-premium-biz.js?v=20261223" defer></script>
 <script src="/skopos-characters.js"></script>
 <link rel="stylesheet" href="/skopos-typo.css?v=20261203">
 <script src="/skopos-typo.js?v=20261222" defer></script>
@@ -4801,7 +4801,7 @@ function updateSeasonSubBar(email){
   if(!bar) return;
   bar.classList.add('subscribed');
   if(title) title.textContent = '✓ 계절 전환 알림 신청 완료';
-  if(desc)  desc.textContent  = `${email} 으로 매 계절 첫날 시즌 가이드를 보내드려요. 이메일 하단의 링크로 언제든 해지 가능합니다.`;
+  if(desc)  desc.textContent  = `첫 가이드가 준비되면 ${email} 으로 알려 드릴게요. 이메일 하단의 링크로 언제든 해지할 수 있습니다.`;
   if(btn){
     btn.textContent = '신청 완료';
     btn.classList.add('subscribed');
@@ -5761,6 +5761,7 @@ if(document.readyState === 'complete') setTimeout(resumePendingSave, 800);
 else window.addEventListener('load', ()=>setTimeout(resumePendingSave, 800));
 async function showCoupleBanner(){
   if(!window.SkoposAuth) return;
+  try{   // 연결이 끊겨도 결과 화면에는 영향이 없게 한다 (안내 띠만 건너뜀)
   const sb = await SkoposAuth.getClient();
   const { data:{ session } } = await sb.auth.getSession();
   if(!session) return;
@@ -5775,6 +5776,7 @@ async function showCoupleBanner(){
   el.innerHTML = '<span class="cb-tag">커플 진단</span><span class="cb-msg">'+msg+'</span><span class="cb-go">'+(c.partner_done?'결과지 보기':'확인하기')+' →</span>';
   const rw = document.getElementById('rw');
   if(rw && !document.querySelector('.couple-banner')) rw.insertBefore(el, rw.firstChild);
+  }catch(e){}
 }
 
 async function saveResult(id){

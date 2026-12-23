@@ -34,6 +34,9 @@ skopos.kr
   /en/guide/(공간 가이드 목록과 글 5편), /en/404.html(/en/ 아래의 없는 주소에서 보이는 화면),
   /en/interior-beta(인테리어 검사 안내·검사·결과지), /en/interior-pay(인테리어 이용권 결제).
   업체 화면(/business), 관리자 화면(/admin)은 한국어만 있습니다.
+- 업체가 고객에게 보내는 정밀검사 초대 링크(?i=코드)와 업체의 고객 리포트 열람(?bg=)은 skopos-premium-biz.js 가 맡습니다.
+  이 파일도 영어 사본(/en/skopos-premium-biz.js)이 만들어지고, 초대 동의 안내 창 안에 언어 전환 링크가 있어 초대 코드를 그대로 들고 다른 언어 화면으로 옮겨 갑니다.
+  업체 화면이 만드는 초대 링크는 한국어 주소이므로, 영어를 쓰는 고객은 그 링크를 연 뒤 창 안의 English 를 누르면 됩니다.
 - 인테리어 검사 엔진(문항·결과지)은 서버 함수 functions/api/interior-beta.js 안의 글입니다. 영어 엔진은 같은 도구로
   functions/en/api/interior-beta.js 에 만들어지고 /en/api/interior-beta 가 줍니다(_routes.json 에 두 주소가 모두 있어야 합니다).
   영어 엔진에는 베타 표기가 없고(officialHtml 이 바꿀 것이 없음), 한글로 비교하던 정규식은 i18n/en/patches.cjs 에서 영어 번역에 맞춰 둡니다.
