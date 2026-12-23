@@ -144,7 +144,7 @@ test('목록, 사이트맵, RSS 가 같은 글들을 가리킨다',()=>{
   assert.equal(new Set(locs).size,locs.length,'사이트맵 주소 중복');
   for(const u of locs){ assert.ok(u.startsWith(SITE+'/')); assert.ok(resolves(u.slice(SITE.length)),`사이트맵 ${u}`); }
   // 사이트맵에는 검색에 보이면 안 되는 화면을 넣지 않는다
-  for(const u of locs){ const p=u.slice(SITE.length); if(p==='/'||p.startsWith('/guide/')) continue; const f=fs.existsSync(path.join(ROOT,p+'.html'))?p+'.html':p; assert.ok(!/<meta name="robots" content="noindex/.test(read(f.replace(/^\//,''))),`${u} 는 noindex`); }
+  for(const u of locs){ const p=u.slice(SITE.length); if(p==='/'||p.startsWith('/guide/')) continue; const f=p.endsWith('/')?p+'index.html':(fs.existsSync(path.join(ROOT,p+'.html'))?p+'.html':p); assert.ok(!/<meta name="robots" content="noindex/.test(read(f.replace(/^\//,''))),`${u} 는 noindex`); }
   assert.match(rss,/^<\?xml version="1\.0" encoding="UTF-8"\?>\n<rss version="2\.0"/);
   assert.match(read('robots.txt'),/Sitemap: https:\/\/skopos\.kr\/sitemap\.xml/);
 });
