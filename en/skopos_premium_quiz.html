@@ -41,7 +41,7 @@
     "price": "29900",
     "priceCurrency": "KRW",
     "availability": "https://schema.org/InStock",
-    "url": "https://skopos.kr/skopos_premium_quiz"
+    "url": "https://skopos.kr/en/skopos_premium_quiz"
   }
 }
 </script>
@@ -50,8 +50,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "SKOPOS", "item": "https://skopos.kr" },
-    { "@type": "ListItem", "position": 2, "name": "SDTI Full Test", "item": "https://skopos.kr/skopos_premium_quiz" }
+    { "@type": "ListItem", "position": 1, "name": "SKOPOS", "item": "https://skopos.kr/en/" },
+    { "@type": "ListItem", "position": 2, "name": "SDTI Full Test", "item": "https://skopos.kr/en/skopos_premium_quiz" }
   ]
 }
 </script>
@@ -5522,7 +5522,7 @@ function renderResult(t,scores){
       <div class="share-label">✦ Share your result</div>
       <button class="btn-share-kk" onclick="sharePremium()">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.28 1.38 4.28 3.46 5.48l-.88 3.24a.3.3 0 0 0 .45.32L9.1 15.1c.3.03.6.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#191919"/></svg>
-        Share on KakaoTalk
+        Share your result
       </button>
       <br>
       <button class="btn-retry" onclick="retryQuiz()">Take the test again</button>
@@ -5780,8 +5780,8 @@ The result of a 144-question analysis 👉 ${url}
   trackEvent('share_premium_kakao',{});
 }
 function fallback(txt){
-  navigator.clipboard.writeText(txt).then(()=>toast('📋 Copied! Paste it into KakaoTalk',3200))
-  .catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('📋 Copied! Paste it into KakaoTalk',3200);});
+  navigator.clipboard.writeText(txt).then(()=>toast('📋 Copied! Paste it wherever you want to share',3200))
+  .catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('📋 Copied! Paste it wherever you want to share',3200);});
 }
 
 

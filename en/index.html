@@ -79,7 +79,7 @@
       "priceCurrency": "KRW",
       "availability": "https://schema.org/InStock",
       "description": "The 144-question SDTI Full Test. Includes classification into 10 types, a radar analysis of 8 areas, an in-depth analysis of your top 3 desires, a 22-page PDF report, and picks for spaces, objects and colors.",
-      "url": "https://skopos.kr/skopos_premium_quiz",
+      "url": "https://skopos.kr/en/skopos_premium_quiz",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
         "price": "29900",
@@ -101,12 +101,12 @@
   "potentialAction": [
     {
       "@type": "UseAction",
-      "target": "https://skopos.kr/skopos_sample_result",
+      "target": "https://skopos.kr/en/skopos_sample_result",
       "name": "See the Full Test sample report"
     },
     {
       "@type": "UseAction",
-      "target": "https://skopos.kr/skopos_premium_quiz",
+      "target": "https://skopos.kr/en/skopos_premium_quiz",
       "name": "Start the 144-question Full Test"
     }
   ]
@@ -223,19 +223,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://skopos.kr/"
+      "item": "https://skopos.kr/en/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Space Desire Type Test (SDTI)",
-      "item": "https://skopos.kr/skopos_premium_quiz"
+      "item": "https://skopos.kr/en/skopos_premium_quiz"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "144-question Full Test",
-      "item": "https://skopos.kr/skopos_premium_quiz"
+      "item": "https://skopos.kr/en/skopos_premium_quiz"
     }
   ]
 }
@@ -1073,7 +1073,7 @@ em{font-style:normal}
         <span class="nav-pill-label">SDTI Full Test</span>
         <span class="nav-pill-price">See sample report</span>
       </a>
-      <a class="nav-login-btn" href="/login.html" id="navLoginBtn">Sign in</a>
+      <a class="nav-login-btn" href="/login.html?redirect=en/" id="navLoginBtn">Sign in</a>
       <a class="nav-lang" href="/" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
     </div>
   </div>
@@ -1518,7 +1518,7 @@ em{font-style:normal}
 
 
 <div style="max-width:1080px;margin:40px auto;padding:0 24px">
-  <a href="/login.html" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0F0F1A 0%,#2a2440 100%);border-radius:20px;padding:38px 36px;position:relative;overflow:hidden">
+  <a href="/login.html?redirect=en/" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0F0F1A 0%,#2a2440 100%);border-radius:20px;padding:38px 36px;position:relative;overflow:hidden">
     <span style="position:absolute;top:-70px;right:-50px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(220,20,120,.28),transparent 70%);pointer-events:none"></span>
     <div style="position:relative;z-index:1;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
       <div style="font-size:2.8rem;flex-shrink:0">💌</div>
@@ -1854,7 +1854,7 @@ document.querySelectorAll('.hero .fade-up').forEach(el=>el.classList.add('on'));
       btn.classList.add('active', 'logged-in');
     } else {
       btn.textContent = 'Sign in';
-      btn.href = '/login.html';
+      btn.href = '/login.html?redirect=en/';
     }
   }catch(e){ console.warn('auth check:', e); }
 })();
