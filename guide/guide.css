@@ -121,3 +121,8 @@ a{color:inherit}
   .g-summary,.g-check{padding:18px 18px}
   .g-cta{padding:24px 20px}
 }
+
+/* 언어 안내: 브라우저 언어가 화면 언어와 다를 때만 맨 위에 한 줄로 보인다 (가이드에는 머리띠에 전환 링크가 없다) */
+.lang-hint{display:none;font-size:.84rem;line-height:1.5;margin:0 0 16px}
+.lang-hint a{color:var(--pink);font-weight:700;text-decoration:underline}
+html.lang-other .lang-hint{display:block}

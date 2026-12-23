@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sign in / Sign up | SKOPOS</title>
+<meta name="robots" content="noindex">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F7F8FC;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.wrap{width:100%;max-width:400px}
+.logo-area{text-align:center;margin-bottom:32px}
+.logo{font-size:1.4rem;font-weight:900;color:#0F0F1A;letter-spacing:-.02em}
+.logo span{color:#E91E8C}
+.tagline{font-size:.78rem;color:#6B7286;margin-top:4px}
+.card{background:#fff;border-radius:20px;padding:32px;box-shadow:0 4px 32px rgba(0,0,0,.08)}
+
+.tabs{display:flex;background:#F7F8FC;border-radius:10px;padding:4px;margin-bottom:24px}
+.tab{flex:1;padding:9px;text-align:center;font-size:.82rem;font-weight:700;color:#6B7286;border-radius:8px;cursor:pointer;transition:all .2s;border:none;background:none;font-family:inherit}
+.tab.active{background:#fff;color:#0F0F1A;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+.social-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.btn-social{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:12px;border:none;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;width:100%}
+.btn-social:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.btn-kakao{background:#FEE500;color:#191919}
+.btn-naver{background:#03C75A;color:#fff}
+.btn-google{background:#fff;color:#1F1F1F;border:1px solid #DADCE0}
+.inapp-note{font-size:.78rem;line-height:1.6;color:#5A5A6E;background:#F7F8FC;border-radius:10px;padding:10px 12px;text-align:center}
+.social-icon{width:20px;height:20px;flex-shrink:0}
+
+.or-line{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.or-line::before,.or-line::after{content:'';flex:1;height:1px;background:rgba(0,0,0,.08)}
+.or-text{font-size:.72rem;color:#6B7286;white-space:nowrap}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.75rem;font-weight:700;color:#3D3D5C;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;font-size:.88rem;font-family:inherit;outline:none;transition:border-color .2s;background:#fff}
+.field input:focus{border-color:#E91E8C}
+.field input.error{border-color:#E53935}
+.err-msg{font-size:.72rem;color:#E53935;margin-top:4px;display:none}
+.err-msg.show{display:block}
+.btn-submit{width:100%;padding:14px;background:linear-gradient(135deg,#E91E8C,#FF6B9D);color:#fff;border:none;border-radius:50px;font-size:.92rem;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit;margin-top:4px}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(233,30,140,.35)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.bottom-link{text-align:center;margin-top:16px;font-size:.78rem;color:#6B7286}
+.bottom-link a{color:#E91E8C;font-weight:700;cursor:pointer;text-decoration:none}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.success-box{background:rgba(3,199,90,.06);border:1px solid rgba(3,199,90,.25);border-radius:10px;padding:14px;font-size:.82rem;color:#027a35;text-align:center;margin-bottom:16px;display:none}
+.success-box.show{display:block}
+
+.alert{padding:12px 14px;border-radius:10px;font-size:.8rem;margin-bottom:14px;display:none}
+.alert.show{display:block}
+.alert.error{background:rgba(229,57,53,.06);border:1px solid rgba(229,57,53,.2);color:#c62828}
+.alert.info{background:rgba(233,30,140,.06);border:1px solid rgba(233,30,140,.2);color:#ad1457}
+
+.terms-check{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;cursor:pointer}
+.terms-check input{margin-top:2px;accent-color:#E91E8C;flex-shrink:0}
+.terms-check span{font-size:.73rem;color:#6B7286;line-height:1.5}
+.terms-check a{color:#E91E8C;text-decoration:none}
+
+.find-head{font-size:1rem;font-weight:800;color:#0F0F1A;margin-bottom:6px}
+.find-desc{font-size:.8rem;color:#5A5A6E;line-height:1.7;margin-bottom:16px}
+.find-note{font-size:.74rem;color:#6B7286;line-height:1.7;margin-top:14px;padding:12px 14px;background:#F7F8FC;border-radius:10px}
+.find-note a{color:#E91E8C;font-weight:700;text-decoration:none}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:58px}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:.72rem;font-weight:700;color:#6B7286;cursor:pointer;padding:6px}
+.pw-hint{font-size:.72rem;color:#6B7286;margin-top:6px}
+.pw-hint.ok{color:#027a35}
+
+.lang-alt{text-align:center;margin:16px 0 0;font-size:.78rem;color:#8890A4}
+.lang-alt a{color:inherit;text-decoration:underline}
+/* English version */
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+html[lang="en"] .btn-google{order:-2}
+html[lang="en"] #googleInapp{order:-1}
+html[lang="en"] .tab{white-space:nowrap}
+html[lang="en"] .pw-toggle{font-size:.7rem}
+</style>
+<script src="/en/skopos-track.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+
+</head>
+<body>
+
+<div class="wrap">
+  <div class="logo-area">
+    <div class="logo">SKO<span>POS</span></div>
+    <div class="tagline">A test of your taste and desires for spaces, objects and interiors</div>
+  </div>
+
+  <div class="card">
+
+    
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Sign in</button>
+      <button class="tab" onclick="switchTab('signup')">Sign up</button>
+    </div>
+
+    
+    <div class="alert error" id="alertError"></div>
+    <div class="alert info"  id="alertInfo"></div>
+
+    
+    <div class="social-btns">
+      <button class="btn-social btn-kakao" onclick="loginKakao()">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.477 3 2 6.477 2 10.805c0 2.756 1.633 5.187 4.116 6.64-.18.676-.655 2.454-.75 2.835-.117.468.171.463.36.337.148-.098 2.35-1.575 3.3-2.214.319.044.645.067.974.067 5.523 0 10-3.477 10-7.805S17.523 3 12 3z"/></svg>
+        Continue with KakaoTalk
+      </button>
+      <button class="btn-social btn-naver" onclick="loginNaver()">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+        Continue with Naver
+      </button>
+      <button class="btn-social btn-google" id="btnGoogle" onclick="loginGoogle()"><img class="social-icon" src="/google-g.png" alt="" width="20" height="20">Continue with Google</button>
+      <div class="inapp-note" id="googleInapp" hidden>Google sign-in does not open inside the KakaoTalk or Instagram apps.<br>Tap <b>Open in another browser</b> in the top right menu, then sign in with Google.</div>
+      <p class="inapp-note" style="background:none;padding:2px 0 0">Sign in the same way you first signed up to see your saved test results.</p>
+    </div>
+
+    <div class="or-line"><span class="or-text">or continue with email</span></div>
+
+    
+    <div class="panel active" id="panel-login">
+      <div class="success-box" id="loginSuccess">✅ Check your email. We sent you a sign-in link.</div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPw" placeholder="Enter your password">
+        <div class="err-msg" id="loginErr">The email or password is not correct</div>
+      </div>
+      <button class="btn-submit" id="loginBtn" onclick="loginEmail()">Sign in</button>
+      <div class="bottom-link">
+        Forgot your password? <a onclick="showFindPanel()">Reset it</a>
+      </div>
+    </div>
+
+    
+    <div class="panel" id="panel-signup">
+      <div class="success-box" id="signupSuccess">✅ You're signed up! Please verify your email, then sign in.</div>
+      <div class="field">
+        <label>Name</label>
+        <input type="text" id="signupName" placeholder="Enter your name">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="signupPw" placeholder="At least 8 characters">
+        <div class="err-msg" id="signupErr"></div>
+      </div>
+      <label class="terms-check">
+        <input type="checkbox" id="termsAgree">
+        <span>I agree to the <a href="/en/#terms" target="_blank">Terms of Use</a> and <a href="/en/#privacy" target="_blank">Privacy Policy</a></span>
+      </label>
+      <button class="btn-submit" id="signupBtn" onclick="signupEmail()">Sign up</button>
+    </div>
+
+    
+    <div class="panel" id="panel-find">
+      <div class="find-head">Reset your password</div>
+      <p class="find-desc">Enter the email you signed up with and we will send you a link to set a new password.</p>
+      <div class="field">
+        <label>Email you signed up with</label>
+        <input type="email" id="findEmail" placeholder="Enter your email" autocomplete="email">
+        <div class="err-msg" id="findErr"></div>
+      </div>
+      <button class="btn-submit" id="findBtn" onclick="resetPassword()">Send reset email</button>
+      <div class="find-note">
+        · If you don't see the email, check your spam or promotions folder.<br> · If you signed up with Kakao or Naver, there is no password. Use the KakaoTalk or Naver button on the sign-in screen.<br> · If the email still doesn't arrive, message us on our <a href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">KakaoTalk channel</a> or email skopos@skopos.kr.
+      </div>
+      <div class="bottom-link"><a onclick="switchTab('login')">Back to sign in</a></div>
+    </div>
+
+    
+    <div class="panel" id="panel-reset">
+      <div class="find-head">Set a new password</div>
+      <p class="find-desc" id="resetFor">Enter the new password you want to use.</p>
+      <div class="field">
+        <label>New password</label>
+        <div class="pw-wrap"><input type="password" id="resetPw" placeholder="At least 8 characters" autocomplete="new-password" oninput="pwHint()"><button type="button" class="pw-toggle" onclick="togglePw(this)">Show</button></div>
+        <div class="pw-hint" id="pwHint">At least 8 characters. Mixing letters and numbers is safer.</div>
+      </div>
+      <div class="field">
+        <label>Confirm new password</label>
+        <div class="pw-wrap"><input type="password" id="resetPw2" placeholder="Enter it again" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw(this)">Show</button></div>
+        <div class="err-msg" id="resetErr"></div>
+      </div>
+      <button class="btn-submit" id="resetBtn" onclick="updatePassword()">Change password</button>
+    </div>
+
+  </div>
+  <p class="lang-alt"><a href="/login" hreflang="ko" lang="ko" id="langAlt">한국어</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+
+const SUPABASE_URL  = 'https://rgbukqphcqptnfeqipfn.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnYnVrcXBoY3FwdG5mZXFpcGZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2OTkzMDMsImV4cCI6MjA5NDI3NTMwM30.fWUHe2AoWr9fMLUNSQkbhosUO7FH9dvZOIZbz_XyzFM';
+const NAVER_CLIENT_ID = 'MUwb6Wq_YGvDSIbbkRB1';
+const KAKAO_APP_KEY  = 'd0c68901a08c4272cce34084fca1372d';
+
+
+let IS_RECOVERY = /type=recovery/.test(window.location.hash);
+
+const LINK_ERROR = (function(){
+  const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const q = new URLSearchParams(window.location.search);
+  return h.get('error_code') || h.get('error') || q.get('error_code') || '';
+})();
+
+const { createClient } = supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
+try{(window.SkoposTrack&&SkoposTrack.watch)?SkoposTrack.watch(sb):(window.__skoposWatch=window.__skoposWatch||[]).push(sb);}catch(e){} 
+
+
+
+
+function sameOriginPath(raw){
+  raw = String(raw || '').trim();
+  if(!raw || /[\s\\]/.test(raw) || raw.startsWith('//')) return '';
+  try{
+    const u = new URL(raw, window.location.origin + '/');
+    if(u.origin !== window.location.origin) return '';
+    if(/^\/(en\/)?login(\.html)?$/i.test(u.pathname)) return '';
+    return u.pathname.replace(/^\/+/, '/') + u.search + u.hash;
+  }catch(e){ return ''; }
+}
+function safeRedirect(){
+  const raw = new URLSearchParams(window.location.search).get('redirect') || '';
+  return sameOriginPath(raw) || '/en/mypage';
+}
+
+
+function hideEntry(hide){
+  document.querySelector('.tabs').style.display = hide ? 'none' : '';
+  const sbtn = document.querySelector('.social-btns'); if(sbtn) sbtn.style.display = hide ? 'none' : '';
+  const orl = document.querySelector('.or-line'); if(orl) orl.style.display = hide ? 'none' : '';
+}
+function showFindPanel(msg){
+  hideEntry(true);
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-find').classList.add('active');
+  clearAlerts();
+  const le = document.getElementById('loginEmail').value.trim();
+  const fe = document.getElementById('findEmail');
+  if(le && !fe.value) fe.value = le;
+  if(msg) showError(msg);
+  setTimeout(()=>fe.focus(), 50);
+}
+async function showResetPanel(){
+  IS_RECOVERY = true;
+  hideEntry(true);
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-reset').classList.add('active');
+  clearAlerts();
+  try{
+    const { data:{ session } } = await sb.auth.getSession();
+    if(session && session.user && session.user.email){
+      document.getElementById('resetFor').textContent = session.user.email + ' is the account you are setting a new password for.';
+    }
+  }catch(e){}
+}
+function togglePw(btn){
+  const input = btn.previousElementSibling;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Hide' : 'Show';
+}
+function pwHint(){
+  const pw = document.getElementById('resetPw').value, el = document.getElementById('pwHint');
+  const good = pw.length >= 8 && /[A-Za-z]/.test(pw) && /[0-9]/.test(pw);
+  el.textContent = pw.length && pw.length < 8 ? 'Use at least 8 characters (' + pw.length + ' so far)' : good ? 'This password is good to use' : 'At least 8 characters. Mixing letters and numbers is safer.';
+  el.classList.toggle('ok', good);
+}
+async function updatePassword(){
+  clearAlerts();
+  const pw = document.getElementById('resetPw').value;
+  const pw2 = document.getElementById('resetPw2').value;
+  const err = document.getElementById('resetErr');
+  err.classList.remove('show');
+  if(pw.length < 8){ err.textContent='Your password must be at least 8 characters'; err.classList.add('show'); return; }
+  if(pw !== pw2){ err.textContent='The two passwords don\'t match'; err.classList.add('show'); return; }
+  const btn = document.getElementById('resetBtn');
+  btn.disabled = true; btn.textContent = 'Updating...';
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){
+    btn.disabled = false; btn.textContent = 'Change password';
+    showFindPanel('The reset link has expired. Please request a new reset email.');
+    return;
+  }
+  const { error } = await sb.auth.updateUser({ password: pw });
+  if(error){
+    btn.disabled = false; btn.textContent = 'Change password';
+    const m = String(error.message || ''), code = String(error.code || '');
+    if(code === 'same_password' || /different from the old/i.test(m)) { err.textContent = 'Please enter a password different from your previous one'; err.classList.add('show'); }
+    else if(code === 'weak_password' || /weak|at least/i.test(m)) { err.textContent = 'Please choose a stronger password (at least 8 characters; a mix of letters and numbers is recommended)'; err.classList.add('show'); }
+    else if(/session|expired|jwt/i.test(m)) showFindPanel('The reset link has expired. Please request a new reset email.');
+    else showError('We couldn\'t change your password. Please try again in a moment.');
+    return;
+  }
+  
+  try{ await sb.auth.signOut({ scope: 'others' }); }catch(e){}
+  IS_RECOVERY = false;
+  showInfo('✅ Your password has been changed. On other devices, sign in again with the new password.');
+  btn.textContent = 'Updated';
+  setTimeout(()=>{ window.location.href = '/en/mypage'; }, 1800);
+}
+sb.auth.onAuthStateChange((event)=>{ if(event === 'PASSWORD_RECOVERY') showResetPanel(); });
+if(IS_RECOVERY) document.addEventListener('DOMContentLoaded', showResetPanel);
+
+
+(async()=>{
+  if(IS_RECOVERY){ showResetPanel(); return; }
+  if(LINK_ERROR){
+    try{ history.replaceState({}, '', window.location.pathname + window.location.search.replace(/([?&])error[^&]*&?/g,'$1')); }catch(e){}
+    showFindPanel(/expired|otp/i.test(LINK_ERROR) ? 'The reset link has expired or was already used. Request a new email below.' : 'We couldn\'t verify the link. Request a new reset email below.');
+    return;
+  }
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session && !IS_RECOVERY){
+    window.location.href = safeRedirect();
+  }
+})();
+
+
+(function(){
+  const tab = new URLSearchParams(window.location.search).get('tab');
+  if(tab === 'signup') switchTab('signup');
+})();
+
+
+function switchTab(tab){
+  if(!IS_RECOVERY) hideEntry(false);
+  document.getElementById('panel-find').classList.remove('active');
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='signup')));
+  document.getElementById('panel-login').classList.toggle('active', tab==='login');
+  document.getElementById('panel-signup').classList.toggle('active', tab==='signup');
+  clearAlerts();
+}
+
+function clearAlerts(){
+  document.getElementById('alertError').classList.remove('show');
+  document.getElementById('alertInfo').classList.remove('show');
+}
+function showError(msg){ const el=document.getElementById('alertError'); el.textContent=msg; el.classList.add('show'); }
+function showInfo(msg) { const el=document.getElementById('alertInfo');  el.textContent=msg; el.classList.add('show'); }
+
+
+async function loginKakao(){
+  clearAlerts();
+  const redirect = safeRedirect();
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'kakao',
+    options: {
+      redirectTo: window.location.origin + (redirect.startsWith('/') ? '' : '/') + redirect,
+    }
+  });
+  if(error){ console.error('Kakao:', error); showError('Kakao sign-in failed. Please try again in a moment.'); }
+}
+
+
+function isInApp(){ return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent||''); }
+async function loginGoogle(){
+  clearAlerts();
+  if(isInApp()){ document.getElementById('googleInapp').hidden=false; return; }
+  const redirect = safeRedirect();
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin + (redirect.startsWith('/') ? '' : '/') + redirect,
+      queryParams: { prompt: 'select_account' }
+    }
+  });
+  if(error){ console.error('Google:', error); showError('Google sign-in failed. Please try again in a moment.'); }
+}
+try{ if(isInApp()){ const g=document.getElementById('btnGoogle'); if(g) g.style.opacity='.55'; } }catch(e){}
+
+
+function loginNaver(){
+  clearAlerts();
+  const state = Math.random().toString(36).slice(2);
+  sessionStorage.setItem('naver_state', state);
+  sessionStorage.setItem('naver_redirect', safeRedirect());
+
+  const params = new URLSearchParams({
+    response_type: 'code',
+    client_id:     NAVER_CLIENT_ID,
+    redirect_uri:  window.location.origin + '/naver-callback.html',
+    state:         state,
+  });
+  window.location.href = 'https://nid.naver.com/oauth2.0/authorize?' + params;
+}
+
+
+async function loginEmail(){
+  clearAlerts();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw    = document.getElementById('loginPw').value;
+  const errEl = document.getElementById('loginErr');
+  const btn   = document.getElementById('loginBtn');
+
+  if(!email || !email.includes('@')){ showError('Please enter a valid email address'); return; }
+  if(!pw){ showError('Enter your password'); return; }
+
+  btn.disabled = true; btn.textContent = 'Signing in...';
+  errEl.classList.remove('show');
+
+  const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+  if(error){
+    const msg = error.message.includes('Invalid') ? 'The email or password is not correct' :
+                error.message.includes('Email not confirmed') ? 'Please verify your email first. Check your inbox.' :
+                'Sign-in error: ' + error.message;
+    errEl.textContent = msg;
+    errEl.classList.add('show');
+    btn.disabled = false; btn.textContent = 'Sign in';
+  } else {
+    window.location.href = safeRedirect();
+  }
+}
+
+
+async function signupEmail(){
+  clearAlerts();
+  const name  = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pw    = document.getElementById('signupPw').value;
+  const agree = document.getElementById('termsAgree').checked;
+  const errEl = document.getElementById('signupErr');
+  const btn   = document.getElementById('signupBtn');
+
+  if(!name)  { showError('Enter your name'); return; }
+  if(!email || !email.includes('@')) { showError('Please enter a valid email address'); return; }
+  if(pw.length < 8) { errEl.textContent='The password must be at least 8 characters'; errEl.classList.add('show'); return; }
+  if(!agree) { showError('Please agree to the Terms of Use'); return; }
+
+  btn.disabled = true; btn.textContent = 'Signing up...';
+  errEl.classList.remove('show');
+
+  const { data, error } = await sb.auth.signUp({
+    email, password: pw,
+    options: { data: { full_name: name } }
+  });
+
+  if(error){
+    showError('Sign-up error: ' + error.message);
+    btn.disabled = false; btn.textContent = 'Sign up';
+  } else if(data && data.session){
+    
+    const el = document.getElementById('signupSuccess');
+    el.textContent = '✅ You\'re signed up! Taking you there in a moment.';
+    el.classList.add('show');
+    btn.textContent = 'Signed up';
+    setTimeout(()=>{ window.location.href = safeRedirect(); }, 800);
+  } else {
+    
+    document.getElementById('signupSuccess').classList.add('show');
+    btn.disabled = false; btn.textContent = 'Sign-up complete';
+    setTimeout(()=> switchTab('login'), 2000);
+  }
+}
+
+
+let findCooldown = 0, findTimer = null;
+function startCooldown(sec){
+  const btn = document.getElementById('findBtn');
+  findCooldown = sec; clearInterval(findTimer);
+  const tick = ()=>{
+    if(findCooldown <= 0){ clearInterval(findTimer); btn.disabled = false; btn.textContent = 'Resend reset email'; return; }
+    btn.disabled = true; btn.textContent = findCooldown + ' seconds until you can resend'; findCooldown--;
+  };
+  tick(); findTimer = setInterval(tick, 1000);
+}
+async function resetPassword(){
+  clearAlerts();
+  const email = document.getElementById('findEmail').value.trim();
+  const err = document.getElementById('findErr');
+  err.classList.remove('show');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Please enter a valid email address'; err.classList.add('show'); return; }
+  if(findCooldown > 0) return;
+  const btn = document.getElementById('findBtn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/en/login',
+  });
+  if(error){
+    const m = String(error.message || ''), st = error.status;
+    if(st === 429 || /rate limit|security purposes|too many/i.test(m)){
+      const sec = (m.match(/after (\d+) seconds/) || [])[1];
+      showError(sec ? 'We sent an email a moment ago. Please try again in ' + sec + ' seconds.' : 'We\'re getting a lot of email requests right now. Please try again in a moment, or email us at skopos@skopos.kr.');
+      startCooldown(sec ? Number(sec) : 60);
+    } else {
+      showError('We couldn\'t send the email. Please try again in a moment.');
+      btn.disabled = false; btn.textContent = 'Send reset email';
+    }
+    return;
+  }
+  
+  showInfo('✅ ' + email + ' is where we sent a reset email, if an account exists for that address. Use the button in the email to set a new password.');
+  try{ window.SkoposTrack && SkoposTrack.event('password_reset_request',{}); }catch(e){}
+  startCooldown(60);
+}
+
+
+
+function swapLang(p){
+  const m = /^([^?#]*)([?#].*)?$/.exec(p), path = m[1], tail = m[2] || '';
+  if(/^\/en(\/|$)/.test(path)) return (path.replace(/^\/en/, '') || '/') + tail;      
+  const b = path.replace(/^\//, '').replace(/\.html$/, '');
+  const EN = ['', 'index', 'payment', 'skopos_premium_quiz', 'skopos_sample_result', 'mypage', 'couple', 'terms', 'privacy'];
+  return EN.indexOf(b) >= 0 ? '/en/' + (b === 'index' ? '' : b) + tail : p;               
+}
+(function(){
+  const a = document.getElementById('langAlt'); if(!a) return;
+  const q = new URLSearchParams(window.location.search), out = new URLSearchParams();
+  if(q.get('tab')) out.set('tab', q.get('tab'));
+  const r = sameOriginPath(q.get('redirect') || '');
+  if(r) out.set('redirect', swapLang(r));
+  const s = out.toString();
+  if(s) a.href = a.getAttribute('href') + '?' + s;
+})();
+
+
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Enter') return;
+  if(document.getElementById('panel-reset').classList.contains('active')) updatePassword();
+  else if(document.getElementById('panel-find').classList.contains('active')) resetPassword();
+  else if(document.getElementById('panel-login').classList.contains('active')) loginEmail();
+  else signupEmail();
+});
+</script>
+</body>
+</html>

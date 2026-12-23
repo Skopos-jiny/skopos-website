@@ -5734,7 +5734,7 @@ async function showCoupleBanner(){
   const c = j.couple;
   const msg = c.partner_done ? 'Both of you have finished the test. Check your individual report and the couple solution report.' : (c.paired ? String(c.partner_name||'Your partner').replace(/[<>"'`&\\]/g,'')+' still needs to finish the test. The couple report is issued after that.' : 'Send the invite link to the person joining you. We will compare both results.');
   const el = document.createElement('a');
-  el.href = '/couple.html';
+  el.href = '/en/couple';
   el.className = 'couple-banner';
   el.innerHTML = '<span class="cb-tag">Couple Test</span><span class="cb-msg">'+msg+'</span><span class="cb-go">'+(c.partner_done?'See report':'Check')+' →</span>';
   const rw = document.getElementById('rw');

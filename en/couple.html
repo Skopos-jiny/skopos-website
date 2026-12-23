@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Couple reports | SKOPOS</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="In a shared home, the space each of you wants can differ. Once you both finish the SDTI Full Test, we compare your 8 areas side by side and point out which rooms to agree on first, with questions to talk over.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKOPOS">
+<meta property="og:title" content="You're invited to a couple space report | SKOPOS">
+<meta property="og:description" content="Same home, different space desires. Once you finish the Full Test, we compare your 8 areas and show which rooms to agree on first.">
+<meta property="og:image" content="https://skopos.kr/og-couple.jpg">
+<meta property="og:image:secure_url" content="https://skopos.kr/og-couple.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SKOPOS couple space report invitation">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You're invited to a couple space report | SKOPOS">
+<meta name="twitter:description" content="Same home, different space desires. We compare the 8 areas for the two of you.">
+<meta name="twitter:image" content="https://skopos.kr/og-couple.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" defer></script>
+<script src="/en/skopos-auth.js" defer></script>
+<style>
+:root{--pink:#E91E8C;--pink2:#DC1478;--a:#E91E8C;--b:#2F80ED;--dark:#0F0F1A;--mid:#3A3A4C;--gray:#6B7286;--line:#ECEAF2;--cream:#FBF6EC;--bg:#F7F8FC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased;line-height:1.6}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-weight:900;font-size:1.05rem;color:var(--dark);text-decoration:none}.logo span{color:var(--pink)}
+.nav-r{font-size:.8rem;color:var(--gray);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+.card{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 4px 24px rgba(0,0,0,.06);margin-bottom:18px}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:800;color:#fff;background:var(--pink);border-radius:50px;padding:4px 12px;margin-bottom:12px}
+h1{font-size:1.55rem;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+h2{font-size:1.15rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--mid);font-size:.92rem;margin-top:8px}
+.muted{color:var(--gray);font-size:.82rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:14px 20px;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-p{background:var(--pink);color:#fff}.btn-s{background:#F1EFF6;color:var(--dark)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:14px 16px;border:2px dashed rgba(233,30,140,.35);border-radius:14px;background:#FDF0F6}
+.code-box b{font-size:1.4rem;letter-spacing:.18em}
+.steps{list-style:none;margin-top:14px}
+.steps li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.steps li:last-child{border:0}
+.dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;flex:none;background:#EEE;color:#999}
+.dot.ok{background:var(--pink);color:#fff}
+.alert{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFF1F1;color:#C62828;font-size:.85rem}
+.alert.show{display:block}
+/* report */
+.hero{background:linear-gradient(135deg,#1A1A2E,#3A2350);color:#fff}
+.hero .sub{color:#D9D0EA}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pcard{border-radius:16px;padding:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.pcard .who{font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.pcard .who.a{color:#FF8CC6}.pcard .who.b{color:#8EC1FF}
+.pcard .em{font-size:1.9rem;margin:6px 0 2px}
+.pcard .cn{font-size:.72rem;font-weight:800;color:#F1D48B;letter-spacing:.02em;margin:0 0 2px}
+.pcard .em img,.ptype .em img{border-radius:50%}
+.pcard .tn{font-size:1.02rem;font-weight:900}
+.pcard .tl{font-size:.8rem;color:#D9D0EA;margin-top:4px;line-height:1.5}
+.legend{display:flex;gap:14px;font-size:.78rem;font-weight:700;margin:10px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dom{padding:14px 0;border-bottom:1px solid var(--line)}
+.dom:last-child{border:0}
+.dom-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dom-n{font-weight:800;font-size:.92rem}
+.chip{font-size:.7rem;font-weight:800;border-radius:50px;padding:3px 9px}
+.chip.same{background:#E8F5E9;color:#2E7D32}.chip.mid{background:#FFF4E0;color:#E65100}.chip.far{background:#FDE7F1;color:var(--pink2)}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}
+.bar .nm{width:56px;font-size:.72rem;color:var(--gray);flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{flex:1;height:10px;background:#F1EFF6;border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;border-radius:6px}
+.bar .v{width:28px;text-align:right;font-size:.75rem;font-weight:800}
+.ins{border-radius:16px;padding:16px;margin-top:12px;background:var(--cream)}
+.ins h3{font-size:.98rem;font-weight:900;margin-bottom:6px}
+.ins p{font-size:.88rem;color:var(--mid)}
+.ins .tip{margin-top:8px;padding-top:8px;border-top:1px dashed #E3D7C1;font-size:.86rem}
+.ins .tip b{color:var(--pink2)}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.room{border:1px solid var(--line);border-radius:14px;padding:14px}
+.room b{display:block;font-size:.88rem;margin-bottom:4px}
+.room span{font-size:.82rem;color:var(--mid)}
+.q{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.q:last-child{border:0}
+.q .qn{font-weight:900;color:var(--pink)}
+.foot{text-align:center;font-size:.75rem;color:var(--gray);margin-top:20px;line-height:1.7}
+.loading{text-align:center;padding:60px 0;color:var(--gray)}
+@media (max-width:520px){.pair,.rooms{grid-template-columns:1fr}h1{font-size:1.35rem}}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;position:sticky;top:66px;z-index:20}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 10px;font-family:inherit;font-weight:900;font-size:.95rem;color:var(--mid);cursor:pointer;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.tab small{display:block;font-size:.68rem;font-weight:800;color:var(--gray);letter-spacing:.06em;margin-bottom:2px}
+.tab.on{border-color:var(--pink);color:var(--dark);background:#FDF0F6}.tab.on small{color:var(--pink)}
+.tab:focus-visible,.sw:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.72rem;font-weight:700;color:var(--gray);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px;letter-spacing:.02em}
+.meta span:first-child{color:var(--pink);font-weight:900}
+.meta.light{color:#BFB4D6;border-color:rgba(255,255,255,.18)}.meta.light span:first-child{color:#FF8CC6}
+.who-sw{display:inline-flex;background:#F1EFF6;border-radius:50px;padding:4px;gap:4px;margin-bottom:16px}
+.sw{border:0;background:none;border-radius:50px;padding:7px 14px;font-family:inherit;font-weight:800;font-size:.82rem;color:var(--mid);cursor:pointer}
+.sw.on{background:#fff;color:var(--dark);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ptype{display:flex;gap:16px;align-items:center}.ptype .em{font-size:2.6rem;width:64px;height:64px;border-radius:18px;background:#FBF6EC;display:grid;place-items:center;flex:none}
+.lv{font-size:.7rem;font-weight:800;border-radius:50px;padding:3px 9px}.lv.hi{background:#FDE7F1;color:var(--pink2)}.lv.mid{background:#F1EFF6;color:var(--mid)}.lv.lo{background:#EEF4FB;color:#3B6FB6}
+.tr1{height:10px;background:#F1EFF6;border-radius:6px;overflow:hidden}.tr1 span{display:block;height:100%;border-radius:6px}
+.dt{font-size:.84rem;color:var(--mid);margin-top:6px}
+.ins.soft{background:#F6F5FA}
+.link-card{border:1.5px solid rgba(233,30,140,.25)}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sum div{background:#F7F6FB;border-radius:14px;padding:12px 8px;text-align:center}
+.sum b{display:block;font-size:1.4rem;font-weight:900}.sum span{font-size:.72rem;color:var(--gray);font-weight:700}
+.sum b.g{color:#2E7D32}.sum b.o{color:#E65100}.sum b.p{color:var(--pink2)}
+.room-row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.room-row:last-child{border:0}
+.rn{font-weight:900;font-size:.95rem;display:flex;gap:8px;align-items:flex-start}.rn span{width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-size:.72rem;display:grid;place-items:center;flex:none;margin-top:1px}
+.rb p{font-size:.86rem;color:var(--mid);margin-bottom:6px}.rb p:last-child{margin:0}.rb b{color:var(--dark)}
+.plan{list-style:none;counter-reset:none;margin-top:6px}
+.plan li{display:flex;flex-direction:column;padding:12px 0 12px 16px;border-left:3px solid #F3D3E3;margin-left:6px;position:relative}
+.plan li::before{content:"";position:absolute;left:-7px;top:16px;width:11px;height:11px;border-radius:50%;background:var(--pink)}
+.plan b{font-size:.92rem}.plan span{font-size:.85rem;color:var(--mid)}
+.chk{list-style:none;margin-top:8px}.chk li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}.chk li:last-child{border:0}
+.chk input{width:18px;height:18px;accent-color:var(--pink);vertical-align:-3px;margin-right:6px}
+@media (max-width:520px){.sum{grid-template-columns:repeat(2,1fr)}.room-row{grid-template-columns:1fr;gap:6px}.tabs{top:62px}.ptype .em{width:54px;height:54px;font-size:2.1rem}}
+@media print{.tabs,.who-sw{display:none!important}.doc[hidden]{display:none!important}.sum div,.lv,.chip,.tr1 span,.fl,.room-row .rn span,.plan li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+#printArea{display:none}
+@page a4sheet{size:A4;margin:0}
+#printArea *{margin:0;padding:0;box-sizing:border-box}
+#printArea{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.6;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea{--ink:#1A1A2E;--sub:#55526A;--mute:#8B879C;--line:#E7E3EC;--soft:#F7F5F2;--a:#D6246E;--a-t:#FBE3EE;--b:#4A5FC1;--b-t:#E4E8F8;--ok:#2E7D5B;--ok-t:#E3F2EA;--mid:#C26A12;--mid-t:#FBEEDC;--far:#C2185B;--far-t:#FBE3EE}
+#printArea .page{width:210mm;height:297mm;background:#fff;margin:8mm auto;padding:16mm 16mm 14mm;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#printArea .hd{display:flex;justify-content:space-between;align-items:center;font-size:7.6pt;color:var(--mute);letter-spacing:.04em;padding-bottom:3.2mm;border-bottom:.3mm solid var(--ink);margin-bottom:7mm}
+#printArea .hd .brand{font-weight:900;color:var(--ink);letter-spacing:.02em;font-size:9pt}
+#printArea .hd .brand i{font-style:normal;color:var(--a)}
+#printArea .hd .dn{font-weight:700;color:var(--ink)}
+#printArea .ft{margin-top:auto;padding-top:3mm;border-top:.2mm solid var(--line);display:flex;justify-content:space-between;font-size:7pt;color:var(--mute)}
+#printArea .sample{position:absolute;top:6mm;right:16mm;font-size:6.8pt;font-weight:800;letter-spacing:.14em;color:#fff;background:var(--ink);padding:1mm 2.6mm;border-radius:1mm}
+#printArea .sec{margin-bottom:7mm}
+#printArea .sec-t{display:flex;align-items:baseline;gap:3mm;margin-bottom:3.5mm}
+#printArea .sec-t .no{font-size:8pt;font-weight:900;color:var(--a);letter-spacing:.08em}
+#printArea .sec-t h2{font-size:13pt;font-weight:900;letter-spacing:-.02em}
+#printArea .sec-t p{font-size:8pt;color:var(--mute);margin-left:auto}
+#printArea .eyebrow{font-size:8pt;font-weight:800;letter-spacing:.2em;color:var(--a)}
+#printArea .title{font-size:25pt;font-weight:900;letter-spacing:-.03em;line-height:1.28;margin:3mm 0 4mm}
+#printArea .title .x{color:var(--mute);font-weight:400;margin:0 1.5mm}
+#printArea .lead{font-size:10pt;color:var(--sub);max-width:150mm}
+#printArea .lead b{color:var(--ink)}
+#printArea .duo{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:8mm 0 7mm}
+#printArea .pc{border-radius:3mm;padding:5mm 5.5mm;border:.3mm solid var(--line);position:relative}
+#printArea .pc.a{background:linear-gradient(180deg,var(--a-t),#fff 70%)}
+#printArea .pc.b{background:linear-gradient(180deg,var(--b-t),#fff 70%)}
+#printArea .pc .nm{font-size:8pt;font-weight:800;letter-spacing:.06em}
+#printArea .pc.a .nm{color:var(--a)}
+#printArea .pc.b .nm{color:var(--b)}
+#printArea .pc .em{font-size:20pt;line-height:1;margin:3mm 0 2mm}
+#printArea .pc .cn{font-size:7.6pt;font-weight:800;color:var(--sub);margin:0 0 1mm}
+#printArea .pc .em img{width:15mm;height:15mm;border-radius:50%}
+#printArea .ptc .em img{width:18mm;height:18mm;border-radius:50%}
+#printArea .pc .tn{font-size:14pt;font-weight:900;letter-spacing:-.02em}
+#printArea .pc .tl{font-size:8.6pt;color:var(--sub);margin-top:1mm}
+#printArea .pc .gp{display:inline-block;margin-top:3mm;font-size:7.4pt;font-weight:700;color:var(--sub);background:#fff;border:.25mm solid var(--line);border-radius:5mm;padding:.6mm 2.6mm}
+#printArea .kpi{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border:.3mm solid var(--line);border-radius:3mm;overflow:hidden}
+#printArea .kpi div{padding:4.5mm 4mm;border-right:.3mm solid var(--line)}
+#printArea .kpi div:last-child{border:0}
+#printArea .kpi b{display:block;font-size:20pt;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+#printArea .kpi span{font-size:7.8pt;color:var(--mute);font-weight:700}
+#printArea .kpi .g b{color:var(--ok)}
+#printArea .kpi .o b{color:var(--mid)}
+#printArea .kpi .p b{color:var(--far)}
+#printArea .note{font-size:7.8pt;color:var(--mute);margin-top:2.5mm}
+#printArea .how{margin-top:auto;margin-bottom:6mm;background:var(--soft);border-radius:3mm;padding:5mm 6mm;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+#printArea .how h4{font-size:8.6pt;font-weight:900;margin-bottom:1mm}
+#printArea .how p{font-size:8pt;color:var(--sub)}
+#printArea .how .n{font-size:7.4pt;font-weight:900;color:var(--a);letter-spacing:.1em;margin-bottom:1mm}
+#printArea .legend{display:flex;gap:5mm;font-size:8pt;font-weight:700;margin-bottom:2mm}
+#printArea .legend i{display:inline-block;width:3mm;height:3mm;border-radius:.8mm;margin-right:1.5mm;vertical-align:-.4mm}
+#printArea .cmp{width:100%;border-collapse:collapse}
+#printArea .cmp th{font-size:7.4pt;color:var(--mute);font-weight:700;text-align:left;padding:0 0 2mm;border-bottom:.3mm solid var(--ink)}
+#printArea .cmp td{padding:2.7mm 0;border-bottom:.2mm solid var(--line);vertical-align:middle}
+#printArea .cmp .lb{width:38mm;font-weight:800;font-size:9pt}
+#printArea .cmp .bars{padding-right:5mm}
+#printArea .bar{display:flex;align-items:center;gap:2mm;height:4mm}
+#printArea .bar .tr{flex:1;height:2.4mm;background:#F1EFF4;border-radius:2mm;overflow:hidden}
+#printArea .bar .fl{display:block;height:100%;border-radius:2mm}
+#printArea .bar .v{width:7mm;text-align:right;font-size:8pt;font-weight:800;font-variant-numeric:tabular-nums}
+#printArea .cmp .df{width:14mm;text-align:center;font-weight:900;font-size:10pt;font-variant-numeric:tabular-nums}
+#printArea .cmp .jd{width:22mm;text-align:right}
+#printArea .chip{display:inline-block;font-size:7.4pt;font-weight:800;border-radius:5mm;padding:.6mm 2.4mm}
+#printArea .chip.same{background:var(--ok-t);color:var(--ok)}
+#printArea .chip.mid{background:var(--mid-t);color:var(--mid)}
+#printArea .chip.far{background:var(--far-t);color:var(--far)}
+#printArea .base{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+#printArea .box{background:var(--soft);border-radius:3mm;padding:4.5mm 5mm}
+#printArea .box h4{font-size:10pt;font-weight:900;margin-bottom:1.2mm}
+#printArea .box p{font-size:8.6pt;color:var(--sub)}
+#printArea .box .sc{font-size:7.6pt;color:var(--mute);font-weight:700;margin-bottom:1mm}
+#printArea .cf{border:.3mm solid var(--line);border-radius:3mm;padding:5mm 5.5mm;margin-bottom:4.5mm}
+#printArea .cf-h{display:flex;align-items:center;gap:3mm;margin-bottom:3mm}
+#printArea .cf-h .n{width:7mm;height:7mm;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:9pt;display:grid;place-items:center;flex:none}
+#printArea .cf-h h3{font-size:12pt;font-weight:900;letter-spacing:-.02em}
+#printArea .cf-h .chip{margin-left:auto}
+#printArea .two{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:3mm}
+#printArea .two div{border-radius:2mm;padding:3mm 3.5mm;font-size:8.6pt;color:var(--sub)}
+#printArea .two .a{background:var(--a-t)}
+#printArea .two .b{background:var(--b-t)}
+#printArea .two b{display:block;font-size:7.8pt;margin-bottom:.6mm}
+#printArea .two .a b{color:var(--a)}
+#printArea .two .b b{color:var(--b)}
+#printArea .kv{display:grid;grid-template-columns:20mm 1fr;gap:1.6mm 3mm;font-size:8.8pt}
+#printArea .kv dt{font-weight:900;font-size:8pt;color:var(--mute);padding-top:.3mm}
+#printArea .kv dd{color:var(--ink)}
+#printArea .kv dt.s{color:var(--a)}
+#printArea .rt{width:100%;border-collapse:collapse;font-size:8.5pt}
+#printArea .rt th{font-size:7.4pt;color:var(--mute);font-weight:700;text-align:left;padding:0 3mm 2mm 0;border-bottom:.3mm solid var(--ink)}
+#printArea .rt td{padding:3mm 3mm 3mm 0;border-bottom:.2mm solid var(--line);vertical-align:top;color:var(--sub)}
+#printArea .rt td:first-child{font-weight:900;color:var(--ink);width:30mm}
+#printArea .rt td b{color:var(--ink)}
+#printArea .rt .pri{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--a);color:#fff;font-size:7pt;margin-right:2mm;vertical-align:.2mm}
+#printArea .plan{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+#printArea .wk{border-top:1mm solid var(--a);background:var(--soft);border-radius:0 0 2.5mm 2.5mm;padding:3.5mm 3.5mm 4mm}
+#printArea .wk:last-child{border-color:var(--b)}
+#printArea .wk .w{font-size:7.4pt;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+#printArea .wk h4{font-size:9.6pt;font-weight:900;margin:1mm 0}
+#printArea .wk p{font-size:8pt;color:var(--sub)}
+#printArea .chk{list-style:none}
+#printArea .chk li{display:flex;gap:3mm;align-items:flex-start;padding:2.8mm 0;border-bottom:.2mm solid var(--line);font-size:9pt}
+#printArea .chk .bx{width:4mm;height:4mm;border:.35mm solid var(--ink);border-radius:.8mm;flex:none;margin-top:.6mm}
+#printArea .qs{counter-reset:q}
+#printArea .qs .q{display:grid;grid-template-columns:9mm 1fr;padding:3mm 0 0;font-size:9.4pt;font-weight:700}
+#printArea .qs .q span:first-child{font-weight:900;color:var(--a)}
+#printArea .lines{margin:2mm 0 2mm 9mm}
+#printArea .lines i{display:block;height:7mm;border-bottom:.2mm dashed #CFCAD8}
+#printArea .sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:4mm;font-size:8pt;color:var(--mute)}
+#printArea .sign div{border-bottom:.3mm solid var(--ink);padding-bottom:6mm}
+#printArea .disc{font-size:7.4pt;color:var(--mute);margin-top:4mm;line-height:1.6}
+@media print{
+  body.a4{background:#fff}
+  body.a4 nav,body.a4 #app{display:none!important}
+  body.a4 #printArea{display:block}
+  #printArea .page{page:a4sheet;margin:0;break-after:page;box-shadow:none}
+  #printArea .page:last-child{break-after:auto}
+}
+#printArea .eyebrow{display:block;background:none;padding:0;border-radius:0;margin:0}
+#printArea .q{border:0;gap:0}
+#printArea .legend{margin-top:0}
+#printArea .bar{margin:0}
+#printArea .pf{width:100%;border-collapse:collapse}
+#printArea .pf th{font-size:7.4pt;color:var(--mute);font-weight:700;text-align:left;padding:0 0 2mm;border-bottom:.3mm solid var(--ink)}
+#printArea .pf td{padding:2.6mm 0;border-bottom:.2mm solid var(--line);vertical-align:top}
+#printArea .pf .lb{width:36mm;font-weight:800;font-size:9pt}
+#printArea .pf .bars{width:52mm;padding-right:5mm;padding-top:3mm}
+#printArea .pf .lv{width:16mm}
+#printArea .pf .it{font-size:8.4pt;color:var(--sub)}
+#printArea .lvc{display:inline-block;font-size:7.4pt;font-weight:800;border-radius:5mm;padding:.6mm 2.4mm}
+#printArea .lvc.hi{background:var(--a-t);color:var(--far)}#printArea .lvc.mid{background:#F1EFF4;color:var(--sub)}#printArea .lvc.lo{background:var(--b-t);color:var(--b)}
+#printArea .ptc{display:flex;gap:6mm;align-items:center;border:.3mm solid var(--line);border-radius:3mm;padding:6mm;margin:6mm 0 7mm}
+#printArea .ptc .em{font-size:28pt;width:20mm;height:20mm;border-radius:4mm;display:grid;place-items:center;flex:none}
+#printArea .ptc .nm{font-size:8pt;font-weight:800;letter-spacing:.06em}
+#printArea .ptc .tn{font-size:18pt;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+#printArea .ptc .tl{font-size:9pt;color:var(--sub)}
+#printArea .rx{border:.3mm solid var(--line);border-radius:3mm;padding:5mm 5.5mm;margin-bottom:4mm}
+#printArea .rx h3{font-size:11.5pt;font-weight:900;display:flex;align-items:center;gap:3mm;margin-bottom:1.5mm}
+#printArea .rx h3 .n{width:6.5mm;height:6.5mm;border-radius:50%;background:var(--ink);color:#fff;font-size:8.5pt;display:grid;place-items:center}
+#printArea .rx h3 .lvc{margin-left:auto}
+#printArea .rx p{font-size:8.8pt;color:var(--sub)}
+#printArea .rx .tip{margin-top:2.5mm;padding-top:2.5mm;border-top:.2mm dashed var(--line);font-size:8.8pt;color:var(--ink)}
+#printArea .rx .tip b{color:var(--a);margin-right:2mm}
+
+@media print{nav,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #eee;margin-bottom:12px}.dom,.ins,.room-row,.q,.chk li,.plan li,.pair,.sum,.sheet-h,.hero{break-inside:avoid}h2{break-after:avoid}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+
+.lang-alt{text-align:center;margin:16px 0 0;font-size:.78rem;color:#8890A4}
+.lang-alt a{color:inherit;text-decoration:underline}
+/* English version */
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+html[lang="en"] #printArea .cf{padding:3.4mm 5mm;margin-bottom:3mm}
+html[lang="en"] #printArea .cf-h{margin-bottom:2mm}
+html[lang="en"] #printArea .cf-h h3{font-size:11pt}
+html[lang="en"] #printArea .two{margin-bottom:2mm}
+html[lang="en"] #printArea .two div{padding:2.2mm 3mm;font-size:8pt;line-height:1.42}
+html[lang="en"] #printArea .kv{grid-template-columns:23mm 1fr;gap:.9mm 3mm;font-size:8.1pt;line-height:1.42}
+html[lang="en"] #printArea .kv dt{font-size:7.6pt}
+html[lang="en"] #printArea .ft{font-size:6.3pt;gap:4mm}
+html[lang="en"] #printArea .ft span:first-child,html[lang="en"] #printArea .ft span:last-child{white-space:nowrap;flex:none}
+html[lang="en"] #printArea .cmp .jd{width:30mm}
+html[lang="en"] #printArea .chip{white-space:nowrap}
+html[lang="en"] #printArea .sec-t p{text-align:right}
+</style>
+<script src="/en/skopos-track.js" defer></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+
+</head>
+<body>
+<nav><a class="logo" href="/en/">SKO<span>POS</span></a><a class="nav-r" href="/en/mypage">My Page</a></nav>
+<div id="printArea" aria-hidden="true"></div>
+<div class="wrap" id="app"><div class="loading">Loading...</div></div>
+<p class="lang-alt no-print" style="margin:0 0 28px"><a href="/couple" hreflang="ko" lang="ko">한국어</a></p>
+
+<script src="/en/skopos-characters.js"></script>
+<script>
+const FN = 'https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/couple';
+const SECS = [
+  {key:'sensory', label:'Sensory Sensitivity'},
+  {key:'spatial', label:'Flow & Order'},
+  {key:'objects', label:'Objects & Belongings'},
+  {key:'color',   label:'Color & Material'},
+  {key:'life',    label:'Time at Home'},
+  {key:'social',  label:'Living Together'},
+  {key:'identity',label:'Self-Expression'},
+  {key:'restore', label:'Rest & Recovery'},
+];
+const TYPES = {
+  sanctuary_deep:{n:'Quiet Restorer',e:'🌙',g:'sanctuary',l:'The type who wants to quietly unwind once home'},
+  nature_forest:{n:'Green Recharger',e:'🌿',g:'nature',l:'The type who feels something is missing without plants'},
+  nature_earth:{n:'Handmade Heart',e:'🪴',g:'nature',l:'The type who feels warmth in handmade things'},
+  luxe_royal:{n:'Refined Eye',e:'✨',g:'luxe',l:'The type drawn to good materials and finishes'},
+  luxe_gallery:{n:'Gallery Curator',e:'🖼️',g:'luxe',l:'The type who needs gallery-like scenes to linger in at home'},
+  artistic_wild:{n:'Bold Self-Expresser',e:'🎨',g:'artistic',l:'The type whose home has to clearly show their taste'},
+  artistic_indie:{n:'Vintage Storyteller',e:'🕰️',g:'artistic',l:'The type who finds beauty in old things'},
+  minimal_pure:{n:'Tidy Organizer',e:'◻️',g:'minimal',l:'The type whose mind clears as things are tidied and pared down'},
+  cozy_hearth:{n:'Cozy Restorer',e:'🛋️',g:'cozy',l:'The type whose day melts away with warm, soft things'},
+  cozy_family:{n:'Gathering Host',e:'🏡',g:'cozy',l:'The type whose home feels warmer when people gather'},
+};
+
+const TYPE_ALIAS = {sanctuary_zen:'sanctuary_deep', minimal_grid:'minimal_pure'};
+const canonType = id => TYPE_ALIAS[id] || id;
+
+Object.keys(TYPES).forEach(k => { TYPES[k].id = k; });
+const charInfo = t => (t && t.id && window.SkoposCharacters && SkoposCharacters.get(t.id)) || null;
+const chr = (t, size) => charInfo(t) ? SkoposCharacters.html(t.id, size, {decor:true}) : ((t && t.e) || '');
+const chrCap = t => { const c = charInfo(t); return c ? `<div class="cn">${esc(c.name)}</div>` : ''; };
+const chrTail = t => { const c = charInfo(t); return c ? ` · character ${esc(c.name)}` : ''; };
+const GROUP = {sanctuary:'Rest',nature:'Nature',luxe:'Refinement',artistic:'Expression',minimal:'Order',cozy:'Warmth'};
+
+const DOM = {
+  sensory:{hi:'Sensitive to brightness, noise and texture, and tires easily when stimulation builds up',lo:'Not much bothered by everyday sound and light',scene:'In the evening, one of you may keep feeling uncomfortable about how bright the living room lights are or how loud the TV is',tip:'Split the lighting into dimmers and indirect lamps so it can be adjusted in steps, and absorb sound with rugs and fabric around the more sensitive person\'s spot',room:'the living room lighting and the bedroom'},
+  spatial:{hi:'Feels at ease when things are in their place, and feels boxed in when the way through is blocked',lo:'Finds that a bit of clutter does not get in the way of daily life',scene:'The moment things pile up by the entrance or on the dining table, one of you is stressed while the other thinks "we can tidy it later"',tip:'Instead of holding every place to the same standard, map out "always kept clear" spots and "fine to leave things out" spots',room:'the entrance, dining table and storage'},
+  objects:{hi:'Feels at home when meaningful objects and belongings are in view',lo:'Finds that having only what is really needed is enough',scene:'You may judge the objects on a shelf differently: "pretty" for one of you, "clutter" for the other',tip:'A rule that works well: display objects together in one or two set zones (one shelf, one wall) and keep the other surfaces clear',room:'the living room shelves and walls'},
+  color:{hi:'Responds strongly to the mood created by color, texture and material',lo:'Looks at usefulness and easy upkeep before color',scene:'When choosing a sofa or curtain color, one of you goes by mood and the other by easy upkeep, so the decision can drag on',tip:'Agree on a neutral base for large areas (walls, floors, big furniture), and express taste in small areas such as cushions, lamps and fabric',room:'the sofa, curtains and bedding'},
+  life:{hi:'Spends long hours resting, eating and working at home, so the flow of daily life matters',lo:'Treats home mostly as a place to sleep and wash',scene:'When you spend different amounts of time at home, your priorities for investing in living areas such as a desk or the kitchen diverge',tip:'Set up the home base (work corner, kitchen flow) of the one who is home longer first, and split the budget in proportion to time spent',room:'the kitchen and work area'},
+  social:{hi:'Finds the meaning of home in time together and in having guests over',lo:'Wants home to be a space for oneself rather than for company',scene:'Over weekend guests or the living room sofa layout, a "home for gathering" and a "home for hiding away" can clash',tip:'Apart from the living room for gathering, set aside one corner for being alone where a door can close, so both desires can live in the same home',room:'the living room layout and the path guests take'},
+  identity:{hi:'Feels comfortable when personal taste clearly shows at home',lo:'Prefers a plain, familiar look to anything that stands out',scene:'When bringing in a statement piece of furniture or artwork, you may split between "so us" and "too much"',tip:'Each choose one "my taste zone" and leave each other alone inside it; this reduces friction',room:'the accent wall and personal corners'},
+  restore:{hi:'Needs plenty of time alone at home to recharge',lo:'Rests flexibly and fairly well almost anywhere',scene:'After work, the timing can clash between the one who wants to talk right away and the one who wants to rest alone first',tip:'Agree on a signal such as "30 minutes to recharge", and first secure a spot (a bedroom corner, an armchair) for the one who needs recovery more',room:'the bedroom and a one-person rest spot'},
+};
+
+const app = document.getElementById('app');
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let token = null;
+
+async function call(action, extra){
+  const r = await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(Object.assign({action},extra||{}))});
+  let j=null; try{ j = await r.json(); }catch(e){ j = { success:false, message:'' }; }
+  if(j && typeof j==='object') j._status = r.status;
+  return j;
+}
+
+function viewCheckFail(msg, needLogin){
+  app.innerHTML = `<div class="card"><span class="eyebrow">Couple Test</span><h1>We couldn't confirm your pass</h1>
+  <p class="sub">${needLogin?'Your sign-in expired, so we couldn\'t load your payment. Sign in again and we\'ll pick up right where you left off.':'A temporary connection problem kept us from loading your payment. If you have already paid, press Check again.'}</p>
+  ${msg?`<div class="alert show">${esc(msg)}</div>`:''}
+  <div class="btn-row">${needLogin
+    ?'<a class="btn btn-p" href="/en/login?redirect=/en/couple">Sign in again</a>'
+    :'<button type="button" class="btn btn-p" id="cpRetry">Check again</button>'}<a class="btn btn-s" href="/en/mypage">My Page</a></div>
+  <p class="muted" style="margin-top:12px">If you keep seeing this screen, check that you are signed in with the account you paid with. If you haven't bought it yet, <a href="/en/payment?plan=couple" style="color:var(--pink);font-weight:800">see the Couple Test</a></p></div>`;
+  const b=document.getElementById('cpRetry'); if(b) b.addEventListener('click',()=>{ b.disabled=true; b.textContent='Checking...'; main(); });
+  try{ window.SkoposTrack && SkoposTrack.event('couple_check_fail',{login:!!needLogin}); }catch(e){}
+}
+function enMsg(m,fb){
+  m=String(m||''); if(!m) return fb;
+  if(!/[\u3131-\u318E\uAC00-\uD7A3]/.test(m)) return m;
+  const id=(m.match(/\(([A-Za-z0-9_\-]{6,})\)/)||[])[1]||'';
+  const T=[
+    [/자동 취소도 완료되지/, 'Payment verification failed and the automatic cancellation did not go through. Please send your payment number'+(id?' ('+id+')':'')+' to skopos@skopos.kr and we will refund you right away.'],
+    [/커플 초대 코드 발급이 잠시 지연/, 'Your payment is complete. The couple invite code is taking a moment, so we will try again. Please do not pay again.'],
+    [/로그인 세션이 만료/, 'Your sign-in session has expired. Please sign in again.'],
+    [/결제한 계정으로 로그인한 뒤/, 'Please sign in with the account you paid with, then check again.'],
+    [/이미 다른 계정으로 처리된 결제/, 'This payment has already been used by another account. Please contact us.'],
+    [/인테리어 검사 이용권 결제/, 'This payment is for the Interior Test pass. Please check it on the Interior Test page.'],
+    [/취소된 결제입니다/, 'This payment was canceled.'],
+    [/포트원 인증에 실패|결제 정보를 조회하지 못했습니다/, 'We could not look up the payment with the payment provider.'],
+    [/결제 정보가 일치하지 않습니다/, 'The payment details do not match. Please contact us.'],
+    [/결제가 완료되지 않았습니다/, 'The payment was not completed.'],
+    [/커플 진단은 로그인 후 쿠폰 없이/, 'The Couple Test can be paid for after signing in, without a coupon. The payment was canceled automatically.'],
+    [/쿠폰 사용에는 로그인이 필요/, 'You need to sign in to use a coupon. The payment was canceled automatically, so please sign in and try again.'],
+    [/쿠폰 검증에 실패하여 결제를 자동 취소|쿠폰을 사용할 수 없어 결제를 자동 취소/, 'The coupon could not be used, so the payment was canceled automatically.'],
+    [/결제 금액이 일치하지 않아 자동 취소/, 'The payment amount did not match, so the payment was canceled automatically.'],
+    [/결제 금액이 올바르지 않습니다/, 'The payment amount is not valid.'],
+    [/쿠폰 처리와 결제 취소에 실패/, 'The coupon could not be applied and the cancellation did not go through. Please contact us so we can check the payment.'],
+    [/결제 기록을 확인할 수 없습니다/, 'We could not find the payment record. Please contact us.'],
+    [/결제 기록 저장에 실패/, 'We could not save the payment record. Please check again. If it keeps happening, please contact us.'],
+    [/형식이 올바르지 않습니다|imp_uid가 없습니다/, 'The payment number is not in a valid format.'],
+    [/쿠폰 코드를 입력|쿠폰 코드가 없습니다/, 'Please enter a coupon code.'],
+    [/로그인 후 쿠폰을 적용|로그인이 필요합니다/, 'Please sign in first.'],
+    [/아직 사용할 수 없는 쿠폰/, 'This coupon cannot be used yet.'],
+    [/만료된 쿠폰/, 'This coupon has expired.'],
+    [/최소 결제 금액을 충족하지/, 'This order does not meet the minimum amount for the coupon.'],
+    [/사용 가능 횟수가 모두 소진/, 'This coupon has reached its usage limit.'],
+    [/이미 사용한 쿠폰/, 'You have already used this coupon.'],
+    [/사용할 수 없는 쿠폰/, 'This coupon cannot be used.'],
+    [/이미 이용권이 있습니다/, 'You already have a pass.'],
+    [/무료 발급 대상 쿠폰이 아닙니다/, 'This coupon does not cover the full price. Please pay by card.'],
+    [/본인이 결제한 커플 진단의 초대 코드/, 'This is the invite code for the Couple Test you paid for. Please send the link to your partner.'],
+    [/이미 다른 분이 연결된 초대 코드/, 'This invite code is already linked to someone else.'],
+    [/결제가 취소되어 더 이상 사용할 수 없는 초대 코드/, 'This invite code can no longer be used because the payment was canceled.'],
+    [/존재하지 않는 초대 코드/, 'This invite code does not exist.'],
+    [/초대 코드를 확인해 주세요/, 'Please check the invite code.'],
+    [/파트너 연결은 완료됐지만/, 'You are linked with your partner, but the test pass has not been issued yet. Please try again with the same invite code in a moment.'],
+    [/알 수 없는 요청/, 'Unknown request.'],
+    [/확인을 위해 .* 정확히 입력/, 'Please type the confirmation word exactly as shown.'],
+    [/탈퇴 처리 중 문제/, 'Something went wrong while deleting your account. Please try again in a moment.'],
+    [/계정 삭제 중 문제/, 'Something went wrong while deleting your account. Please contact skopos@skopos.kr.'],
+    [/탈퇴가 완료/, 'Your account has been deleted.'],
+    [/잠시 후 다시 시도|오류가 발생/, 'Something went wrong. Please try again in a moment.'],
+  ];
+  for(const t of T){ if(t[0].test(m)) return t[1]; }
+  return fb+' ('+m+')';
+}
+function inviteUrl(code){ return location.origin + '/en/couple?invite=' + encodeURIComponent(code); }
+function note(msg){
+  let n=document.getElementById('cpNote');
+  if(!n){ n=document.createElement('div'); n.id='cpNote'; n.setAttribute('role','status'); n.className='no-print';
+    n.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9000;max-width:calc(100% - 32px);background:#0F0F1A;color:#fff;border-radius:50px;padding:11px 18px;font-size:.86rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+    document.body.appendChild(n); }
+  n.textContent=msg; n.style.display='block'; clearTimeout(note._t); note._t=setTimeout(()=>{ n.style.display='none'; }, 3200);
+}
+
+async function send(kind){
+  const cp=window.__couple||{}, code=cp.code||'', my=cp.my_name||'';
+  let url, text, title, done;
+  if(kind==='nudge'){ url=location.origin+'/en/couple'; title='SKOPOS Couple Test'; done='Reminder link copied.';
+    text=(my?my+': ':'')+'The Couple Test is waiting for you. Once you finish the Full Test, both of your reports are ready right away.'; }
+  else if(kind==='report'){ url=location.origin+'/en/couple#couple'; title='SKOPOS Couple Test reports'; done='Report link copied. Only the two of you can open it after signing in.';
+    text='Our Couple Test reports are ready. Sign in to see the individual report and the couple solution report.'; }
+  else { url=inviteUrl(code); title='SKOPOS Couple Test invitation'; done='Invite link copied. Send it to your partner.';
+    text=(my?my+': ':'')+'You\'re invited to the SKOPOS Couple Test. Sign in with the link, or enter invite code '+code+' on the payment page to start the Full Test right away.'; }
+  try{ window.SkoposTrack && SkoposTrack.event('couple_send',{kind}); }catch(e){}
+  try{ if(navigator.share){ await navigator.share({title,text,url}); return; } }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(text+'\n'+url); note(done); }catch(e){ prompt('Copy the link below and send it', url); }
+}
+function share(){ return send('invite'); }
+async function copyCode(){
+  const code=(window.__couple||{}).code||'';
+  try{ await navigator.clipboard.writeText(code); note('Invite code copied.'); }catch(e){ prompt('Invite code', code); }
+}
+
+function viewNone(msg){
+  app.innerHTML = `<div class="card"><span class="eyebrow">Couple Test</span><h1>Compare your space desires<br>side by side</h1>
+  <p class="sub">Once you each finish the Full Test (144 questions), we lay your 8 areas side by side and set out what you share, where you may clash and which rooms to agree on first.</p>
+  ${msg?`<div class="alert show">${esc(msg)}</div>`:''}
+  <div class="btn-row"><a class="btn btn-p" href="/en/payment?plan=couple">Couple Test ₩49,900 (2 people)</a><a class="btn btn-s" href="/en/">Home</a></div>
+  <p class="muted" style="margin-top:12px">If you were invited, open the link you received again, or enter the <a href="/en/payment?plan=couple" style="color:var(--pink);font-weight:800">6-character invite code on the payment page</a>.</p></div>`;
+}
+
+let pollTimer=null;
+function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
+
+function startPoll(){
+  stopPoll();
+  pollTimer=setInterval(async()=>{
+    if(document.hidden) return;
+    try{
+      const st=await call('report');
+      if(!st || !st.success || !st.couple) return;
+      if(st.ready){ stopPoll(); note('You have both finished the test. Opening your reports.'); viewReport(st); return; }
+      const a=window.__couple||{}, b=st.couple;
+      if(a.paired!==b.paired || a.my_done!==b.my_done || a.partner_done!==b.partner_done || a.partner_name!==b.partner_name) viewProgress(b,false);
+    }catch(e){}
+  }, 20000);
+}
+function viewProgress(c, isNew){
+  window.__couple = c;
+  const partner = c.partner_name || 'Your partner';
+  const waitPartner = c.paired && c.my_done && !c.partner_done;
+  const lead = !c.paired ? (c.role==='owner' ? 'Invite your partner' : 'Checking the link')
+    : !c.my_done ? 'Now take your own Full Test'
+    : 'Waiting for '+esc(partner)+' to take the test';
+  app.innerHTML = `<div class="card"><span class="eyebrow">Couple Test</span>
+  <h1>${isNew?'Payment complete!<br>':''}Once you both finish the test,<br>two reports are issued</h1>
+  <p class="sub" id="cpLead">${lead}</p>
+  ${c.role==='owner' && !c.paired ? `<p class="sub">Send the invite link or the 6-character code below to your partner. They can sign in through the link or enter the code on the payment page to start the Full Test without paying.</p>
+   <div class="code-box"><div><div class="muted">Invite code</div><b>${esc(c.code)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-s" onclick="copyCode()">Copy code</button><button class="btn btn-p" onclick="send('invite')">Send invite link</button></div></div>` : ''}
+  <ul class="steps">
+    <li><span class="dot ok">1</span>${c.role==='owner'?'Couple Test paid':'Linked to the Couple Test'}</li>
+    <li><span class="dot ${c.paired?'ok':''}">2</span>${c.paired?esc(partner)+' is linked':'Waiting for your partner to link'}</li>
+    <li><span class="dot ${c.my_done?'ok':''}">3</span>My Full Test: ${c.my_done?'done':'not yet'}</li>
+    <li><span class="dot ${c.partner_done?'ok':''}">4</span>${esc(partner)}'s Full Test: ${c.partner_done?'done':'not yet'}</li>
+  </ul>
+  <div class="btn-row">${!c.my_done?`<a class="btn btn-p" href="/en/skopos_premium_quiz">Start my Full Test</a>`:''}
+  ${c.paired && !c.partner_done ? `<button class="btn ${waitPartner?'btn-p':'btn-s'}" onclick="send('nudge')">Send ${esc(partner)} a reminder</button>` : ''}
+  <button class="btn btn-s" onclick="location.reload()">Refresh status</button></div>
+  <p class="muted" style="margin-top:12px">This screen checks for updates automatically. When your partner links or finishes the test, it shows right away.</p>
+  <p class="muted" style="margin-top:6px">If you have already finished the Full Test, your most recent result is used for the comparison. Retaking the test replaces it with the new result.</p></div>`;
+  startPoll();
+}
+
+function askInvite(code){
+  return new Promise(resolve=>{
+    app.innerHTML = `<div class="card"><span class="eyebrow">Couple Test invite</span>
+    <h1>Link to the Couple Test<br>with invite code ${esc(code)}?</h1>
+    <p class="sub">Once linked, you can start the Full Test (144 questions) without paying.</p>
+    <ul class="steps">
+      <li><span class="dot ok">✓</span>Your Full Test results appear in each other's couple report</li>
+      <li><span class="dot ok">✓</span>If you have already finished the Full Test, your most recent result is used</li>
+      <li><span class="dot ok">✓</span>Only the two of you can see the reports after signing in</li>
+    </ul>
+    <div class="btn-row"><button class="btn btn-p" id="invYes">Link and start</button><button class="btn btn-s" id="invNo">Don't link</button></div></div>`;
+    document.getElementById('invYes').onclick=()=>{ app.innerHTML='<div class="card"><p class="sub">Linking...</p></div>'; resolve(true); };
+    document.getElementById('invNo').onclick=()=>resolve(false);
+  });
+}
+
+function band(d){ return d<=8?['same','Similar']:d<=17?['mid','A bit different']:['far','Very different']; }
+
+
+const PT = {
+  sensory:'Adjust light in steps with dimmers, indirect lighting and blackout curtains, and absorb sound with rugs and fabric',
+  spatial:'Decide on spots that always stay clear, such as the entrance and dining table, and use closed storage so fewer things are in sight',
+  objects:'Gather meaningful objects on one shelf or one wall to make a small display zone',
+  color:'Keep walls and floors as a calm base, and add the colors and textures you like through cushions, curtains and lampshades',
+  life:'Invest first in a good chair and lighting for the spots where you stay longest (dining table, work corner)',
+  social:'Arrange the living room and dining table so several people can sit, and keep spare seating for guests',
+  identity:'Choose one statement piece of furniture or artwork that shows your taste and put it at the center of your home',
+  restore:'Designate a bedroom with a door that closes, or an armchair spot, as a space just for recovery',
+};
+
+const ROOMS = [
+  {n:'Living room', d:['social','sensory','objects','identity']},
+  {n:'Bedroom', d:['restore','sensory','color']},
+  {n:'Kitchen and dining table', d:['life','spatial','social']},
+  {n:'Entrance and storage', d:['spatial','objects']},
+  {n:'Personal corner and work area', d:['identity','restore','life']},
+];
+function level(v){ return v>=70?['hi','Strong']:v>=50?['mid','Medium']:['lo','Low']; }
+
+function absTxt(key,v){ return v>=60?DOM[key].hi:v<50?DOM[key].lo:'Tends to respond flexibly depending on the situation'; }
+function relTxt(hn,x){ return (x.a>=60&&x.b>=60)||(x.a<50&&x.b<50) ? `You both lean the same way, but ${hn} is ${x.d} points stronger` : `This desire is ${x.d} points stronger for ${hn}`; }
+function today(){ return new Date().toLocaleDateString('en-CA'); }
+function ymd(){ const d=new Date(); return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'); }
+function b64(s){ try{ return btoa(encodeURIComponent(s)); }catch(e){ return ''; } }
+
+let RPT = null;   
+let personWho = 'me';
+
+function setDoc(doc){
+  document.querySelectorAll('.doc').forEach(el=>el.hidden = el.dataset.doc!==doc);
+  document.querySelectorAll('.tab').forEach(el=>{ const on=el.dataset.doc===doc; el.classList.toggle('on',on); el.setAttribute('aria-selected',on?'true':'false'); });
+  try{ history.replaceState({},'',location.pathname+'#'+doc); }catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setPerson(w){ personWho = w; document.getElementById('personalDoc').innerHTML = personalHTML(w); }
+
+function personalHTML(w){
+  const r = RPT, P = w==='me' ? r.A : r.B, O = w==='me' ? r.B : r.A;
+  const pn = w==='me' ? r.an : r.bn, on = w==='me' ? r.bn : r.an;
+  const t = w==='me' ? r.ta : r.tb;
+  const seq = (r.role==='owner') === (w==='me') ? '1' : '2';
+  const docNo = 'SKOPOS-PR-'+r.code+'-'+seq;
+  const rows = SECS.map(s=>({s, v:Number(P.scores?.[s.key]||0), o:Number(O.scores?.[s.key]||0)}));
+  const top3 = rows.slice().sort((x,y)=>y.v-x.v).slice(0,3);
+  const low = rows.slice().sort((x,y)=>x.v-y.v)[0];
+  const far = rows.slice().sort((x,y)=>Math.abs(y.v-y.o)-Math.abs(x.v-x.o))[0];
+  return `
+  <div class="card sheet-h"><div class="meta"><span>Individual report</span><span>No. ${esc(docNo)} · Issued ${today()}</span></div>
+    <div class="who-sw no-print" role="group" aria-label="Whose report">
+      <button class="sw ${w==='me'?'on':''}" onclick="setPerson('me')">${esc(r.an)} (me)</button>
+      <button class="sw ${w==='partner'?'on':''}" onclick="setPerson('partner')">${esc(r.bn)}</button>
+    </div>
+    <div class="ptype"><div class="em">${chr(t,60)}</div><div><div class="muted">${esc(pn)}'s space desire type${chrTail(t)}</div><h1>${esc(t.n)}</h1><p class="sub">${esc(t.l)}${t.g?` · ${esc(GROUP[t.g])} family`:''}</p></div></div>
+  </div>
+
+  <div class="card"><h2>Profile of 8 areas</h2><p class="muted">Scores do not rank you; they show how strong each desire is.</p>
+    ${rows.map(x=>{const [c,lb]=level(x.v); const txt = x.v>=60 ? DOM[x.s.key].hi : x.v<50 ? DOM[x.s.key].lo : 'Tends to respond flexibly depending on the situation';
+      return `<div class="dom"><div class="dom-h"><span class="dom-n">${esc(x.s.label)}</span><span class="lv ${c}">${lb} ${x.v}</span></div>
+      <div class="tr1"><span style="width:${x.v}%;background:${w==='me'?'var(--a)':'var(--b)'}"></span></div><p class="dt">${esc(txt)}.</p></div>`;}).join('')}
+  </div>
+
+  <div class="card"><h2>Top 3 core desires and space prescriptions</h2><p class="muted">Meeting your strongest desires first raises satisfaction at home fastest.</p>
+    ${top3.map((x,i)=>`<div class="ins"><h3>${i+1}. ${esc(x.s.label)} <span class="lv hi">${x.v}</span></h3><p>${esc(DOM[x.s.key].hi)}.</p><div class="tip"><b>Prescription</b> ${esc(PT[x.s.key])}.</div></div>`).join('')}
+    <div class="ins soft"><h3>A relatively less important area: ${esc(low.s.label)}</h3><p>This is an area where it is fine to save budget and energy. It may still matter to the person you live with.</p></div>
+  </div>
+
+  <div class="card link-card"><h2>Biggest difference from ${esc(on)}</h2>
+    <p class="sub"><b>${esc(far.s.label)}</b> shows the biggest gap: ${esc(pn)} ${far.v}, ${esc(on)} ${far.o}. How to bridge it is set out in the couple solution report.</p>
+    <div class="btn-row no-print"><button class="btn btn-p" onclick="setDoc('couple')">View the couple solution report</button>
+    ${w==='me'?`<a class="btn btn-s" href="/en/skopos_premium_quiz?r=${b64(P.type)}" target="_blank" rel="noopener">Open the full report</a>`:''}</div>
+  </div>
+  <div class="btn-row no-print"><button class="btn btn-p" onclick="printDoc('personal')">Save individual report as PDF</button></div>`;
+}
+
+function coupleHTML(){
+  const r = RPT, an=r.an, bn=r.bn, ta=r.ta, tb=r.tb, A=r.A, B=r.B;
+  const rows = SECS.map(s=>{const a=Number(A.scores?.[s.key]||0), b=Number(B.scores?.[s.key]||0);return {s,a,b,d:Math.abs(a-b)};});
+  const byKey = {}; rows.forEach(x=>byKey[x.s.key]=x);
+  const diffs = rows.slice().sort((x,y)=>y.d-x.d);
+  const top = diffs.filter(x=>x.d>=9).slice(0,3);
+  const common = rows.filter(x=>x.a>=65&&x.b>=65).sort((x,y)=>(y.a+y.b)-(x.a+x.b)).slice(0,2);
+  const closest = rows.slice().sort((x,y)=>x.d-y.d).slice(0,2);
+  const avg = Math.round(rows.reduce((s,x)=>s+x.d,0)/rows.length);
+  const cnt = {same:0,mid:0,far:0}; rows.forEach(x=>cnt[band(x.d)[0]]++);
+  const sameType = canonType(A.type)===canonType(B.type), sameGroup = ta.g && ta.g===tb.g;
+  const pairLine = sameType ? `You are both a <b>${esc(ta.n)}</b>. Wanting the same direction for your home makes decisions fast, but whatever you are both weak in tends to stay empty at home too.`
+    : sameGroup ? `You are both in the <b>${esc(GROUP[ta.g])}</b> family, each with a slightly different grain. The big direction matches, and your tastes part ways in the details.`
+    : `<b>${esc(GROUP[ta.g]||'')}</b>  and <b>${esc(GROUP[tb.g]||'')}</b>: a pairing of two different families. What each of you wants to fill your home with differs, so dividing roles in advance can let each of you make up for what the other lacks.`;
+  const who = x => x.a>=x.b ? [an,bn] : [bn,an];
+  const rooms = ROOMS.map(rm=>{
+    const ds = rm.d.map(k=>byKey[k]);
+    const base = ds.slice().sort((x,y)=>(y.a+y.b)-(x.a+x.b))[0];
+    const gap = ds.slice().sort((x,y)=>y.d-x.d)[0];
+    return {rm, base, gap};
+  }).sort((x,y)=>y.gap.d-x.gap.d);
+  const docNo = 'SKOPOS-CP-'+r.code+'-'+ymd();
+  return `
+  <div class="card hero"><div class="meta light"><span>Couple solution report</span><span>No. ${esc(docNo)} · Issued ${today()}</span></div>
+    <h1>${esc(an)} × ${esc(bn)}<br>Space solutions</h1>
+    <p class="sub">${pairLine}</p>
+    <div class="pair">
+      <div class="pcard"><div class="who a">${esc(an)}</div><div class="em">${chr(ta,60)}</div>${chrCap(ta)}<div class="tn">${esc(ta.n)}</div><div class="tl">${esc(ta.l)}</div></div>
+      <div class="pcard"><div class="who b">${esc(bn)}</div><div class="em">${chr(tb,60)}</div>${chrCap(tb)}<div class="tn">${esc(tb.n)}</div><div class="tl">${esc(tb.l)}</div></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Summary at a glance</h2>
+    <div class="sum"><div><b>${avg} pts</b><span>Average gap across 8 areas</span></div><div><b class="g">${cnt.same}</b><span>Similar</span></div><div><b class="o">${cnt.mid}</b><span>A bit different</span></div><div><b class="p">${cnt.far}</b><span>Very different</span></div></div>
+    <p class="muted" style="margin-top:10px">A gap of 8 points or less is marked Similar, 9 to 17 A bit different, and 18 or more Very different.</p>
+  </div>
+
+  <div class="card"><h2>8 areas side by side</h2>
+    <div class="legend"><span><i style="background:var(--a)"></i>${esc(an)}</span><span><i style="background:var(--b)"></i>${esc(bn)}</span></div>
+    ${rows.map(x=>{const [c,t]=band(x.d);return `<div class="dom"><div class="dom-h"><span class="dom-n">${esc(x.s.label)}</span><span class="chip ${c}">${t} · gap ${x.d}</span></div>
+      <div class="bar"><span class="nm">${esc(an)}</span><span class="tr"><span class="fl" style="display:block;width:${x.a}%;background:var(--a)"></span></span><span class="v">${x.a}</span></div>
+      <div class="bar"><span class="nm">${esc(bn)}</span><span class="tr"><span class="fl" style="display:block;width:${x.b}%;background:var(--b)"></span></span><span class="v">${x.b}</span></div></div>`;}).join('')}
+  </div>
+
+  <div class="card"><h2>Common ground for your home</h2><p class="muted">Areas you both want in a similar way are an easy place to start deciding.</p>
+    ${(common.length?common:closest).map(x=>`<div class="ins"><h3>${esc(x.s.label)}</h3><p>${common.length?'You both feel this desire strongly. ':'This is the area where your scores are closest. '}Start by choosing ${esc(DOM[x.s.key].room)} together and agreement comes faster.</p></div>`).join('')}
+  </div>
+
+  <div class="card"><h2>Likely clashes and solutions</h2><p class="muted">Listed from the largest gap. No one is right or wrong; these are points where you want different things from home.</p>
+    ${top.length?top.map((x,i)=>{const [h,l]=who(x);return `<div class="ins"><h3>${i+1}. ${esc(x.s.label)} <span class="chip far">Gap ${x.d}</span></h3>
+      <p><b>${esc(h)}</b> (${Math.max(x.a,x.b)}): ${esc(absTxt(x.s.key,Math.max(x.a,x.b)))}. <b>${esc(l)}</b> (${Math.min(x.a,x.b)}): ${esc(absTxt(x.s.key,Math.min(x.a,x.b)))}. ${esc(relTxt(h,x))}.</p>
+      <p style="margin-top:6px"><b>Typical scene</b> ${esc(DOM[x.s.key].scene)}.</p>
+      <div class="tip"><b>Solution</b> ${esc(DOM[x.s.key].tip)}.</div>
+      <div class="tip"><b>Dividing roles</b> ${esc(h)}, who feels this desire more strongly, proposes a starting plan, and ${esc(l)} adjusts it for budget and upkeep.</div></div>`;}).join('')
+    :`<div class="ins"><h3>No big differences</h3><p>None of the 8 areas shows a large gap in this pairing. Areas where you are both weak are easy to overlook at home too, so see the room-by-room solutions below.</p></div>`}
+  </div>
+
+  <div class="card"><h2>Solution plan by room</h2><p class="muted">Ordered from the rooms that need the most working out.</p>
+    ${rooms.map((x,i)=>{const [h,l]=who(x.gap); return `<div class="room-row"><div class="rn"><span>${i+1}</span>${esc(x.rm.n)}</div><div class="rb">
+      <p><b>What you both want</b> ${esc(x.base.s.label)} (your scores: ${x.base.a} and ${x.base.b}). ${esc(PT[x.base.s.key])}.</p>
+      ${x.gap.d>=9?`<p><b>To work out</b> ${esc(x.gap.s.label)}: a gap of ${x.gap.d} points. ${esc(DOM[x.gap.s.key].tip)}. ${esc(h)} proposes the starting plan.</p>`:`<p><b>To work out</b> No big disagreement in this room. Focus on what you both want.</p>`}
+    </div></div>`;}).join('')}
+  </div>
+
+  <div class="card"><h2>30-day action plan</h2>
+    <ol class="plan">
+      ${rooms.slice(0,3).map((x,i)=>`<li><b>Week ${i+1} · ${esc(x.rm.n)}</b><span>${x.gap.d>=9?'Set a standard for '+esc(x.gap.s.label)+' and try one small change right away.':'Choose together one object or arrangement that brings out '+esc(x.base.s.label)+'.'}</span></li>`).join('')}
+      <li><b>Week 4 · Review together</b><span>In the rooms you changed, each share one thing that got easier and one thing that is still uncomfortable.</span></li>
+    </ol>
+  </div>
+
+  <div class="card"><h2>Agreement checklist</h2><p class="muted">Check off each item as you decide together.</p>
+    <ul class="chk">
+      ${(top.length?top:diffs.slice(0,2)).map(x=>`<li><label><input type="checkbox"> We agreed together on one rule to keep for ${esc(DOM[x.s.key].room)}</label></li>`).join('')}
+      <li><label><input type="checkbox"> We each chose one "my taste zone"</label></li>
+      <li><label><input type="checkbox"> We agreed on a signal for when one of us wants to rest alone</label></li>
+      <li><label><input type="checkbox"> We set a date to talk again in a month</label></li>
+    </ul>
+  </div>
+
+  <div class="card"><h2>3 conversations to have together</h2>
+    <div class="q"><span class="qn">01</span><span>In ${esc((top[0]||diffs[0]).s.label)}, when was the most uncomfortable moment in your current home?</span></div>
+    <div class="q"><span class="qn">02</span><span>If you each picked "the one space I most want to protect", where would it be?</span></div>
+    <div class="q"><span class="qn">03</span><span>What is the smallest change the two of you could make together in the next month?</span></div>
+  </div>
+  <div class="btn-row no-print"><button class="btn btn-p" onclick="printDoc('couple')">Save couple solution report as PDF</button><button class="btn btn-s" onclick="setDoc('personal')">View individual report</button></div>`;
+}
+
+
+const A4_COPY = '© SKOPOS · SDTI test items, interpretation system and test engine are registered with the Korea Copyright Commission';
+function a4Page(n, total, docName, docNo, who, body){
+  return `<section class="page"><div class="hd"><span class="brand">SKO<i>POS</i></span><span class="dn">${docName}</span><span>${esc(docNo)} · Issued ${today()}</span></div>${body}<div class="ft"><span>${who}</span><span>${A4_COPY}</span><span>${n} / ${total}</span></div></section>`;
+}
+function a4Bar(v,c){ return `<div class="bar"><span class="tr"><span class="fl" style="width:${v}%;background:${c}"></span></span><span class="v">${v}</span></div>`; }
+
+function a4Couple(){
+  const r=RPT, A=r.A, B=r.B, an=esc(r.an), bn=esc(r.bn), ta=r.ta, tb=r.tb;
+  const rows=SECS.map(s=>{const a=Number(A.scores?.[s.key]||0),b=Number(B.scores?.[s.key]||0);return{s,a,b,d:Math.abs(a-b)};});
+  const byKey={}; rows.forEach(x=>byKey[x.s.key]=x);
+  const diffs=rows.slice().sort((x,y)=>y.d-x.d);
+  const topD=diffs.filter(x=>x.d>=9).slice(0,3);
+  const common=rows.filter(x=>x.a>=65&&x.b>=65).sort((x,y)=>(y.a+y.b)-(x.a+x.b)).slice(0,2);
+  const baseList=common.length?common:rows.slice().sort((x,y)=>x.d-y.d).slice(0,2);
+  const avg=Math.round(rows.reduce((s,x)=>s+x.d,0)/rows.length);
+  const cnt={same:0,mid:0,far:0}; rows.forEach(x=>cnt[band(x.d)[0]]++);
+  const who=x=>x.a>=x.b?[an,bn]:[bn,an];
+  const pairLine=canonType(A.type)===canonType(B.type)?`You are both a <b>${esc(ta.n)}</b>. Wanting the same direction for your home makes decisions fast, but whatever you are both weak in tends to stay empty at home too.`
+    :(ta.g&&ta.g===tb.g)?`You are both in the <b>${esc(GROUP[ta.g])}</b> family, each with a slightly different grain. The big direction matches, and your tastes part ways in the details.`
+    :`<b>${esc(GROUP[ta.g]||'')}</b>  and <b>${esc(GROUP[tb.g]||'')}</b>: a pairing of two different families. What each of you wants to fill your home with differs, so dividing roles in advance can let each of you make up for what the other lacks.`;
+  const rooms=ROOMS.map(rm=>{const ds=rm.d.map(k=>byKey[k]);return{rm,base:ds.slice().sort((x,y)=>(y.a+y.b)-(x.a+x.b))[0],gap:ds.slice().sort((x,y)=>y.d-x.d)[0]};}).sort((x,y)=>y.gap.d-x.gap.d);
+  const docNo='SKOPOS-CP-'+r.code+'-'+ymd(), W=`${an} × ${bn}`, T=5, N='Couple solution report';
+  const g=k=>esc(GROUP[k]||'');
+  let h='';
+  h+=a4Page(1,T,N,docNo,W,`
+   <div class="eyebrow">COUPLE SPACE SOLUTION</div>
+   <h1 class="title">${an}<span class="x">×</span>${bn}<br>Space solutions</h1>
+   <p class="lead">${pairLine}</p>
+   <div class="duo">
+    <div class="pc a"><div class="nm">${an}</div><div class="em">${chr(ta,60)}</div>${chrCap(ta)}<div class="tn">${esc(ta.n)}</div><div class="tl">${esc(ta.l)}</div>${ta.g?`<span class="gp">${g(ta.g)} family</span>`:''}</div>
+    <div class="pc b"><div class="nm">${bn}</div><div class="em">${chr(tb,60)}</div>${chrCap(tb)}<div class="tn">${esc(tb.n)}</div><div class="tl">${esc(tb.l)}</div>${tb.g?`<span class="gp">${g(tb.g)} family</span>`:''}</div>
+   </div>
+   <div class="sec"><div class="sec-t"><span class="no">SUMMARY</span><h2>Summary at a glance</h2></div>
+    <div class="kpi"><div><b>${avg} pts</b><span>Average gap across 8 areas</span></div><div class="g"><b>${cnt.same}</b><span>Similar</span></div><div class="o"><b>${cnt.mid}</b><span>A bit different</span></div><div class="p"><b>${cnt.far}</b><span>Very different</span></div></div>
+    <p class="note">A gap of 8 points or less is marked Similar, 9 to 17 A bit different, and 18 or more Very different. Scores do not rank you; they show how strong a desire is.</p>
+   </div>
+   <div class="how">
+    <div><div class="n">STEP 1</div><h4>Side by side</h4><p>On page 2, compare the 8 areas and find your common ground.</p></div>
+    <div><div class="n">STEP 2</div><h4>Understand the gaps</h4><p>On page 3, read together about where you may clash and the solutions.</p></div>
+    <div><div class="n">STEP 3</div><h4>Decide together</h4><p>Put it into practice with the room plan and checklist on pages 4 and 5.</p></div>
+   </div>`);
+  h+=a4Page(2,T,N,docNo,W,`
+   <div class="sec"><div class="sec-t"><span class="no">01</span><h2>8 areas side by side</h2><p>The larger the gap, the more it helps to talk in advance</p></div>
+    <div class="legend"><span><i style="background:var(--a)"></i>${an}</span><span><i style="background:var(--b)"></i>${bn}</span></div>
+    <table class="cmp"><thead><tr><th>Area</th><th>Score</th><th style="text-align:center">Gap</th><th style="text-align:right">Result</th></tr></thead><tbody>
+    ${rows.map(x=>{const[c,t]=band(x.d);return`<tr><td class="lb">${esc(x.s.label)}</td><td class="bars">${a4Bar(x.a,'var(--a)')}${a4Bar(x.b,'var(--b)')}</td><td class="df">${x.d}</td><td class="jd"><span class="chip ${c}">${t}</span></td></tr>`;}).join('')}
+    </tbody></table>
+   </div>
+   <div class="sec"><div class="sec-t"><span class="no">02</span><h2>Common ground for your home</h2><p>An easy place to start deciding</p></div>
+    <div class="base" style="${baseList.length<2?'grid-template-columns:1fr':''}">${baseList.map(x=>`<div class="box"><div class="sc">${an} ${x.a} · ${bn} ${x.b}</div><h4>${esc(x.s.label)}</h4><p>${common.length?'You both feel this desire strongly.':'This is the area where your scores are closest.'} Start by choosing ${esc(DOM[x.s.key].room)} together and agreement comes faster.</p></div>`).join('')}</div>
+   </div>`);
+  h+=a4Page(3,T,N,docNo,W,`
+   <div class="sec-t"><span class="no">03</span><h2>Likely clashes and solutions</h2><p>No one is right or wrong; these are points where you want different things</p></div>
+   ${topD.length?topD.map((x,i)=>{const[hn,ln]=who(x);const d=DOM[x.s.key];return`<div class="cf"><div class="cf-h"><span class="n">${i+1}</span><h3>${esc(x.s.label)}</h3><span class="chip far">Gap ${x.d} pts</span></div>
+    <div class="two"><div class="a"><b>${an} ${x.a}</b>${esc(absTxt(x.s.key,x.a))}.</div><div class="b"><b>${bn} ${x.b}</b>${esc(absTxt(x.s.key,x.b))}.</div></div>
+    <dl class="kv"><dt>Your gap</dt><dd>${relTxt(hn,x)}.</dd><dt>Typical scene</dt><dd>${esc(d.scene)}.</dd><dt class="s">Solution</dt><dd>${esc(d.tip)}.</dd><dt>Dividing roles</dt><dd>${hn}, who feels this more strongly, drafts the plan first, and ${ln} adjusts it for budget and upkeep.</dd></dl></div>`;}).join('')
+   :`<div class="box"><h4>No big differences</h4><p>None of the 8 areas shows a large gap in this pairing. Areas where you are both weak are easy to overlook at home too, so see the room plan on page 4.</p></div>`}`);
+  h+=a4Page(4,T,N,docNo,W,`
+   <div class="sec"><div class="sec-t"><span class="no">04</span><h2>Solution plan by room</h2><p>Starting with the rooms that need more working out</p></div>
+    <table class="rt"><thead><tr><th>Room</th><th>What you both want</th><th>To work out</th></tr></thead><tbody>
+    ${rooms.map((x,i)=>{const[hn]=who(x.gap);return`<tr><td><span class="pri">${i+1}</span>${esc(x.rm.n)}</td><td><b>${esc(x.base.s.label)}</b> (${x.base.a}·${x.base.b})<br>${esc(PT[x.base.s.key])}.</td><td>${x.gap.d>=9?`<b>${esc(x.gap.s.label)}: gap ${x.gap.d}</b><br>${esc(DOM[x.gap.s.key].tip)}. ${hn} proposes first.`:'No big disagreement. Focus on what you both want.'}</td></tr>`;}).join('')}
+    </tbody></table>
+   </div>
+   <div class="sec" style="margin-bottom:0"><div class="sec-t"><span class="no">05</span><h2>30-day action plan</h2></div>
+    <div class="plan">${rooms.slice(0,3).map((x,i)=>`<div class="wk"><div class="w">WEEK ${i+1}</div><h4>${esc(x.rm.n)}</h4><p>${x.gap.d>=9?'Set a standard for '+esc(x.gap.s.label)+' and try one small change.':'Choose one object or arrangement that brings out '+esc(x.base.s.label)+'.'}</p></div>`).join('')}
+    <div class="wk"><div class="w">WEEK 4</div><h4>Review together</h4><p>Each share one thing that got easier and one thing still uncomfortable in the rooms you changed.</p></div></div>
+   </div>`);
+  h+=a4Page(5,T,N,docNo,W,`
+   <div class="sec"><div class="sec-t"><span class="no">06</span><h2>Agreement checklist</h2><p>Check off what you have decided</p></div>
+    <ul class="chk">${(topD.length?topD:diffs.slice(0,2)).map(x=>`<li><span class="bx"></span>We agreed together on one rule to keep for ${esc(DOM[x.s.key].room)}</li>`).join('')}
+    <li><span class="bx"></span>We each chose one "my taste zone"</li><li><span class="bx"></span>We agreed on a signal for when one of us wants to rest alone</li><li><span class="bx"></span>We set a date to talk again in a month</li></ul>
+   </div>
+   <div class="sec"><div class="sec-t"><span class="no">07</span><h2>Conversations to have together</h2><p>Write your answers down to compare in a month</p></div>
+    <div class="qs">
+     <div class="q"><span>Q1</span><span>In ${esc((topD[0]||diffs[0]).s.label)}, when was the most uncomfortable moment in your current home?</span></div><div class="lines"><i></i><i></i></div>
+     <div class="q"><span>Q2</span><span>If you each picked "the one space I most want to protect", where would it be?</span></div><div class="lines"><i></i><i></i></div>
+     <div class="q"><span>Q3</span><span>What is the smallest change the two of you could make together in the next month?</span></div><div class="lines"><i></i><i></i></div>
+    </div>
+   </div>
+   <div class="sign"><div>Date to talk again</div><div>${an}</div><div>${bn}</div></div>
+   <p class="disc">SDTI results are reference material showing tendencies in space desires. Use them as a starting point for your conversation.</p>`);
+  return h;
+}
+
+function a4Personal(w){
+  const r=RPT, P=w==='me'?r.A:r.B, O=w==='me'?r.B:r.A;
+  const pn=esc(w==='me'?r.an:r.bn), on=esc(w==='me'?r.bn:r.an), t=w==='me'?r.ta:r.tb;
+  const col = w==='me'?'var(--a)':'var(--b)', tint = w==='me'?'var(--a-t)':'var(--b-t)';
+  const seq=(r.role==='owner')===(w==='me')?'1':'2';
+  const docNo='SKOPOS-PR-'+r.code+'-'+seq, N='Individual report', W=`${pn}`, T=2;
+  const rows=SECS.map(s=>({s,v:Number(P.scores?.[s.key]||0),o:Number(O.scores?.[s.key]||0)}));
+  const top3=rows.slice().sort((x,y)=>y.v-x.v).slice(0,3);
+  const low=rows.slice().sort((x,y)=>x.v-y.v)[0];
+  const far=rows.slice().sort((x,y)=>Math.abs(y.v-y.o)-Math.abs(x.v-x.o))[0];
+  let h='';
+  h+=a4Page(1,T,N,docNo,W,`
+   <div class="eyebrow">PERSONAL SPACE PROFILE</div>
+   <h1 class="title" style="font-size:22pt">${pn}'s space desire profile</h1>
+   <div class="ptc" style="background:linear-gradient(180deg,${tint},#fff 75%)"><div class="em" style="background:#fff">${chr(t,68)}</div><div><div class="nm" style="color:${col}">Space desire type${chrTail(t)}</div><div class="tn">${esc(t.n)}</div><div class="tl">${esc(t.l)}${t.g?` · ${esc(GROUP[t.g])} family`:''}</div></div></div>
+   <div class="sec" style="margin-bottom:0"><div class="sec-t"><span class="no">01</span><h2>Profile of 8 areas</h2><p>Strong 70+ · Medium 50 to 69 · Low under 50</p></div>
+    <table class="pf"><thead><tr><th>Area</th><th>Score</th><th>Level</th><th>Reading</th></tr></thead><tbody>
+    ${rows.map(x=>{const[c,lb]=level(x.v);const txt=x.v>=60?DOM[x.s.key].hi:x.v<50?DOM[x.s.key].lo:'Tends to respond flexibly depending on the situation';return`<tr><td class="lb">${esc(x.s.label)}</td><td class="bars">${a4Bar(x.v,col)}</td><td class="lv"><span class="lvc ${c}">${lb}</span></td><td class="it">${esc(txt)}.</td></tr>`;}).join('')}
+    </tbody></table>
+   </div>`);
+  h+=a4Page(2,T,N,docNo,W,`
+   <div class="sec"><div class="sec-t"><span class="no">02</span><h2>Top 3 core desires and space prescriptions</h2><p>Meeting your strongest desires first raises satisfaction fast</p></div>
+    ${top3.map((x,i)=>`<div class="rx"><h3><span class="n">${i+1}</span>${esc(x.s.label)}<span class="lvc hi">${x.v} pts</span></h3><p>${esc(DOM[x.s.key].hi)}.</p><div class="tip"><b>Prescription</b>${esc(PT[x.s.key])}.</div></div>`).join('')}
+   </div>
+   <div class="sec"><div class="sec-t"><span class="no">03</span><h2>A relatively less important area</h2></div>
+    <div class="box"><h4>${esc(low.s.label)} · ${low.v}</h4><p>This is an area where it is fine to save budget and energy. It may still matter to the person you live with.</p></div>
+   </div>
+   <div class="sec"><div class="sec-t"><span class="no">04</span><h2>Biggest difference from ${on}</h2></div>
+    <div class="box"><h4>${esc(far.s.label)} · ${pn} ${far.v} / ${on} ${far.o}</h4><p>This is the area with the largest gap between you. How to bridge it is set out in the couple solution report.</p></div>
+   </div>
+   <p class="disc" style="margin-top:auto;margin-bottom:4mm">SDTI results are reference material showing tendencies in space desires. The full interpretation and room-by-room recommendations are in the full report.</p>`);
+  return h;
+}
+function printDoc(doc){
+  setDoc(doc);
+  const pa=document.getElementById('printArea');
+  if(pa && RPT){ pa.innerHTML = doc==='couple' ? a4Couple() : a4Personal(personWho); document.body.classList.add('a4'); }
+  const imgs = pa ? [...pa.querySelectorAll('img')] : [];
+  Promise.all(imgs.map(im => im.complete ? 1 : new Promise(r => { im.addEventListener('load', r, {once:true}); im.addEventListener('error', r, {once:true}); setTimeout(r, 2500); })))
+    .then(() => setTimeout(() => window.print(), 300));
+}
+window.addEventListener('afterprint',()=>{ document.body.classList.remove('a4'); });
+
+function viewReport(r){
+  const A=r.me, B=r.partner, c=r.couple||{};
+  window.__couple = c; if(typeof stopPoll==='function') stopPoll();
+  RPT = { A, B, an:A.name||'You', bn:B.name||'Your partner',
+    ta:TYPES[canonType(A.type)]||{n:A.type,e:'🏠',g:'',l:''}, tb:TYPES[canonType(B.type)]||{n:B.type,e:'🏠',g:'',l:''},
+    code:c.code||'', role:c.role||'owner' };
+  app.innerHTML = `
+  <div class="tabs no-print" role="tablist" aria-label="Choose a report">
+    <button class="tab" role="tab" data-doc="personal" onclick="setDoc('personal')"><small>Report 1</small>Individual report</button>
+    <button class="tab" role="tab" data-doc="couple" onclick="setDoc('couple')"><small>Report 2</small>Couple solution report</button>
+  </div>
+  <div class="card no-print" style="padding:14px 16px;display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <span class="muted" style="flex:1;min-width:200px">${esc(B.name||'Your partner')} can see the same reports. Only the two of you can open the link after signing in.</span>
+    <button class="btn btn-s" style="padding:10px 16px;font-size:.86rem" onclick="send('report')">Send report link</button>
+  </div>
+  <section class="doc" data-doc="personal" id="personalDoc">${personalHTML('me')}</section>
+  <section class="doc" data-doc="couple" id="coupleDoc">${coupleHTML()}</section>
+  <p class="foot">SDTI results are reference material showing tendencies. Use them as a starting point for your conversation.<br>© SKOPOS · SDTI test items, interpretation system and test engine are registered with the Korea Copyright Commission and protected by law</p>`;
+  
+  const dl=new URLSearchParams(location.search).get('dl');
+  const wantDl = dl==='personal'||dl==='couple' ? dl : '';
+  setDoc(wantDl || (location.hash==='#couple'?'couple':'personal'));
+  if(wantDl) setTimeout(()=>printDoc(wantDl), 800);
+  try{ window.SkoposTrack && SkoposTrack.event('couple_report_view',{}); }catch(e){}
+}
+
+
+async function main(user){
+  try{
+    const sbc = await SkoposAuth.getClient();
+    const { data:{ session } } = await sbc.auth.getSession();
+    token = session && session.access_token;
+    if(!token){ viewCheckFail('', true); return; }
+    const p = new URLSearchParams(location.search);
+    let invite = (p.get('invite')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16);
+    try{ if(invite) sessionStorage.setItem('skopos_invite', invite); else invite = sessionStorage.getItem('skopos_invite')||''; }catch(e){}
+    let joinMsg = '';
+    if(invite && !(await askInvite(invite))){
+      try{ sessionStorage.removeItem('skopos_invite'); history.replaceState({},'',location.pathname); }catch(e){}
+      invite = '';
+    }
+    if(invite){
+      const j = await call('join',{code:invite});
+      try{ sessionStorage.removeItem('skopos_invite'); }catch(e){}
+      if(j.success){ try{ window.SkoposTrack && SkoposTrack.event('couple_join',{}); }catch(e){} try{ history.replaceState({},'',location.pathname); }catch(e){} }
+      else joinMsg = enMsg(j.message, 'We could not verify the invite code.');
+    }
+    const st = await call('report');
+    if(!st || !st.success){ viewCheckFail(st && st.message ? enMsg(st.message, '') : '', st && st._status===401); return; }
+    if(!st.couple){ viewNone(joinMsg); return; }
+    if(st.ready){ viewReport(st); return; }
+    viewProgress(st.couple, p.get('new')==='1');
+  }catch(e){ console.error(e); viewCheckFail(''); }
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  if(!window.SkoposAuth){ viewNone('We couldn\'t load the sign-in module. Please refresh the page.'); return; }
+  SkoposAuth.guard({
+    subtitle:'Couple reports are available <strong>after you sign in</strong>.<br>If you came through an invite link, signing in links you right away.',
+    onReady:(u)=>main(u)
+  });
+});
+</script>
+</body>
+</html>

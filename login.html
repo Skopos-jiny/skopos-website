@@ -76,6 +76,10 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
 .pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:.72rem;font-weight:700;color:#6B7286;cursor:pointer;padding:6px}
 .pw-hint{font-size:.72rem;color:#6B7286;margin-top:6px}
 .pw-hint.ok{color:#027a35}
+/* 언어 전환 링크 */
+.lang-alt{text-align:center;margin:16px 0 0;font-size:.78rem;color:#8890A4}
+.lang-alt a{color:inherit;text-decoration:underline}
+/* lang-css */
 </style>
 <script src="/skopos-track.js" defer></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -197,6 +201,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
     </div>
 
   </div>
+  <p class="lang-alt"><a href="/en/login" hreflang="en" lang="en" id="langAlt">English</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
@@ -507,6 +512,25 @@ async function resetPassword(){
   try{ window.SkoposTrack && SkoposTrack.event('password_reset_request',{}); }catch(e){}
   startCooldown(60);
 }
+
+// ── 언어 전환 링크 ────────────────────────────────────────
+// 탭(tab)과 돌아갈 주소(redirect)를 그대로 가져간다. 돌아갈 주소는 같은 화면의 다른 언어 주소로 바꾼다.
+function swapLang(p){
+  const m = /^([^?#]*)([?#].*)?$/.exec(p), path = m[1], tail = m[2] || '';
+  if(/^\/en(\/|$)/.test(path)) return (path.replace(/^\/en/, '') || '/') + tail;      // 영어 화면 → 한국어 화면
+  const b = path.replace(/^\//, '').replace(/\.html$/, '');
+  const EN = ['', 'index', 'payment', 'skopos_premium_quiz', 'skopos_sample_result', 'mypage', 'couple', 'terms', 'privacy'];
+  return EN.indexOf(b) >= 0 ? '/en/' + (b === 'index' ? '' : b) + tail : p;               // 한국어 화면 → 영어 화면 (영어판이 있는 화면만)
+}
+(function(){
+  const a = document.getElementById('langAlt'); if(!a) return;
+  const q = new URLSearchParams(window.location.search), out = new URLSearchParams();
+  if(q.get('tab')) out.set('tab', q.get('tab'));
+  const r = sameOriginPath(q.get('redirect') || '');
+  if(r) out.set('redirect', swapLang(r));
+  const s = out.toString();
+  if(s) a.href = a.getAttribute('href') + '?' + s;
+})();
 
 // ── Enter 키 처리 ─────────────────────────────────────────
 document.addEventListener('keydown', e => {

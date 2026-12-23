@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Page | SKOPOS</title>
+<meta name="robots" content="noindex">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F7F8FC;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.nav-logo{font-size:1.1rem;font-weight:900;color:#0F0F1A;text-decoration:none}
+.nav-logo span{color:#E91E8C}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-user{font-size:.8rem;color:#6B7286;font-weight:600}
+.btn-logout{font-size:.78rem;color:#6B7286;background:none;border:1px solid rgba(0,0,0,.1);border-radius:50px;padding:6px 14px;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-logout:hover{border-color:#E91E8C;color:#E91E8C}
+.container{max-width:920px;margin:0 auto;padding:28px 24px 60px}
+@media(max-width:500px){.container{padding:20px 16px 50px}}
+
+
+.profile-card{background:linear-gradient(135deg,#0F0F1A,#1E1040);border-radius:20px;padding:26px;margin-bottom:22px;display:flex;align-items:center;gap:18px}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#E91E8C,#FF6B9D);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;color:#fff;flex-shrink:0}
+.profile-info{flex:1;min-width:0}
+.profile-name{font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:3px}
+.profile-email{font-size:.76rem;color:rgba(255,255,255,.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-badge{display:inline-block;font-size:.62rem;font-weight:700;padding:3px 10px;border-radius:50px;margin-top:6px}
+.badge-kakao{background:#FEE500;color:#191919}
+.badge-naver{background:#03C75A;color:#fff}
+.badge-email{background:rgba(233,30,140,.2);color:#FF6B9D}
+.profile-stat{text-align:right;flex-shrink:0}
+.stat-num{font-size:1.5rem;font-weight:900;color:#E91E8C}
+.stat-label{font-size:.68rem;color:rgba(255,255,255,.35);margin-top:2px}
+
+
+.section{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.section-tag{font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E91E8C}
+.section-title{font-size:1rem;font-weight:800;color:#0F0F1A;margin-top:4px}
+
+
+.tab-row{display:flex;background:#F7F8FC;border-radius:10px;padding:3px;margin-bottom:20px}
+.tab-btn{flex:1;padding:8px;text-align:center;font-size:.78rem;font-weight:700;color:#6B7286;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit;transition:all .2s}
+.tab-btn.active{background:#fff;color:#0F0F1A;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+
+
+.result-card{border:1.5px solid rgba(0,0,0,.07);border-radius:14px;padding:18px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;transition:all .2s}
+.result-card:hover{border-color:rgba(233,30,140,.2);transform:translateX(2px)}
+.result-emoji{font-size:2rem;flex-shrink:0}
+.result-char{display:inline-block;margin-left:7px;font-size:.68rem;font-weight:700;color:#5A5E73;background:#F4F4F8;border-radius:999px;padding:1px 9px;vertical-align:middle;line-height:1.6}
+.result-info{flex:1 1 150px;min-width:0}   
+.result-type{font-size:.95rem;font-weight:800;color:#0F0F1A;margin-bottom:3px}
+.result-meta{font-size:.72rem;color:#6B7286}
+.result-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.btn-sm{font-size:.72rem;font-weight:700;padding:6px 14px;border-radius:50px;cursor:pointer;border:none;font-family:inherit;transition:all .2s;white-space:nowrap}
+.btn-view{background:rgba(233,30,140,.08);color:#E91E8C}
+.btn-view:hover{background:rgba(233,30,140,.15)}
+.btn-pdf{background:#0F0F1A;color:#fff}
+.btn-pdf:hover{background:#2A2A3C}
+.btn-pdf:disabled{opacity:.5;cursor:not-allowed}
+.badge-type{display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;line-height:1.2;padding:2px 10px;border-radius:50px;white-space:nowrap}
+.badge-premium{background:linear-gradient(135deg,#E91E8C,#FF9800);color:#fff}
+.badge-free{background:rgba(0,0,0,.06);color:#6B7286}
+
+
+.pay-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.pay-item:last-child{border-bottom:none}
+.pay-left{flex:1;min-width:0}
+.pay-name{font-size:.88rem;font-weight:700;color:#0F0F1A;margin-bottom:3px}
+.pay-detail{font-size:.72rem;color:#6B7286}
+.pay-right{text-align:right;flex-shrink:0;margin-left:12px}
+.pay-amount{font-size:.9rem;font-weight:800;color:#0F0F1A;margin-bottom:3px}
+.pay-status{display:inline-block;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:50px;background:rgba(3,199,90,.1);color:#027a35}
+.pay-status.free{background:rgba(233,30,140,.08);color:#C2185B}.pay-status.cancel{background:rgba(0,0,0,.06);color:#6B7286}.pay-status.wait{background:#FFF4E0;color:#B26A00}
+.pay-link{font-size:.68rem;font-weight:800;color:#E91E8C;margin-left:6px;text-decoration:none;white-space:nowrap}
+[hidden]{display:none!important}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.couple-card{border:1.5px solid rgba(233,30,140,.25);background:linear-gradient(160deg,#FFF5FA,#fff 60%);border-radius:16px;padding:18px;margin-bottom:16px}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cc-tag{font-size:.64rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#7E57C2,#DC1478);border-radius:50px;padding:3px 10px}
+.cc-code{font-size:.68rem;color:#6B7286;font-weight:700;letter-spacing:.04em}
+.cc-title{font-size:1.02rem;font-weight:900;color:#0F0F1A;margin:8px 0 2px}
+.cc-step{font-size:.76rem;color:#6B7286}.cc-step.ok{color:#027a35;font-weight:700}
+.cc-docs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cc-doc{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:12px}
+.cc-doc b{display:block;font-size:.8rem;color:#0F0F1A}.cc-doc span{display:block;font-size:.7rem;color:#6B7286;margin:2px 0 10px}
+.cc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.cc-btns a{text-decoration:none}
+.cc-sts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cc-st{font-size:.68rem;font-weight:700;color:#6B7286;background:#F1EFF6;border-radius:50px;padding:4px 10px}
+.cc-st.ok{color:#027a35;background:#E7F6EC}
+@media(max-width:500px){.cc-docs{grid-template-columns:1fr}}
+
+
+.empty{text-align:center;padding:36px 0}
+.empty-icon{font-size:2.8rem;margin-bottom:10px}
+.empty-text{font-size:.86rem;color:#6B7286;line-height:1.7;margin-bottom:16px}
+.btn-cta{display:inline-block;padding:12px 28px;background:linear-gradient(135deg,#E91E8C,#FF6B9D);color:#fff;border-radius:50px;font-size:.85rem;font-weight:800;text-decoration:none;transition:all .2s}
+.btn-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(233,30,140,.3)}
+
+
+.loading{display:flex;align-items:center;justify-content:center;padding:40px;color:#6B7286;font-size:.86rem;gap:10px}
+.spinner{width:20px;height:20px;border:2px solid rgba(233,30,140,.2);border-top-color:#E91E8C;border-radius:50%;animation:spin 1s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0F0F1A;color:#fff;padding:10px 22px;border-radius:50px;font-size:.8rem;font-weight:700;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+.account-box{margin-top:28px;padding:18px 20px;border:1px solid #EFE6D8;border-radius:16px;background:#fff}
+.account-box h4{font-size:.86rem;font-weight:900;color:#1A1A2E;margin:0 0 6px}
+.account-box p{font-size:.78rem;color:#6B7286;line-height:1.7;margin:0 0 12px}
+.btn-withdraw{background:none;border:1px solid #E3D9CC;color:#6B7286;padding:8px 16px;border-radius:50px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-withdraw:hover{border-color:#C44;color:#C44}
+
+
+.wd-overlay{position:fixed;inset:0;background:rgba(15,15,26,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.wd-overlay.show{display:flex}
+.wd-card{background:#fff;border-radius:20px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;padding:26px 24px}
+.wd-card h3{font-size:1.05rem;font-weight:900;margin:0 0 14px;color:#1A1A2E}
+.wd-card h5{font-size:.8rem;font-weight:900;margin:16px 0 6px;color:#1A1A2E}
+.wd-card ul{margin:0;padding-left:18px}
+.wd-card li{font-size:.8rem;color:#5A5A6E;line-height:1.85}
+.wd-note{background:#FBF6EC;border-radius:12px;padding:12px 14px;font-size:.76rem;color:#6B6B80;line-height:1.75;margin-top:14px}
+.wd-label{display:block;font-size:.78rem;font-weight:700;color:#1A1A2E;margin:18px 0 6px}
+.wd-card input,.wd-card select{width:100%;padding:11px 13px;border:1px solid #E3D9CC;border-radius:10px;font-size:.86rem;font-family:inherit;box-sizing:border-box}
+.wd-card input:focus,.wd-card select:focus{outline:none;border-color:#E91E8C}
+.wd-actions{display:flex;gap:8px;margin-top:20px}
+.wd-actions button{flex:1;padding:12px;border-radius:50px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit;border:none}
+.wd-cancel{background:#F3EFE8;color:#5A5A6E}
+.wd-go{background:#C44;color:#fff}
+.wd-go:disabled{opacity:.4;cursor:not-allowed}
+
+
+.panel{display:none}
+.panel.active{display:block}
+@media(max-width:500px){.result-actions{gap:6px}.btn-sm{font-size:.66rem;padding:5px 10px}}
+#interiorArea{margin-bottom:16px}
+.ir-head{font-size:.86rem;font-weight:800;margin:4px 0 10px;display:flex;align-items:center;gap:8px}
+.ir-beta{font-size:.62rem;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:#3b1f55;color:#fff}
+.ir-emoji{font-size:2.2rem;display:flex;align-items:center;justify-content:center;width:64px}
+.ir-del{background:#fff;border:1px solid #e5e5ea;color:#888;cursor:pointer}
+/* English version */
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+html[lang="en"] .pay-right{max-width:46%}
+html[lang="en"] .pay-status{white-space:nowrap}
+</style>
+<link rel="stylesheet" href="/skopos-shell.css?v=20261203">
+<script src="/en/skopos-track.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="/en/skopos-characters.js"></script>
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+
+</head>
+<body>
+
+<div class="shell">
+<aside class="side" id="side">
+  <a class="side-logo" href="/en/">SKO<span>POS</span></a>
+  <div class="mode" id="modeSw" role="tablist" aria-label="Switch view" hidden><a class="on" href="/en/mypage" aria-current="page">Personal</a><a href="/business" id="modeBiz">Business</a></div>
+  <div class="side-menu" id="sideMenu">
+    <button type="button" data-tab="home" class="on"><span class="ico">🏠</span>SKOPOS Home</button>
+    <button type="button" data-tab="tests"><span class="ico">📝</span>Take a test</button>
+    <button type="button" data-tab="results"><span class="ico">📄</span>My reports<span class="cnt" id="cntResults" hidden></span></button>
+    <button type="button" data-tab="payments"><span class="ico">💳</span>Payments</button>
+  </div>
+  <div class="side-sep"></div>
+  <a class="ws-card" id="wsCard" href="/business" hidden><small>My business</small><b id="wsName"></b><span id="wsStatus"></span></a>
+  <div class="side-menu">
+    <button type="button" data-tab="shares" id="navShares" hidden><span class="ico">🤝</span>Business sharing<span class="cnt" id="cntShares" hidden></span></button>
+    <a href="/admin" id="navAdmin" hidden><span class="ico">🛡️</span>Admin<span class="cnt" id="cntAdmin" hidden></span></a>
+    <button type="button" data-tab="account"><span class="ico">⚙️</span>Account settings</button>
+  </div>
+  <div class="side-foot">
+    <a href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">Contact us on KakaoTalk</a>
+    <a href="/mypage" hreflang="ko" lang="ko">한국어</a>
+    <button type="button" onclick="logout()">Sign out</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="shell-main">
+<nav class="topbar">
+  <button type="button" class="burger" id="burger" aria-label="Open menu">☰</button>
+  <h1 id="topTitle">SKOPOS Home</h1>
+  <span class="who" id="navUser"></span>
+</nav>
+
+<div class="container">
+
+  
+  <div class="panel active" id="panelHome">
+    <div class="profile-card">
+      <div class="avatar" id="avatarEl">?</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">Loading...</div>
+        <div class="profile-email" id="profileEmail"></div>
+        <span class="profile-badge" id="profileBadge"></span>
+      </div>
+      <div class="profile-stat">
+        <div class="stat-num" id="statNum">0</div>
+        <div class="stat-label">Tests completed</div>
+      </div>
+    </div>
+    <div class="tiles">
+      <button type="button" class="tile" data-go="results"><small>Saved reports</small><b id="tileResults">0</b><span>Basic, Full and Interior tests</span></button>
+      <button type="button" class="tile" data-go="payments"><small>Interior Test passes</small><b id="tileCredits">0</b><span>left</span></button>
+      <button type="button" class="tile" data-go="shares" id="tileSharesBtn" hidden><small>Businesses you share results with</small><b id="tileShares">0</b><span>Check the sharing status or stop sharing</span></button>
+    </div>
+    <div class="section">
+      <div class="section-tag">START</div>
+      <div class="section-title">See what the Full Test report looks like first</div>
+      <p style="font-size:.84rem;color:#5A5A6E;line-height:1.7;margin:8px 0 14px">A short sample shows the structure and format of the 22-page report. Your test results are saved to this account, and you can open them again under My reports.</p>
+      <a class="btn-cta" href="/en/skopos_sample_result">See sample report</a>
+    </div>
+  </div>
+
+  
+  <div class="panel" id="panelTests">
+    <div class="pg-head"><div><h2>Take a test</h2><p>Pick the test that fits your purpose.</p></div></div>
+    <div class="tests">
+      <div class="test main"><span class="tag">₩29,900</span><h3>SDTI Full Test</h3><p>144 questions, about 35 minutes. You get an analysis of 8 areas, your top 3 core desires and a 22-page PDF report.</p><a href="/en/payment">About the Full Test</a></div>
+      <div class="test"><span class="tag">Renovation prep</span><h3>SDTI Interior Space Desire Test</h3><p>56 questions, about 15 minutes. Before a consultation, it builds a report that sets out the standards for your home and the scope of work.</p><a href="/interior-beta" hreflang="ko">About the Interior Test (Korean only for now)</a></div>
+    </div>
+  </div>
+
+  
+  <div class="panel" id="panelResults">
+    <div class="pg-head"><div><h2>My reports</h2><p>These are the test results saved to this account.</p></div></div>
+    <div id="coupleArea"></div>
+    <div id="interiorArea"></div>
+    <div id="resultsArea"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+  </div>
+
+  
+  <div class="panel" id="panelPayments">
+    <div class="pg-head"><div><h2>Payments</h2><p>A record of your payments and registered passes.</p></div></div>
+    <div id="paymentsArea"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+  </div>
+
+  
+  <div class="panel" id="panelShares">
+    <div class="pg-head"><div><h2>Business sharing</h2><p>If you took a test through a business's invitation, the result you agreed to share is shared with that business. You can stop sharing here. Once the business has purchased the result, sharing stops 7 days after your request.</p></div></div>
+    <div id="sharesArea"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+  </div>
+
+  
+  <div class="panel" id="panelAccount">
+    <div class="pg-head"><div><h2>Account settings</h2></div></div>
+    <div class="section" id="bizJoin" hidden>
+      <div class="section-title" style="margin-top:0">Are you an interior design business?</div>
+      <p style="font-size:.82rem;color:#5A5A6E;line-height:1.7;margin:8px 0 12px">Register your business to send test links to customers and to receive, as a consultation guide, the results they agree to share.</p>
+      <a class="btn-sm btn-pdf" href="/business" style="text-decoration:none;display:inline-block">Go to the business screen (Korean)</a>
+    </div>
+    <div class="account-box" style="margin-top:0">
+      <h4>Account</h4>
+      <p>If you no longer use SKOPOS, you can delete your account. When you do, your account information and test results are removed immediately and cannot be restored. Payment records are kept for 5 years as required by law (the Act on the Consumer Protection in Electronic Commerce).</p>
+      <button class="btn-withdraw" onclick="openWithdraw()">Delete account</button>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+
+<div class="wd-overlay" id="wdOverlay" role="dialog" aria-modal="true" aria-label="Delete account">
+  <div class="wd-card">
+    <h3>Delete account</h3>
+    <div id="wdBody"><div class="loading"><div class="spinner"></div>Checking...</div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL  = 'https://rgbukqphcqptnfeqipfn.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnYnVrcXBoY3FwdG5mZXFpcGZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2OTkzMDMsImV4cCI6MjA5NDI3NTMwM30.fWUHe2AoWr9fMLUNSQkbhosUO7FH9dvZOIZbz_XyzFM';
+const { createClient } = supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
+try{(window.SkoposTrack&&SkoposTrack.watch)?SkoposTrack.watch(sb):(window.__skoposWatch=window.__skoposWatch||[]).push(sb);}catch(e){} 
+
+let currentUser = null;
+
+
+const TYPE_INFO = {
+  'sanctuary_deep': {name:'Quiet Restorer',      emoji:'🌙'},
+  'sanctuary_zen':  {name:'Quiet Restorer',      emoji:'🌙'},   
+  'nature_forest':  {name:'Green Recharger',        emoji:'🌿'},
+  'nature_earth':   {name:'Handmade Heart',  emoji:'🪴'},
+  'luxe_royal':     {name:'Refined Eye',        emoji:'✨'},
+  'luxe_gallery':   {name:'Gallery Curator',  emoji:'🖼️'},
+  'artistic_wild':  {name:'Bold Self-Expresser',        emoji:'🎨'},
+  'artistic_indie': {name:'Vintage Storyteller',    emoji:'🕰️'},
+  'minimal_pure':   {name:'Tidy Organizer',        emoji:'◻️'},   
+  'minimal_grid':   {name:'Tidy Organizer',        emoji:'◻️'},   
+  'cozy_hearth':    {name:'Cozy Restorer',      emoji:'🛋️'},
+  'cozy_family':    {name:'Gathering Host',    emoji:'🏡'},
+};
+
+
+const TAB_TITLES={home:'SKOPOS Home',tests:'Take a test',results:'My reports',payments:'Payments',shares:'Business sharing',account:'Account settings'};
+function showTab(tab, push){
+  if(!TAB_TITLES[tab]) tab='home';
+  document.querySelectorAll('#side [data-tab]').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
+  document.getElementById('topTitle').textContent=TAB_TITLES[tab];
+  closeSide();
+  if(push!==false){ try{ history.replaceState(null,'',tab==='home'?location.pathname:'#'+tab); }catch(_){} }
+  window.scrollTo(0,0);
+}
+function closeSide(){ document.getElementById('side').classList.remove('open'); document.getElementById('scrim').classList.remove('open'); }
+document.querySelectorAll('#side [data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+document.getElementById('burger').addEventListener('click',()=>{ document.getElementById('side').classList.add('open'); document.getElementById('scrim').classList.add('open'); });
+document.getElementById('scrim').addEventListener('click',closeSide);
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),false));
+if(location.hash.length>1) showTab(location.hash.slice(1),false);
+const RESULT_COUNTS={quiz:0,interior:0};
+function setResultCount(k,n){ RESULT_COUNTS[k]=n; const t=RESULT_COUNTS.quiz+RESULT_COUNTS.interior; document.getElementById('statNum').textContent=t; document.getElementById('tileResults').textContent=t; setCount('cntResults',t); }
+function setCount(id,n){ const el=document.getElementById(id); if(!el) return; el.textContent=n; el.hidden=!(n>0); }
+
+
+function toast(msg, dur=2800){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), dur);
+}
+
+
+(async()=>{
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){
+    window.location.href = '/en/login?redirect=/en/mypage';
+    return;
+  }
+  currentUser = session.user;
+  const meta     = session.user.user_metadata || {};
+  const provider = session.user.app_metadata?.provider || 'email';
+  const name     = meta.full_name || meta.name || session.user.email?.split('@')[0] || 'User';
+  const email    = session.user.email || '';
+
+  document.getElementById('avatarEl').textContent   = name.charAt(0).toUpperCase();
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('profileEmail').textContent= email;
+  document.getElementById('navUser').textContent     = name + '';
+
+  const badgeEl = document.getElementById('profileBadge');
+  if(provider==='kakao'){badgeEl.textContent='Kakao sign-in';badgeEl.className='profile-badge badge-kakao';}
+  else if(provider==='naver'){badgeEl.textContent='Naver sign-in';badgeEl.className='profile-badge badge-naver';}
+  else{badgeEl.textContent='Email sign-up';badgeEl.className='profile-badge badge-email';}
+
+  
+  await Promise.all([renderResults(session.user), renderPayments(session.user), renderCouple(session), renderInterior(session.user), renderShares(), renderAdminLink()]);
+})();
+
+
+function esc(v){return String(v==null?'':v).replace(/[&<>"'`]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[ch]));}
+
+
+async function renderResults(user){
+  const area = document.getElementById('resultsArea');
+  const { data, error } = await sb
+    .from('quiz_results')
+    .select('*')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false });
+
+  if(error || !data || data.length === 0){
+    
+    const premId = sessionStorage.getItem('skopos_premium_result');
+    const freeId = sessionStorage.getItem('skopos_result');
+    if(!premId && !freeId){
+      area.innerHTML = `<div class="empty">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-text">You haven't completed a test yet<br>See a sample first to check what the report looks like.</div>
+        <a class="btn-cta" href="/en/skopos_sample_result">See sample report</a>
+      </div>`;
+      setResultCount('quiz',0);
+      return;
+    }
+    
+    let cards = [];
+    if(premId){ const t=TYPE_INFO[premId]||{name:premId,emoji:'✨'}; cards.push({result_type:premId,quiz_type:'SDTI 정밀',created_at:new Date().toISOString(),t}); }
+    if(freeId){ const t=TYPE_INFO[freeId]||{name:freeId,emoji:'✨'}; cards.push({result_type:freeId,quiz_type:'SDTI 기초',created_at:new Date().toISOString(),t}); }
+    area.innerHTML = cards.map(r=>makeResultCard(r)).join('');
+    setResultCount('quiz',cards.length);
+    return;
+  }
+
+  setResultCount('quiz',data.length);
+  area.innerHTML = data.map(r=>makeResultCard(r)).join('');
+}
+
+function makeResultCard(r){
+  const t   = TYPE_INFO[r.result_type] || {name: r.result_name||r.result_type, emoji:'✨'};
+  const date = r.created_at ? new Date(r.created_at).toLocaleDateString('en-CA') : '';
+  const ch = (window.SkoposCharacters && SkoposCharacters.get(r.result_type)) || null; 
+  const isPrem = r.quiz_type && r.quiz_type.includes('정밀');
+  const resultUrl = isPrem
+    ? `/en/skopos_premium_quiz?r=${btoa(encodeURIComponent(r.result_type))}`
+    : `/skopos_quiz.html?r=${btoa(encodeURIComponent(r.result_type))}`;
+  const pdfBtn = isPrem
+    ? `<button class="btn-sm btn-pdf" data-type="${esc(r.result_type)}" onclick="redownloadPDF(this.dataset.type,'',this)" title="Download PDF report">📄 Save PDF</button>`
+    : '';
+  return `<div class="result-card">
+    <span class="result-emoji">${SkoposCharacters.html(r.result_type,64,{decor:!!ch})}</span>
+    <div class="result-info">
+      <div class="result-type">${esc(t.name)}${ch?`<span class="result-char">${esc(ch.name)}</span>`:''}</div>
+      <div class="result-meta">${isPrem?'SDTI Full Test':'SDTI Basic Test'} · ${date}</div>
+    </div>
+    <div class="result-actions">
+      <span class="badge-type ${isPrem?'badge-premium':'badge-free'}">${isPrem?'Full':'Basic'}</span>
+      <a class="btn-sm btn-view" href="${esc(resultUrl)}">View result</a>
+      ${pdfBtn}
+    </div>
+  </div>`;
+}
+
+
+const INTERIOR_DIMS={sensory:'Light & Sound Sensitivity',spatial:'Flow & Order',objects:'Objects & Belongings',color:'Color & Material',life:'Time at Home',social:'Living Together',identity:'Self-Expression',restore:'Rest & Recovery'};
+
+
+async function renderAdminLink(){
+  try{const {data}=await sb.rpc('admin_me');if(!data||!data.ok||!data.admin)return;
+    document.getElementById('navAdmin').hidden=false;
+    const {data:l}=await sb.rpc('admin_businesses');const n=(l&&l.ok&&l.summary&&l.summary.pending)||0;
+    const c=document.getElementById('cntAdmin');c.textContent=n;c.hidden=!n;}catch(_){}
+}
+async function renderShares(){
+  const area=document.getElementById('sharesArea');if(!area)return;
+  const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let html='';
+  
+  try{const {data:me}=await sb.rpc('business_me');if(me&&me.ok&&me.registered){const st={pending:'Under review',verified:'Verified',suspended:'Suspended'}[me.business.status]||'';
+    document.getElementById('wsName').textContent=me.business.name;document.getElementById('wsStatus').textContent=st+' · Passes left: '+Number((me.credits&&me.credits.remaining)||0)+'';document.getElementById('wsCard').hidden=false;document.getElementById('modeSw').hidden=false;const bj=document.getElementById('bizJoin');if(bj)bj.hidden=true;}}catch(_){}
+  let active=0;
+  try{const {data}=await sb.rpc('my_shares');const list=(data&&data.ok&&data.shares)||[];
+    
+    active=new Set(list.filter(x=>!x.revoked).map(x=>x.business_id||x.business_name)).size;
+    
+    if(list.length){document.getElementById('navShares').hidden=false;document.getElementById('tileSharesBtn').hidden=false;}
+    if(list.length){html+=list.map(s=>{
+      const id=String(s.id).replace(/[^0-9a-f-]/gi,''),date=s.consented_at?new Date(s.consented_at).toLocaleDateString('en-CA'):'';
+      const until=s.revoke_at?new Date(s.revoke_at).toLocaleDateString('en-CA'):'';const tn=s.test_type==='premium'?'SDTI Full Test':'Interior Space Desire Test';const st=s.revoked?'Sharing stopped':s.revoke_at?'Stop requested':s.status!=='completed'?'Not tested yet · agreed to share':s.purchased?'Sharing · the business can view it':'Agreed to share · not yet viewed by the business';const lock=s.revoke_at?'<div class="result-meta">'+until+': from this date the business can no longer see your result.</div>':'';
+      return '<div class="result-card ir-card"><span class="result-emoji ir-emoji">🤝</span><div class="result-info"><div class="result-type">'+e(s.business_name)+'</div><div class="result-meta">'+tn+' · '+st+' · Agreed on '+date+'</div>'+lock+'</div><div class="result-actions">'+(s.revoked||s.revoke_at?'':'<button class="btn-sm ir-del sh-stop" data-id="'+id+'" data-p="'+(s.purchased&&s.status==='completed'?'1':'')+'">'+(s.purchased&&s.status==='completed'?'Request to stop sharing':'Stop sharing')+'</button>')+'</div></div>';}).join('');}
+  }catch(_){}
+  area.innerHTML=html||'<div class="empty"><div class="empty-icon">🤝</div><div class="empty-text">You aren\'t sharing with any business.<br>If you take a test through a business\'s invitation link, it will appear here.</div></div>';
+  setCount('cntShares',active);document.getElementById('tileShares').textContent=active+'';
+  area.querySelectorAll('.sh-stop').forEach(b=>b.addEventListener('click',async()=>{
+    if(!confirm(b.dataset.p?'Request to stop sharing your result with this business? Because the business has already purchased the result, sharing stops 7 days after your request. After that the business can no longer see your result, and the result stays in your account.':'Stop sharing your result with this business? Once stopped, the business can no longer see your result. The result stays in your account.'))return;
+    const {data,error}=await sb.rpc('invite_revoke',{p_id:b.dataset.id});
+    if(error||!data||!data.ok){alert('We couldn\'t stop sharing. Please try again in a moment.');renderShares();return;}
+    if(data.delayed)alert('Your request to stop sharing has been received. '+new Date(data.effective_at).toLocaleDateString('en-CA')+': from this date the business can no longer see your result.');
+    renderShares();}));
+}
+async function renderInterior(user){
+  const area=document.getElementById('interiorArea');if(!area)return;
+  try{
+    const {data,error}=await sb.from('interior_results').select('id,created_at,updated_at,top,version').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
+    
+    let credit='';
+    try{const {data:cs}=await sb.rpc('interior_credit_status');if(cs&&cs.ok)document.getElementById('tileCredits').textContent=Number(cs.remaining||0)+'';if(cs&&cs.ok&&cs.total>0)credit='<div class="result-meta" style="margin:4px 0 10px">Passes left: <b style="color:#E91E8C">'+Number(cs.remaining)+'</b> (of '+Number(cs.total)+') · <a href="/interior-pay" style="color:#E91E8C">Buy a pass</a> · <a href="/interior-beta" style="color:#E91E8C">Start the test</a></div>';}catch(_){}
+    setResultCount('interior',(!error&&data)?data.length:0);
+    if(error||!data||!data.length){area.innerHTML=credit?'<div class="ir-head">🏠 SDTI Interior Space Desire Test</div>'+credit:'';return;}
+    const anyBeta=data.some(r=>r.version!=='official');
+    area.innerHTML='<div class="ir-head">🏠 SDTI Interior Space Desire Test '+(anyBeta?'<span class="ir-beta">BETA</span>':'')+'</div>'+credit+data.map(r=>{
+      const date=new Date(r.created_at).toLocaleDateString('en-CA');
+      const top=(r.top||[]).map(id=>INTERIOR_DIMS[id]).filter(Boolean).join(' · ')||'View the analysis';
+      const id=String(r.id).replace(/[^0-9a-f-]/gi,'');
+      return `<div class="result-card ir-card"><span class="result-emoji ir-emoji">🏠</span><div class="result-info"><div class="result-type">${top}</div><div class="result-meta">Interior Space Desire Test${r.version==='official'?'':' (beta)'} · ${date}</div></div><div class="result-actions"><span class="badge-type badge-premium">SDTI Interior</span><a class="btn-sm btn-view" href="/interior-beta?r=${id}">View result</a><button class="btn-sm ir-del" data-id="${id}">Delete</button></div></div>`;}).join('');
+    area.querySelectorAll('.ir-del').forEach(b=>b.addEventListener('click',async()=>{
+      if(!confirm('Delete this interior test result? This cannot be undone, and the pass you used will not be returned.'))return;
+      const {error}=await sb.from('interior_results').delete().eq('id',b.dataset.id).eq('user_id',user.id);
+      if(error){alert(/shared_result_locked/.test(String(error.message||''))?'This result is being shared with a business, so it can\'t be deleted right now. If you request to stop sharing under Business sharing, you can delete it 7 days later. Deleting your account removes it right away.':'We couldn\'t delete it. Please try again in a moment.');return;}
+      renderInterior(user);}));
+  }catch(_){area.innerHTML='';}
+}
+
+
+async function fetchPayments(user){
+  return sb.from('payments')
+    .select('*')
+    .or(`user_id.eq.${user.id},buyer_email.eq.${user.email}`)
+    .order('created_at', { ascending: false });
+}
+function payLabel(p){
+  const st = String(p.status||'').toLowerCase();
+  if(st==='paid') return ['Paid','ok'];
+  if(st==='free') return [p.pg==='couple'?'Couple invite pass':'Free pass','free'];
+  if(st==='cancelled'||st==='canceled'||st==='refunded') return ['Canceled','cancel'];
+  return ['Processing','wait'];
+}
+function payName(p){
+  const n = String(p.order_name || '');
+  if(/커플/.test(n)) return 'Couple Test' + (/파트너/.test(n) ? ' · partner pass' : ' (2 people)');
+  if(/인테리어/.test(n)) return 'SDTI Interior Test' + (/10회/.test(n) ? ' · 10 passes' : ' · 1 pass');
+  if(/업체용/.test(n)) return 'SDTI Full Test · business pass';
+  if(!n || /정밀/.test(n)) return 'SDTI Full Test';
+  return n.replace('SKOPOS SDTI ','SDTI ');
+}
+function payMethod(p){
+  if(p.pg==='FREE_COUPON') return 'Coupon'+(p.coupon_code?` (${esc(p.coupon_code)})`:'');
+  if(p.pg==='couple') return 'Couple Test invite';
+  return esc(p.pg || 'Card payment');
+}
+async function renderPayments(user){
+  const area = document.getElementById('paymentsArea');
+  let { data, error } = await fetchPayments(user);
+  if(error){
+    
+    try{ await sb.auth.refreshSession(); ({ data, error } = await fetchPayments(user)); }catch(e){}
+  }
+  if(error){
+    console.warn('Payment history error:', error);
+    area.innerHTML = `<div class="empty">
+      <div class="empty-icon">⚠️</div>
+      <div class="empty-text">We couldn't load your payments<br>Please try again in a moment</div>
+      <button class="btn-cta" style="border:0;cursor:pointer;font-family:inherit" onclick="location.reload()">Reload</button>
+    </div>`;
+    return;
+  }
+  if(!data || data.length === 0){
+    area.innerHTML = `<div class="empty">
+      <div class="empty-icon">💳</div>
+      <div class="empty-text">No payments yet<br>Go deeper with the SDTI Full Test</div>
+      <a class="btn-cta" href="/en/payment">SDTI Full Test ₩29,900</a>
+    </div>`;
+    return;
+  }
+
+  area.innerHTML = `<div>
+    ${data.map(p=>{
+      const at = new Date(p.paid_at || p.created_at);
+      const date = at.toLocaleDateString('en-CA');
+      const time = at.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'});
+      const amt = Number(p.final_amount ?? p.amount ?? 0);
+      const [lb, cls] = payLabel(p);
+      const isCouple = /커플/.test(p.order_name||'') || p.pg==='couple';
+      return `<div class="pay-item">
+        <div class="pay-left">
+          <div class="pay-name">${esc(payName(p))}${isCouple?' <a class="pay-link" href="/en/couple">See report</a>':''}</div>
+          <div class="pay-detail">${date} ${time} · ${payMethod(p)} · Order no. ${esc((p.merchant_uid||p.imp_uid||'').slice(-12))}</div>
+        </div>
+        <div class="pay-right">
+          <div class="pay-amount">${amt>0?'₩'+amt.toLocaleString():'Free'}</div>
+          <span class="pay-status ${cls}">${lb}</span>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>
+  <div style="margin-top:16px;padding:12px 14px;background:#F7F8FC;border-radius:10px;font-size:.74rem;color:#6B7286;line-height:1.7">
+    💡 Payment questions: skopos@skopos.kr · Refunds are available within 7 days of payment if the test has not been started
+  </div>`;
+}
+
+
+let _cp = null;
+async function coupleSend(kind){
+  const c=_cp||{}, code=c.code||'', my=c.my_name||'', O=location.origin;
+  let url, text, title, done;
+  if(kind==='code'){ try{ await navigator.clipboard.writeText(code); toast('Invite code copied.'); }catch(e){ prompt('Invite code', code); } return; }
+  if(kind==='nudge'){ url=O+'/en/couple'; title='SKOPOS Couple Test'; done='Reminder link copied.';
+    text=(my?my+': ':'')+'The Couple Test is waiting for you. Once you finish the Full Test, both of your reports are ready right away.'; }
+  else if(kind==='report'){ url=O+'/en/couple#couple'; title='SKOPOS Couple Test reports'; done='Report link copied. Only the two of you can open it after signing in.';
+    text='Our Couple Test reports are ready. Sign in to see the individual report and the couple solution report.'; }
+  else { url=O+'/en/couple?invite='+encodeURIComponent(code); title='SKOPOS Couple Test invitation'; done='Invite link copied. Send it to your partner.';
+    text=(my?my+': ':'')+'You\'re invited to the SKOPOS Couple Test. Sign in with the link, or enter invite code '+code+' on the payment page to start the Full Test right away.'; }
+  try{ if(navigator.share){ await navigator.share({title,text,url}); return; } }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(text+'\n'+url); toast(done); }catch(e){ prompt('Copy the link below and send it', url); }
+}
+async function renderCouple(session){
+  const area = document.getElementById('coupleArea');
+  try{
+    const r = await fetch(SUPABASE_URL + '/functions/v1/couple', {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token}, body:JSON.stringify({action:'status'})});
+    const j = await r.json();
+    if(!j.success || !j.couple) return;
+    const c = j.couple, my = esc(c.my_name || 'You'), pt = esc(c.partner_name || 'Your partner');
+    _cp = c;
+    const ready = c.my_done && c.partner_done;
+    const step = !c.paired ? 'Waiting for your partner to accept the invitation' : !c.my_done ? 'Please take your Full Test' : !c.partner_done ? `Waiting for ${pt} to take the Full Test` : 'Both reports have been issued';
+    const st = (ok,label)=>'<span class="cc-st'+(ok?' ok':'')+'">'+(ok?'✓ ':'')+label+'</span>';
+    const steps = '<div class="cc-sts">'+st(true,c.role==='owner'?'Payment':'Linked')+st(c.paired,'Partner linked')+st(c.my_done,'My test')+st(c.partner_done,(c.paired?pt:'Partner')+"'s test")+'</div>';
+    let acts = '';
+    if(!c.my_done) acts += '<a class="btn-sm btn-pdf" href="/en/skopos_premium_quiz">Start my Full Test</a>';
+    if(!c.paired && c.role==='owner') acts += '<button type="button" class="btn-sm btn-view" onclick="coupleSend(\'invite\')">Send invite link</button><button type="button" class="btn-sm btn-view" onclick="coupleSend(\'code\')">Copy code</button>';
+    if(c.paired && !c.partner_done) acts += '<button type="button" class="btn-sm btn-view" onclick="coupleSend(\'nudge\')">Send '+pt+' a reminder</button>';
+    acts += '<a class="btn-sm btn-view" href="/en/couple">See progress</a>';
+    area.innerHTML = `<div class="couple-card">
+      <div class="cc-top"><span class="cc-tag">Couple Test</span><span class="cc-code">Invite code ${esc(c.code)}</span></div>
+      <div class="cc-title">${my} × ${c.paired?pt+'':'Your partner'}</div>
+      <div class="cc-step ${ready?'ok':''}">${step}</div>
+      ${steps}
+      ${ready ? `<div class="cc-docs">
+        <div class="cc-doc"><b>Report 1 · Individual report</b><span>My profile across 8 areas and space prescriptions</span>
+          <div class="cc-btns"><a class="btn-sm btn-view" href="/en/couple#personal">View</a><a class="btn-sm btn-pdf" href="/en/couple?dl=personal" target="_blank" rel="noopener">📄 Save PDF</a></div></div>
+        <div class="cc-doc"><b>Report 2 · Couple solution report</b><span>A comparison of the two of you and solutions by room</span>
+          <div class="cc-btns"><a class="btn-sm btn-view" href="/en/couple#couple">View</a><a class="btn-sm btn-pdf" href="/en/couple?dl=couple" target="_blank" rel="noopener">📄 Save PDF</a></div></div>
+      </div>
+      <div class="cc-btns" style="margin-top:12px"><button type="button" class="btn-sm btn-view" onclick="coupleSend('report')">Send ${pt} the report link</button><span class="cc-step" style="align-self:center">Only the two of you can open it after signing in</span></div>` : `<div class="cc-btns" style="margin-top:12px">${acts}</div>`}
+    </div>`;
+  }catch(e){ console.warn('Couple info error:', e); }
+}
+
+
+async function redownloadPDF(resultTypeId, resultName, el){
+  const btn = el || event.target;
+  btn.disabled = true;
+  btn.textContent = '⏳ Preparing...';
+  toast('Preparing your PDF. Please wait a moment.', 4000);
+
+  
+  
+  const resultB64 = btoa(encodeURIComponent(resultTypeId));
+  window.open(`/en/skopos_premium_quiz?r=${resultB64}&pdf=1`, '_blank');
+
+  setTimeout(()=>{ btn.disabled=false; btn.textContent='📄 Save PDF'; }, 3000);
+}
+
+
+async function logout(){
+  await sb.auth.signOut();
+  window.location.href = '/en/login';
+}
+
+function enMsg(m,fb){
+  m=String(m||''); if(!m) return fb;
+  if(!/[\u3131-\u318E\uAC00-\uD7A3]/.test(m)) return m;
+  const id=(m.match(/\(([A-Za-z0-9_\-]{6,})\)/)||[])[1]||'';
+  const T=[
+    [/자동 취소도 완료되지/, 'Payment verification failed and the automatic cancellation did not go through. Please send your payment number'+(id?' ('+id+')':'')+' to skopos@skopos.kr and we will refund you right away.'],
+    [/커플 초대 코드 발급이 잠시 지연/, 'Your payment is complete. The couple invite code is taking a moment, so we will try again. Please do not pay again.'],
+    [/로그인 세션이 만료/, 'Your sign-in session has expired. Please sign in again.'],
+    [/결제한 계정으로 로그인한 뒤/, 'Please sign in with the account you paid with, then check again.'],
+    [/이미 다른 계정으로 처리된 결제/, 'This payment has already been used by another account. Please contact us.'],
+    [/인테리어 검사 이용권 결제/, 'This payment is for the Interior Test pass. Please check it on the Interior Test page.'],
+    [/취소된 결제입니다/, 'This payment was canceled.'],
+    [/포트원 인증에 실패|결제 정보를 조회하지 못했습니다/, 'We could not look up the payment with the payment provider.'],
+    [/결제 정보가 일치하지 않습니다/, 'The payment details do not match. Please contact us.'],
+    [/결제가 완료되지 않았습니다/, 'The payment was not completed.'],
+    [/커플 진단은 로그인 후 쿠폰 없이/, 'The Couple Test can be paid for after signing in, without a coupon. The payment was canceled automatically.'],
+    [/쿠폰 사용에는 로그인이 필요/, 'You need to sign in to use a coupon. The payment was canceled automatically, so please sign in and try again.'],
+    [/쿠폰 검증에 실패하여 결제를 자동 취소|쿠폰을 사용할 수 없어 결제를 자동 취소/, 'The coupon could not be used, so the payment was canceled automatically.'],
+    [/결제 금액이 일치하지 않아 자동 취소/, 'The payment amount did not match, so the payment was canceled automatically.'],
+    [/결제 금액이 올바르지 않습니다/, 'The payment amount is not valid.'],
+    [/쿠폰 처리와 결제 취소에 실패/, 'The coupon could not be applied and the cancellation did not go through. Please contact us so we can check the payment.'],
+    [/결제 기록을 확인할 수 없습니다/, 'We could not find the payment record. Please contact us.'],
+    [/결제 기록 저장에 실패/, 'We could not save the payment record. Please check again. If it keeps happening, please contact us.'],
+    [/형식이 올바르지 않습니다|imp_uid가 없습니다/, 'The payment number is not in a valid format.'],
+    [/쿠폰 코드를 입력|쿠폰 코드가 없습니다/, 'Please enter a coupon code.'],
+    [/로그인 후 쿠폰을 적용|로그인이 필요합니다/, 'Please sign in first.'],
+    [/아직 사용할 수 없는 쿠폰/, 'This coupon cannot be used yet.'],
+    [/만료된 쿠폰/, 'This coupon has expired.'],
+    [/최소 결제 금액을 충족하지/, 'This order does not meet the minimum amount for the coupon.'],
+    [/사용 가능 횟수가 모두 소진/, 'This coupon has reached its usage limit.'],
+    [/이미 사용한 쿠폰/, 'You have already used this coupon.'],
+    [/사용할 수 없는 쿠폰/, 'This coupon cannot be used.'],
+    [/이미 이용권이 있습니다/, 'You already have a pass.'],
+    [/무료 발급 대상 쿠폰이 아닙니다/, 'This coupon does not cover the full price. Please pay by card.'],
+    [/본인이 결제한 커플 진단의 초대 코드/, 'This is the invite code for the Couple Test you paid for. Please send the link to your partner.'],
+    [/이미 다른 분이 연결된 초대 코드/, 'This invite code is already linked to someone else.'],
+    [/결제가 취소되어 더 이상 사용할 수 없는 초대 코드/, 'This invite code can no longer be used because the payment was canceled.'],
+    [/존재하지 않는 초대 코드/, 'This invite code does not exist.'],
+    [/초대 코드를 확인해 주세요/, 'Please check the invite code.'],
+    [/파트너 연결은 완료됐지만/, 'You are linked with your partner, but the test pass has not been issued yet. Please try again with the same invite code in a moment.'],
+    [/알 수 없는 요청/, 'Unknown request.'],
+    [/확인을 위해 .* 정확히 입력/, 'Please type the confirmation word exactly as shown.'],
+    [/탈퇴 처리 중 문제/, 'Something went wrong while deleting your account. Please try again in a moment.'],
+    [/계정 삭제 중 문제/, 'Something went wrong while deleting your account. Please contact skopos@skopos.kr.'],
+    [/탈퇴가 완료/, 'Your account has been deleted.'],
+    [/잠시 후 다시 시도|오류가 발생/, 'Something went wrong. Please try again in a moment.'],
+  ];
+  for(const t of T){ if(t[0].test(m)) return t[1]; }
+  return fb+' ('+m+')';
+}
+
+const WD_FN = SUPABASE_URL + '/functions/v1/delete-account';
+
+async function wdCall(payload){
+  const { data: sess } = await sb.auth.getSession();
+  const token = sess && sess.session ? sess.session.access_token : '';
+  if(!token){ window.location.href='/en/login'; return null; }
+  const res = await fetch(WD_FN, {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+token, 'apikey':SUPABASE_ANON },
+    body: JSON.stringify(payload)
+  });
+  let j={};
+  try{ j = await res.json(); }catch(e){}
+  return { ok: res.ok, data: j };
+}
+
+function closeWithdraw(){
+  document.getElementById('wdOverlay').classList.remove('show');
+}
+
+async function openWithdraw(){
+  const ov = document.getElementById('wdOverlay');
+  const body = document.getElementById('wdBody');
+  body.innerHTML = '<div class="loading"><div class="spinner"></div>Checking...</div>';
+  ov.classList.add('show');
+  try{ if(window.gtag) gtag('event','withdraw_open'); }catch(e){}
+
+  const r = await wdCall({ action:'preview' });
+  if(!r){ return; }
+  if(!r.ok){
+    body.innerHTML = '<p style="font-size:.84rem;color:#C44">'+enMsg(r.data&&r.data.message,'Please try again in a moment.')+'</p>'
+      + '<div class="wd-actions"><button class="wd-cancel" onclick="closeWithdraw()">Close</button></div>';
+    return;
+  }
+
+  const s = r.data.summary || {};
+  const quizTotal = (s.quiz_results||0) + (s.premium_results||0);
+  const payTotal  = s.payments_total || 0;
+  const coupleAny = (s.couples_owned||0) + (s.couples_joined||0);
+
+  let deleteItems = '<li>Account information (email, sign-in method)</li>';
+  if(quizTotal) deleteItems += '<li>Test results (Basic, Full): '+quizTotal+'</li>';
+  if(s.intake_responses) deleteItems += '<li>Survey responses (including your phone number): '+s.intake_responses+'</li>';
+  if(s.seasonal_subscriptions) deleteItems += '<li>Seasonal guide subscription</li>';
+  if(coupleAny) deleteItems += '<li>Couple Test link information</li>';
+  try{ const ir = await sb.from('interior_results').select('id',{count:'exact',head:true}); if(ir && ir.count) deleteItems += '<li>Interior Space Desire Test results: '+ir.count+'</li>'; }catch(_){}
+
+  let keepItems = '';
+  if(payTotal){
+    keepItems = '<h5>Kept as required by law</h5><ul>'
+      + '<li>Payment records: '+payTotal+', kept for 5 years (Article 6 of the Act on the Consumer Protection in Electronic Commerce)</li>'
+      + '</ul><div class="wd-note">The payment records we keep (buyer name, email, contact number and payment details) are stored for 5 years as required by law. They are separated from your account and used only for refund disputes and tax matters.</div>';
+  }
+
+  let coupleWarn = '';
+  if(s.couples_owned){
+    coupleWarn = '<div class="wd-note" style="background:#FFF4F4;color:#A33">This account paid for a Couple Test. If you delete it, your partner will no longer be able to see the comparison report either.</div>';
+  }
+
+  body.innerHTML =
+    '<h5>Deleted immediately</h5><ul>'+deleteItems+'</ul>'
+    + keepItems
+    + coupleWarn
+    + '<label class="wd-label" for="wdReason">Reason for leaving (optional)</label>'
+    + '<select id="wdReason">'
+      + '<option value="">Prefer not to say</option>'
+      + '<option value="No longer needed">No longer needed</option>'
+      + '<option value="The results were not what I expected">The results were not what I expected</option>'
+      + '<option value="Too expensive">Too expensive</option>'
+      + '<option value="Worried about personal data">Worried about personal data</option>'
+      + '<option value="Other">Other</option>'
+    + '</select>'
+    + '<label class="wd-label" for="wdConfirm">To confirm, type <b>DELETE</b></label>'
+    + '<input id="wdConfirm" type="text" autocomplete="off" placeholder="DELETE">'
+    + '<div class="wd-actions">'
+      + '<button class="wd-cancel" onclick="closeWithdraw()">Cancel</button>'
+      + '<button class="wd-go" id="wdGo" disabled onclick="doWithdraw()">Delete account</button>'
+    + '</div>';
+
+  const input = document.getElementById('wdConfirm');
+  const go = document.getElementById('wdGo');
+  input.addEventListener('input', ()=>{ go.disabled = input.value.trim().toUpperCase() !== 'DELETE'; });
+  input.focus();
+}
+
+async function doWithdraw(){
+  const go = document.getElementById('wdGo');
+  const input = document.getElementById('wdConfirm');
+  const reasonEl = document.getElementById('wdReason');
+  go.disabled = true; go.textContent = 'Processing...';
+
+  const r = await wdCall({
+    action:'delete',
+    confirm: input.value.trim().toUpperCase() === 'DELETE' ? '\uD0C8\uD1F4\uD569\uB2C8\uB2E4' : input.value.trim(),
+    reason: reasonEl ? reasonEl.value : ''
+  });
+  if(!r) return;
+  if(!r.ok || !r.data.success){
+    go.disabled = false; go.textContent = 'Delete account';
+    toast(enMsg(r.data && r.data.message, 'Please try again in a moment.'));
+    return;
+  }
+
+  try{ if(window.gtag) gtag('event','withdraw_complete'); }catch(e){}
+  document.getElementById('wdBody').innerHTML =
+    '<p style="font-size:.86rem;color:#5A5A6E;line-height:1.8">Your account has been deleted.<br>Thank you for using SKOPOS.</p>'
+    + '<div class="wd-actions"><button class="wd-cancel" onclick="location.href=\'/en/\'">Home</button></div>';
+  try{ await sb.auth.signOut(); }catch(e){}
+  setTimeout(()=>{ window.location.href = '/en/'; }, 3000);
+}
+
+document.getElementById('wdOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'wdOverlay') closeWithdraw();
+});
+</script>
+</body>
+</html>
