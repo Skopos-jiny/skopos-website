@@ -25,6 +25,8 @@ const CSS_COMMON = '/* English version: text runs longer than Korean */\n' +
   R('.toast', 'white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45');
 const css = extra => [CSS_ANCHOR, CSS_ANCHOR + CSS_COMMON + (extra || '')];
 const CSS_INDEX = R('.nav-pill-label,.nav-pill-price', 'white-space:nowrap') +
+  // 첫 화면 제목: 영어는 줄이 길어 글자를 조금 줄인다 (좁은 화면에서 "before you remodel," 이 한 줄에 들어가게)
+  R('.hero-title', 'font-size:clamp(2.2rem,3.6vw,2.9rem)') + M('max-width:560px', R('.hero-title', 'font-size:clamp(1.75rem,8.6vw,2.3rem)')) +
   M('max-width:480px', R('.nav-pill', 'padding:6px 9px') + R('.nav-pill-label', 'font-size:.6rem') + R('.nav-pill-price', 'font-size:.66rem'));
 const CSS_SAMPLE = R('.score-label', 'white-space:normal;line-height:1.3') + R('.score-tier', 'white-space:nowrap') + R('.nav-cta', 'white-space:nowrap');
 const CSS_QUIZ = R('.nav-tag,.nav-right a', 'white-space:nowrap') + R('.age-opt-label', 'display:block') +
