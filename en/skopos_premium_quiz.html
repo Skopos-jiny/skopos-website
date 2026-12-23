@@ -67,6 +67,16 @@
 .lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
 .lang-foot a{color:inherit;text-decoration:underline}
 @media(max-width:520px){.lang-foot{display:block}}
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+html[lang="en"] .nav-tag,html[lang="en"] .nav-right a{white-space:nowrap}
+html[lang="en"] .age-opt-label{display:block}
+html[lang="en"] .q-count,html[lang="en"] .q-timer-txt{white-space:nowrap;flex:none}
+html[lang="en"] .q-section-info{min-width:0}
+html[lang="en"] .q-meta{gap:10px}
+html[lang="en"] .r-bar-label{white-space:normal;overflow:visible;line-height:1.25}
+html[lang="en"] .pdf-radar-label{width:142px}
+html[lang="en"] .pdf-behavior-text{font-size:11.5px;line-height:1.75}
 .couple-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px auto 0;max-width:720px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#FDF0F6,#FBF6EC);border:1.5px solid rgba(233,30,140,.25);text-decoration:none;color:#0F0F1A}
 .couple-banner .cb-tag{font-size:.72rem;font-weight:800;color:#fff;background:#E91E8C;border-radius:50px;padding:4px 10px}
 .couple-banner .cb-msg{flex:1;min-width:200px;font-size:.88rem;font-weight:600;line-height:1.5}
@@ -1309,7 +1319,7 @@ html{scroll-behavior:smooth}
   <a class="nav-brand" href="/en/">SKO<span>POS</span></a>
   <div class="nav-right">
     <span class="nav-tag">✦ Full Test ₩29,900</span>
-    <a href="/en/skopos_sample_result" style="font-size:.78rem;color:#6B7286;margin-left:8px">Sample report →</a>
+    <a href="/en/skopos_sample_result" style="font-size:.78rem;color:#6B7286;margin-left:8px">Sample →</a>
     <a class="nav-lang" href="/skopos_premium_quiz" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
   </div>
 </nav>
@@ -1323,7 +1333,7 @@ html{scroll-behavior:smooth}
     <div id="gateUserGreeting" style="display:none">
       <div class="user-greeting">
         <div class="user-greeting-avatar" id="gateAvatarLetter">?</div>
-        <span id="gateUserName">Welcome</span>, are you ready?
+        Hello, <span id="gateUserName">there</span>
       </div>
     </div>
     <h1 class="gate-title" id="gateTitle">SKOPOS Space Desire Type Test<br><span class="hl">SDTI Full Test</span></h1>
@@ -1848,19 +1858,19 @@ function getScoreScale(score){
   if(v <= 20) return {tier:1, dots:'●○○○○', label:'Low-key',     desc:'This area is low-key for you'};
   if(v <= 40) return {tier:2, dots:'●●○○○', label:'Mild',   desc:'It has settled in mildly'};
   if(v <= 60) return {tier:3, dots:'●●●○○', label:'Balanced',     desc:'It is balanced'};
-  if(v <= 80) return {tier:4, dots:'●●●●○', label:'Clear desire',   desc:'This desire shows clearly'};
-  return         {tier:5, dots:'●●●●●', label:'Very strong desire', desc:'This is a core area for you'};
+  if(v <= 80) return {tier:4, dots:'●●●●○', label:'Clear',   desc:'This desire shows clearly'};
+  return         {tier:5, dots:'●●●●●', label:'Very strong', desc:'This is a core area for you'};
 }
 
 const SECS=[
-  {key:'sensory', short:'Light·Sound·Touch', label:'Light, Sound & Touch Sensitivity', legacyLabel:'감각·자극 처리', sub:'How brightness, noise and materials affect your comfort',  color:'#E91E8C', icon:'🧠'},
-  {key:'spatial', short:'Flow·Order', label:'Flow & Order Needs', legacyLabel:'공간·구조 욕구', sub:'Preferences for storage, furniture layout and paths through the home', color:'#FF9800', icon:'📐'},
-  {key:'objects', short:'Objects·Belongings', label:'Objects & Belongings Taste', legacyLabel:'소품·오브제 취향',sub:'Your standards for choosing and placing things at home',   color:'#7CB342', icon:'🏺'},
-  {key:'color', short:'Color·Material',   label:'Color & Material Taste', legacyLabel:'컬러·소재 언어', sub:'How you experience color, texture and pattern',    color:'#29B6F6', icon:'🎨'},
+  {key:'sensory', short:'Sensory Sensitivity', label:'Sensory Sensitivity', legacyLabel:'감각·자극 처리', sub:'How brightness, noise and materials affect your comfort',  color:'#E91E8C', icon:'🧠'},
+  {key:'spatial', short:'Flow & Order', label:'Flow & Order', legacyLabel:'공간·구조 욕구', sub:'Preferences for storage, furniture layout and paths through the home', color:'#FF9800', icon:'📐'},
+  {key:'objects', short:'Objects &|Belongings', label:'Objects & Belongings', legacyLabel:'소품·오브제 취향',sub:'Your standards for choosing and placing things at home',   color:'#7CB342', icon:'🏺'},
+  {key:'color', short:'Color &|Material',   label:'Color & Material', legacyLabel:'컬러·소재 언어', sub:'How you experience color, texture and pattern',    color:'#29B6F6', icon:'🎨'},
   {key:'life', short:'Time at Home',    label:'Time at Home', legacyLabel:'라이프스타일',   sub:'Your patterns of resting, working and eating at home',   color:'#AB47BC', icon:'☕'},
   {key:'social', short:'Living|Together',  label:'Living Together', legacyLabel:'관계·소속 욕구', sub:'How you share space with family, a partner and guests',    color:'#FF7043', icon:'🏡'},
-  {key:'identity', short:'Self|Expression',label:'Self-Expression Taste', legacyLabel:'자아표현·정체성',sub:'How you bring your own atmosphere into your home',       color:'#26A69A', icon:'✨'},
-  {key:'restore', short:'Rest·Recovery', label:'Rest & Recovery Needs', legacyLabel:'회복·안정 욕구', sub:'How you regain energy at home',     color:'#5C6BC0', icon:'🌙'},
+  {key:'identity', short:'Self-|Expression',label:'Self-Expression', legacyLabel:'자아표현·정체성',sub:'How you bring your own atmosphere into your home',       color:'#26A69A', icon:'✨'},
+  {key:'restore', short:'Rest & Recovery', label:'Rest & Recovery', legacyLabel:'회복·안정 욕구', sub:'How you regain energy at home',     color:'#5C6BC0', icon:'🌙'},
 ];
 
 // ═══════════════════════════════════════
@@ -4141,7 +4151,7 @@ function nextQ(){
     retryPass=true; _reAsked=unansweredCount(); cur=first;
     saveProgress();
     try{ trackEvent('quiz_retry_pass',{count:_reAsked}); }catch(e){}
-    toast('We\'ll ask once more about the '+_reAsked+' question(s) you ran out of time on.',3600);
+    toast('Questions to answer again because time ran out: '+_reAsked+'.',3600);
     renderQ(); return;
   }
   const nx=nextUnanswered(cur+1);
@@ -4903,7 +4913,7 @@ function nearTypeNote(t,s,band){
 function unansweredNote(){
   const un=resultMeta&&resultMeta.un;
   if(!Number.isInteger(un)||un/QS.length<0.15) return '';
-  return `<p class="nt-q">In this test, ${un} question(s) went unanswered because time ran out. Your result may differ from your usual tendencies to that extent, so retaking the test when you have time will be more accurate.</p>`;
+  return `<p class="nt-q">Questions left unanswered in this test because time ran out: ${un}. Your result may differ from your usual tendencies to that extent, so retaking the test when you have time will be more accurate.</p>`;
 }
 
 function buildCharName(t){
@@ -4950,7 +4960,7 @@ function buildNearTypeBlock(t){
 }
 
 
-const FIT_LABELS=['Does not fit at all','Does not fit much','Somewhat','Fits well','Fits very well'];
+const FIT_LABELS=['Does not fit at all','Does not fit much','Partly','Fits well','Fits very well'];
 function fitKey(t){
   const uid=(_currentUser&&_currentUser.id)||'';
   const sig=SECS.map(sec=>Math.round(getSectionScore(t,resultScores,sec,0))).join('.');
@@ -5312,8 +5322,8 @@ function renderResult(t,scores){
       <div class="ab-tag">💡 Four scenes for using your result in daily life</div>
       <div class="ab-title">The report is not something to read and close. It is a standard for daily life</div>
       <div class="quad-grid">
-        <div class="quad-card"><div class="qd-ic">🔋</div><b>The space where I come alive</b><p>You can rest more easily in a space centered on ${SkoposCharacters.withJosa(((t.keys&&t.keys.length)?t.keys:[]).slice(0,3).map(krText).join(', ')||'the elements of my taste','','')}. The feeling of the first 30 seconds after you walk in is the standard.</p></div>
-        <div class="quad-card"><div class="qd-ic">⚠️</div><b>Noticing the signs of running low</b><p>If days go by when you come home and still do not feel rested, check your space. Start by seeing whether things like ${getAvoidItems(t).slice(0,2).map(krText).join(', ')||'Elements that do not fit my result'} have built up in your view and along your paths.</p></div>
+        <div class="quad-card"><div class="qd-ic">🔋</div><b>The space where I come alive</b><p>You can rest more easily in a space built around these: ${SkoposCharacters.withJosa(((t.keys&&t.keys.length)?t.keys:[]).slice(0,3).map(krText).join(', ')||'the elements of my taste','','')}. The feeling of the first 30 seconds after you walk in is the standard.</p></div>
+        <div class="quad-card"><div class="qd-ic">⚠️</div><b>Noticing the signs of running low</b><p>If days go by when you come home and still do not feel rested, check your space. Start by seeing whether any of these have built up in your view and along your paths: ${getAvoidItems(t).slice(0,2).map(krText).join(', ')||'Elements that do not fit my result'}.</p></div>
         <div class="quad-card"><div class="qd-ic">🛒</div><b>Using it for shopping and layout</b><p>Before buying, check the fit criteria above together with the materials and lighting glossary below. Even when a design draws you, satisfaction does not last if the material and light go against your standards.</p></div>
         <div class="quad-card"><div class="qd-ic">🤝</div><b>With the people you live with</b><p>Even when you live with family of a different type, securing one recovery corner of your own without negotiation is good for everyone. The section below covers how to agree in detail.</p></div>
       </div>
@@ -7107,10 +7117,10 @@ async function downloadPDF(){
     
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const conceptCards = [
-      {icon:'🌊', name:'Space desires', en:'Space Desire', body:'The pull you feel toward spaces, whether you are aware of it or not. They tend to last longer than tastes that follow trends, but they can change when the conditions of your life change, as with a move or marriage. In a space that meets your desires, resting becomes noticeably easier.'},
+      {icon:'🌊', name:'Space desires', en:'Space Desire', body:'The pull you feel toward spaces, noticed or not. It tends to outlast trend-driven tastes, though it can shift when life changes, as with a move or marriage. Where your desires are met, resting gets noticeably easier.'},
       {icon:'🗣️', name:'Space language', en:'Space Language', body:'The result of translating desires into actual space. Materials, lighting, color, layout and storage are all space language. The same desire can be expressed in a different space language depending on the conditions of the home.'},
-      {icon:'🧭', name:'Space desire types', en:'Space Type', body:'The name given to the grain that stands out most in your answers to all 144 questions. It is calculated separately from the 8 area scores, so your type and your top 3 areas may look a little different. There are 10 types under 6 larger groups, and a type is not a frame that defines you. It is a compass that speeds up choices.'},
-      {icon:'📏', name:'The gap between desire and reality', en:'Gap', body:'The gap between your desires and the state of your current home. Areas with a large gap are the ones that quietly wear you out. The picks in this report are designed in the order that narrows that gap. You can check the gap yourself on page '+PG.gap+'.'},
+      {icon:'🧭', name:'Space desire types', en:'Space Type', body:'The name for the grain that stands out most across all 144 answers. It is calculated separately from the 8 area scores, so your type and top 3 areas may differ a little. There are 10 types in 6 groups. A type is not a frame that defines you but a compass that speeds up choices.'},
+      {icon:'📏', name:'The desire-reality gap', en:'Gap', body:'The gap between your desires and the state of your current home. Areas with a large gap are the ones that quietly wear you out. The picks in this report are designed in the order that narrows that gap. You can check the gap yourself on page '+PG.gap+'.'},
     ].map(c=>`
       <div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:14px;padding:20px 22px">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
@@ -7248,7 +7258,7 @@ async function downloadPDF(){
       <div style="margin-top:10px;border:1px solid #eee4d2;border-radius:12px;padding:12px 16px;background:#fff">
         <div style="font-size:12px;font-weight:900;color:#DC1478;margin-bottom:5px">How to read the scores</div>
         <div style="font-size:11px;color:#3a3a52;line-height:1.75">An area score (0 to 100) is not a value compared with other people. It mainly reflects how much higher or lower your answers in that area are than your own average across all questions. So use it to see "which areas are clearer within me", and do not read much into the order of areas with small score differences. The type is calculated separately from the area scores, from your answers to all 144 questions.</div>
-        <div style="font-size:9.5px;color:#6b6b80;line-height:1.65;margin-top:5px">Number of questions used for each area score: ${SECS.map((sec,i)=>`<span style="white-space:nowrap">${String(sec.short||sec.label).replace('|',' ')} ${Object.keys(SEC_ITEM_DIR[i]||{}).length}</span>`).join(' · ')}</div>
+        <div style="font-size:9.5px;color:#6b6b80;line-height:1.65;margin-top:5px">Number of questions used for each area score: ${SECS.map((sec,i)=>`<span style="white-space:nowrap">${sec.label} ${Object.keys(SEC_ITEM_DIR[i]||{}).length}</span>`).join(' · ')}</div>
       </div>
     </div></div>`;
     let c2 = makeContainer(p2Html);
@@ -7790,8 +7800,8 @@ async function downloadPDF(){
     const useAvoid = getAvoidItems(t).slice(0,2).map(krText).join(', ');
     const useCompatNames = getTypeField(t,'compat').map(id=>TYPE_MAP[id]).filter(Boolean).map(ct=>krText(ct.plain)).join(', ');
     const quadrants = [
-      {icon:'🔋', title:'The space where I come alive', body:`You can rest more easily in a space centered on ${SkoposCharacters.withJosa(useKeys||'the elements of my taste','','')}. The feeling of the first 30 seconds after you walk in is the standard.`},
-      {icon:'⚠️', title:'Noticing the signs of running low', body:`If days go by when you come home and still do not feel rested, check your space. Start by seeing whether things like ${useAvoid||'Elements that do not fit my result'} have built up in your view and along your paths.`},
+      {icon:'🔋', title:'The space where I come alive', body:`You can rest more easily in a space built around these: ${SkoposCharacters.withJosa(useKeys||'the elements of my taste','','')}. The feeling of the first 30 seconds after you walk in is the standard.`},
+      {icon:'⚠️', title:'Noticing the signs of running low', body:`If days go by when you come home and still do not feel rested, check your space. Start by seeing whether any of these have built up in your view and along your paths: ${useAvoid||'Elements that do not fit my result'}.`},
       {icon:'🛒', title:'Using it for shopping and layout', body:'Before buying, check the fit criteria on page '+PG.fit+' together with the materials and lighting glossary on page '+PG.dict+'. Even when a design draws you, satisfaction does not last if the material and light go against your standards.'},
       {icon:'🤝', title:'With the people you live with', body:`${useCompatNames?`You tend to get along well with these types: ${useCompatNames}. `:''}Even when you live with family of a different type, securing one recovery corner of your own without negotiation is good for everyone. The next page covers how to agree in detail.`},
     ].map(qd=>`<div style="background:#fbf9f4;border:1px solid #eee4d2;border-radius:14px;padding:20px 22px">

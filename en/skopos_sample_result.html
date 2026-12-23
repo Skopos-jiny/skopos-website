@@ -47,6 +47,11 @@
 .lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
 .lang-foot a{color:inherit;text-decoration:underline}
 @media(max-width:520px){.lang-foot{display:block}}
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+html[lang="en"] .score-label{white-space:normal;line-height:1.3}
+html[lang="en"] .score-tier{white-space:nowrap}
+html[lang="en"] .nav-cta{white-space:nowrap}
 :root{
   --pink:#DC1478;--pink-lt:#FCE4F0;--pink-soft:#FF6B9D;
   --orange:#F0A014;--orange-lt:#FFF3DC;
@@ -670,31 +675,31 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 
     <div class="score-row" style="--dot-color:#5C6BC0">
       <span class="score-icon">🌙</span>
-      <span class="score-label">Rest & Recovery Needs</span>
+      <span class="score-label">Rest & Recovery</span>
       <span class="score-dots">
         <span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span>
       </span>
-      <span class="score-tier">Very strong desire</span>
+      <span class="score-tier">Very strong</span>
     </div>
     <div class="score-row" style="--dot-color:#E91E8C">
       <span class="score-icon">🧠</span>
-      <span class="score-label">Light, Sound & Touch Sensitivity</span>
+      <span class="score-label">Sensory Sensitivity</span>
       <span class="score-dots">
         <span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot empty">○</span>
       </span>
-      <span class="score-tier">Clear desire</span>
+      <span class="score-tier">Clear</span>
     </div>
     <div class="score-row" style="--dot-color:#FF9800">
       <span class="score-icon">📐</span>
-      <span class="score-label">Flow & Order Needs</span>
+      <span class="score-label">Flow & Order</span>
       <span class="score-dots">
         <span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot empty">○</span>
       </span>
-      <span class="score-tier">Clear desire</span>
+      <span class="score-tier">Clear</span>
     </div>
     <div class="score-row" style="--dot-color:#29B6F6">
       <span class="score-icon">🎨</span>
-      <span class="score-label">Color & Material Taste</span>
+      <span class="score-label">Color & Material</span>
       <span class="score-dots">
         <span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot empty">○</span><span class="score-dot empty">○</span>
       </span>
@@ -710,7 +715,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
     </div>
     <div class="score-row" style="--dot-color:#7CB342">
       <span class="score-icon">🏺</span>
-      <span class="score-label">Objects & Belongings Taste</span>
+      <span class="score-label">Objects & Belongings</span>
       <span class="score-dots">
         <span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot empty">○</span><span class="score-dot empty">○</span><span class="score-dot empty">○</span>
       </span>
@@ -718,7 +723,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
     </div>
     <div class="score-row" style="--dot-color:#26A69A">
       <span class="score-icon">✨</span>
-      <span class="score-label">Self-Expression Taste</span>
+      <span class="score-label">Self-Expression</span>
       <span class="score-dots">
         <span class="score-dot filled">●</span><span class="score-dot filled">●</span><span class="score-dot empty">○</span><span class="score-dot empty">○</span><span class="score-dot empty">○</span>
       </span>
@@ -747,7 +752,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
       <div class="top-rank">#1</div>
       <div class="top-icon">🌙</div>
       <div class="top-label">Strongest desire</div>
-      <h3 class="top-title">Rest & Recovery Needs</h3>
+      <h3 class="top-title">Rest & Recovery</h3>
       <p class="top-body"><strong>Rest comes first for you</strong> You tend to put getting enough rest at home ahead of everything else. Home is not just where you live. It is where you put your daily life back in order, and when your resting environment is unsettled, your work, relationships and energy can be affected too. Resting enough is not laziness. It is how you look after yourself.</p>
       <div class="top-behavior">
         <span class="top-behavior-label">📌 Everyday patterns</span> After a lot of time out, you tend to set aside time to stay home and rest. With enough rest, the next thing on your schedule goes more smoothly.
@@ -886,14 +891,14 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 <table class="mk-map">
   <thead><tr><th>8 areas of SDTI</th><th>Theories and research behind the design</th></tr></thead>
   <tbody>
-    <tr><td>Light, Sound & Touch Sensitivity</td><td>Optimal arousal theory, sensory processing sensitivity (Aron), noise sensitivity</td></tr>
-    <tr><td>Flow·Order</td><td>Environmental preference model (Kaplan), affordances, research on clutter</td></tr>
-    <tr><td>Objects·Belongings</td><td>Research on cues in spaces (Gosling), competence in self-determination theory</td></tr>
-    <tr><td>Color·Material</td><td>Complexity in environmental preference, biophilia, research on preference for curves</td></tr>
+    <tr><td>Sensory Sensitivity</td><td>Optimal arousal theory, sensory processing sensitivity (Aron), noise sensitivity</td></tr>
+    <tr><td>Flow & Order</td><td>Environmental preference model (Kaplan), affordances, research on clutter</td></tr>
+    <tr><td>Objects & Belongings</td><td>Research on cues in spaces (Gosling), competence in self-determination theory</td></tr>
+    <tr><td>Color & Material</td><td>Complexity in environmental preference, biophilia, research on preference for curves</td></tr>
     <tr><td>Time at Home</td><td>Behavior setting theory (Barker), place dependence</td></tr>
     <tr><td>Living Together</td><td>Privacy regulation (Altman), proxemics (Hall), personal space</td></tr>
-    <tr><td>Self-Expression Taste</td><td>Place identity (Proshansky), need for uniqueness</td></tr>
-    <tr><td>Rest·Recovery</td><td>Attention Restoration Theory (Kaplan), Stress Recovery Theory (Ulrich)</td></tr>
+    <tr><td>Self-Expression</td><td>Place identity (Proshansky), need for uniqueness</td></tr>
+    <tr><td>Rest & Recovery</td><td>Attention Restoration Theory (Kaplan), Stress Recovery Theory (Ulrich)</td></tr>
   </tbody>
 </table>
     <div style="margin-top:12px"><div class="mk-qa">

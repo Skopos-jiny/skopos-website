@@ -291,6 +291,14 @@
 .lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
 .lang-foot a{color:inherit;text-decoration:underline}
 @media(max-width:520px){.lang-foot{display:block}}
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+html[lang="en"] .nav-pill-label,html[lang="en"] .nav-pill-price{white-space:nowrap}
+@media(max-width:480px){
+html[lang="en"] .nav-pill{padding:6px 9px}
+html[lang="en"] .nav-pill-label{font-size:.6rem}
+html[lang="en"] .nav-pill-price{font-size:.66rem}
+}
 :root{
   
   
@@ -1124,7 +1132,7 @@ em{font-style:normal}
         </a>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><div class="hstat-n" style="color:var(--pink)">12</div><div class="hstat-l">Space desire types</div></div>
+        <div class="hstat"><div class="hstat-n" style="color:var(--pink)">10</div><div class="hstat-l">Space desire types</div></div>
         <div class="hstat"><div class="hstat-n" style="color:var(--orange)">144</div><div class="hstat-l">Questions</div></div>
         <div class="hstat"><div class="hstat-n" style="color:var(--green)">8</div><div class="hstat-l">Areas analyzed</div></div>
         <div class="hstat"><div class="hstat-n" style="color:var(--blue)">22</div><div class="hstat-l">PDF pages</div></div>
@@ -1414,7 +1422,7 @@ em{font-style:normal}
         <div class="deliv-icon" aria-hidden="true">📊</div>
         <div class="deliv-num">03</div>
         <h3 class="deliv-title">5-level visual scale for 8 areas</h3>
-        <p class="deliv-desc">More than a plain score. It is shown in 5 levels, from <strong>"Very strong desire" to "Low-key"</strong>, so you can focus on understanding yourself without comparing.</p>
+        <p class="deliv-desc">More than a plain score. It is shown in 5 levels, from <strong>"Very strong" to "Low-key"</strong>, so you can focus on understanding yourself without comparing.</p>
         <div class="deliv-tag">Sorted from strongest</div>
       </div>
 
@@ -1453,7 +1461,7 @@ em{font-style:normal}
     <div class="numbers-grid">
       <div class="num-item"><div class="num-val">22</div><div class="num-label">Report pages</div></div>
       <div class="num-item"><div class="num-val">144</div><div class="num-label">Full Test questions</div></div>
-      <div class="num-item"><div class="num-val">12</div><div class="num-label">Space desire types</div></div>
+      <div class="num-item"><div class="num-val">10</div><div class="num-label">Space desire types</div></div>
       <div class="num-item"><div class="num-val">8</div><div class="num-label">Areas analyzed in depth</div></div>
     </div>
   </div>
