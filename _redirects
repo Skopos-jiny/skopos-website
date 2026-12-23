@@ -13,6 +13,8 @@
 /AGENTS.md          /  301
 /tests/*            /  301
 /store/*.md         /  301
+/tools/*            /  301
+/i18n/*             /  301
 
 # 인스타 프로필 링크용 짧은 주소 (유입 추적 UTM 포함)
 /ig         /skopos_sample_result?utm_source=instagram&utm_medium=bio&utm_campaign=sample_main  302

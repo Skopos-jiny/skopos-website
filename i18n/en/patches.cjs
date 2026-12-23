@@ -50,6 +50,7 @@ const EN_MSG = [
   "    [/쿠폰 사용에는 로그인이 필요/, 'You need to sign in to use a coupon. The payment was canceled automatically, so please sign in and try again.'],",
   "    [/쿠폰 검증에 실패하여 결제를 자동 취소|쿠폰을 사용할 수 없어 결제를 자동 취소/, 'The coupon could not be used, so the payment was canceled automatically.'],",
   "    [/결제 금액이 일치하지 않아 자동 취소/, 'The payment amount did not match, so the payment was canceled automatically.'],",
+  "    [/결제 금액이 올바르지 않습니다/, 'The payment amount is not valid.'],",
   "    [/쿠폰 처리와 결제 취소에 실패/, 'The coupon could not be applied and the cancellation did not go through. Please contact us so we can check the payment.'],",
   "    [/결제 기록을 확인할 수 없습니다/, 'We could not find the payment record. Please contact us.'],",
   "    [/결제 기록 저장에 실패/, 'We could not save the payment record. Please check again. If it keeps happening, please contact us.'],",
