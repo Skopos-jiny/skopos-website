@@ -106,6 +106,7 @@ h2{font-size:1rem;margin:0 0 12px}
   const wantPack = wantPlan === 'pack10', wantPrem = wantPlan === 'premium1';
   let plan = 'single';
   let user = null, salesOpen = false, busy = false, packOk = false, premOk = false;
+  let hold = false;   // 확인을 마치지 못한 결제가 있어 새 결제를 막아 둔 상태
   try { if (window.IMP) IMP.init(IMP_CODE); } catch (e) {}
 
   function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }
@@ -121,6 +122,8 @@ h2{font-size:1rem;margin:0 0 12px}
     if (!user) { b.disabled = true; b.textContent = '로그인 후 구매할 수 있어요'; return; }
     // 인테리어 이용권은 판매 시작일부터, 업체용 정밀검사 횟수권은 바로 구매할 수 있다
     if (!salesOpen && plan !== 'premium1') { b.disabled = true; b.textContent = '12월 1일부터 구매할 수 있어요'; return; }
+    // 확인을 마치지 못한 결제가 있으면 결제 버튼을 '결제 다시 확인'으로 바꾼다 (이중 결제 방지)
+    if (hold) { b.disabled = busy; b.textContent = busy ? '확인하는 중...' : '결제 다시 확인'; return; }
     b.disabled = busy; b.textContent = busy ? '처리 중...' : LABELS[plan] + won(PRICES[plan]) + ' 결제하기';
   }
   async function token(){
@@ -156,17 +159,34 @@ h2{font-size:1rem;margin:0 0 12px}
     $('doneCard').hidden = false;
     $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+  function keepPending(impUid, merchantUid, p){ try { sessionStorage.setItem('skopos_int_pending', JSON.stringify({ imp_uid: impUid, merchant_uid: merchantUid, plan: p, ts: Date.now() })); } catch (e) {} }
+  function pendingPay(){ let pv = null; try { pv = JSON.parse(sessionStorage.getItem('skopos_int_pending') || 'null'); } catch (e) {} return (pv && pv.imp_uid && Date.now() - (pv.ts || 0) < 24 * 3600 * 1000) ? pv : null; }
+  // 서버 응답이 '결제가 취소됐거나 애초에 승인되지 않았다'는 뜻이 분명할 때만 다시 결제할 수 있게 한다
+  function settled(status, message){
+    const m = String(message || '');
+    if (status >= 500 || /자동 취소도 완료되지|취소에 실패/.test(m)) return false;
+    return /자동 취소|취소된 결제입니다|결제가 완료되지 않았습니다|형식이 올바르지 않습니다/.test(m);
+  }
+  const HOLD_NOTE = ' 카드 승인은 이미 났을 수 있어요. 다시 결제하지 말고 아래 버튼으로 결제를 다시 확인해 주세요. 계속 안 되면 결제 번호를 카카오톡 채널로 보내 주세요. 결제 번호: ';
   async function verify(impUid, merchantUid, p){
     busy = true; refreshButton(); setMsg($('payMsg'), '결제를 확인하고 있어요...', true);
     try{
       const j = await call({ action: 'verify', imp_uid: impUid, merchant_uid: merchantUid, plan: p });
       if (j.status === 401) {
+        hold = true;
         try { sessionStorage.setItem('skopos_int_pending', JSON.stringify({ imp_uid: impUid, merchant_uid: merchantUid, plan: p, ts: Date.now() })); } catch (e) {}
         setMsg($('payMsg'), '로그인이 만료되어 결제 확인을 마치지 못했어요. 다시 로그인하면 자동으로 이어서 확인해요. 결제는 이미 완료되었으니 다시 결제하지 마세요.');
         SkoposAuth.showGate({ title: '다시 로그인해 주세요', subtitle: '결제한 계정으로 로그인하면 결제 확인을 이어서 진행해요.' });
         return;
       }
-      if (!j.success) { setMsg($('payMsg'), j.message || '결제를 확인하지 못했어요. 카카오톡 채널로 문의해 주세요.'); return; }
+      if (!j.success) {
+        if (settled(j.status, j.message)) { hold = false; try { sessionStorage.removeItem('skopos_int_pending'); } catch (e) {} setMsg($('payMsg'), j.message); return; }
+        // 그 밖의 실패: 카드 승인은 났을 수 있다. 결제 번호를 남기고 다시 확인하게 한다
+        hold = true; keepPending(impUid, merchantUid, p);
+        setMsg($('payMsg'), (j.message || '결제를 확인하지 못했어요.') + HOLD_NOTE + impUid);
+        return;
+      }
+      hold = false;
       try { sessionStorage.removeItem('skopos_int_pending'); } catch (e) {}
       // 이미 확인된 결제(새로고침·다른 탭에서 다시 확인)는 구매로 다시 세지 않는다
       try { if (!j.already) window.SkoposTrack && SkoposTrack.event('purchase', { value: PRICES[p], order_id: merchantUid, result_type: 'interior_' + p, user_id: user && user.id }); } catch (e) {}
@@ -174,12 +194,15 @@ h2{font-size:1rem;margin:0 0 12px}
       if (p === 'premium1') { $('doneGo').href = '/business#credits'; $('doneGo').textContent = '업체 화면으로 가기'; done('SDTI 정밀검사 횟수권 1회가 적립됐어요. 업체 화면에서 고객의 리포트를 구매할 때 쓸 수 있어요.', j.credits); }
       else done((p === 'pack10' ? '10회' : '1회') + ' 이용권이 적립됐어요. 지금 바로 검사를 시작할 수 있어요.', j.credits);
     } catch (e) {
-      try { sessionStorage.setItem('skopos_int_pending', JSON.stringify({ imp_uid: impUid, merchant_uid: merchantUid, plan: p, ts: Date.now() })); } catch (x) {}
-      setMsg($('payMsg'), '결제 확인 서버에 연결하지 못했어요. 새로고침하면 다시 확인해요. 계속 안 되면 카카오톡 채널로 문의해 주세요.');
+      hold = true; keepPending(impUid, merchantUid, p);
+      setMsg($('payMsg'), '결제 확인 서버에 연결하지 못했어요.' + HOLD_NOTE + impUid);
     } finally { busy = false; refreshButton(); }
   }
   function pay(){
-    if (!user || busy || !window.IMP) return;
+    if (!user || busy) return;
+    // 확인을 마치지 못한 결제가 있으면 새 결제 대신 그 결제를 다시 확인한다
+    if (hold) { const pv = pendingPay(); if (pv) { verify(pv.imp_uid, pv.merchant_uid, pv.plan); return; } hold = false; refreshButton(); }
+    if (!window.IMP) { setMsg($('payMsg'), '결제 모듈을 불러오지 못했어요. 새로고침한 뒤 다시 시도해 주세요. 광고 차단 기능을 쓰고 있다면 잠시 꺼 주세요.'); return; }
     if (!salesOpen && plan !== 'premium1') return;
     if (plan === 'pack10' && !packOk) return;
     if (plan === 'premium1' && !premOk) return;

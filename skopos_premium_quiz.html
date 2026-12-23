@@ -803,6 +803,24 @@ html{scroll-behavior:smooth}
 /* TOAST */
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;font-size:.78rem;font-weight:700;padding:10px 22px;border-radius:50px;opacity:0;transition:all .35s;z-index:999;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 앱 안 브라우저 안내와 PDF 저장 시트 */
+.inapp{max-width:520px;margin:0 auto 18px;padding:14px 16px;border-radius:16px;background:#FFF8E6;border:1px solid #F0DFA8;color:#6B5A20;font-size:.84rem;line-height:1.65;text-align:left}
+.inapp[hidden],#pdfSheet[hidden],.inapp-help[hidden],.inapp-btns [hidden],.sheet-btns [hidden]{display:none}
+.inapp b{display:block;color:#4A3E12;font-size:.9rem;margin-bottom:2px}.inapp p{margin:0}
+.inapp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.inapp-btns button,.sheet-btns button,.sheet-btns a{display:block;box-sizing:border-box;font:inherit;font-size:.84rem;font-weight:800;border-radius:50px;padding:10px 16px;cursor:pointer;border:1px solid #E0CF8E;background:#fff;color:#4A3E12;text-align:center;text-decoration:none}
+.inapp-btns .go,.sheet-btns .go{background:#0F0F1A;border-color:#0F0F1A;color:#fff}
+.inapp-help{margin:8px 0 0!important;font-size:.78rem;color:#7A6A2E;line-height:1.6}
+#pdfSheet{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,15,26,.45);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#pdfSheet .sheet{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(15,15,26,.25);text-align:left;color:#0F0F1A}
+#pdfSheet .sheet strong{display:block;font-size:1.02rem;font-weight:800;line-height:1.45;margin-bottom:8px}
+#pdfSheet .sheet p{margin:0;font-size:.88rem;line-height:1.65;color:#2A2A3C}
+.sheet-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.sheet-btns button,.sheet-btns a{width:100%;padding:13px 16px;font-size:.92rem;border-color:#E3E5EC;color:#0F0F1A}
+.sheet-btns .plain{color:#5A6072;font-weight:700}
+#pdfSheet .inapp-help{color:#5A6072}
+@media(min-width:560px){#pdfSheet{align-items:center}}
+@media print{#pdfSheet,.inapp{display:none!important}}
 
 /* ── RESUME MODAL (새로고침 시 이어하기 모달) ── */
 .resume-overlay{position:fixed;inset:0;background:rgba(15,15,26,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .35s var(--ez)}
@@ -1288,6 +1306,7 @@ html{scroll-behavior:smooth}
 <!-- 결제 게이트 -->
 <div id="sp" class="screen active">
   <div class="gate-inner">
+    <div class="inapp" data-inapp-notice hidden><b>앱 안에서 열린 화면이에요</b><p>카카오톡, 인스타그램, 네이버 같은 앱 안에서는 로그인이나 결과지 PDF 저장이 안 될 수 있어요. 기본 브라우저(Chrome, Safari, 삼성 인터넷)에서 열면 끝까지 편하게 진행할 수 있어요.</p><div class="inapp-btns"><button type="button" class="go" data-inapp-open>기본 브라우저로 열기</button><button type="button" data-inapp-copy>링크 복사</button></div><p class="inapp-help" data-inapp-help hidden></p></div>
     <div class="gate-badge"><span>✦ SDTI PREMIUM</span><span style="width:1px;height:10px;background:rgba(201,169,110,.3)"></span><span>정밀 공간 욕구 진단</span></div>
     <!-- 로그인 이름 표시 -->
     <div id="gateUserGreeting" style="display:none">
@@ -1338,6 +1357,7 @@ html{scroll-behavior:smooth}
 <!-- 퀴즈 -->
 <div id="sa" class="screen">
   <div class="age-inner">
+    <div class="inapp" data-inapp-notice hidden><b>앱 안에서 열린 화면이에요</b><p>카카오톡, 인스타그램, 네이버 같은 앱 안에서는 로그인이나 결과지 PDF 저장이 안 될 수 있어요. 기본 브라우저(Chrome, Safari, 삼성 인터넷)에서 열면 끝까지 편하게 진행할 수 있어요.</p><div class="inapp-btns"><button type="button" class="go" data-inapp-open>기본 브라우저로 열기</button><button type="button" data-inapp-copy>링크 복사</button></div><p class="inapp-help" data-inapp-help hidden></p></div>
     <div class="age-badge"><span>✦ 검사 전 설정</span></div>
     <h2 class="age-title">편안하게 응답하실 수 있도록<br><em>응답 시간</em>을 맞춰드릴게요</h2>
     <p class="age-sub">연령대에 따라 문항마다 주어지는 응답 시간이 달라집니다.<br>가장 편하게 느껴지는 속도로 진행하실 수 있어요.</p>
@@ -1469,6 +1489,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <div class="toast" id="toast"></div>
+<div id="pdfSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pdfSheetTitle"><strong id="pdfSheetTitle">PDF가 준비됐어요</strong><p id="pdfSheetText"></p><div class="sheet-btns"><button type="button" class="go" id="pdfSheetSave" onclick="savePdfFromSheet()">저장하기</button><a id="pdfSheetOpen" target="_blank" rel="noopener" onclick="pdfSheetOpened()">새 탭에서 열기</a><button type="button" id="pdfSheetExt" onclick="openExternal(resultUrl(),document.getElementById('pdfSheetHelp'))">기본 브라우저에서 열기</button><button type="button" id="pdfSheetCopy" onclick="copyLinkTo(resultUrl(),document.getElementById('pdfSheetHelp'))">링크 복사</button><button type="button" id="pdfSheetTry" onclick="hidePdfSheet();downloadPDF(true)">여기서 만들어 보기</button><button type="button" class="plain" onclick="hidePdfSheet()">닫기</button></div><p class="inapp-help" id="pdfSheetHelp" hidden></p></div></div>
 
 <!-- 스티키 TOC (결과 화면에서만 표시됨) -->
 <div class="sticky-toc" id="stickyToc">
@@ -6596,6 +6617,63 @@ function isMobile(){
   return /Android|iPhone|iPad|iPod|webOS|BlackBerry/i.test(navigator.userAgent || '');
 }
 
+// 앱 안 브라우저(카카오톡·인스타그램·네이버 등): 로그인과 PDF 저장이 막힐 수 있어 기본 브라우저로 여는 길을 안내한다
+function isInApp(){
+  return /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|Line\/|BAND\/|Barcelona/i.test(navigator.userAgent || '');
+}
+const INAPP_HELP_OPEN = "열리지 않으면 화면의 메뉴(⋯ 또는 공유 버튼)에서 '다른 브라우저로 열기'를 고르거나, 링크를 복사해 브라우저 주소창에 붙여 넣어 주세요.";
+function externalUrl(u){
+  const ua = navigator.userAgent || '';
+  if(/KAKAOTALK/i.test(ua)) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u);
+  if(/Android/i.test(ua)) return 'intent://' + u.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;end';
+  if(/iPhone|iPad|iPod/i.test(ua)) return 'x-safari-' + u;
+  return '';
+}
+function openExternal(u, help){
+  const x = externalUrl(u);
+  if(x){ try{ window.location.href = x; }catch(_){} }
+  setTimeout(()=>{ if(help){ help.textContent = INAPP_HELP_OPEN; help.hidden = false; } }, x ? 1500 : 0);
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(_){
+    try{
+      const a = document.createElement('textarea');
+      a.value = t; a.setAttribute('readonly',''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+      const ok = document.execCommand('copy'); a.remove(); return ok;
+    }catch(e){ return false; }
+  }
+}
+async function copyLinkTo(u, help){
+  const ok = await copyText(u);
+  if(help){
+    help.textContent = ok ? '링크를 복사했어요. Chrome이나 Safari 주소창에 붙여 넣어 주세요.' : '복사하지 못했어요. 주소창의 주소를 길게 눌러 복사해 주세요.';
+    help.hidden = false;
+  }
+}
+function quizHomeUrl(){ return location.origin + location.pathname.replace(/\.html$/,''); }
+// 저장된 결과를 다른 브라우저에서 다시 여는 주소 (같은 계정으로 로그인해야 열린다)
+function resultUrl(){
+  if(!resultType) return quizHomeUrl();
+  let u = quizHomeUrl() + '?r=' + encodeURIComponent(btoa(encodeURIComponent(resultType.id)));
+  const id = resultInfo && resultInfo.id;
+  if(id && /^\d+$/.test(String(id))) u += '&result_id=' + id;
+  return u;
+}
+function initInAppNotice(){
+  if(!isInApp()) return;
+  document.querySelectorAll('[data-inapp-notice]').forEach(box=>{
+    const help = box.querySelector('[data-inapp-help]');
+    const o = box.querySelector('[data-inapp-open]'), c = box.querySelector('[data-inapp-copy]');
+    if(o) o.addEventListener('click', ()=>openExternal(quizHomeUrl(), help));
+    if(c) c.addEventListener('click', ()=>copyLinkTo(quizHomeUrl(), help));
+    box.hidden = false;
+  });
+  try{ trackEvent('inapp_browser_detected', {page:'premium_quiz'}); }catch(e){}
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initInAppNotice); else initInAppNotice();
+
 function canWebShare(){
   return typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 }
@@ -6733,7 +6811,86 @@ function closeInstaCard(){
 }
 
 // ── PDF 생성 ──────────────────────────────────────────────────
+// ── PDF 저장 시트 ─────────────────────────────────────────────
+// 아이폰·아이패드와 앱 안 브라우저에서는 PDF를 다 만든 뒤(1~3분)에 하는 자동 저장·공유·새 창 열기가 막힌다.
+// 버튼을 누른 직후가 아니면 브라우저가 허용하지 않기 때문이다. 그래서 다 만든 PDF를 들고 있다가,
+// 사용자가 '저장하기'를 누르는 순간에 저장한다. (다시 눌러도 PDF를 새로 만들지 않는다)
+let _pdfReady = null;   // {blob, filename, url, typeId, plain}
+function hidePdfSheet(){ const s = document.getElementById('pdfSheet'); if(s) s.hidden = true; }
+function openPdfSheet(mode){
+  const s = document.getElementById('pdfSheet'); if(!s) return false;
+  const el = id => document.getElementById(id);
+  const inapp = isInApp(), ready = mode === 'ready';
+  el('pdfSheetTitle').textContent = ready ? 'PDF가 준비됐어요' : 'PDF 저장은 기본 브라우저가 편해요';
+  el('pdfSheetText').textContent = ready
+    ? (inapp ? "아래 '저장하기'를 눌러 주세요. 앱 안 화면이라 저장이 안 되면, 기본 브라우저에서 같은 계정으로 로그인해 이 결과지를 다시 열어 저장할 수 있어요."
+             : "아래 '저장하기'를 눌러 주세요. 공유 화면이 열리면 '파일에 저장'을 고르면 돼요.")
+    : '지금은 앱 안에서 열린 화면이라 PDF 저장이 안 될 수 있어요. 결과는 내 계정에 저장돼 있으니, 기본 브라우저에서 같은 계정으로 로그인하면 이 결과지를 다시 열어 저장할 수 있어요.';
+  el('pdfSheetSave').hidden = !ready;
+  el('pdfSheetOpen').hidden = !ready;
+  if(ready && _pdfReady) el('pdfSheetOpen').href = _pdfReady.url;
+  el('pdfSheetExt').hidden = el('pdfSheetCopy').hidden = !inapp;
+  el('pdfSheetTry').hidden = ready;
+  el('pdfSheetHelp').hidden = true;
+  s.hidden = false;
+  try{ (ready ? el('pdfSheetSave') : el('pdfSheetExt')).focus(); }catch(_){}
+  return true;
+}
+function setPdfReady(blob, filename, t){
+  try{ if(_pdfReady && _pdfReady.url) URL.revokeObjectURL(_pdfReady.url); }catch(_){}
+  _pdfReady = {blob, filename, url:URL.createObjectURL(blob), typeId:t.id, plain:t.plain};
+}
+function pdfSheetOpened(){
+  try{ if(_pdfReady) trackEvent('pdf_download', {result_type:_pdfReady.typeId, method:'newtab_link'}); }catch(e){}
+}
+async function savePdfFromSheet(){
+  const r = _pdfReady; if(!r) return;
+  const help = document.getElementById('pdfSheetHelp');
+  const say = m => { help.textContent = m; help.hidden = false; };
+  // 1) 공유 화면 (아이폰은 여기서 '파일에 저장'을 고른다). 버튼을 누른 직후라 막히지 않는다.
+  try{
+    const file = new File([r.blob], r.filename, {type:'application/pdf'});
+    if(canWebShareFiles([file])){
+      await navigator.share({files:[file], title:'SKOPOS SDTI 정밀 진단 리포트', text:`나의 공간 유형 정밀 분석: ${r.plain}`});
+      toast('✅ PDF 공유 완료!', 3000);
+      trackEvent('pdf_download', {result_type:r.typeId, method:'webshare'});
+      hidePdfSheet();
+      return;
+    }
+  }catch(err){
+    if(err && err.name === 'AbortError'){ say("저장을 취소했어요. 다시 저장하려면 '저장하기'를 눌러 주세요."); return; }
+    console.warn('Web Share 실패, 다른 방법으로 진행:', err);
+  }
+  // 2) 아이폰·아이패드 — 새 탭에 PDF를 띄운다 (Safari의 PDF 화면에서 공유 버튼으로 저장)
+  if(isIOS()){
+    const w = window.open(r.url, '_blank');
+    if(w){
+      toast('새 창에서 공유 아이콘을 눌러 저장해주세요 📥', 5500);
+      trackEvent('pdf_download', {result_type:r.typeId, method:'ios_newtab'});
+    }else{
+      say("새 창이 열리지 않았어요. 아래 '새 탭에서 열기'를 눌러 주세요.");
+    }
+    return;
+  }
+  // 3) 그 밖 — 바로 내려받기
+  try{
+    const a = document.createElement('a');
+    a.href = r.url; a.download = r.filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('✅ PDF 저장 완료! 22페이지 정밀 리포트', 3500);
+    trackEvent('pdf_download', {result_type:r.typeId, method:'download'});
+    say("저장이 시작되지 않으면 '기본 브라우저에서 열기'로 다시 저장해 주세요.");
+  }catch(e){
+    say("저장하지 못했어요. '새 탭에서 열기'를 눌러 주세요.");
+  }
+}
+
 async function downloadPDF(){
+  const force = arguments[0] === true;   // '여기서 만들어 보기'를 눌렀을 때만 true
+  // 이미 만들어 둔 PDF가 있으면 다시 만들지 않고 저장 시트를 연다
+  if(_pdfReady && resultType && _pdfReady.typeId === resultType.id && (isIOS() || isInApp())){ openPdfSheet('ready'); return; }
+  // 앱 안 브라우저: 만들기 전에 기본 브라우저로 여는 길을 먼저 보여 준다 (1~3분 기다린 뒤 저장이 막히는 일을 줄인다)
+  if(isInApp() && !force && openPdfSheet('pre')) return;
   const btn = document.getElementById('pdfBtn');
   btn.disabled = true;
   const isMobileEnv = isMobile();
@@ -7844,53 +8001,18 @@ async function downloadPDF(){
     // ── 저장 (iOS·Android·Desktop 모두 호환) ────────────────
     const filename = `SKOPOS_${t.plain}_정밀진단리포트_${today.replace(/\. /g,'-').replace('.','')}.pdf`;
 
-    // 1) Web Share API 시도 (iOS 15+, Android Chrome)
-    let shared = false;
-    try{
-      const pdfBlob = pdf.output('blob');
-      const file = new File([pdfBlob], filename, {type:'application/pdf'});
-      if(canWebShareFiles([file])){
-        await navigator.share({
-          files:[file],
-          title:'SKOPOS SDTI 정밀 진단 리포트',
-          text:`나의 공간 유형 정밀 분석: ${t.plain}`,
-        });
-        shared = true;
-        toast('✅ PDF 공유 완료!', 3000);
-        trackEvent('pdf_download', {result_type:t.id, method:'webshare'});
-      }
-    }catch(err){
-      if(err && err.name === 'AbortError'){
-        // 사용자가 공유 취소 — 그래도 PDF는 생성됐으니 그냥 종료
-        toast('취소되었어요. 다시 시도하려면 버튼을 눌러주세요.', 2500);
-        return;
-      }
-      console.warn('Web Share 실패, fallback으로 진행:', err);
+    // 1) 아이폰·아이패드·앱 안 브라우저 — 여기서 바로 저장하면 막힌다(누른 직후가 아니어서).
+    //    다 만든 PDF를 들고 저장 시트를 띄우고, 사용자가 누르는 순간에 저장한다.
+    const savedBySheet = isIOS() || isInApp();
+    if(savedBySheet){
+      setPdfReady(pdf.output('blob'), filename, t);
+      openPdfSheet('ready');
+      toast("PDF가 준비됐어요. '저장하기'를 눌러 주세요.", 3500);
+      trackEvent('pdf_ready', {result_type:t.id});
     }
 
-    // 2) iOS Safari — 새 탭에 PDF 띄우기 (Safari의 PDF 뷰어가 자동으로 저장 UI 제공)
-    if(!shared && isIOS()){
-      try{
-        const pdfBlob = pdf.output('blob');
-        const blobUrl = URL.createObjectURL(pdfBlob);
-        const w = window.open(blobUrl, '_blank');
-        if(w){
-          toast('새 창에서 공유 아이콘을 눌러 저장해주세요 📥', 5500);
-          trackEvent('pdf_download', {result_type:t.id, method:'ios_newtab'});
-          // 30초 후 Blob URL 해제 (메모리 정리)
-          setTimeout(()=>{ try{ URL.revokeObjectURL(blobUrl); }catch(_){} }, 30000);
-        } else {
-          // 팝업 차단 — dataURL 방식으로 fallback
-          toast('팝업이 차단됐어요. 잠시 후 다시 시도해주세요.', 3500);
-        }
-      }catch(err){
-        console.error('iOS PDF 표시 실패:', err);
-        toast('PDF를 표시할 수 없어요. 다른 브라우저로 시도해보세요.', 4000);
-      }
-    }
-
-    // 3) 일반 브라우저 — 기본 다운로드
-    if(!shared && !isIOS()){
+    // 2) 일반 브라우저 — 기본 다운로드
+    if(!savedBySheet){
       try{
         pdf.save(filename);
         toast('✅ PDF 저장 완료! 22페이지 정밀 리포트', 3500);
