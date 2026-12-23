@@ -76,6 +76,11 @@ const EN_MSG = [
   "    [/존재하지 않는 초대 코드/, 'This invite code does not exist.'],",
   "    [/초대 코드를 확인해 주세요/, 'Please check the invite code.'],",
   "    [/파트너 연결은 완료됐지만/, 'You are linked with your partner, but the test pass has not been issued yet. Please try again with the same invite code in a moment.'],",
+  "    [/알 수 없는 요청/, 'Unknown request.'],",
+  "    [/확인을 위해 .* 정확히 입력/, 'Please type the confirmation word exactly as shown.'],",
+  "    [/탈퇴 처리 중 문제/, 'Something went wrong while deleting your account. Please try again in a moment.'],",
+  "    [/계정 삭제 중 문제/, 'Something went wrong while deleting your account. Please contact skopos@skopos.kr.'],",
+  "    [/탈퇴가 완료/, 'Your account has been deleted.'],",
   "    [/잠시 후 다시 시도|오류가 발생/, 'Something went wrong. Please try again in a moment.'],",
   '  ];',
   '  for(const t of T){ if(t[0].test(m)) return t[1]; }',
@@ -83,6 +88,35 @@ const EN_MSG = [
   '}',
   '',
 ].join('\n');
+// ── 2차 화면(로그인, 마이페이지, 약관, 커플, 가이드, 없는 주소 화면) ──
+// 이 화면들은 언어 전환 링크가 하나다. 영어판 전용 모양 손질은 원본의 "/* lang-css */" 자리에 넣는다.
+const alt = (enHref, koHref, extra) => ['<a href="' + enHref + '" hreflang="en" lang="en"' + (extra || '') + '>English</a>', '<a href="' + koHref + '" hreflang="ko" lang="ko"' + (extra || '') + '>한국어</a>'];
+const css2 = extra => ['/* lang-css */\n', '/* English version */\n' + CSS_COMMON + (extra || '')];
+const DATE = n => ["toLocaleDateString('ko-KR')", "toLocaleDateString('en-CA')", n];   // 2026-12-23 꼴
+// 약관·개인정보처리방침: 영어 번역은 편의를 위한 것이고 한국어판이 기준이라는 안내를 제목 아래에 넣는다
+const LEGAL_NOTE = (h1, koHref) => ['<main><h1>' + h1 + '</h1>', '<main><h1>' + h1 + '</h1>\n<p style="margin:-6px 0 20px;padding:12px 14px;background:#fff;border:1px solid #E3E3EA;border-radius:10px;font-size:.86rem;color:#5A5A6E">This English translation is provided for convenience. If it differs from the Korean version, the <a href="' + koHref + '" hreflang="ko" lang="ko">Korean version</a> applies.</p>'];
+const CSS_LOGIN = R('.btn-google', 'order:-2') + R('#googleInapp', 'order:-1') +   // 영어 화면은 Google 로그인을 맨 위에
+  R('.tab', 'white-space:nowrap') + R('.pw-toggle', 'font-size:.7rem');
+const CSS_MYPAGE = R('.pay-right', 'max-width:46%') + R('.pay-status', 'white-space:nowrap');
+// 커플 결과지 인쇄용(A4) 쪽: 영어는 글이 길어 3쪽(부딪히기 쉬운 영역)이 넘치고 꼬리말이 두 줄이 되므로 글자와 간격을 조금 줄인다
+const CSS_COUPLE = R('#printArea .cf', 'padding:3.4mm 5mm;margin-bottom:3mm') + R('#printArea .cf-h', 'margin-bottom:2mm') + R('#printArea .cf-h h3', 'font-size:11pt') +
+  R('#printArea .two', 'margin-bottom:2mm') + R('#printArea .two div', 'padding:2.2mm 3mm;font-size:8pt;line-height:1.42') +
+  R('#printArea .kv', 'grid-template-columns:23mm 1fr;gap:.9mm 3mm;font-size:8.1pt;line-height:1.42') + R('#printArea .kv dt', 'font-size:7.6pt') +
+  R('#printArea .ft', 'font-size:6.3pt;gap:4mm') + R('#printArea .ft span:first-child,#printArea .ft span:last-child', 'white-space:nowrap;flex:none') +
+  R('#printArea .cmp .jd', 'width:30mm') + R('#printArea .chip', 'white-space:nowrap') + R('#printArea .sec-t p', 'text-align:right');
+const guide = slug => {
+  const ko = slug === 'index' ? '/guide/' : '/guide/' + slug, en = '/en' + ko, S = 'https://skopos.kr';
+  return [LANG, TYPO, LOCALE, HINT_JS, hint(en, ko), alt(en, ko),
+    // 대표 주소, 공유 정보, 공유 이미지, 구조화 데이터의 주소를 모두 영어판 주소(/en/guide/…)로
+    { all: S + '/guide/', rep: S + '/en/guide/' },
+    ['<link rel="alternate" hreflang="ko" href="' + S + en + '">', '<link rel="alternate" hreflang="ko" href="' + S + ko + '">'],
+    ['<link rel="alternate" hreflang="x-default" href="' + S + en + '">', '<link rel="alternate" hreflang="x-default" href="' + S + ko + '">'],
+    ['"item": "' + S + '/"', '"item": "' + S + '/en/"'],
+    ['"inLanguage": "ko"', '"inLanguage": "en"'],
+    // 새 글 알림(RSS)은 한국어 글만 싣는다
+    ['<link rel="alternate" type="application/rss+xml" title="스코포스 공간 가이드" href="https://skopos.kr/rss.xml">\n', ''],
+  ];
+};
 module.exports = {
   'index.html': [LANG, TYPO, LOCALE, css(CSS_INDEX), ...url('https://skopos.kr/', 'https://skopos.kr/en/'), sw('/en/', '/'), foot('/en/', '/'), HINT_JS, hint('/en/', '/'), OG,
     ['"inLanguage": "ko"', '"inLanguage": "en"'],
@@ -114,9 +148,71 @@ module.exports = {
     ["showAlert('payAlert','결제 검증 실패: '+(result.message||'관리자에게 문의해 주세요'));", "showAlert('payAlert','결제 검증 실패: '+enMsg(result.message,'관리자에게 문의해 주세요'));"],
     ["showPayHold(result.message||'결제 확인을 마치지 못했어요.',impUid);", "showPayHold(enMsg(result.message,'결제 확인을 마치지 못했어요.'),impUid);"],
   ],
+  'login.html': [LANG, TYPO, css2(CSS_LOGIN),
+    ['<a href="/en/login" hreflang="en" lang="en" id="langAlt">English</a>', '<a href="/login" hreflang="ko" lang="ko" id="langAlt">한국어</a>'],
+    // 비밀번호 보기·숨기기 버튼: "보기"는 다른 화면에서 "View"로 쓰여 따로 적는다
+    ['onclick="togglePw(this)">보기</button>', 'onclick="togglePw(this)">Show</button>', 2],
+    ["btn.textContent = show ? '숨기기' : '보기';", "btn.textContent = show ? 'Hide' : 'Show';"],
+    // 로그인 화면 자신으로는 돌려보내지 않는다 (영어 로그인 화면 주소도 포함)
+    ["if(/^\\/login\\.html$/i.test(u.pathname)) return '';", "if(/^\\/(en\\/)?login(\\.html)?$/i.test(u.pathname)) return '';"],
+  ],
+  'mypage.html': [LANG, TYPO, css2(CSS_MYPAGE), alt('/en/mypage', '/mypage'), DATE(6),
+    ["toLocaleTimeString('ko-KR', {hour:'2-digit',minute:'2-digit'})", "toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'})"],
+    // 검사 종류(quiz_type)는 DB 에 한국어로 저장돼 있다. 비교는 원문으로 하고, 보여 줄 때만 영어로 바꾼다
+    ["<div class=\"result-meta\">${esc(r.quiz_type||'기초')} 검사 · ${date}</div>", "<div class=\"result-meta\">${isPrem?'SDTI Full Test':'SDTI Basic Test'} · ${date}</div>"],
+    ["<span class=\"badge-type ${isPrem?'badge-premium':'badge-free'}\">${esc(r.quiz_type||'기초')}</span>", "<span class=\"badge-type ${isPrem?'badge-premium':'badge-free'}\">${isPrem?'Full':'Basic'}</span>"],
+    // 주문 이름(order_name)도 한국어로 저장돼 있어, 아는 상품은 영어 이름으로 보여 준다
+    { from: 'function payName(p){', to: "return n.replace('SKOPOS SDTI ','SDTI ');\n}", rep: "function payName(p){\n  const n = String(p.order_name || '');\n  if(/커플/.test(n)) return 'Couple Test' + (/파트너/.test(n) ? ' · partner pass' : ' (2 people)');\n  if(/인테리어/.test(n)) return 'SDTI Interior Test' + (/10회/.test(n) ? ' · 10 passes' : ' · 1 pass');\n  if(/업체용/.test(n)) return 'SDTI Full Test · business pass';\n  if(!n || /정밀/.test(n)) return 'SDTI Full Test';\n  return n.replace('SKOPOS SDTI ','SDTI ');\n}" },
+    // 이름이 없을 때 쓰는 말
+    ["my = esc(c.my_name || '나')", "my = esc(c.my_name || 'You')"],
+    // 이름 뒤에 말이 붙는 곳은 영어 어순으로 다시 적는다
+    ["st(c.partner_done,(c.paired?pt+'님':'파트너')+' 검사')", "st(c.partner_done,(c.paired?pt:'Partner')+\"'s test\")"],
+    ["onclick=\"coupleSend(\\'nudge\\')\">'+pt+'님께 검사 알림 보내기</button>'", "onclick=\"coupleSend(\\'nudge\\')\">Send '+pt+' a reminder</button>'"],
+    ["deleteItems += '<li>검사 결과 '+quizTotal+'건 (기초, 정밀)</li>';", "deleteItems += '<li>Test results (Basic, Full): '+quizTotal+'</li>';"],
+    ["deleteItems += '<li>설문 응답 '+s.intake_responses+'건 (휴대폰 번호 포함)</li>';", "deleteItems += '<li>Survey responses (including your phone number): '+s.intake_responses+'</li>';"],
+    ["deleteItems += '<li>인테리어 공간욕구검사 결과 '+ir.count+'건</li>';", "deleteItems += '<li>Interior Space Desire Test results: '+ir.count+'</li>';"],
+    ["'<li>결제 기록 '+payTotal+'건: 5년 보관 (전자상거래법 제6조)</li>'", "'<li>Payment records: '+payTotal+', kept for 5 years (Article 6 of the Act on the Consumer Protection in Electronic Commerce)</li>'"],
+    // 영어판이 아직 없는 화면으로 가는 링크에는 표시를 붙인다 (인테리어 검사 영어판을 올리면 지운다)
+    ['<a href="/interior-beta">인테리어 검사 알아보기</a>', '<a href="/interior-beta" hreflang="ko">인테리어 검사 알아보기</a>'],
+    // 회원 탈퇴: 서버는 한국어 확인 문구를 받는다. 영어 화면에서는 DELETE 를 입력받고, 서버에는 약속된 문구를 보낸다
+    [">취소</button>'", ">Cancel</button>'"],
+    ["go.disabled = input.value.trim() !== '탈퇴합니다';", "go.disabled = input.value.trim().toUpperCase() !== 'DELETE';"],
+    ["    confirm: input.value.trim(),", "    confirm: input.value.trim().toUpperCase() === 'DELETE' ? '\\uD0C8\\uD1F4\\uD569\\uB2C8\\uB2E4' : input.value.trim(),"],
+    // 서버가 보내는 한국어 안내는 영어로 바꿔 보여 준다
+    ['// ── 회원 탈퇴 ────────────────────────────────────────────────', EN_MSG + '// ── 회원 탈퇴 ────────────────────────────────────────────────'],
+    ["((r.data&&r.data.message)||'잠시 후 다시 시도해 주세요.')", "enMsg(r.data&&r.data.message,'잠시 후 다시 시도해 주세요.')"],
+    ["toast((r.data && r.data.message) || '잠시 후 다시 시도해 주세요.');", "toast(enMsg(r.data && r.data.message, '잠시 후 다시 시도해 주세요.'));"],
+  ],
+  'terms.html': [LANG, TYPO, css2(''), alt('/en/terms', '/terms'), LEGAL_NOTE('이용약관', '/terms')],
+  'privacy.html': [LANG, TYPO, css2(''), alt('/en/privacy', '/privacy'), LEGAL_NOTE('개인정보처리방침', '/privacy')],
+  'couple.html': [LANG, TYPO, css2(CSS_COUPLE), alt('/en/couple', '/couple'),
+    // 날짜: 2026-12-23 꼴로
+    { from: 'function today(){', to: "+d.getDate()+'.'; }", rep: "function today(){ return new Date().toLocaleDateString('en-CA'); }" },
+    // 점수 수준 "보통"은 문항의 보기 "보통(Neutral)"과 글자가 같아 따로 적는다
+    ["['mid','보통']", "['mid','Medium']"],
+    ["an:A.name||'나'", "an:A.name||'You'"],
+    // 이름·영역 이름 뒤에 말이 붙는 곳은 영어 어순으로 다시 적는다
+    ["esc(partner)+'님의 검사를 기다리고 있어요'", "'Waiting for '+esc(partner)+' to take the test'"],
+    ["커플 진단 ${c.role==='owner'?'결제':'연결'} 완료</li>", "${c.role==='owner'?'Couple Test paid':'Linked to the Couple Test'}</li>"],
+    ["esc(x.gap.s.label)+' 기준을 정하고 작은 변화 하나를 바로 실행해 보세요.'", "'Set a standard for '+esc(x.gap.s.label)+' and try one small change right away.'"],
+    ["esc(x.base.s.label)+'을 살리는 소품이나 배치 하나를 함께 골라 보세요.'", "'Choose together one object or arrangement that brings out '+esc(x.base.s.label)+'.'"],
+    ["esc(x.gap.s.label)+' 기준을 정하고 작은 변화 하나를 바로 실행해요.'", "'Set a standard for '+esc(x.gap.s.label)+' and try one small change.'"],
+    ["esc(x.base.s.label)+'을 살리는 소품이나 배치 하나를 함께 골라요.'", "'Choose one object or arrangement that brings out '+esc(x.base.s.label)+'.'"],
+    // 서버가 보내는 한국어 안내는 영어로 바꿔 보여 준다
+    ['function inviteUrl(code){', EN_MSG + 'function inviteUrl(code){'],
+    ["else joinMsg = j.message || '초대 코드를 확인하지 못했어요.';", "else joinMsg = enMsg(j.message, '초대 코드를 확인하지 못했어요.');"],
+    ["viewCheckFail(st && st.message, st && st._status===401);", "viewCheckFail(st && st.message ? enMsg(st.message, '') : '', st && st._status===401);"],
+  ],
+  '404.html': [LANG, css2(''), alt('/en/', '/')],
+  'guide/index.html': guide('index'),
+  'guide/find-interior-taste.html': guide('find-interior-taste'),
+  'guide/home-not-restful.html': guide('home-not-restful'),
+  'guide/interior-consultation-prep.html': guide('interior-consultation-prep'),
+  'guide/moving-furniture-order.html': guide('moving-furniture-order'),
+  'guide/newlywed-home-different-tastes.html': guide('newlywed-home-different-tastes'),
   // 떠 있는 카톡 문의 버튼은 주소를 보고 붙이므로, 영어판 주소(/en/, /en/payment, /en/skopos_sample_result)에 맞춘다
   'skopos-track.js': [
-    ["if(/^\\/(index|mypage|payment|couple|skopos_sample_result)$/.test(path)){", "if(/^\\/en(\\/(index|payment|skopos_sample_result))?$/.test(path)){"],
+    ["if(/^\\/(index|mypage|payment|couple|skopos_sample_result)$/.test(path)){", "if(/^\\/en(\\/(index|mypage|payment|couple|skopos_sample_result))?$/.test(path)){"],
   ],
   'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, css(CSS_QUIZ), ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'), foot('/en/skopos_premium_quiz', '/skopos_premium_quiz'), HINT_JS, hint('/en/skopos_premium_quiz', '/skopos_premium_quiz'), OG,
     // 검색 엔진용 설명(JSON-LD)의 화면 주소도 영어판 주소로

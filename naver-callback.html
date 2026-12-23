@@ -24,7 +24,7 @@ p{font-size:.9rem;color:#6B7286}
 <body>
 <div class="box">
   <div class="spinner"></div>
-  <p>네이버 로그인 처리 중입니다...</p>
+  <p id="ncMsg">네이버 로그인 처리 중입니다...</p>
 </div>
 
 <script>
@@ -32,6 +32,28 @@ const SUPABASE_URL  = 'https://rgbukqphcqptnfeqipfn.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnYnVrcXBoY3FwdG5mZXFpcGZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2OTkzMDMsImV4cCI6MjA5NDI3NTMwM30.fWUHe2AoWr9fMLUNSQkbhosUO7FH9dvZOIZbz_XyzFM';
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+// 영어 화면(/en/ 아래)에서 시작한 로그인은 안내를 영어로 보여 준다.
+// 네이버에 등록한 돌아올 주소가 이 화면 하나라서, 영어 화면을 따로 두지 않고 여기서 언어를 고른다.
+const EN = (function(){ try{ return /^\/?en(\/|$)/i.test(String(sessionStorage.getItem('naver_redirect') || '')); }catch(e){ return false; } })();
+const T = EN ? {
+  wait: 'Signing in with Naver...',
+  fail: 'Sign-in failed. Please try again.',
+  badResponse: 'The sign-in server returned an unexpected response.',
+  authFail: 'Naver sign-in failed',
+  noSession: 'We could not start your session.',
+  error: 'Something went wrong while signing in.',
+  login: '/en/login',
+} : {
+  wait: '네이버 로그인 처리 중입니다...',
+  fail: '로그인에 실패했습니다. 다시 시도해주세요.',
+  badResponse: '인증 서버 응답이 올바르지 않습니다. Netlify Function 배포 상태를 확인해주세요.',
+  authFail: '네이버 인증 실패',
+  noSession: 'Supabase 세션 토큰을 받지 못했습니다.',
+  error: '로그인 처리 중 오류가 발생했습니다.',
+  login: 'login.html',
+};
+if(EN){ try{ document.documentElement.lang = 'en'; document.title = 'Signing in with Naver...'; document.getElementById('ncMsg').textContent = T.wait; }catch(e){} }
 
 (async () => {
   const params = new URLSearchParams(window.location.search);
@@ -50,8 +72,8 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
   })(sessionStorage.getItem('naver_redirect'));
 
   if (!code || !state || state !== savedState) {
-    alert('로그인에 실패했습니다. 다시 시도해주세요.');
-    window.location.href = 'login.html';
+    alert(T.fail);
+    window.location.href = T.login;
     return;
   }
 
@@ -68,17 +90,17 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) {
-      throw new Error('인증 서버 응답이 올바르지 않습니다. Netlify Function 배포 상태를 확인해주세요.');
+      throw new Error(T.badResponse);
     }
 
     const data = await res.json();
 
     if (!res.ok || !data.success) {
-      throw new Error(data.message || '네이버 인증 실패');
+      throw new Error(EN ? T.authFail + (data.message ? ' (' + data.message + ')' : '') : (data.message || T.authFail));
     }
 
     if (!data.access_token || !data.refresh_token) {
-      throw new Error('Supabase 세션 토큰을 받지 못했습니다.');
+      throw new Error(T.noSession);
     }
 
     const { error } = await sb.auth.setSession({
@@ -94,8 +116,8 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
     window.location.href = redirect;
   } catch (err) {
     console.error(err);
-    alert('로그인 처리 중 오류가 발생했습니다.\n' + err.message);
-    window.location.href = 'login.html';
+    alert(T.error + '\n' + err.message);
+    window.location.href = T.login;
   }
 })();
 </script>

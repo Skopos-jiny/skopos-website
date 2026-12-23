@@ -129,13 +129,24 @@ function makeCtx(mode, dict, file) {
 }
 
 // ───────────────────────── 주소 바꾸기 ─────────────────────────
-const EN_PAGES = { index: '/en/', skopos_premium_quiz: '/en/skopos_premium_quiz', skopos_sample_result: '/en/skopos_sample_result', payment: '/en/payment' };
+// 영어판이 있는 화면: 한국어 주소(맨 앞 / 와 .html 을 뗀 것) → 영어 주소. 영어 화면 안의 링크는 이 표에 있으면 영어 화면으로 간다.
+const GUIDE_SLUGS = ['find-interior-taste', 'home-not-restful', 'interior-consultation-prep', 'moving-furniture-order', 'newlywed-home-different-tastes'];
+const EN_PAGES = { index: '/en/', skopos_premium_quiz: '/en/skopos_premium_quiz', skopos_sample_result: '/en/skopos_sample_result', payment: '/en/payment',
+  login: '/en/login', mypage: '/en/mypage', terms: '/en/terms', privacy: '/en/privacy', couple: '/en/couple',
+  'guide/': '/en/guide/', 'guide/index': '/en/guide/' };
+for (const g of GUIDE_SLUGS) EN_PAGES['guide/' + g] = '/en/guide/' + g;
 const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js', 'skopos-track.js']);
 function rewriteUrl(u) {
   if (!u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(u) || isSent(u[0])) return u;
   const m = /^(\.\/|\/)?([^?#]*)([?#][\s\S]*)?$/.exec(u); if (!m) return u;
-  const p = m[2], tail = m[3] || '';
+  const p = m[2]; let tail = m[3] || '';
   if (/[\uE000-\uF8FF]/.test(p) || /\s/.test(p)) return u;
+  // 로그인 뒤 돌아올 주소(?redirect=…)도 영어 화면으로 바꾼다
+  tail = tail.replace(/([?&]redirect=)([^&#]+)/, (all, k, v) => {
+    if (/[\uE000-\uF8FF]/.test(v)) return all;
+    let d; try { d = decodeURIComponent(v); } catch (e) { return all; }
+    const r = rewriteUrl(d); return r === d ? all : k + encodeURIComponent(r).replace(/%2F/gi, '/');
+  });
   if (p === '') return m[1] === '/' ? '/en/' + tail : u;
   if (p.startsWith('en/')) return '/' + p + tail;
   const base = p.replace(/\.html$/, '');
@@ -144,7 +155,7 @@ function rewriteUrl(u) {
   return '/' + p + tail;
 }
 const PAGE_STR = /^(?:\.\/|\/)?[A-Za-z0-9_-]+\.html(?:[?#][^\s]*)?$/;
-const PAGE_ROOT = /^\/(?:skopos_premium_quiz|skopos_sample_result|payment)(?:[?#][^\s]*)?$/;
+const PAGE_ROOT = new RegExp('^/(?:' + Object.keys(EN_PAGES).filter(k => k !== 'index' && !k.endsWith('/')).map(k => k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|') + ')(?:[?#][^\\s]*)?$');
 const PAGE_HEAD = /^(?:\.\/|\/)?[A-Za-z0-9_-]+\.html[?#]/;
 
 // ───────────────────────── JS 처리 ─────────────────────────
@@ -369,6 +380,18 @@ const FILES = [
   { src: 'skopos-characters.js', out: 'en/skopos-characters.js', js: true },
   { src: 'skopos-auth.js', out: 'en/skopos-auth.js', js: true },
   { src: 'skopos-track.js', out: 'en/skopos-track.js', js: true },   // 카카오톡 문의 버튼과 채널 안내 문구가 들어 있다
+  { src: 'login.html', out: 'en/login.html' },
+  { src: 'mypage.html', out: 'en/mypage.html' },
+  { src: 'terms.html', out: 'en/terms.html' },
+  { src: 'privacy.html', out: 'en/privacy.html' },
+  { src: 'couple.html', out: 'en/couple.html' },
+  { src: 'guide/index.html', out: 'en/guide/index.html' },
+  { src: 'guide/find-interior-taste.html', out: 'en/guide/find-interior-taste.html' },
+  { src: 'guide/home-not-restful.html', out: 'en/guide/home-not-restful.html' },
+  { src: 'guide/interior-consultation-prep.html', out: 'en/guide/interior-consultation-prep.html' },
+  { src: 'guide/moving-furniture-order.html', out: 'en/guide/moving-furniture-order.html' },
+  { src: 'guide/newlywed-home-different-tastes.html', out: 'en/guide/newlywed-home-different-tastes.html' },
+  { src: '404.html', out: 'en/404.html' },   // /en/ 아래의 없는 주소에서 보인다 (가까운 폴더의 404.html 이 쓰인다)
 ];
 function loadPatches() { const p = path.join(I18N, 'patches.cjs'); return fs.existsSync(p) ? require(p) : {}; }
 function applyPatches(src, list, file) {

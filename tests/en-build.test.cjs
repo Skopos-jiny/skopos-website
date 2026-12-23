@@ -18,9 +18,10 @@ const PAGES = [
 ];
 
 test('영어판 파일은 원본·번역과 맞고, 번역 없는 문장이나 남은 한글이 없다', () => {
-  const {buildAll} = require('../tools/build-en.cjs');
+  const {buildAll, FILES} = require('../tools/build-en.cjs');
   const res = buildAll();
-  assert.equal(res.length, 7);
+  assert.equal(res.length, FILES.length);
+  assert.ok(res.length >= 19, '영어판 파일 ' + res.length + '개');
   for (const r of res) {
     assert.deepEqual([...new Set(r.C.missing)], [], r.f.src + ': 번역 없는 문장');
     assert.deepEqual(r.C.warns, [], r.f.src + ': 자리 표시 경고');

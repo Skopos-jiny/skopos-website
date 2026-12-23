@@ -209,7 +209,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
       <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email"></div>
       <div class="field"><label>Password</label><input type="password" id="loginPw" placeholder="Enter your password" autocomplete="current-password"></div>
       <button class="btn-email-login" id="loginBtn" onclick="loginEmail()">Sign in with email</button>
-      <div class="signup-link">No account yet? <a class="keep-plan" href="/login.html?redirect=en/payment&tab=signup">Sign up</a>&nbsp;·&nbsp;<a class="keep-plan" href="/login.html?redirect=en/payment" style="color:#6B7286">Forgot password</a></div>
+      <div class="signup-link">No account yet? <a class="keep-plan" href="/en/login?redirect=/en/payment&tab=signup">Sign up</a>&nbsp;·&nbsp;<a class="keep-plan" href="/en/login?redirect=/en/payment" style="color:#6B7286">Forgot password</a></div>
     </div>
   </div>
 
@@ -223,7 +223,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
       </div>
       <div class="plan-pick" id="planPick">
         <button type="button" class="plan-opt sel" data-plan="single" onclick="setPlan('single')"><span class="po-name">Full Test for 1</span><span class="po-price">₩29,900</span></button>
-        <button type="button" class="plan-opt" data-plan="couple" onclick="setPlan('couple')"><span class="po-badge">Couple</span><span class="po-name">2 people · couple pages in Korean</span><span class="po-price">₩49,900</span></button>
+        <button type="button" class="plan-opt" data-plan="couple" onclick="setPlan('couple')"><span class="po-badge">Couple</span><span class="po-name">2 people + couple reports</span><span class="po-price">₩49,900</span></button>
       </div>
       <button type="button" class="invite-link" id="inviteLink" onclick="openInvite()">Got an invite code from your partner? →</button>
       <div class="prod-box">
@@ -263,7 +263,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
       </div>
       <button class="btn-pay" id="payBtn" onclick="requestPay()">Pay by credit card ₩29,900</button>
       <div class="pay-notice" id="payNotice">One payment · No time limit on viewing · Come back any time<br>The test starts right after payment</div>
-      <div class="pay-notice" style="margin-top:8px">If you have not started the test, you can ask for a full refund within 7 days of payment. Once the test has started, it cannot be refunded because it is digital content. <a href="/terms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Terms of Use</a></div>
+      <div class="pay-notice" style="margin-top:8px">If you have not started the test, you can ask for a full refund within 7 days of payment. Once the test has started, it cannot be refunded because it is digital content. <a href="/en/terms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Terms of Use</a></div>
       <div class="badge-row"><span class="badge">🔒 NHN KCP secure payment</span><span class="badge">PortOne V1</span><span class="badge">SSL secured</span></div>
     </div>
   </div>
@@ -417,7 +417,7 @@ async function joinWithInvite(){
     if(!j.success){ inviteMsg(enMsg(j.message,'We could not verify the invite code.'),'error'); return; }
     try{ window.SkoposTrack && SkoposTrack.event('couple_join',{}); }catch(e){}
     inviteMsg('You are connected with your partner. Taking you to the couple test.','ok');
-    setTimeout(()=>{ window.location.href='/couple.html'; }, 900);
+    setTimeout(()=>{ window.location.href='/en/couple'; }, 900);
   }catch(e){ inviteMsg('Please try again in a moment.','error'); }
   finally{ btn.disabled=false; btn.textContent='Start with code'; }
 }
@@ -550,6 +550,11 @@ function enMsg(m,fb){
     [/존재하지 않는 초대 코드/, 'This invite code does not exist.'],
     [/초대 코드를 확인해 주세요/, 'Please check the invite code.'],
     [/파트너 연결은 완료됐지만/, 'You are linked with your partner, but the test pass has not been issued yet. Please try again with the same invite code in a moment.'],
+    [/알 수 없는 요청/, 'Unknown request.'],
+    [/확인을 위해 .* 정확히 입력/, 'Please type the confirmation word exactly as shown.'],
+    [/탈퇴 처리 중 문제/, 'Something went wrong while deleting your account. Please try again in a moment.'],
+    [/계정 삭제 중 문제/, 'Something went wrong while deleting your account. Please contact skopos@skopos.kr.'],
+    [/탈퇴가 완료/, 'Your account has been deleted.'],
     [/잠시 후 다시 시도|오류가 발생/, 'Something went wrong. Please try again in a moment.'],
   ];
   for(const t of T){ if(t[0].test(m)) return t[1]; }
@@ -697,7 +702,7 @@ async function verifyAndStart(impUid,merchantUid,name,email,attempt){
       if(attempt<3){showAlert('payAlert','Your payment is complete. We are issuing the couple invite code and will check again automatically in a moment. (Please do not pay again.)');setTimeout(()=>verifyAndStart(impUid,merchantUid,name,email,attempt+1),2000*(attempt+1));}
       else{showAlert('payAlert','Your payment is complete. The invite code is taking longer than usual. Refresh this page to check again at no extra cost. If it keeps failing, tell us the payment time through our KakaoTalk channel.');}
       return;}
-    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();sessionStorage.setItem('skopos_paid','1');try{ if(!result.already) window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='/couple.html?new=1';}else{window.location.href='/en/skopos_premium_quiz?paid=1';}}
+    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();sessionStorage.setItem('skopos_paid','1');try{ if(!result.already) window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='/en/couple?new=1';}else{window.location.href='/en/skopos_premium_quiz?paid=1';}}
     
     else if(paymentSettled(res.status,result.message)){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();showAlert('payAlert','Payment check failed: '+enMsg(result.message,'Please contact us'));document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
     

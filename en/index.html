@@ -1082,7 +1082,7 @@ em{font-style:normal}
         <span class="nav-pill-label">SDTI Full Test</span>
         <span class="nav-pill-price">See sample report</span>
       </a>
-      <a class="nav-login-btn" href="/login.html?redirect=en/" id="navLoginBtn">Sign in</a>
+      <a class="nav-login-btn" href="/en/login?redirect=/en/" id="navLoginBtn">Sign in</a>
       <a class="nav-lang" href="/" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
     </div>
   </div>
@@ -1216,7 +1216,7 @@ em{font-style:normal}
         <a class="tier-btn" href="/en/skopos_premium_quiz">Full Test ₩29,900 →</a>
       </div>
       <div class="tier couple">
-        <div class="popular">♥ A test for two (Korean only for now)</div>
+        <div class="popular">♥ A test for two</div>
         <div class="tier-tag">Couple</div>
         <div class="tier-name">Couple Test</div>
         <div class="tier-price"><sub>₩</sub>49,900</div>
@@ -1528,7 +1528,7 @@ em{font-style:normal}
 
 
 <div style="max-width:1080px;margin:40px auto;padding:0 24px">
-  <a href="/login.html?redirect=en/" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0F0F1A 0%,#2a2440 100%);border-radius:20px;padding:38px 36px;position:relative;overflow:hidden">
+  <a href="/en/login?redirect=/en/" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0F0F1A 0%,#2a2440 100%);border-radius:20px;padding:38px 36px;position:relative;overflow:hidden">
     <span style="position:absolute;top:-70px;right:-50px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(220,20,120,.28),transparent 70%);pointer-events:none"></span>
     <div style="position:relative;z-index:1;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
       <div style="font-size:2.8rem;flex-shrink:0">💌</div>
@@ -1557,7 +1557,7 @@ em{font-style:normal}
       </div>
       <div class="footer-links">
         <a href="/en/skopos_sample_result">Sample report</a>
-        <a href="/guide/">Space guides</a>
+        <a href="/en/guide/">Space guides</a>
         <a href="/en/skopos_premium_quiz">Full Test ₩29,900</a>
         <a href="https://pf.kakao.com/_dtGjX" target="_blank" rel="noopener">KakaoTalk channel</a>
         <a href="/" hreflang="ko" lang="ko">한국어</a>
@@ -1582,9 +1582,9 @@ em{font-style:normal}
 
     
     <div class="footer-legal">
-      <a href="/terms" onclick="openModal('terms');return false;">Terms of Use</a>
+      <a href="/en/terms" onclick="openModal('terms');return false;">Terms of Use</a>
       <span class="divider">|</span>
-      <a href="/privacy" onclick="openModal('privacy');return false;" style="font-weight:700;color:rgba(255,255,255,.65)">Privacy Policy</a>
+      <a href="/en/privacy" onclick="openModal('privacy');return false;" style="font-weight:700;color:rgba(255,255,255,.65)">Privacy Policy</a>
       <span class="divider">|</span>
       <a href="#" onclick="openModal('refund');return false;">Refund Policy</a>
     </div>
@@ -1858,13 +1858,13 @@ document.querySelectorAll('.hero .fade-up').forEach(el=>el.classList.add('on'));
       const go = document.createElement('span'); go.className = 'nl-go'; go.textContent = 'My Page';
       const ex = document.createElement('span'); ex.className = 'nl-x'; ex.textContent = ' · Test results'; go.appendChild(ex);
       btn.appendChild(nm); btn.appendChild(go);
-      btn.href = '/mypage.html';
+      btn.href = '/en/mypage';
       btn.title = 'See your test results on My Page';
       btn.setAttribute('aria-label', name + ', see your test results on My Page');
       btn.classList.add('active', 'logged-in');
     } else {
       btn.textContent = 'Sign in';
-      btn.href = '/login.html?redirect=en/';
+      btn.href = '/en/login?redirect=/en/';
     }
   }catch(e){ console.warn('auth check:', e); }
 })();
