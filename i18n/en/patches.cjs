@@ -112,6 +112,10 @@ module.exports = {
     ["showAlert('payAlert','결제 검증 실패: '+(result.message||'관리자에게 문의해 주세요'));", "showAlert('payAlert','결제 검증 실패: '+enMsg(result.message,'관리자에게 문의해 주세요'));"],
     ["showPayHold(result.message||'결제 확인을 마치지 못했어요.',impUid);", "showPayHold(enMsg(result.message,'결제 확인을 마치지 못했어요.'),impUid);"],
   ],
+  // 떠 있는 카톡 문의 버튼은 주소를 보고 붙이므로, 영어판 주소(/en/, /en/payment, /en/skopos_sample_result)에 맞춘다
+  'skopos-track.js': [
+    ["if(/^\\/(index|mypage|payment|couple|skopos_sample_result)$/.test(path)){", "if(/^\\/en(\\/(index|payment|skopos_sample_result))?$/.test(path)){"],
+  ],
   'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, css(CSS_QUIZ), ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'), foot('/en/skopos_premium_quiz', '/skopos_premium_quiz'), HINT_JS, hint('/en/skopos_premium_quiz', '/skopos_premium_quiz'), OG,
     // 검색 엔진용 설명(JSON-LD)의 화면 주소도 영어판 주소로
     ['"url": "https://skopos.kr/skopos_premium_quiz"', '"url": "https://skopos.kr/en/skopos_premium_quiz"'],

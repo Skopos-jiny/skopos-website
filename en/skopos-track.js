@@ -314,11 +314,11 @@
     d.head.appendChild(st);
     var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.74l-.95 3.49c-.08.3.26.54.52.37l4.15-2.75c.53.06 1.07.09 1.62.09 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>';
     
-    if(/^\/(index|mypage|payment|couple|skopos_sample_result)$/.test(path)){
+    if(/^\/en(\/(index|payment|skopos_sample_result))?$/.test(path)){
       var a = d.createElement('a');
       a.className='skk-fab'; a.href=KAKAO.chat; a.target='_blank'; a.rel='noopener';
       a.setAttribute('aria-label','Ask us on KakaoTalk');
-      a.innerHTML = ICON + '<span>Chat on KakaoTalk</span>';
+      a.innerHTML = ICON + '<span>Chat</span>';
       a.addEventListener('click', function(){ kakaoClick('chat','fab'); });
       d.body.appendChild(a);
     }
