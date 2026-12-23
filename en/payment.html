@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Start the Full Test | SKOPOS</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Start the SKOPOS SDTI Full Test (144 questions, 8 areas, PDF report) or the couple test (2 people, 2 reports) from this page.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKOPOS">
+<meta property="og:title" content="Start the SKOPOS Full Test">
+<meta property="og:description" content="Find the space that fits you with the 144-question SDTI Full Test. The couple test compares both results and suggests how to share one home.">
+<meta property="og:image" content="https://skopos.kr/og-image-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+.nav-lang{display:inline-flex;align-items:center;flex:none;font-size:.7rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#5A6072;border:1px solid #D9DCE5;border-radius:50px;padding:6px 9px;margin-left:8px;text-decoration:none;background:#fff;white-space:nowrap}
+.nav-lang:hover{color:#0F0F1A;border-color:#0F0F1A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F7F8FC;min-height:100vh;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.nav-logo{font-size:1.1rem;font-weight:900;color:#0F0F1A;text-decoration:none}
+.nav-logo span{color:#E91E8C}
+.nav-back{font-size:.8rem;color:#6B7286;text-decoration:none;transition:color .2s}
+.nav-back:hover{color:#0F0F1A}
+.container{max-width:480px;margin:0 auto;padding:32px 20px 60px}
+.steps{display:flex;align-items:center;gap:0;margin-bottom:32px}
+.step{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#C8CFDA}
+.step.active{color:#E91E8C}
+.step.done{color:#6B7286}
+.step-num{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0}
+.step.done .step-num{background:#8890A4;border-color:#6B7286;color:#fff}
+.step.active .step-num{background:#E91E8C;border-color:#E91E8C;color:#fff}
+.step-line{flex:1;height:1.5px;background:rgba(0,0,0,.08);margin:0 8px}
+.plan-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.plan-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 14px 12px;border-radius:14px;border:1.5px solid #E4E7EF;background:#fff;cursor:pointer;text-align:left;font-family:inherit}
+.plan-opt.sel{border-color:#E91E8C;background:#FDF0F6}
+.plan-opt .po-name{font-size:.8rem;font-weight:700;color:#0F0F1A;line-height:1.35}
+.plan-opt .po-price{font-size:1rem;font-weight:900;color:#E91E8C}
+.plan-opt .po-badge{position:absolute;top:-9px;right:10px;font-size:.65rem;font-weight:800;color:#fff;background:#E91E8C;border-radius:50px;padding:2px 8px}
+.card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.card-title{font-size:1.1rem;font-weight:800;color:#0F0F1A;margin-bottom:6px}
+.card-sub{font-size:.82rem;color:#6B7286;margin-bottom:24px;line-height:1.6}
+.social-wrap{display:flex;flex-direction:column;gap:11px;margin-bottom:18px}
+.btn-social{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:14px;border:none;font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit;width:100%;transition:all .2s}
+.btn-social:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.btn-kakao{background:#FEE500;color:#191919}
+.btn-naver{background:#03C75A;color:#fff}
+.btn-google{background:#fff;color:#1F1F1F;border:1px solid #DADCE0}
+.google-inapp{font-size:.78rem;line-height:1.6;color:#5A5A6E;background:#F7F8FC;border-radius:10px;padding:10px 12px;text-align:center}
+.or{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.or::before,.or::after{content:'';flex:1;height:1px;background:rgba(0,0,0,.08)}
+.or span{font-size:.72rem;color:#6B7286}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.74rem;font-weight:700;color:#3D3D5C;margin-bottom:5px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;font-size:.88rem;font-family:inherit;outline:none;transition:border-color .2s;background:#fff}
+.field input:focus{border-color:#E91E8C}
+.btn-email-login{width:100%;padding:13px;background:#0F0F1A;color:#fff;border:none;border-radius:50px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;margin-top:4px}
+.btn-email-login:hover{background:#2A2A3C}
+.signup-link{text-align:center;font-size:.78rem;color:#6B7286;margin-top:14px}
+.signup-link a{color:#E91E8C;font-weight:700;text-decoration:none}
+.prod-box{background:#F7F8FC;border-radius:12px;padding:18px;margin-bottom:20px}
+.prod-name{font-size:.95rem;font-weight:800;color:#0F0F1A;margin-bottom:4px}
+.prod-desc{font-size:.78rem;color:#6B7286;line-height:1.6}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.06)}
+.price-label{font-size:.82rem;color:#6B7286}
+.price-val{font-size:1.4rem;font-weight:900;color:#E91E8C}
+.invite-box{display:none;margin:16px 0 18px;padding:14px;border:1.5px dashed rgba(126,87,194,.45);border-radius:12px;background:linear-gradient(160deg,#F6F1FF,#fff 70%)}
+.invite-box.show{display:block}
+.invite-box .coupon-label{color:#5E35B1}
+.invite-box .ib-sub{font-size:.72rem;color:#6B7286;margin:-4px 0 10px;line-height:1.55}
+.invite-box .btn-coupon{width:auto;padding:0 14px;background:#5E35B1}
+.invite-link{display:block;margin:-6px 0 14px;text-align:right;font-size:.74rem;font-weight:700;color:#5E35B1;background:none;border:0;cursor:pointer;font-family:inherit;width:100%}
+.coupon-box{margin:16px 0 18px;padding:14px;border:1px solid rgba(233,30,140,.16);border-radius:12px;background:#fff}
+.coupon-label{display:block;font-size:.76rem;font-weight:800;color:#3D3D5C;margin-bottom:8px}
+.coupon-row{display:flex;gap:8px}
+.coupon-row input{flex:1;min-width:0;padding:12px 13px;border:1.5px solid rgba(0,0,0,.1);border-radius:10px;font-size:.86rem;font-family:inherit;outline:none;text-transform:uppercase}
+.coupon-row input:focus{border-color:#E91E8C}
+.btn-coupon{width:74px;border:none;border-radius:10px;background:#0F0F1A;color:#fff;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer}
+.btn-coupon:disabled{opacity:.5;cursor:not-allowed}
+.coupon-msg{display:none;margin-top:8px;font-size:.72rem;line-height:1.5}
+.coupon-msg.show{display:block}
+.coupon-msg.ok{color:#15803d}
+.coupon-msg.error{color:#c62828}
+.price-summary{background:#F7F8FC;border-radius:12px;padding:14px;margin-bottom:18px}
+.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#6B7286;margin-bottom:8px}
+.summary-row.discount{color:#15803d}
+.summary-row[hidden]{display:none}
+.summary-row.total{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(0,0,0,.08);font-size:.96rem;font-weight:900;color:#0F0F1A}
+.summary-row.total span:last-child{font-size:1.25rem;color:#E91E8C}
+.user-info-box{background:linear-gradient(135deg,rgba(233,30,140,.06),rgba(255,107,157,.04));border:1.5px solid rgba(233,30,140,.15);border-radius:14px;padding:16px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.user-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#E91E8C,#FF6B9D);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff;flex-shrink:0}
+.user-name{font-size:.9rem;font-weight:800;color:#0F0F1A}
+.user-email{font-size:.74rem;color:#6B7286;margin-top:2px}
+.btn-logout-sm{margin-left:auto;font-size:.7rem;color:#6B7286;background:none;border:1px solid rgba(0,0,0,.1);border-radius:50px;padding:4px 10px;cursor:pointer;font-family:inherit;flex-shrink:0;transition:all .2s}
+.btn-logout-sm:hover{border-color:#E91E8C;color:#E91E8C}
+.btn-pay{width:100%;padding:17px;background:linear-gradient(135deg,#E91E8C,#FF6B9D);color:#fff;border:none;border-radius:50px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;transition:all .25s;box-shadow:0 6px 24px rgba(233,30,140,.3)}
+.btn-pay:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(233,30,140,.4)}
+.btn-pay:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.pay-notice{font-size:.7rem;color:#6B7286;text-align:center;margin-top:12px;line-height:1.7}
+.badge-row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.badge{font-size:.64rem;background:#F7F8FC;border:1px solid rgba(0,0,0,.08);border-radius:50px;padding:4px 10px;color:#6B7286}
+.alert{padding:11px 14px;border-radius:10px;font-size:.8rem;margin-bottom:14px;display:none}
+.alert.show{display:block}
+.pay-hold{background:#FFF8E6;border:1px solid #F0DFA8;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:.8rem;color:#6B5A20;line-height:1.65;text-align:left}
+.pay-hold[hidden],.pay-hold [hidden]{display:none}
+.pay-hold b{display:block;color:#4A3E12;font-size:.88rem;margin-bottom:4px}
+.pay-hold p{margin:0}
+.btn-recheck{margin-top:10px;width:100%;padding:12px;border-radius:50px;border:1px solid #1A1A2E;background:#1A1A2E;color:#fff;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
+.btn-recheck:disabled{opacity:.6;cursor:not-allowed}
+.pay-hold-id{margin-top:8px!important;font-size:.74rem;color:#7A6A2E;word-break:break-all}
+.pay-hold-reset{margin-top:8px;background:none;border:none;padding:0;font:inherit;font-size:.74rem;color:#7A6A2E;text-decoration:underline;cursor:pointer;text-align:left}
+.alert.error{background:rgba(229,57,53,.06);border:1px solid rgba(229,57,53,.2);color:#c62828}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0F0F1A;color:#fff;padding:10px 22px;border-radius:50px;font-size:.8rem;font-weight:700;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.panel{display:none}
+.panel.active{display:block}
+
+.pv{background:#fff;border-radius:16px;padding:20px 20px 18px;margin-bottom:14px;box-shadow:0 2px 14px rgba(15,15,26,.05);border:1px solid rgba(0,0,0,.05)}
+.pv-tag{display:inline-block;font-size:.66rem;font-weight:800;color:#fff;background:#E91E8C;border-radius:50px;padding:3px 10px;margin-bottom:9px;letter-spacing:.02em}
+.pv-name{font-size:1.06rem;font-weight:900;color:#0F0F1A;line-height:1.4;margin-bottom:8px}
+.pv-price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.pv-price b{font-size:1.5rem;font-weight:900;color:#E91E8C;letter-spacing:-.01em}
+.pv-price span{font-size:.74rem;color:#6B7286}
+.pv-list{list-style:none;margin:0 0 14px;padding:0}
+.pv-list li{position:relative;padding-left:21px;font-size:.81rem;color:#3A3A4A;line-height:1.65;margin-bottom:7px}
+.pv-list li:before{content:'';position:absolute;left:3px;top:8px;width:7px;height:7px;border-radius:50%;background:#E91E8C;opacity:.85}
+.pv-links{display:flex;gap:8px;flex-wrap:wrap}
+.pv-links a{flex:1 1 140px;text-align:center;font-size:.78rem;font-weight:700;padding:11px 10px;border-radius:50px;text-decoration:none;border:1px solid #E4E7EF;color:#0F0F1A;background:#fff}
+.pv-links a.free{background:#F7F8FC;border-color:#E4E7EF;color:#4A4A5A}
+.pv-note{font-size:.7rem;color:#6B7286;margin-top:11px;line-height:1.6;text-align:center}
+.inapp{display:none;background:#FFF8E6;border:1px solid #F0DFA8;border-radius:12px;padding:12px 14px;font-size:.76rem;color:#6B5A20;line-height:1.65;margin-bottom:14px}
+.inapp.show{display:block}
+.inapp b{color:#4A3E12}
+</style>
+<script src="/skopos-track.js" defer></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/en/">SKO<span>POS</span></a>
+  <a class="nav-back" href="/en/skopos_premium_quiz">← About the test</a>
+  <a class="nav-lang" href="/payment" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
+</nav>
+<div class="container">
+  <div class="steps" id="stepsBar">
+    <div class="step active" id="step1"><div class="step-num">1</div><span>Sign in</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="step2"><div class="step-num">2</div><span>Payment</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="step3"><div class="step-num">3</div><span>Start test</span></div>
+  </div>
+
+  
+  <div class="pv" id="preview">
+    <span class="pv-tag" id="pvTag">Full Test</span>
+    <div class="pv-name" id="pvName">SKOPOS SDTI Full Test</div>
+    <div class="pv-price"><b id="pvPrice">₩29,900</b><span id="pvSub">One payment · No time limit on viewing</span></div>
+    <ul class="pv-list" id="pvList"></ul>
+    <div class="pv-links">
+      <a href="/en/skopos_sample_result" onclick="if(window.gtag)gtag('event','pay_preview_sample_click')">See sample report</a>
+    </div>
+    <div class="pv-note">SDTI, built on space psychology · Test tool registered with the Korea Copyright Commission</div>
+  </div>
+
+  <div class="inapp" id="inappNotice">
+    <b>Are you viewing this inside an app?</b><br> Inside apps such as KakaoTalk, Instagram or Naver, Kakao and Naver sign-in or the payment window may be blocked. Choose <b>Open in default browser</b> from the menu at the top right, or use email sign-in below.
+  </div>
+
+  
+  <div class="panel active" id="panelLogin">
+    <div class="card">
+      <div class="card-title">Sign in before paying</div>
+      <div class="card-sub">Your report is saved to your account so you can open it again any time.<br>Signing in takes about 10 seconds.</div>
+      <div class="alert error" id="loginAlert"></div>
+      <div class="social-wrap">
+        <button class="btn-social btn-kakao" onclick="loginKakao()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.477 3 2 6.477 2 10.805c0 2.756 1.633 5.187 4.116 6.64-.18.676-.655 2.454-.75 2.835-.117.468.171.463.36.337.148-.098 2.35-1.575 3.3-2.214.319.044.645.067.974.067 5.523 0 10-3.477 10-7.805S17.523 3 12 3z"/></svg>
+          Continue with KakaoTalk
+        </button>
+        <button class="btn-social btn-naver" onclick="loginNaver()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+          Continue with Naver
+        </button>
+        <button class="btn-social btn-google" id="btnGoogle" onclick="loginGoogle()"><img src="/google-g.png" alt="" width="20" height="20">Continue with Google</button>
+        <div class="google-inapp" id="googleInapp" hidden>Google sign-in does not open inside the KakaoTalk or Instagram apps.<br>Tap <b>Open in another browser</b> in the top right menu, then sign in with Google.</div>
+      </div>
+      <div class="or"><span>or with email</span></div>
+      <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email"></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPw" placeholder="Enter your password" autocomplete="current-password"></div>
+      <button class="btn-email-login" id="loginBtn" onclick="loginEmail()">Sign in with email</button>
+      <div class="signup-link">No account yet? <a class="keep-plan" href="/login.html?redirect=payment.html&tab=signup">Sign up</a>&nbsp;·&nbsp;<a class="keep-plan" href="/login.html?redirect=payment.html" style="color:#6B7286">Forgot password</a></div>
+    </div>
+  </div>
+
+  
+  <div class="panel" id="panelPay">
+    <div class="card">
+      <div class="user-info-box" id="userInfoBox">
+        <div class="user-avatar" id="userAvatar">?</div>
+        <div><div class="user-name" id="userName">Loading...</div><div class="user-email" id="userEmail"></div></div>
+        <button class="btn-logout-sm" onclick="logout()">Sign out</button>
+      </div>
+      <div class="plan-pick" id="planPick">
+        <button type="button" class="plan-opt sel" data-plan="single" onclick="setPlan('single')"><span class="po-name">Full Test for 1</span><span class="po-price">₩29,900</span></button>
+        <button type="button" class="plan-opt" data-plan="couple" onclick="setPlan('couple')"><span class="po-badge">Couple</span><span class="po-name">2 people + couple report</span><span class="po-price">₩49,900</span></button>
+      </div>
+      <button type="button" class="invite-link" id="inviteLink" onclick="openInvite()">Got an invite code from your partner? →</button>
+      <div class="prod-box">
+        <div class="prod-name" id="prodName">SKOPOS SDTI Full Test</div>
+        <div class="prod-desc" id="prodDesc">SDTI 144 questions · 10 desire types · 8 areas<br>Object picks + color palette + 22-page PDF report</div>
+        <div class="price-row"><span class="price-label">Base price</span><span class="price-val" id="prodPrice">₩29,900</span></div>
+      </div>
+      <div class="invite-box" id="inviteBox">
+        <label class="coupon-label" for="inviteCode">Couple test invite code</label>
+        <p class="ib-sub">If your partner already paid for the couple test, enter the 6-character invite code you received and start right away without paying.</p>
+        <div class="coupon-row">
+          <input type="text" id="inviteCode" placeholder="e.g. 6GYZ94" maxlength="6" autocomplete="off">
+          <button class="btn-coupon" id="inviteBtn" type="button" onclick="joinWithInvite()">Start with code</button>
+        </div>
+        <div class="coupon-msg" id="inviteMsg"></div>
+      </div>
+      <div class="coupon-box" id="couponBox">
+        <label class="coupon-label" for="couponCode">Coupon code</label>
+        <div class="coupon-row">
+          <input type="text" id="couponCode" placeholder="Enter a coupon code" autocomplete="off">
+          <button class="btn-coupon" id="couponBtn" type="button" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+      </div>
+      <div class="price-summary">
+        <div class="summary-row"><span>Price</span><span id="originalAmountText">₩29,900</span></div>
+        <div class="summary-row discount" id="discountRow" hidden><span>Coupon discount</span><span id="discountAmountText">-₩0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="finalAmountText">₩29,900</span></div>
+      </div>
+      <div class="alert error" id="payAlert"></div>
+      <div class="pay-hold" id="payHold" hidden>
+        <b>The payment check is not finished yet</b>
+        <p id="payHoldText"></p>
+        <button type="button" class="btn-recheck" id="recheckBtn" onclick="recheckPayment()">Check payment again</button>
+        <p class="pay-hold-id" id="payHoldId" hidden></p>
+        <button type="button" class="pay-hold-reset" onclick="resetPayHold()">If you did not get a card approval text or alert, start the payment over</button>
+      </div>
+      <button class="btn-pay" id="payBtn" onclick="requestPay()">Pay by credit card ₩29,900</button>
+      <div class="pay-notice" id="payNotice">One payment · No time limit on viewing · Come back any time<br>The test starts right after payment</div>
+      <div class="pay-notice" style="margin-top:8px">If you have not started the test, you can ask for a full refund within 7 days of payment. Once the test has started, it cannot be refunded because it is digital content. <a href="/terms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Terms of Use</a></div>
+      <div class="badge-row"><span class="badge">🔒 NHN KCP secure payment</span><span class="badge">PortOne V1</span><span class="badge">SSL secured</span></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.iamport.kr/v1/iamport.js"></script>
+<script>
+const SUPABASE_URL  = 'https://rgbukqphcqptnfeqipfn.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnYnVrcXBoY3FwdG5mZXFpcGZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2OTkzMDMsImV4cCI6MjA5NDI3NTMwM30.fWUHe2AoWr9fMLUNSQkbhosUO7FH9dvZOIZbz_XyzFM';
+const NAVER_CLIENT_ID = 'MUwb6Wq_YGvDSIbbkRB1';
+const IMP_CODE = 'imp57703773';
+const { createClient } = supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
+try{(window.SkoposTrack&&SkoposTrack.watch)?SkoposTrack.watch(sb):(window.__skoposWatch=window.__skoposWatch||[]).push(sb);}catch(e){} 
+try{ if(window.IMP) IMP.init(IMP_CODE); }catch(e){} 
+let currentUser = null;
+const PLAN_PRICES = { single: 29900, couple: 49900 };
+let currentPlan = (new URLSearchParams(location.search).get('plan') === 'couple') ? 'couple' : 'single';
+try{ if(new URLSearchParams(location.search).get('imp_uid') && sessionStorage.getItem('skopos_plan')==='couple') currentPlan='couple'; }catch(e){}
+
+function applyPayCtx(c){
+  if(!c)return;
+  if(c.plan==='couple'||c.plan==='single'){currentPlan=c.plan;try{sessionStorage.setItem('skopos_plan',c.plan);}catch(e){}try{setPlan(c.plan);}catch(e){}}
+  const cc=String(c.cc||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40);
+  const base=currentPlan==='couple'?PLAN_PRICES.couple:PLAN_PRICES.single;
+  const amt=Number(c.amt);
+  const fin=Number.isFinite(amt)&&amt>=0&&amt<=base?amt:base;
+  try{sessionStorage.setItem('skopos_coupon_code',cc);sessionStorage.setItem('skopos_expected_amount',String(fin));}catch(e){}
+  priceState.coupon_code=cc;priceState.original_amount=base;priceState.final_amount=fin;priceState.discount_amount=Math.max(0,base-fin);
+}
+function savePendingVerify(impUid,merchantUid){
+  try{sessionStorage.setItem('skopos_pending_verify',JSON.stringify({imp_uid:impUid,merchant_uid:merchantUid,plan:currentPlan,cc:priceState.coupon_code||sessionStorage.getItem('skopos_coupon_code')||'',amt:Number(sessionStorage.getItem('skopos_expected_amount')||priceState.final_amount),ts:Date.now()}));}catch(e){}
+}
+
+function pendingVerify(){let pv=null;try{pv=JSON.parse(sessionStorage.getItem('skopos_pending_verify')||'null');}catch(e){}return(pv&&pv.imp_uid&&Date.now()-(pv.ts||0)<=24*3600*1000)?pv:null;}
+
+
+function paymentSettled(status,message){
+  const m=String(message||'');
+  if(status>=500||/자동 취소도 완료되지|취소에 실패/.test(m))return false;
+  return /자동 취소|취소된 결제입니다|결제가 완료되지 않았습니다|형식이 올바르지 않습니다|imp_uid가 없습니다/.test(m);
+}
+function showPayHold(msg,impUid){
+  const pv=pendingVerify();const uid=impUid||(pv&&pv.imp_uid)||'';
+  hideAlert('payAlert');
+  document.getElementById('payHoldText').textContent=(msg?msg+' ':'')+'Your card may already have been approved. Please do not pay again. Use the button below to check the payment again. If it keeps failing, send the payment number to our KakaoTalk channel or skopos@skopos.kr.';
+  const idEl=document.getElementById('payHoldId');idEl.textContent=uid?'Payment number: '+uid:'';idEl.hidden=!uid;
+  document.getElementById('payHold').hidden=false;
+  const b=document.getElementById('payBtn');b.disabled=true;b.textContent='Finish the payment check first';
+  const r=document.getElementById('recheckBtn');r.disabled=false;r.textContent='Check payment again';
+  setStep(2);
+}
+function hidePayHold(){const h=document.getElementById('payHold');if(h)h.hidden=true;}
+async function recheckPayment(){
+  if(!pendingVerify()){resetPayHold();return;}
+  const r=document.getElementById('recheckBtn');r.disabled=true;r.textContent='Checking...';
+  try{await tryPendingVerify();}catch(e){}
+  if(pendingVerify()){r.disabled=false;r.textContent='Check payment again';}
+}
+function resetPayHold(){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();hideAlert('payAlert');document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
+let _pendingBusy=false;
+
+async function tryPendingVerify(){
+  if(_pendingBusy)return;
+  let pv=null;try{pv=JSON.parse(sessionStorage.getItem('skopos_pending_verify')||'null');}catch(e){}
+  if(!pv||!pv.imp_uid)return;
+  if(Date.now()-(pv.ts||0)>24*3600*1000){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}return;}
+  const{data:{session}}=await sb.auth.getSession();if(!session)return;
+  _pendingBusy=true;
+  try{currentUser=session.user;applyPayCtx(pv);toast('Checking your earlier payment...',2000);setStep(3);
+    await verifyAndStart(pv.imp_uid,pv.merchant_uid,sessionStorage.getItem('skopos_buyer_name')||'',sessionStorage.getItem('skopos_buyer_email')||session.user.email||'');
+  }finally{_pendingBusy=false;}
+}
+let BASE_AMOUNT = PLAN_PRICES[currentPlan];
+let appliedCoupon = null;
+let priceState = {
+  original_amount: BASE_AMOUNT,
+  discount_amount: 0,
+  final_amount: BASE_AMOUNT,
+  coupon_code: '',
+};
+
+function setPlan(p){
+  currentPlan = (p==='couple') ? 'couple' : 'single';
+  BASE_AMOUNT = PLAN_PRICES[currentPlan];
+  document.querySelectorAll('.plan-opt').forEach(b=>b.classList.toggle('sel', b.dataset.plan===currentPlan));
+  const couple = currentPlan==='couple';
+  document.getElementById('prodName').textContent = couple ? 'SKOPOS SDTI Couple Test (2 people)' : 'SKOPOS SDTI Full Test';
+  document.getElementById('prodDesc').innerHTML = couple
+    ? 'Full Test (144 questions) for each of you + a 22-page PDF report each<br><strong>Individual report + couple solution report</strong>, 2 reports · Connect your partner with an invite link or code'
+    : 'SDTI 144 questions · 10 desire types · 8 areas<br>Object picks + color palette + 22-page PDF report';
+  document.getElementById('prodPrice').textContent = formatWon(BASE_AMOUNT);
+  document.getElementById('couponBox').style.display = couple ? 'none' : '';
+  document.getElementById('inviteBox').classList.toggle('show', couple);
+  document.getElementById('inviteLink').style.display = couple ? 'none' : '';
+  renderPreview(couple);
+  document.getElementById('payNotice').innerHTML = couple
+    ? 'After payment you get a partner invite link and a 6-character code · Your partner can open the link or enter the code on this page and start right away<br>One payment · No time limit on viewing (coupons cannot be used with the couple test)'
+    : 'One payment · No time limit on viewing · Come back any time<br>The test starts right after payment';
+  if(couple){ try{ document.getElementById('couponCode').value=''; showCouponMessage('',''); document.getElementById('couponMsg').className='coupon-msg'; }catch(e){} }
+  resetCoupon();
+}
+function renderPreview(couple){
+  var el = document.getElementById('preview');
+  if(!el) return;
+  document.getElementById('pvTag').textContent   = couple ? 'Couple Test' : 'Full Test';
+  document.getElementById('pvName').textContent  = couple ? 'SKOPOS SDTI Couple Test (2 people)' : 'SKOPOS SDTI Full Test';
+  document.getElementById('pvPrice').textContent = couple ? '₩49,900' : '₩29,900';
+  document.getElementById('pvSub').textContent   = couple ? '2 people · ₩24,950 each' : 'One payment · No time limit on viewing';
+  var items = couple
+    ? ['Each of you takes the 144-question Full Test',
+       'You get two reports: an individual report and a couple solution report',
+       'See all 8 areas side by side, plus the top 3 areas where you may clash and what to do',
+       'Only one of you pays. Your partner joins with the invite code at no extra cost',
+       'Good for choosing furniture before a first home together or a remodel']
+    : ['144 questions map your type among 10 space desire types and your 8 areas',
+       'Keep the 22-page PDF report for good',
+       'Object picks for the living room, bedroom and kitchen, plus a 5-color palette',
+       'Includes a shopping guide by budget and a 30-day action plan'];
+  document.getElementById('pvList').innerHTML = items.map(function(t){return '<li>'+t+'</li>';}).join('');
+}
+(function(){
+  try{
+    var ua = navigator.userAgent || '';
+    if(/Instagram|FBAN|FBAV|FB_IAB|KAKAOTALK|NAVER\(inapp/i.test(ua)){
+      var el = document.getElementById('inappNotice');
+      if(el) el.classList.add('show');
+      try{ if(window.gtag) gtag('event','inapp_browser_detected',{page:'payment'}); }catch(e){}
+    }
+  }catch(e){}
+})();
+function hidePreview(){ var el=document.getElementById('preview'); if(el) el.style.display='none'; }
+
+function openInvite(){ setPlan('couple'); const el=document.getElementById('inviteCode'); try{ el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); }catch(e){} }
+function inviteMsg(text,type){ const el=document.getElementById('inviteMsg'); el.textContent=text; el.className='coupon-msg'+(text?' show '+(type||''):''); }
+async function joinWithInvite(){
+  const input=document.getElementById('inviteCode'), btn=document.getElementById('inviteBtn');
+  const code=String(input.value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  input.value=code;
+  if(!/^[A-Z0-9]{6}$/.test(code)){ inviteMsg('Please check the 6-character invite code.','error'); return; }
+  const h=await authHeaders();
+  if(!h.Authorization){ inviteMsg('Please sign in first.','error'); return; }
+  
+  if(!window.confirm('Invite code '+code+' will connect you to the couple test. Continue?\n\n· Both of your Full Test results will appear on each other\'s couple report.\n· If you have already finished the Full Test, your most recent result is used for the comparison.\n· Only the two of you can see the report, and only when signed in.')){ inviteMsg('Not connected.',''); return; }
+  btn.disabled=true; btn.textContent='Checking...'; inviteMsg('','');
+  try{
+    const r=await fetch(SUPABASE_URL+'/functions/v1/couple',{method:'POST',headers:h,body:JSON.stringify({action:'join',code})});
+    const j=await r.json();
+    if(!j.success){ inviteMsg(j.message||'We could not verify the invite code.','error'); return; }
+    try{ window.SkoposTrack && SkoposTrack.event('couple_join',{}); }catch(e){}
+    inviteMsg('You are connected with your partner. Taking you to the couple test.','ok');
+    setTimeout(()=>{ window.location.href='/couple.html'; }, 900);
+  }catch(e){ inviteMsg('Please try again in a moment.','error'); }
+  finally{ btn.disabled=false; btn.textContent='Start with code'; }
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target && e.target.id==='inviteCode'){ e.preventDefault(); joinWithInvite(); } });
+function toast(msg,dur=2800){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
+
+
+async function authHeaders(){
+  const h={'Content-Type':'application/json'};
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(session?.access_token)h['Authorization']='Bearer '+session.access_token;
+  }catch(e){}
+  return h;
+}
+function showAlert(id,msg){const el=document.getElementById(id);el.textContent=msg;el.classList.add('show');}
+function hideAlert(id){document.getElementById(id).classList.remove('show');}
+function setStep(n){[1,2,3].forEach(i=>{const el=document.getElementById('step'+i);el.className='step'+(i<n?' done':i===n?' active':'');});}
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function formatWon(amount){return '₩'+Number(amount||0).toLocaleString('ko-KR');}
+function updatePriceView(){
+  document.getElementById('originalAmountText').textContent=formatWon(priceState.original_amount);
+  document.getElementById('discountAmountText').textContent='-'+formatWon(priceState.discount_amount);
+  document.getElementById('finalAmountText').textContent=formatWon(priceState.final_amount);
+  const dRow=document.getElementById('discountRow');if(dRow)dRow.hidden=!(priceState.discount_amount>0);
+  const payBtn=document.getElementById('payBtn');
+  if(priceState.final_amount<=0){
+    payBtn.textContent='Start the Full Test for free';
+  }else{
+    payBtn.textContent='Pay by credit card '+formatWon(priceState.final_amount);
+  }
+}
+function showCouponMessage(msg,type){
+  const el=document.getElementById('couponMsg');
+  el.textContent=msg;
+  el.className='coupon-msg show '+type;
+}
+function resetCoupon(){
+  appliedCoupon=null;
+  priceState={original_amount:BASE_AMOUNT,discount_amount:0,final_amount:BASE_AMOUNT,coupon_code:''};
+  updatePriceView();
+}
+async function applyCoupon(){
+  hideAlert('payAlert');
+  const input=document.getElementById('couponCode');
+  const btn=document.getElementById('couponBtn');
+  const code=input.value.trim().toUpperCase();
+  if(!code){resetCoupon();showCouponMessage('Please enter a coupon code.','error');return;}
+  btn.disabled=true;btn.textContent='Checking';
+  try{
+    const res=await fetch('https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/validate-coupon',{method:'POST',headers:await authHeaders(),body:JSON.stringify({coupon_code:code,amount:BASE_AMOUNT,user_id:currentUser?.id||''})});
+    const result=await res.json();
+    if(!res.ok||!result.success){
+      resetCoupon();
+      showCouponMessage(result.message||'This coupon cannot be used.','error');
+      return;
+    }
+    appliedCoupon=result.coupon;
+    priceState={
+      original_amount:result.original_amount,
+      discount_amount:result.discount_amount,
+      final_amount:result.final_amount,
+      coupon_code:result.coupon.code,
+    };
+    input.value=result.coupon.code;
+    updatePriceView();
+    showCouponMessage(result.coupon.name+' applied: '+formatWon(result.discount_amount)+' off','ok');
+  }catch(err){
+    resetCoupon();
+    showCouponMessage('Something went wrong while checking the coupon. Please try again in a moment.','error');
+  }finally{
+    btn.disabled=false;btn.textContent='Apply';
+  }
+}
+
+(async()=>{
+  const {data:{session}} = await sb.auth.getSession();
+  if(session){currentUser=session.user;showPayPanel(session.user);}
+  else{setStep(1);showPanel('panelLogin');}
+})();
+
+function showPayPanel(user){
+  currentUser=user;
+  hidePreview();
+  const name=user.user_metadata?.full_name||user.email?.split('@')[0]||'User';
+  document.getElementById('userAvatar').textContent=name.charAt(0).toUpperCase();
+  document.getElementById('userName').textContent=name;
+  document.getElementById('userEmail').textContent=user.email||'';
+  setStep(2);showPanel('panelPay');
+}
+
+
+function payReturnPath(){
+  const q=new URLSearchParams(location.search);
+  if(typeof currentPlan!=='undefined'){if(currentPlan==='couple')q.set('plan','couple');else q.delete('plan');}
+  const s=q.toString();
+  return '/en/payment'+(s?'?'+s:'');
+}
+document.querySelectorAll('a.keep-plan').forEach(a=>a.addEventListener('click',()=>{
+  const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('redirect',payReturnPath());a.href=u.pathname.replace(/^\//,'')+u.search;
+}));
+
+async function loginKakao(){
+  hideAlert('loginAlert');
+  const{error}=await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:window.location.origin+'/'+payReturnPath()}});
+  if(error)showAlert('loginAlert','Kakao sign-in error: '+error.message);
+}
+
+async function loginGoogle(){
+  hideAlert('loginAlert');
+  if(/KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent||'')){ document.getElementById('googleInapp').hidden=false; return; }
+  
+  const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/'+payReturnPath(),queryParams:{prompt:'select_account'}}});
+  if(error)showAlert('loginAlert','Google sign-in error: '+error.message);
+}
+
+function loginNaver(){
+  hideAlert('loginAlert');
+  const state=Math.random().toString(36).slice(2);
+  sessionStorage.setItem('naver_state',state);
+  sessionStorage.setItem('naver_redirect',payReturnPath());
+  const params=new URLSearchParams({response_type:'code',client_id:NAVER_CLIENT_ID,redirect_uri:window.location.origin+'/naver-callback.html',state});
+  window.location.href='https://nid.naver.com/oauth2.0/authorize?'+params;
+}
+
+async function loginEmail(){
+  hideAlert('loginAlert');
+  const email=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPw').value;
+  const btn=document.getElementById('loginBtn');
+  if(!email||!email.includes('@')){showAlert('loginAlert','Please enter a valid email address');return;}
+  if(!pw){showAlert('loginAlert','Enter your password');return;}
+  btn.disabled=true;btn.textContent='Signing in...';
+  const{data,error}=await sb.auth.signInWithPassword({email,password:pw});
+  if(error){
+    const msg=error.message.includes('Invalid')?'The email or password is not correct.':error.message.includes('Email not confirmed')?'Please verify your email first. Check your inbox.':'Sign-in error: '+error.message;
+    showAlert('loginAlert',msg);btn.disabled=false;btn.textContent='Sign in with email';
+  }else{showPayPanel(data.user);try{await tryPendingVerify();}catch(e){}}
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('panelLogin').classList.contains('active'))loginEmail();});
+document.getElementById('couponCode').addEventListener('keydown',e=>{if(e.key==='Enter')applyCoupon();});
+
+async function logout(){await sb.auth.signOut();currentUser=null;setStep(1);showPanel('panelLogin');toast('You are signed out');}
+
+function requestPay(){
+  if(!currentUser){showAlert('payAlert','Please sign in');setStep(1);showPanel('panelLogin');return;}
+  
+  if(priceState.final_amount <= 0 && currentPlan!=='couple'){
+    redeemFreeCoupon();
+    return;
+  }
+  
+  if(pendingVerify()){showPayHold();return;}
+  if(!window.IMP){showAlert('payAlert','The payment module did not load. Refresh the page and try again. If you use an ad blocker, turn it off for a moment.');return;}
+  const btn=document.getElementById('payBtn');
+  btn.disabled=true;btn.textContent='Opening the payment window...';
+  hideAlert('payAlert');
+  const merchantUid='SKOPOS-'+Date.now();
+  const name=currentUser.user_metadata?.full_name||currentUser.email?.split('@')[0]||'';
+  const email=currentUser.email||'';
+  sessionStorage.setItem('skopos_buyer_name',name);
+  sessionStorage.setItem('skopos_buyer_email',email);
+  sessionStorage.setItem('skopos_coupon_code',priceState.coupon_code||'');
+  sessionStorage.setItem('skopos_expected_amount',String(priceState.final_amount));
+  sessionStorage.setItem('skopos_plan',currentPlan);
+  IMP.request_pay({
+    pg:'kcp',pay_method:'card',merchant_uid:merchantUid,
+    name: currentPlan==='couple' ? 'SKOPOS SDTI Couple Test (2 people)' : 'SKOPOS SDTI Full Test',amount:priceState.final_amount,
+    buyer_name:name,buyer_email:email,buyer_tel:'',
+    
+    
+    
+    
+    m_redirect_url:window.location.origin+window.location.pathname+'?'+new URLSearchParams({plan:currentPlan,cc:priceState.coupon_code||'',amt:String(priceState.final_amount)}).toString(),
+  },async(rsp)=>{
+    if(rsp.success){
+      toast('✅ Payment complete! Verifying...',2000);setStep(3);
+      await verifyAndStart(rsp.imp_uid,rsp.merchant_uid,name,email);
+    }else{
+      const msg=rsp.error_msg||'The payment was cancelled';
+      if(!msg.includes('취소'))showAlert('payAlert','Payment failed: '+msg);
+      btn.disabled=false;updatePriceView();
+      setStep(2);
+    }
+  });
+}
+
+async function redeemFreeCoupon(){
+  const btn=document.getElementById('payBtn');
+  btn.disabled=true;btn.textContent='Issuing your free pass...';
+  hideAlert('payAlert');
+  const name=currentUser.user_metadata?.full_name||currentUser.email?.split('@')[0]||'';
+  const email=currentUser.email||'';
+  try{
+    const res=await fetch('https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/redeem-free-coupon',{method:'POST',headers:await authHeaders(),body:JSON.stringify({coupon_code:priceState.coupon_code,name,email})});
+    const result=await res.json();
+    if(result.success){
+      sessionStorage.setItem('skopos_paid','1');
+      try{ window.SkoposTrack && SkoposTrack.event('free_redeem',{value:0,coupon_code:priceState.coupon_code,order_id:(priceState.coupon_code||'')+'_'+(currentUser?.id||''),user_id:currentUser?.id||null}); }catch(e){}
+      toast('✅ Your free pass has been issued!',1500);
+      setStep(3);
+      window.location.href='/en/skopos_premium_quiz?paid=1';
+    }else{
+      
+      if(result.requires_payment){
+        showAlert('payAlert','This coupon does not cover the full price. Please pay by card.');
+      }else{
+        showAlert('payAlert',result.message||'We could not issue the free pass. Please try again in a moment.');
+      }
+      btn.disabled=false;updatePriceView();setStep(2);
+    }
+  }catch(err){
+    showAlert('payAlert','We could not reach the server. Please try again in a moment.');
+    btn.disabled=false;updatePriceView();setStep(2);
+  }
+}
+
+async function verifyAndStart(impUid,merchantUid,name,email,attempt){
+  attempt=attempt||0;
+  try{
+    const couponCode=priceState.coupon_code||sessionStorage.getItem('skopos_coupon_code')||'';
+    const expectedAmount=Number(sessionStorage.getItem('skopos_expected_amount')||priceState.final_amount||BASE_AMOUNT);
+    const res=await fetch('https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/verify-payment',{method:'POST',headers:await authHeaders(),body:JSON.stringify({imp_uid:impUid,merchant_uid:merchantUid,amount:expectedAmount,coupon_code:couponCode,name,email,user_id:currentUser?.id||'',plan:currentPlan})});
+    const result=await res.json();
+    
+    
+    if(res.status===401&&!paymentSettled(res.status,result.message)){savePendingVerify(impUid,merchantUid);
+      setStep(1);showPanel('panelLogin');showAlert('loginAlert','Your sign-in expired before the payment check finished. Sign in again and the check will continue automatically. (Your payment is already complete, so please do not pay again.)');return;}
+    
+    if(res.status===503&&result.retryable){savePendingVerify(impUid,merchantUid);setStep(3);
+      if(attempt<3){showAlert('payAlert','Your payment is complete. We are issuing the couple invite code and will check again automatically in a moment. (Please do not pay again.)');setTimeout(()=>verifyAndStart(impUid,merchantUid,name,email,attempt+1),2000*(attempt+1));}
+      else{showAlert('payAlert','Your payment is complete. The invite code is taking longer than usual. Refresh this page to check again at no extra cost. If it keeps failing, tell us the payment time through our KakaoTalk channel.');}
+      return;}
+    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();sessionStorage.setItem('skopos_paid','1');try{ if(!result.already) window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='/couple.html?new=1';}else{window.location.href='/en/skopos_premium_quiz?paid=1';}}
+    
+    else if(paymentSettled(res.status,result.message)){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();showAlert('payAlert','Payment check failed: '+(result.message||'Please contact us'));document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
+    
+    else{savePendingVerify(impUid,merchantUid);showPayHold(result.message||'We could not finish checking the payment.',impUid);}
+  }catch(err){savePendingVerify(impUid,merchantUid);showPayHold('We could not reach the payment check server.',impUid);}
+}
+
+try{ setPlan(currentPlan); }catch(e){}
+try{ const iv=(new URLSearchParams(location.search).get('invite')||'').toUpperCase(); if(/^[A-Z0-9]{6}$/.test(iv)){ setPlan('couple'); document.getElementById('inviteCode').value=iv; } }catch(e){}
+window.addEventListener('load',async()=>{
+  const params=new URLSearchParams(window.location.search);
+  if(!params.get('imp_uid')){ try{ window.SkoposTrack && SkoposTrack.event('checkout_view',{value:PLAN_PRICES[currentPlan]||BASE_AMOUNT,result_type:currentPlan}); }catch(e){} }
+  const impUid=params.get('imp_uid'),merchantUid=params.get('merchant_uid'),impSuccess=params.get('imp_success');
+  
+  if(impUid){
+    try{ window.history.replaceState({},'',window.location.origin+window.location.pathname); }catch(e){}
+  }
+  if(impUid&&impSuccess==='true'){
+    
+    applyPayCtx(params.get('plan')?{plan:params.get('plan'),cc:params.get('cc'),amt:params.get('amt')}:{plan:currentPlan,cc:sessionStorage.getItem('skopos_coupon_code')||'',amt:sessionStorage.getItem('skopos_expected_amount')||''});
+    
+    const{data:{session}}=await sb.auth.getSession();
+    if(!session){
+      savePendingVerify(impUid,merchantUid);
+      showAlert('loginAlert','Your payment is complete. Sign in with the account you paid with and the check will continue. Please do not pay again.');
+      setStep(1);showPanel('panelLogin');return;
+    }
+    currentUser=session.user;
+    const name=sessionStorage.getItem('skopos_buyer_name')||'';
+    const email=sessionStorage.getItem('skopos_buyer_email')||session.user.email||'';
+    toast('Checking payment...',2000);setStep(3);
+    await verifyAndStart(impUid,merchantUid,name,email);
+  }else if(impUid&&impSuccess==='false'){showAlert('payAlert','The payment was not completed. Please try again.');setStep(2);}
+  else if(!impUid){ try{ await tryPendingVerify(); }catch(e){} }
+});
+</script>
+</body>
+</html>
