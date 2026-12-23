@@ -523,7 +523,7 @@ function swapLang(p){
   const m = /^([^?#]*)([?#].*)?$/.exec(p), path = m[1], tail = m[2] || '';
   if(/^\/en(\/|$)/.test(path)) return (path.replace(/^\/en/, '') || '/') + tail;      
   const b = path.replace(/^\//, '').replace(/\.html$/, '');
-  const EN = ['', 'index', 'payment', 'skopos_premium_quiz', 'skopos_sample_result', 'mypage', 'couple', 'terms', 'privacy'];
+  const EN = ['', 'index', 'payment', 'skopos_premium_quiz', 'skopos_sample_result', 'mypage', 'couple', 'terms', 'privacy', 'interior-beta', 'interior-pay'];
   return EN.indexOf(b) >= 0 ? '/en/' + (b === 'index' ? '' : b) + tail : p;               
 }
 (function(){

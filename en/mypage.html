@@ -227,7 +227,7 @@ html[lang="en"] .pay-status{white-space:nowrap}
     <div class="pg-head"><div><h2>Take a test</h2><p>Pick the test that fits your purpose.</p></div></div>
     <div class="tests">
       <div class="test main"><span class="tag">₩29,900</span><h3>SDTI Full Test</h3><p>144 questions, about 35 minutes. You get an analysis of 8 areas, your top 3 core desires and a 22-page PDF report.</p><a href="/en/payment">About the Full Test</a></div>
-      <div class="test"><span class="tag">Renovation prep</span><h3>SDTI Interior Space Desire Test</h3><p>56 questions, about 15 minutes. Before a consultation, it builds a report that sets out the standards for your home and the scope of work.</p><a href="/interior-beta" hreflang="ko">About the Interior Test (Korean only for now)</a></div>
+      <div class="test"><span class="tag">Renovation prep</span><h3>SDTI Interior Space Desire Test</h3><p>56 questions, about 15 minutes. Before a consultation, it builds a report that sets out the standards for your home and the scope of work.</p><a href="/en/interior-beta">About the Interior Test</a></div>
     </div>
   </div>
 
@@ -469,7 +469,7 @@ async function renderInterior(user){
     const {data,error}=await sb.from('interior_results').select('id,created_at,updated_at,top,version').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
     
     let credit='';
-    try{const {data:cs}=await sb.rpc('interior_credit_status');if(cs&&cs.ok)document.getElementById('tileCredits').textContent=Number(cs.remaining||0)+'';if(cs&&cs.ok&&cs.total>0)credit='<div class="result-meta" style="margin:4px 0 10px">Passes left: <b style="color:#E91E8C">'+Number(cs.remaining)+'</b> (of '+Number(cs.total)+') · <a href="/interior-pay" style="color:#E91E8C">Buy a pass</a> · <a href="/interior-beta" style="color:#E91E8C">Start the test</a></div>';}catch(_){}
+    try{const {data:cs}=await sb.rpc('interior_credit_status');if(cs&&cs.ok)document.getElementById('tileCredits').textContent=Number(cs.remaining||0)+'';if(cs&&cs.ok&&cs.total>0)credit='<div class="result-meta" style="margin:4px 0 10px">Passes left: <b style="color:#E91E8C">'+Number(cs.remaining)+'</b> (of '+Number(cs.total)+') · <a href="/en/interior-pay" style="color:#E91E8C">Buy a pass</a> · <a href="/en/interior-beta" style="color:#E91E8C">Start the test</a></div>';}catch(_){}
     setResultCount('interior',(!error&&data)?data.length:0);
     if(error||!data||!data.length){area.innerHTML=credit?'<div class="ir-head">🏠 SDTI Interior Space Desire Test</div>'+credit:'';return;}
     const anyBeta=data.some(r=>r.version!=='official');
@@ -477,7 +477,7 @@ async function renderInterior(user){
       const date=new Date(r.created_at).toLocaleDateString('en-CA');
       const top=(r.top||[]).map(id=>INTERIOR_DIMS[id]).filter(Boolean).join(' · ')||'View the analysis';
       const id=String(r.id).replace(/[^0-9a-f-]/gi,'');
-      return `<div class="result-card ir-card"><span class="result-emoji ir-emoji">🏠</span><div class="result-info"><div class="result-type">${top}</div><div class="result-meta">Interior Space Desire Test${r.version==='official'?'':' (beta)'} · ${date}</div></div><div class="result-actions"><span class="badge-type badge-premium">SDTI Interior</span><a class="btn-sm btn-view" href="/interior-beta?r=${id}">View result</a><button class="btn-sm ir-del" data-id="${id}">Delete</button></div></div>`;}).join('');
+      return `<div class="result-card ir-card"><span class="result-emoji ir-emoji">🏠</span><div class="result-info"><div class="result-type">${top}</div><div class="result-meta">Interior Space Desire Test${r.version==='official'?'':' (beta)'} · ${date}</div></div><div class="result-actions"><span class="badge-type badge-premium">SDTI Interior</span><a class="btn-sm btn-view" href="/en/interior-beta?r=${id}">View result</a><button class="btn-sm ir-del" data-id="${id}">Delete</button></div></div>`;}).join('');
     area.querySelectorAll('.ir-del').forEach(b=>b.addEventListener('click',async()=>{
       if(!confirm('Delete this interior test result? This cannot be undone, and the pass you used will not be returned.'))return;
       const {error}=await sb.from('interior_results').delete().eq('id',b.dataset.id).eq('user_id',user.id);
@@ -655,6 +655,17 @@ function enMsg(m,fb){
     [/쿠폰 처리와 결제 취소에 실패/, 'The coupon could not be applied and the cancellation did not go through. Please contact us so we can check the payment.'],
     [/결제 기록을 확인할 수 없습니다/, 'We could not find the payment record. Please contact us.'],
     [/결제 기록 저장에 실패/, 'We could not save the payment record. Please check again. If it keeps happening, please contact us.'],
+    [/이용권 적립에 실패/, 'We could not add the pass. Please contact us'+(id?' with your payment number ('+id+')':'')+' and we will take care of it right away.'],
+    [/정밀검사 횟수권은 등록 업체 전용/, 'Full Test credits are only for registered businesses, so the payment was canceled automatically.'],
+    [/10회 이용권은 등록 업체 전용/, 'The 10-test pass is only for registered businesses, so the payment was canceled automatically.'],
+    [/정식판 이용권은 12월 1일부터/, 'Passes go on sale on December 1.'],
+    [/이용권 코드가 아니에요/, 'This coupon is not a pass code. Please contact us.'],
+    [/이용권 종류가 올바르지/, 'The pass type is not valid.'],
+    [/인테리어 검사 결제가 아닙니다|인테리어 검사 이용권 주문이 아닙니다/, 'This payment is not for an Interior Test pass.'],
+    [/쿠폰 코드를 확인/, 'Please check the coupon code.'],
+    [/사용 기한이 지난 쿠폰/, 'This coupon has expired.'],
+    [/쿠폰이 모두 소진/, 'This coupon has reached its usage limit.'],
+    [/쿠폰을 적용하지 못했/, 'We could not apply the coupon. Please try again in a moment.'],
     [/형식이 올바르지 않습니다|imp_uid가 없습니다/, 'The payment number is not in a valid format.'],
     [/쿠폰 코드를 입력|쿠폰 코드가 없습니다/, 'Please enter a coupon code.'],
     [/로그인 후 쿠폰을 적용|로그인이 필요합니다/, 'Please sign in first.'],

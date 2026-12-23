@@ -22,7 +22,7 @@ const PAGES = [
 ];
 // 영어판이 있는 한국어 화면 주소 (영어 화면에서 이리로 가는 링크는 언어 전환 링크뿐이어야 한다)
 const HAS_EN = new Set(['/', '/index.html', '/index', '/payment', '/payment.html', '/skopos_premium_quiz', '/skopos_premium_quiz.html', '/skopos_sample_result', '/skopos_sample_result.html',
-  '/login', '/login.html', '/mypage', '/mypage.html', '/terms', '/terms.html', '/privacy', '/privacy.html', '/couple', '/couple.html', '/guide/', ...SLUGS.map(s => '/guide/' + s)]);
+  '/login', '/login.html', '/mypage', '/mypage.html', '/terms', '/terms.html', '/privacy', '/privacy.html', '/couple', '/couple.html', '/guide/', ...SLUGS.map(s => '/guide/' + s), '/interior-beta', '/interior-beta.html', '/interior-pay', '/interior-pay.html']);
 const enHtml = () => fs.readdirSync(path.join(ROOT, 'en')).filter(f => f.endsWith('.html')).map(f => 'en/' + f).concat(fs.readdirSync(path.join(ROOT, 'en/guide')).filter(f => f.endsWith('.html')).map(f => 'en/guide/' + f));
 
 test('2차 화면: 영어 화면은 lang="en" 이고, 한국어·영어 화면에 서로 가는 링크가 짝으로 있다', () => {

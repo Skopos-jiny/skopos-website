@@ -2,6 +2,10 @@
  'use strict';
  const start=document.getElementById('start'),message=document.getElementById('message'),frame=document.getElementById('betaFrame'),signout=document.getElementById('signout');
  let active=false,official=false,client=null,loading=false,wantsStart=false,expiryTimer=null,generation=0;
+ // 화면 언어(ko·en). 검사 엔진은 언어마다 따로 있고, 선택지 글자가 그대로 저장되므로 저장된 결과는 검사한 언어의 화면에서만 연다
+ const LANG=document.documentElement.lang==='en'?'en':'ko';
+ const langOf=st=>st&&st.lang==='en'?'en':'ko';
+ function goLang(l){location.replace((l==='en'?'/en':'')+location.pathname.replace(/^\/en(?=\/)/,'')+location.search);}
  const ORDER_FN='https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/interior-order';
  // 정식판(12/1~): 이용권이 없을 때 구매 화면으로 가는 버튼
  let buyLink=null;function showBuy(on){if(!buyLink){buyLink=document.createElement('a');buyLink.href='/interior-pay';buyLink.className='buy-link';buyLink.textContent='이용권 구매하기';buyLink.style.cssText='display:block;max-width:320px;margin:10px auto 0;padding:12px 16px;border-radius:50px;background:#E91E8C;color:#fff;font-weight:800;text-align:center;text-decoration:none';message.insertAdjacentElement('afterend',buyLink);}buyLink.hidden=!on;buyLink.style.display=on?'block':'none';}
@@ -71,7 +75,10 @@
    if(res.status===402){clear('남은 이용권이 없어요. 이용권을 구매하면 바로 검사를 시작할 수 있어요.');showBuy(true);return;}
    if(res.status===404){clear('이 계정에 저장된 결과를 찾지 못했어요. 마이페이지에서 다시 선택해 주세요.');return;}
    if(res.status===401){clear('회원가입·로그인이 필요합니다. 다시 로그인해 주세요.');SkoposAuth.showGate(inviteCode?GATE_INVITE():guideId?GATE_GUIDE:official?{title:'SDTI 인테리어 공간욕구검사',subtitle:'로그인 후 이용권으로 검사를 시작할 수 있어요.<br>결과는 로그인한 계정에 저장돼요.',cta:'로그인하고 시작하기'}:{title:'인테리어 공간욕구검사 무료 베타',subtitle:'회원가입·로그인 후 참여할 수 있습니다.<br>결과는 로그인한 계정에 저장돼요 (베타).',cta:'로그인하고 무료 베타 시작'});return;}
-   if(!res.ok||typeof result.html!=='string')throw Error();if(guideId)frame.addEventListener('load',()=>{if(epoch!==generation)return;frameCss('.report-tabs,#printCustomer,#customerView,#back{display:none!important}');try{frame.contentWindow.postMessage({type:'sdti-interior-restore',ok:true,id:result.id,date:result.date,state:result.state,readonly:true},'*');}catch(_){}let n=0;(function go(){if(epoch!==generation)return;try{const b=frame.contentDocument.getElementById('viewConsultant'),v=frame.contentDocument.getElementById('consultantView');if(b&&v&&!frame.contentDocument.getElementById('report').hidden){b.click();if(!v.classList.contains('view-hidden')){setTimeout(hideLoad,400);return;}}}catch(_){}if(n++<60)setTimeout(go,250);else hideLoad();})();},{once:true});else if(viewId)frame.addEventListener('load',()=>{restoreSaved(epoch);waitReport(epoch);},{once:true});else{if(inviteCode){inviteRun=true;if(invCard)invCard.hidden=true;frame.addEventListener('load',()=>{if(epoch===generation)frameCss('.report-tabs,#print,#consultantView{display:none!important}');},{once:true});}draftUser=data.session.user.id;frame.addEventListener('load',()=>offerDraft(epoch),{once:true});}frame.srcdoc=result.html;frame.hidden=false;document.body.classList.add('frame-open');start.hidden=true;signout.hidden=false;message.textContent=guideId?'고객이 공유한 상담 가이드를 보는 중입니다.':inviteCode?'검사 진행 중 · 결과는 내 계정에 저장되고 '+(inviteBiz||'업체')+'에 공유돼요.':viewId?'저장된 결과를 보는 중입니다.':result.official?'검사 진행 중 · 결과는 내 계정에 저장돼요. (남은 이용권 '+(result.remaining??0)+'회)':'11월 무료 베타 참여 중 · 결과는 내 계정에 저장돼요.';wantsStart=false;
+   if(!res.ok||typeof result.html!=='string')throw Error();
+   // 고객이 다른 언어로 검사한 결과면 그 언어의 화면으로 옮겨 연다
+   if(guideId&&result.state&&langOf(result.state)!==LANG){goLang(langOf(result.state));return;}
+   if(guideId)frame.addEventListener('load',()=>{if(epoch!==generation)return;frameCss('.report-tabs,#printCustomer,#customerView,#back{display:none!important}');try{frame.contentWindow.postMessage({type:'sdti-interior-restore',ok:true,id:result.id,date:result.date,state:result.state,readonly:true},'*');}catch(_){}let n=0;(function go(){if(epoch!==generation)return;try{const b=frame.contentDocument.getElementById('viewConsultant'),v=frame.contentDocument.getElementById('consultantView');if(b&&v&&!frame.contentDocument.getElementById('report').hidden){b.click();if(!v.classList.contains('view-hidden')){setTimeout(hideLoad,400);return;}}}catch(_){}if(n++<60)setTimeout(go,250);else hideLoad();})();},{once:true});else if(viewId)frame.addEventListener('load',()=>{restoreSaved(epoch);waitReport(epoch);},{once:true});else{if(inviteCode){inviteRun=true;if(invCard)invCard.hidden=true;frame.addEventListener('load',()=>{if(epoch===generation)frameCss('.report-tabs,#print,#consultantView{display:none!important}');},{once:true});}draftUser=data.session.user.id;frame.addEventListener('load',()=>offerDraft(epoch),{once:true});}frame.srcdoc=result.html;frame.hidden=false;document.body.classList.add('frame-open');start.hidden=true;signout.hidden=false;message.textContent=guideId?'고객이 공유한 상담 가이드를 보는 중입니다.':inviteCode?'검사 진행 중 · 결과는 내 계정에 저장되고 '+(inviteBiz||'업체')+'에 공유돼요.':viewId?'저장된 결과를 보는 중입니다.':result.official?'검사 진행 중 · 결과는 내 계정에 저장돼요. (남은 이용권 '+(result.remaining??0)+'회)':'11월 무료 베타 참여 중 · 결과는 내 계정에 저장돼요.';wantsStart=false;
    const remaining=result.endsAt-result.serverNow;if(!viewId&&!guideId&&!inviteCode&&!result.official)expiryTimer=setTimeout(()=>{active=false;if(frame.hidden)clear('11월 무료 베타가 종료되었습니다.');else message.textContent='베타 기간이 끝났지만, 진행 중인 검사는 끝까지 마치고 결과를 저장할 수 있어요.';},Math.max(0,Math.min(remaining,2147483647)));
   }catch{clear('검사 화면을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');}finally{loading=false;start.disabled=!canStart();}
  }
@@ -109,12 +116,12 @@
  });
  // 진행 중 답변 임시 저장: 이 기기(브라우저)에만 7일 보관, 서버로 보내지 않음. 결과 저장·새로 시작·로그아웃 시 삭제
  let draftUser='';const DKEY='skopos_interior_draft_v1',DTTL=7*24*3600*1000;
- function readDraft(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d||d.uid!==draftUser||Date.now()-d.ts>DTTL||!d.state)return null;return d;}catch(_){return null;}}
+ function readDraft(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d||d.uid!==draftUser||Date.now()-d.ts>DTTL||!d.state||(d.lang||'ko')!==LANG)return null;return d;}catch(_){return null;}}
  function clearDraft(){try{localStorage.removeItem(DKEY);}catch(_){}}
  function offerDraft(epoch){if(epoch!==generation)return;const d=readDraft();if(!d)return;setTimeout(()=>{try{frame.contentWindow.postMessage({type:'sdti-interior-draft-offer',state:d.state,ts:d.ts},'*');}catch(_){}},600);}
  window.addEventListener('message',function(e){
   if(e.source!==frame.contentWindow||!e.data)return;
-  if(e.data.type==='sdti-interior-draft'&&draftUser&&e.data.state&&typeof e.data.state==='object'){try{const raw=JSON.stringify({uid:draftUser,ts:Date.now(),state:e.data.state});if(raw.length<300000)localStorage.setItem(DKEY,raw);}catch(_){}}
+  if(e.data.type==='sdti-interior-draft'&&draftUser&&e.data.state&&typeof e.data.state==='object'){try{const raw=JSON.stringify({uid:draftUser,ts:Date.now(),state:e.data.state,lang:LANG});if(raw.length<300000)localStorage.setItem(DKEY,raw);}catch(_){}}
   if(e.data.type==='sdti-interior-draft-clear'||e.data.type==='sdti-interior-exit')clearDraft();
  });
  // 결과 저장 (베타): 로그인한 본인 계정에만 저장, RLS로 본인만 조회
@@ -142,6 +149,7 @@
    const {data:s}=await client.auth.getSession();if(epoch!==generation)return;
    const {data,error}=await client.from('interior_results').select('id,created_at,form_state,version').eq('id',viewId).eq('user_id',s.session.user.id).maybeSingle();
    if(error||!data){if(!active&&!official){clear('저장된 결과를 찾지 못했어요. 마이페이지에서 다시 선택해 주세요.');return;}send({ok:false,message:'저장된 결과를 찾지 못했어요. 마이페이지에서 다시 선택해 주세요.'});return;}
+   if(langOf(data.form_state)!==LANG){goLang(langOf(data.form_state));return;}   // 다른 언어로 검사한 결과면 그 언어의 화면으로 옮겨 연다
    try{const {data:sh}=await client.rpc('my_shares');if(epoch===generation&&sh&&sh.ok&&(sh.shares||[]).some(x=>x.result_id===data.id))frameCss('.report-tabs,#print,#consultantView{display:none!important}');}catch(_){}
    const editable=active||(official&&data.version==='official'&&Date.now()-Date.parse(data.created_at)<24*3600*1000);send({ok:true,id:data.id,date:data.created_at,state:data.form_state,readonly:!editable});
   }catch(_){if(!active&&!official){clear('저장된 결과를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');return;}send({ok:false,message:'저장된 결과를 불러오지 못했어요.'});}

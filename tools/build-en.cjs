@@ -133,9 +133,10 @@ function makeCtx(mode, dict, file) {
 const GUIDE_SLUGS = ['find-interior-taste', 'home-not-restful', 'interior-consultation-prep', 'moving-furniture-order', 'newlywed-home-different-tastes'];
 const EN_PAGES = { index: '/en/', skopos_premium_quiz: '/en/skopos_premium_quiz', skopos_sample_result: '/en/skopos_sample_result', payment: '/en/payment',
   login: '/en/login', mypage: '/en/mypage', terms: '/en/terms', privacy: '/en/privacy', couple: '/en/couple',
+  'interior-beta': '/en/interior-beta', 'interior-pay': '/en/interior-pay',
   'guide/': '/en/guide/', 'guide/index': '/en/guide/' };
 for (const g of GUIDE_SLUGS) EN_PAGES['guide/' + g] = '/en/guide/' + g;
-const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js', 'skopos-track.js']);
+const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js', 'skopos-track.js', 'interior-beta.js']);
 function rewriteUrl(u) {
   if (!u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(u) || isSent(u[0])) return u;
   const m = /^(\.\/|\/)?([^?#]*)([?#][\s\S]*)?$/.exec(u); if (!m) return u;
@@ -391,6 +392,11 @@ const FILES = [
   { src: 'guide/interior-consultation-prep.html', out: 'en/guide/interior-consultation-prep.html' },
   { src: 'guide/moving-furniture-order.html', out: 'en/guide/moving-furniture-order.html' },
   { src: 'guide/newlywed-home-different-tastes.html', out: 'en/guide/newlywed-home-different-tastes.html' },
+  { src: 'interior-beta.html', out: 'en/interior-beta.html' },
+  { src: 'interior-pay.html', out: 'en/interior-pay.html' },
+  { src: 'interior-beta.js', out: 'en/interior-beta.js', js: true },
+  // 인테리어 검사 엔진(문항·결과지)은 서버 함수 안에 들어 있다. 영어 엔진은 /en/api/interior-beta 로 따로 준다 (_routes.json 에도 있어야 한다)
+  { src: 'functions/api/interior-beta.js', out: 'functions/en/api/interior-beta.js', js: true },
   { src: '404.html', out: 'en/404.html' },   // /en/ 아래의 없는 주소에서 보인다 (가까운 폴더의 404.html 이 쓰인다)
 ];
 function loadPatches() { const p = path.join(I18N, 'patches.cjs'); return fs.existsSync(p) ? require(p) : {}; }
