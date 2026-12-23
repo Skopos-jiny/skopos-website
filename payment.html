@@ -104,6 +104,14 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
 .badge{font-size:.64rem;background:#F7F8FC;border:1px solid rgba(0,0,0,.08);border-radius:50px;padding:4px 10px;color:#6B7286}
 .alert{padding:11px 14px;border-radius:10px;font-size:.8rem;margin-bottom:14px;display:none}
 .alert.show{display:block}
+.pay-hold{background:#FFF8E6;border:1px solid #F0DFA8;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:.8rem;color:#6B5A20;line-height:1.65;text-align:left}
+.pay-hold[hidden],.pay-hold [hidden]{display:none}
+.pay-hold b{display:block;color:#4A3E12;font-size:.88rem;margin-bottom:4px}
+.pay-hold p{margin:0}
+.btn-recheck{margin-top:10px;width:100%;padding:12px;border-radius:50px;border:1px solid #1A1A2E;background:#1A1A2E;color:#fff;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
+.btn-recheck:disabled{opacity:.6;cursor:not-allowed}
+.pay-hold-id{margin-top:8px!important;font-size:.74rem;color:#7A6A2E;word-break:break-all}
+.pay-hold-reset{margin-top:8px;background:none;border:none;padding:0;font:inherit;font-size:.74rem;color:#7A6A2E;text-decoration:underline;cursor:pointer;text-align:left}
 .alert.error{background:rgba(229,57,53,.06);border:1px solid rgba(229,57,53,.2);color:#c62828}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0F0F1A;color:#fff;padding:10px 22px;border-radius:50px;font-size:.8rem;font-weight:700;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -161,7 +169,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
 
   <div class="inapp" id="inappNotice">
     <b>앱 안에서 보고 계신가요?</b><br>
-    인스타그램 앱 내부 화면에서는 카카오·네이버 로그인이 막힐 수 있어요.
+    카카오톡, 인스타그램, 네이버 같은 앱 안에서는 카카오·네이버 로그인이나 결제창이 막힐 수 있어요.
     화면 오른쪽 위 메뉴에서 <b>기본 브라우저로 열기</b>를 선택하시거나, 아래 이메일 로그인을 이용해 주세요.
   </div>
 
@@ -232,6 +240,13 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
         <div class="summary-row total"><span>최종 결제 금액</span><span id="finalAmountText">₩29,900</span></div>
       </div>
       <div class="alert error" id="payAlert"></div>
+      <div class="pay-hold" id="payHold" hidden>
+        <b>결제 확인이 아직 끝나지 않았어요</b>
+        <p id="payHoldText"></p>
+        <button type="button" class="btn-recheck" id="recheckBtn" onclick="recheckPayment()">결제 다시 확인</button>
+        <p class="pay-hold-id" id="payHoldId" hidden></p>
+        <button type="button" class="pay-hold-reset" onclick="resetPayHold()">카드 승인 문자나 알림을 받지 않았다면 처음부터 다시 결제하기</button>
+      </div>
       <button class="btn-pay" id="payBtn" onclick="requestPay()">신용카드로 결제하기 ₩29,900</button>
       <div class="pay-notice" id="payNotice">1회 결제 · 기간 제한 없이 열람 · 언제든 다시 확인 가능<br>결제 완료 후 즉시 진단이 시작됩니다</div>
       <div class="pay-notice" style="margin-top:8px">검사를 시작하지 않으셨다면 결제일로부터 7일 이내 전액 환불을 요청할 수 있어요. 검사를 시작한 뒤에는 디지털 콘텐츠 특성상 환불되지 않습니다. <a href="/terms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">이용약관</a></div>
@@ -250,7 +265,7 @@ const IMP_CODE = 'imp57703773';
 const { createClient } = supabase;
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 try{(window.SkoposTrack&&SkoposTrack.watch)?SkoposTrack.watch(sb):(window.__skoposWatch=window.__skoposWatch||[]).push(sb);}catch(e){} // 로그인 계정에 유입 출처·가입 이벤트 연결
-IMP.init(IMP_CODE);
+try{ if(window.IMP) IMP.init(IMP_CODE); }catch(e){} // 결제 모듈을 못 읽어도 화면의 나머지는 동작하게 둔다
 let currentUser = null;
 const PLAN_PRICES = { single: 29900, couple: 49900 };
 let currentPlan = (new URLSearchParams(location.search).get('plan') === 'couple') ? 'couple' : 'single';
@@ -269,6 +284,33 @@ function applyPayCtx(c){
 function savePendingVerify(impUid,merchantUid){
   try{sessionStorage.setItem('skopos_pending_verify',JSON.stringify({imp_uid:impUid,merchant_uid:merchantUid,plan:currentPlan,cc:priceState.coupon_code||sessionStorage.getItem('skopos_coupon_code')||'',amt:Number(sessionStorage.getItem('skopos_expected_amount')||priceState.final_amount),ts:Date.now()}));}catch(e){}
 }
+// 확인을 마치지 못한 결제 (24시간 안)
+function pendingVerify(){let pv=null;try{pv=JSON.parse(sessionStorage.getItem('skopos_pending_verify')||'null');}catch(e){}return(pv&&pv.imp_uid&&Date.now()-(pv.ts||0)<=24*3600*1000)?pv:null;}
+// 서버 응답이 '결제가 취소됐거나 애초에 승인되지 않았다'는 뜻이 분명할 때만 다시 결제할 수 있게 한다.
+// 그 밖의 실패(기록 저장 실패, 결제사 조회 실패 등)는 카드 승인이 났을 수 있으므로 결제 버튼을 잠그고 다시 확인하게 한다.
+function paymentSettled(status,message){
+  const m=String(message||'');
+  if(status>=500||/자동 취소도 완료되지|취소에 실패/.test(m))return false;
+  return /자동 취소|취소된 결제입니다|결제가 완료되지 않았습니다|형식이 올바르지 않습니다|imp_uid가 없습니다/.test(m);
+}
+function showPayHold(msg,impUid){
+  const pv=pendingVerify();const uid=impUid||(pv&&pv.imp_uid)||'';
+  hideAlert('payAlert');
+  document.getElementById('payHoldText').textContent=(msg?msg+' ':'')+'카드 승인은 이미 났을 수 있어요. 다시 결제하지 말고 아래 버튼으로 결제를 다시 확인해 주세요. 계속 안 되면 결제 번호를 카카오톡 채널이나 skopos@skopos.kr 로 보내 주세요.';
+  const idEl=document.getElementById('payHoldId');idEl.textContent=uid?'결제 번호: '+uid:'';idEl.hidden=!uid;
+  document.getElementById('payHold').hidden=false;
+  const b=document.getElementById('payBtn');b.disabled=true;b.textContent='결제 확인을 먼저 마쳐 주세요';
+  const r=document.getElementById('recheckBtn');r.disabled=false;r.textContent='결제 다시 확인';
+  setStep(2);
+}
+function hidePayHold(){const h=document.getElementById('payHold');if(h)h.hidden=true;}
+async function recheckPayment(){
+  if(!pendingVerify()){resetPayHold();return;}
+  const r=document.getElementById('recheckBtn');r.disabled=true;r.textContent='확인하는 중...';
+  try{await tryPendingVerify();}catch(e){}
+  if(pendingVerify()){r.disabled=false;r.textContent='결제 다시 확인';}
+}
+function resetPayHold(){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();hideAlert('payAlert');document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
 let _pendingBusy=false;
 // 확인을 마치지 못한 결제가 있으면 (로그인 상태일 때) 이어서 확인
 async function tryPendingVerify(){
@@ -513,6 +555,9 @@ function requestPay(){
     redeemFreeCoupon();
     return;
   }
+  // 확인을 마치지 못한 결제가 있으면 새 결제를 받지 않는다 (이중 결제 방지)
+  if(pendingVerify()){showPayHold();return;}
+  if(!window.IMP){showAlert('payAlert','결제 모듈을 불러오지 못했어요. 새로고침한 뒤 다시 시도해 주세요. 광고 차단 기능을 쓰고 있다면 잠시 꺼 주세요.');return;}
   const btn=document.getElementById('payBtn');
   btn.disabled=true;btn.textContent='결제창 호출 중...';
   hideAlert('payAlert');
@@ -584,16 +629,20 @@ async function verifyAndStart(impUid,merchantUid,name,email,attempt){
     const res=await fetch('https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/verify-payment',{method:'POST',headers:await authHeaders(),body:JSON.stringify({imp_uid:impUid,merchant_uid:merchantUid,amount:expectedAmount,coupon_code:couponCode,name,email,user_id:currentUser?.id||'',plan:currentPlan})});
     const result=await res.json();
     // 로그인 만료(401)·서버 연결 실패 때는 결제 번호를 이 탭에 남겨 두고, 다시 로그인하면 자동으로 확인을 이어 간다
-    if(res.status===401){savePendingVerify(impUid,merchantUid);
-      showAlert('payAlert','로그인이 만료되어 결제 확인을 마치지 못했어요. 다시 로그인하면 결제 확인을 자동으로 이어서 진행해요. (결제는 이미 완료되었으니 다시 결제하지 마세요)');setStep(1);showPanel('panelLogin');return;}
+    // (쿠폰 결제가 로그인 없이 확인되어 자동 취소된 경우는 401이어도 결제가 끝난 것이 아니므로 아래 '취소됨' 분기로 보낸다)
+    if(res.status===401&&!paymentSettled(res.status,result.message)){savePendingVerify(impUid,merchantUid);
+      setStep(1);showPanel('panelLogin');showAlert('loginAlert','로그인이 만료되어 결제 확인을 마치지 못했어요. 다시 로그인하면 결제 확인을 자동으로 이어서 진행해요. (결제는 이미 완료되었으니 다시 결제하지 마세요)');return;}
     // 결제는 기록됐지만 커플 초대 코드 발급이 지연된 경우: 결제 번호를 남기고 자동으로 다시 확인 (추가 결제 없음)
     if(res.status===503&&result.retryable){savePendingVerify(impUid,merchantUid);setStep(3);
       if(attempt<3){showAlert('payAlert','결제는 완료됐어요. 커플 초대 코드를 발급하는 중이에요. 잠시 후 자동으로 다시 확인할게요. (다시 결제하지 마세요)');setTimeout(()=>verifyAndStart(impUid,merchantUid,name,email,attempt+1),2000*(attempt+1));}
       else{showAlert('payAlert','결제는 완료됐어요. 초대 코드 발급이 지연되고 있어요. 이 화면을 새로고침하면 추가 결제 없이 다시 확인해요. 계속 안 되면 카카오톡 채널로 결제 시각을 알려 주세요.');}
       return;}
-    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}sessionStorage.setItem('skopos_paid','1');try{ if(!result.already) window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='couple.html?new=1';}else{window.location.href='skopos_premium_quiz.html?paid=1';}}
-    else{showAlert('payAlert','결제 검증 실패: '+(result.message||'관리자에게 문의해 주세요'));document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
-  }catch(err){savePendingVerify(impUid,merchantUid);showAlert('payAlert','결제 검증 서버에 연결하지 못했습니다. 새로고침하면 결제 확인을 다시 시도해요. 계속 안 되면 카카오톡 채널로 문의해 주세요.');document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
+    if(result.success){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();sessionStorage.setItem('skopos_paid','1');try{ if(!result.already) window.SkoposTrack && SkoposTrack.event('purchase',{value:expectedAmount,coupon_code:couponCode,order_id:merchantUid,user_id:currentUser?.id||null}); }catch(e){}if(result.plan==='couple'){window.location.href='couple.html?new=1';}else{window.location.href='skopos_premium_quiz.html?paid=1';}}
+    // 결제가 취소됐거나 승인되지 않은 것이 분명한 응답: 안내를 보여 주고 다시 결제할 수 있게 둔다
+    else if(paymentSettled(res.status,result.message)){try{sessionStorage.removeItem('skopos_pending_verify');}catch(e){}hidePayHold();showAlert('payAlert','결제 검증 실패: '+(result.message||'관리자에게 문의해 주세요'));document.getElementById('payBtn').disabled=false;updatePriceView();setStep(2);}
+    // 그 밖의 실패: 카드 승인은 났을 수 있다. 결제 번호를 이 탭에 남기고, 결제 버튼을 잠근 채 '결제 다시 확인'을 보여 준다 (이중 결제 방지)
+    else{savePendingVerify(impUid,merchantUid);showPayHold(result.message||'결제 확인을 마치지 못했어요.',impUid);}
+  }catch(err){savePendingVerify(impUid,merchantUid);showPayHold('결제 검증 서버에 연결하지 못했습니다.',impUid);}
 }
 
 try{ setPlan(currentPlan); }catch(e){}
