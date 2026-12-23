@@ -7,17 +7,19 @@ const TYPO = ['<script src="/skopos-typo.js?v=20261222" defer></script>', ''];  
 const LOCALE = ['<meta property="og:locale" content="ko_KR">', '<meta property="og:locale" content="en_US">'];
 const sw = (enHref, koHref) => ['<a class="nav-lang" href="' + enHref + '" hreflang="en" lang="en" aria-label="English version">EN</a>',
   '<a class="nav-lang" href="' + koHref + '" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>'];
+const foot = (enHref, koHref) => ['<a href="' + enHref + '" hreflang="en" lang="en">English</a>', '<a href="' + koHref + '" hreflang="ko" lang="ko">한국어</a>'];
+const OG = { all: 'og-image-v3.jpg', rep: 'og-image-en.jpg' };   // 영어 글자가 들어간 대표 이미지
 const url = (ko, en) => [
   ['<link rel="canonical" href="' + ko + '">', '<link rel="canonical" href="' + en + '">'],
   ['<meta property="og:url" content="' + ko + '">', '<meta property="og:url" content="' + en + '">'],
 ];
 module.exports = {
-  'index.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/', 'https://skopos.kr/en/'), sw('/en/', '/'),
+  'index.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/', 'https://skopos.kr/en/'), sw('/en/', '/'), foot('/en/', '/'), OG,
     ['"inLanguage": "ko"', '"inLanguage": "en"'],
   ],
-  'skopos_sample_result.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/skopos_sample_result', 'https://skopos.kr/en/skopos_sample_result'), sw('/en/skopos_sample_result', '/skopos_sample_result')],
-  'payment.html': [LANG, TYPO, sw('/en/payment', '/payment')],
-  'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'),
+  'skopos_sample_result.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/skopos_sample_result', 'https://skopos.kr/en/skopos_sample_result'), sw('/en/skopos_sample_result', '/skopos_sample_result'), foot('/en/skopos_sample_result', '/skopos_sample_result'), OG],
+  'payment.html': [LANG, TYPO, sw('/en/payment', '/payment'), foot('/en/payment', '/payment'), OG],
+  'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'), foot('/en/skopos_premium_quiz', '/skopos_premium_quiz'), OG,
     // 방 이름으로 아이콘을 찾는 표: 방 이름이 번역되므로 키도 같은 영어로 맞춘다 (dict.json 의 거실·침실·주방·서재 번역과 같아야 한다)
     ["const icons={거실:'🛋️',침실:'🛏️',주방:'🍳',서재:'💻'};", "const icons={'Living room':'🛋️','Bedroom':'🛏️','Kitchen':'🍳','Study':'💻'};"],
     ["const roomIcons = {거실:'🛋️',침실:'🛏️',주방:'🍳',서재:'💻'};", "const roomIcons = {'Living room':'🛋️','Bedroom':'🛏️','Kitchen':'🍳','Study':'💻'};"],

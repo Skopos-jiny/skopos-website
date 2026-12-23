@@ -20,6 +20,11 @@
 <style>
 .nav-lang{display:inline-flex;align-items:center;flex:none;font-size:.7rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#5A6072;border:1px solid #D9DCE5;border-radius:50px;padding:6px 9px;margin-left:8px;text-decoration:none;background:#fff;white-space:nowrap}
 .nav-lang:hover{color:#0F0F1A;border-color:#0F0F1A}
+/* 좁은 화면에서는 머리띠가 좁아 전환 링크를 숨기고, 화면 아래쪽 링크(.lang-foot)로 대신한다 */
+@media(max-width:520px){.nav-lang{display:none}}
+.lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
+.lang-foot a{color:inherit;text-decoration:underline}
+@media(max-width:520px){.lang-foot{display:block}}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F7F8FC;min-height:100vh;-webkit-font-smoothing:antialiased}
 nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
@@ -254,6 +259,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
       <div class="pay-notice" id="payNotice">1회 결제 · 기간 제한 없이 열람 · 언제든 다시 확인 가능<br>결제 완료 후 즉시 진단이 시작됩니다</div>
       <div class="pay-notice" style="margin-top:8px">검사를 시작하지 않으셨다면 결제일로부터 7일 이내 전액 환불을 요청할 수 있어요. 검사를 시작한 뒤에는 디지털 콘텐츠 특성상 환불되지 않습니다. <a href="/terms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">이용약관</a></div>
       <div class="badge-row"><span class="badge">🔒 NHN KCP 안전결제</span><span class="badge">포트원 V1</span><span class="badge">SSL 보안</span></div>
+      <p class="lang-foot"><a href="/en/payment" hreflang="en" lang="en">English</a></p>
     </div>
   </div>
 </div>

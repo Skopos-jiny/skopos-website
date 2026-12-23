@@ -373,6 +373,10 @@ const FILES = [
 function loadPatches() { const p = path.join(I18N, 'patches.cjs'); return fs.existsSync(p) ? require(p) : {}; }
 function applyPatches(src, list, file) {
   for (const item of (list || [])) {
+    if (item && item.all) {   // {all, rep}: 나오는 곳을 모두 바꾼다 (한 번도 안 나오면 실패)
+      if (!src.includes(item.all)) throw new Error(file + ': 영어판 손질 대상이 없음: ' + item.all);
+      src = src.split(item.all).join(item.rep); continue;
+    }
     if (!Array.isArray(item)) {   // {from, to, rep}: from 이 시작하는 곳부터 그 뒤 처음 나오는 to 의 끝까지를 rep 으로 바꾼다
       const n0 = src.split(item.from).length - 1; const i = src.indexOf(item.from); const j = i < 0 ? -1 : src.indexOf(item.to, i + item.from.length);
       if (n0 !== 1 || j < 0) throw new Error(file + ': 영어판 손질 범위를 찾지 못함: ' + String(item.from).slice(0, 80));

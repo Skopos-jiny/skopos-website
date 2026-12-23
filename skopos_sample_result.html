@@ -42,6 +42,11 @@
 <style>
 .nav-lang{display:inline-flex;align-items:center;flex:none;font-size:.7rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#5A6072;border:1px solid #D9DCE5;border-radius:50px;padding:6px 9px;margin-left:8px;text-decoration:none;background:#fff;white-space:nowrap}
 .nav-lang:hover{color:#0F0F1A;border-color:#0F0F1A}
+/* 좁은 화면에서는 머리띠가 좁아 전환 링크를 숨기고, 화면 아래쪽 링크(.lang-foot)로 대신한다 */
+@media(max-width:520px){.nav-lang{display:none}}
+.lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
+.lang-foot a{color:inherit;text-decoration:underline}
+@media(max-width:520px){.lang-foot{display:block}}
 :root{
   --pink:#DC1478;--pink-lt:#FCE4F0;--pink-soft:#FF6B9D;
   --orange:#F0A014;--orange-lt:#FFF3DC;
@@ -1007,6 +1012,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
     <p class="ib-launch-sub">상담 전에 내 집의 기준을 정리해 주는 검사예요. 56문항, 15분 안팎이면 고객용 리포트와 상담 가이드가 만들어지고, 결과와 PDF는 마이페이지에서 계속 다시 볼 수 있어요.</p>
     <a class="ib-launch-btn" href="/interior-beta" onclick="if(window.gtag)gtag('event','interior_cta_click',{location:'sample'})">인테리어 검사 안내 보기</a>
   </div>
+  <p class="lang-foot"><a href="/en/skopos_sample_result" hreflang="en" lang="en">English</a></p>
 
 </div>
 

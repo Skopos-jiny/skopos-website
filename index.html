@@ -292,6 +292,11 @@
 <style>
 .nav-lang{display:inline-flex;align-items:center;flex:none;font-size:.7rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#5A6072;border:1px solid #D9DCE5;border-radius:50px;padding:6px 9px;margin-left:8px;text-decoration:none;background:#fff;white-space:nowrap}
 .nav-lang:hover{color:#0F0F1A;border-color:#0F0F1A}
+/* 좁은 화면에서는 머리띠가 좁아 전환 링크를 숨기고, 화면 아래쪽 링크(.lang-foot)로 대신한다 */
+@media(max-width:520px){.nav-lang{display:none}}
+.lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
+.lang-foot a{color:inherit;text-decoration:underline}
+@media(max-width:520px){.lang-foot{display:block}}
 :root{
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      🎨 로고 컬러 시스템 (SKOPOS 4분할 원형 로고 기반)
@@ -1550,6 +1555,7 @@ em{font-style:normal}
         <a href="/guide/">공간 가이드</a>
         <a href="skopos_premium_quiz.html">정밀 검사 ₩29,900</a>
         <a href="https://pf.kakao.com/_dtGjX" target="_blank" rel="noopener">카카오톡 채널</a>
+        <a href="/en/" hreflang="en" lang="en">English</a>
         <a href="mailto:skopos@skopos.kr">skopos@skopos.kr</a>
       </div>
     </div>
