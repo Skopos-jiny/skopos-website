@@ -114,7 +114,7 @@ function encodeTplText(cooked) {
 // C.tr(unit) 은 번역된 글을 돌려준다. unit = {kind, key, render(en)→출력 문자열, identity→원문 출력, hint}
 function makeCtx(mode, dict, file) {
   return {
-    mode, dict, file, units: [], missing: [], warns: [], kept: [], rewrite: mode !== 'extract', stripComments: true,
+    mode, dict, file, units: [], missing: [], warns: [], kept: [], ids: [], rewrite: mode !== 'extract', stripComments: true,
     tr(u) {
       u.file = file;
       this.units.push(u);
@@ -130,7 +130,7 @@ function makeCtx(mode, dict, file) {
 
 // ───────────────────────── 주소 바꾸기 ─────────────────────────
 const EN_PAGES = { index: '/en/', skopos_premium_quiz: '/en/skopos_premium_quiz', skopos_sample_result: '/en/skopos_sample_result', payment: '/en/payment' };
-const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js']);
+const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js', 'skopos-track.js']);
 function rewriteUrl(u) {
   if (!u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(u) || isSent(u[0])) return u;
   const m = /^(\.\/|\/)?([^?#]*)([?#][\s\S]*)?$/.exec(u); if (!m) return u;
@@ -165,6 +165,8 @@ function renderToks(src, toks, C) {
       continue;
     }
     if (tk.t === 'tpl') { out += procTpl(src, tk, C, hintOf(src, toks, k)); continue; }
+    // 한글로 된 이름(객체의 키 등)은 글자가 아니라 코드라서 번역되지 않는다. 남아 있으면 알린다.
+    if (tk.t === 'id' && HANGUL.test(raw)) C.ids.push(raw);
     out += raw;
   }
   return out;
@@ -366,6 +368,7 @@ const FILES = [
   { src: 'skopos_premium_quiz.html', out: 'en/skopos_premium_quiz.html' },
   { src: 'skopos-characters.js', out: 'en/skopos-characters.js', js: true },
   { src: 'skopos-auth.js', out: 'en/skopos-auth.js', js: true },
+  { src: 'skopos-track.js', out: 'en/skopos-track.js', js: true },   // 카카오톡 문의 버튼과 채널 안내 문구가 들어 있다
 ];
 function loadPatches() { const p = path.join(I18N, 'patches.cjs'); return fs.existsSync(p) ? require(p) : {}; }
 function applyPatches(src, list, file) {
@@ -394,7 +397,7 @@ function loadDict() { const p = path.join(I18N, 'dict.json'); return fs.existsSy
 function leftoverHangul(f, out, allowed) {
   const C = makeCtx('extract', {}, f.out); C.stripComments = false;
   if (f.js) procJs(out, C); else procHtml(out, C, null);
-  return C.units.map(u => u.key).filter(k => !allowed.has(k));
+  return C.units.map(u => u.key).filter(k => !allowed.has(k)).concat([...new Set(C.ids)].map(x => '코드 안의 한글 이름 ' + x));
 }
 function buildAll(opts) {
   const dict = loadDict(), patches = loadPatches(); const res = [];

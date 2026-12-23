@@ -8659,7 +8659,7 @@
   "files": [
    "skopos_premium_quiz.html"
   ],
-  "n": 12
+  "n": 11
  },
  {
   "key": "밝기·소음·소재가 편안함에 주는 영향",
@@ -28708,6 +28708,66 @@
   "legend": "",
   "files": [
    "skopos-auth.js"
+  ],
+  "n": 1
+ },
+ {
+  "key": "카카오톡으로 문의하기",
+  "kind": "s",
+  "hint": "setAttribute('aria-label',",
+  "legend": "",
+  "files": [
+   "skopos-track.js"
+  ],
+  "n": 1
+ },
+ {
+  "key": "카톡 문의",
+  "kind": "h",
+  "hint": "",
+  "legend": "",
+  "files": [
+   "skopos-track.js"
+  ],
+  "n": 1
+ },
+ {
+  "key": "카카오톡 채널 추가하고 결과 다시 보기",
+  "kind": "h",
+  "hint": "",
+  "legend": "",
+  "files": [
+   "skopos-track.js"
+  ],
+  "n": 1
+ },
+ {
+  "key": "채널을 추가하면 결과를 다시 확인하는 방법, 공간 가이드와 혜택 소식을 카카오톡으로 받아보실 수 있어요. 궁금한 점도 채팅으로 편하게 물어보세요.",
+  "kind": "h",
+  "hint": "",
+  "legend": "",
+  "files": [
+   "skopos-track.js"
+  ],
+  "n": 1
+ },
+ {
+  "key": "\" target=\"_blank\" rel=\"noopener\" data-k=\"friend\">채널 추가하기",
+  "kind": "h",
+  "hint": "",
+  "legend": "",
+  "files": [
+   "skopos-track.js"
+  ],
+  "n": 1
+ },
+ {
+  "key": "\" target=\"_blank\" rel=\"noopener\" data-k=\"chat\">카톡으로 문의하기",
+  "kind": "h",
+  "hint": "",
+  "legend": "",
+  "files": [
+   "skopos-track.js"
   ],
   "n": 1
  }

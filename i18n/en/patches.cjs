@@ -18,6 +18,11 @@ module.exports = {
   'skopos_sample_result.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/skopos_sample_result', 'https://skopos.kr/en/skopos_sample_result'), sw('/en/skopos_sample_result', '/skopos_sample_result')],
   'payment.html': [LANG, TYPO, sw('/en/payment', '/payment')],
   'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'),
+    // 방 이름으로 아이콘을 찾는 표: 방 이름이 번역되므로 키도 같은 영어로 맞춘다 (dict.json 의 거실·침실·주방·서재 번역과 같아야 한다)
+    ["const icons={거실:'🛋️',침실:'🛏️',주방:'🍳',서재:'💻'};", "const icons={'Living room':'🛋️','Bedroom':'🛏️','Kitchen':'🍳','Study':'💻'};"],
+    ["const roomIcons = {거실:'🛋️',침실:'🛏️',주방:'🍳',서재:'💻'};", "const roomIcons = {'Living room':'🛋️','Bedroom':'🛏️','Kitchen':'🍳','Study':'💻'};"],
+    // 첫 문항이 그려지기 전에 잠깐 보이는 영역 이름 (옛 영역 이름과 글자가 같아 번역에서 빠지므로 비워 둔다)
+    ['id="qSecLabel">감각·자극 처리</div>', 'id="qSecLabel"></div>'],
     // 날짜: 2026-12-23 꼴로 (PDF 파일 이름에도 쓰인다)
     ["toLocaleDateString('ko-KR')", "toLocaleDateString('en-CA')", 2],
     // 어려운 인테리어 용어를 쉬운 한국어로 바꾸는 함수는 영어판에서 그대로 통과시킨다
