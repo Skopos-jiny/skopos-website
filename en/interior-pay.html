@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Interior Space Desire Test pass | SKOPOS</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--pink:#E91E8C;--ink:#0F0F1A;--mid:#5A5A6E;--gray:#6B7286;--line:#E4E7EF;--bg:#F7F8FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-weight:900;letter-spacing:.08em}
+nav a span{color:var(--pink)}
+nav .nav-sub{font-size:.8rem;color:var(--gray);font-weight:600;letter-spacing:0}
+main{max-width:560px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
+.lead{color:var(--mid);font-size:.92rem;line-height:1.7;margin:0 0 20px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(15,15,26,.05);margin-bottom:16px}
+.bal{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--mid)}
+.bal b{font-size:1.25rem;color:var(--pink)}
+.plans{display:grid;gap:10px}
+.plan{display:block;width:100%;text-align:left;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:inherit}
+.plan.sel{border-color:var(--pink);background:#FDF0F6}
+.plan .pn{font-weight:800;font-size:.98rem}
+.plan .pp{font-weight:900;font-size:1.2rem;color:var(--pink);margin-top:4px}
+.plan .pd{font-size:.82rem;color:var(--mid);margin-top:6px;line-height:1.6}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:50px;background:var(--pink);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit;margin-top:14px;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sub{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;text-transform:uppercase}
+.row button{padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-family:inherit;cursor:pointer}
+.msg{font-size:.84rem;margin-top:8px;line-height:1.6;min-height:1em}
+.msg.ok{color:#15803d}.msg.err{color:#C0264B}
+h2{font-size:1rem;margin:0 0 12px}
+.notes{font-size:.78rem;color:var(--gray);line-height:1.8;padding-left:18px;margin:0}
+.done{text-align:center}
+.done .big{font-size:2.2rem}
+[hidden]{display:none!important}
+
+.lang-alt{text-align:center;margin:16px 0 0;font-size:.78rem;color:#8890A4}
+.lang-alt a{color:inherit;text-decoration:underline}
+/* English version */
+/* English version: text runs longer than Korean */
+html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+</style>
+<script src="/en/skopos-track.js" defer></script>
+</head>
+<body>
+<nav><a href="/en/">SKO<span>POS</span></a><span class="nav-sub">Interior Space Desire Test pass</span></nav>
+<main>
+  <h1>SDTI Interior Space Desire Test<br>Pass</h1>
+  <p class="lead">A test that sorts out the standards behind your space desires before an interior design consultation. In 56 questions and about 15 minutes it produces a client report and a consultation guide.</p>
+
+  <div class="card" id="balCard" hidden>
+    <div class="bal"><span>Passes left in my account</span><b id="balNum">0</b></div>
+    <a class="btn sub" id="goTest" href="/en/interior-beta" hidden>Start the test</a>
+  </div>
+
+  <div class="card" id="buyCard">
+    <h2>Choose a pass</h2>
+    <div class="plans">
+      <button type="button" class="plan sel" data-plan="single"><div class="pn">Single pass</div><div class="pp">₩59,900</div><div class="pd">1 test; the result and PDF stay available.</div></button>
+      <button type="button" class="plan" data-plan="premium1" id="planPrem" hidden><div class="pn">SDTI Full Test credit ×1 (for businesses)</div><div class="pp">₩59,900</div><div class="pd">For registered businesses only. One credit is used each time you purchase a customer's Full Test report on the business screen.</div></button>
+      <button type="button" class="plan" data-plan="pack10" id="planPack" hidden><div class="pn">10-test pass</div><div class="pp">₩100,000</div><div class="pd">For registered businesses only. One pass is used each time you send a test link to a customer from the business screen.</div></button>
+    </div>
+    <button class="btn" id="payBtn" type="button" disabled>Checking sign-in...</button>
+    <p class="msg" id="payMsg"></p>
+  </div>
+
+  <div class="card">
+    <h2>Have a pass code?</h2>
+    <div class="row"><input id="code" placeholder="e.g. INTERIORBETA" autocomplete="off" maxlength="40"><button type="button" id="codeBtn">Register</button></div>
+    <p class="msg" id="codeMsg"></p>
+  </div>
+
+  <div class="card done" id="doneCard" hidden>
+    <div class="big">✅</div>
+    <p id="doneText">Your pass has been added.</p>
+    <a class="btn" id="doneGo" href="/en/interior-beta">Start the test</a>
+  </div>
+
+  <ul class="notes">
+    <li>One pass covers one test. For 24 hours after you start, coming back continues the same session.</li>
+    <li>A pass can only be used in the account that paid for it. You can see your payments on My Page.</li>
+    <li>If you have not started the test after paying, you can ask for a full refund within 7 days of the payment date.</li>
+    <li id="packNote" hidden>If part of a 10-test pass has been used, within 7 days of the payment date we refund what remains after subtracting the tests used at the single-pass price (₩59,900 each). If nothing remains, there is no refund.</li>
+    <li id="premNote" hidden>Full Test credits are for registered businesses only. Unused credits can be refunded in full within 7 days of the payment date.</li>
+    <li>Refund requests: KakaoTalk channel or skopos@skopos.kr</li>
+    <li>SKOPOS does not do interior construction. It provides a test that organizes your standards before a consultation.</li>
+  </ul>
+  <p class="lang-alt"><a href="/interior-pay" hreflang="ko" lang="ko" id="langAlt">한국어</a></p><script>(function(){var a=document.getElementById('langAlt');if(a&&location.search)a.href=a.getAttribute('href')+location.search;})();</script>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.iamport.kr/v1/iamport.js"></script>
+<script src="/en/skopos-auth.js"></script>
+<script>
+(function(){
+  'use strict';
+  const FN = 'https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/interior-order';
+  const IMP_CODE = 'imp57703773';
+  const PRICES = { single: 59900, pack10: 100000, premium1: 59900 };
+  const NAMES = { single: 'SKOPOS SDTI Interior Space Desire Test, single pass', pack10: 'SKOPOS SDTI Interior Space Desire Test, 10-test pass', premium1: 'SKOPOS SDTI Full Test, single credit for businesses' };
+  const LABELS = { single: 'Single pass ', pack10: '10-test pass ', premium1: 'Full Test credit ×1 ' };
+  const $ = id => document.getElementById(id);
+  const wantPlan = new URLSearchParams(location.search).get('plan') || '';
+  const wantPack = wantPlan === 'pack10', wantPrem = wantPlan === 'premium1';
+  let plan = 'single';
+  let user = null, salesOpen = false, busy = false, packOk = false, premOk = false;
+  let hold = false;   
+  try { if (window.IMP) IMP.init(IMP_CODE); } catch (e) {}
+
+  function enMsg(m,fb){
+    m=String(m||''); if(!m) return fb;
+    if(!/[\u3131-\u318E\uAC00-\uD7A3]/.test(m)) return m;
+    const id=(m.match(/\(([A-Za-z0-9_\-]{6,})\)/)||[])[1]||'';
+    const T=[
+      [/자동 취소도 완료되지/, 'Payment verification failed and the automatic cancellation did not go through. Please send your payment number'+(id?' ('+id+')':'')+' to skopos@skopos.kr and we will refund you right away.'],
+      [/커플 초대 코드 발급이 잠시 지연/, 'Your payment is complete. The couple invite code is taking a moment, so we will try again. Please do not pay again.'],
+      [/로그인 세션이 만료/, 'Your sign-in session has expired. Please sign in again.'],
+      [/결제한 계정으로 로그인한 뒤/, 'Please sign in with the account you paid with, then check again.'],
+      [/이미 다른 계정으로 처리된 결제/, 'This payment has already been used by another account. Please contact us.'],
+      [/인테리어 검사 이용권 결제/, 'This payment is for the Interior Test pass. Please check it on the Interior Test page.'],
+      [/취소된 결제입니다/, 'This payment was canceled.'],
+      [/포트원 인증에 실패|결제 정보를 조회하지 못했습니다/, 'We could not look up the payment with the payment provider.'],
+      [/결제 정보가 일치하지 않습니다/, 'The payment details do not match. Please contact us.'],
+      [/결제가 완료되지 않았습니다/, 'The payment was not completed.'],
+      [/커플 진단은 로그인 후 쿠폰 없이/, 'The Couple Test can be paid for after signing in, without a coupon. The payment was canceled automatically.'],
+      [/쿠폰 사용에는 로그인이 필요/, 'You need to sign in to use a coupon. The payment was canceled automatically, so please sign in and try again.'],
+      [/쿠폰 검증에 실패하여 결제를 자동 취소|쿠폰을 사용할 수 없어 결제를 자동 취소/, 'The coupon could not be used, so the payment was canceled automatically.'],
+      [/결제 금액이 일치하지 않아 자동 취소/, 'The payment amount did not match, so the payment was canceled automatically.'],
+      [/결제 금액이 올바르지 않습니다/, 'The payment amount is not valid.'],
+      [/쿠폰 처리와 결제 취소에 실패/, 'The coupon could not be applied and the cancellation did not go through. Please contact us so we can check the payment.'],
+      [/결제 기록을 확인할 수 없습니다/, 'We could not find the payment record. Please contact us.'],
+      [/결제 기록 저장에 실패/, 'We could not save the payment record. Please check again. If it keeps happening, please contact us.'],
+      [/이용권 적립에 실패/, 'We could not add the pass. Please contact us'+(id?' with your payment number ('+id+')':'')+' and we will take care of it right away.'],
+      [/정밀검사 횟수권은 등록 업체 전용/, 'Full Test credits are only for registered businesses, so the payment was canceled automatically.'],
+      [/10회 이용권은 등록 업체 전용/, 'The 10-test pass is only for registered businesses, so the payment was canceled automatically.'],
+      [/정식판 이용권은 12월 1일부터/, 'Passes go on sale on December 1.'],
+      [/이용권 코드가 아니에요/, 'This coupon is not a pass code. Please contact us.'],
+      [/이용권 종류가 올바르지/, 'The pass type is not valid.'],
+      [/인테리어 검사 결제가 아닙니다|인테리어 검사 이용권 주문이 아닙니다/, 'This payment is not for an Interior Test pass.'],
+      [/쿠폰 코드를 확인/, 'Please check the coupon code.'],
+      [/사용 기한이 지난 쿠폰/, 'This coupon has expired.'],
+      [/쿠폰이 모두 소진/, 'This coupon has reached its usage limit.'],
+      [/쿠폰을 적용하지 못했/, 'We could not apply the coupon. Please try again in a moment.'],
+      [/형식이 올바르지 않습니다|imp_uid가 없습니다/, 'The payment number is not in a valid format.'],
+      [/쿠폰 코드를 입력|쿠폰 코드가 없습니다/, 'Please enter a coupon code.'],
+      [/로그인 후 쿠폰을 적용|로그인이 필요합니다/, 'Please sign in first.'],
+      [/아직 사용할 수 없는 쿠폰/, 'This coupon cannot be used yet.'],
+      [/만료된 쿠폰/, 'This coupon has expired.'],
+      [/최소 결제 금액을 충족하지/, 'This order does not meet the minimum amount for the coupon.'],
+      [/사용 가능 횟수가 모두 소진/, 'This coupon has reached its usage limit.'],
+      [/이미 사용한 쿠폰/, 'You have already used this coupon.'],
+      [/사용할 수 없는 쿠폰/, 'This coupon cannot be used.'],
+      [/이미 이용권이 있습니다/, 'You already have a pass.'],
+      [/무료 발급 대상 쿠폰이 아닙니다/, 'This coupon does not cover the full price. Please pay by card.'],
+      [/본인이 결제한 커플 진단의 초대 코드/, 'This is the invite code for the Couple Test you paid for. Please send the link to your partner.'],
+      [/이미 다른 분이 연결된 초대 코드/, 'This invite code is already linked to someone else.'],
+      [/결제가 취소되어 더 이상 사용할 수 없는 초대 코드/, 'This invite code can no longer be used because the payment was canceled.'],
+      [/존재하지 않는 초대 코드/, 'This invite code does not exist.'],
+      [/초대 코드를 확인해 주세요/, 'Please check the invite code.'],
+      [/파트너 연결은 완료됐지만/, 'You are linked with your partner, but the test pass has not been issued yet. Please try again with the same invite code in a moment.'],
+      [/알 수 없는 요청/, 'Unknown request.'],
+      [/확인을 위해 .* 정확히 입력/, 'Please type the confirmation word exactly as shown.'],
+      [/탈퇴 처리 중 문제/, 'Something went wrong while deleting your account. Please try again in a moment.'],
+      [/계정 삭제 중 문제/, 'Something went wrong while deleting your account. Please contact skopos@skopos.kr.'],
+      [/탈퇴가 완료/, 'Your account has been deleted.'],
+      [/잠시 후 다시 시도|오류가 발생/, 'Something went wrong. Please try again in a moment.'],
+    ];
+    for(const t of T){ if(t[0].test(m)) return t[1]; }
+    return fb+' ('+m+')';
+  }
+  function won(n){ return '₩' + Number(n).toLocaleString('en-US'); }
+  function setMsg(el, text, ok){ el.textContent = text || ''; el.className = 'msg' + (text ? (ok ? ' ok' : ' err') : ''); }
+  function selectPlan(p){
+    plan = (p === 'pack10' && !packOk) || (p === 'premium1' && !premOk) ? 'single' : p;
+    p = plan;
+    document.querySelectorAll('.plan').forEach(b => b.classList.toggle('sel', b.dataset.plan === p));
+    refreshButton();
+  }
+  function refreshButton(){
+    const b = $('payBtn');
+    if (!user) { b.disabled = true; b.textContent = 'Sign in to buy'; return; }
+    
+    if (!salesOpen && plan !== 'premium1') { b.disabled = true; b.textContent = 'Available from December 1'; return; }
+    
+    if (hold) { b.disabled = busy; b.textContent = busy ? 'Checking...' : 'Check payment again'; return; }
+    b.disabled = busy; b.textContent = busy ? 'Processing...' : 'Pay ' + won(PRICES[plan]) + ' · ' + LABELS[plan].trim();
+  }
+  async function token(){
+    const sb = await SkoposAuth.getClient();
+    const { data: { session } } = await sb.auth.getSession();
+    return session && session.access_token;
+  }
+  async function call(body){
+    const t = await token();
+    if (!t) return { success: false, status: 401, message: 'Please sign in first.' };
+    const res = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(body) });
+    let j = {}; try { j = await res.json(); } catch (e) {}
+    j.status = res.status; return j;
+  }
+  function showCredits(c){
+    if (!c) return;
+    $('balCard').hidden = false;
+    $('balNum').textContent = c.remaining + '';
+    $('goTest').hidden = !(c.remaining > 0 || c.open_session);
+  }
+  async function loadStatus(){
+    const j = await call({ action: 'status' });
+    if (!j.success) { setMsg($('payMsg'), enMsg(j.message, 'We couldn\'t load your pass information.')); return; }
+    salesOpen = !!j.sales_open; showCredits(j.credits);
+    
+    packOk = j.pack10_allowed === true; $('planPack').hidden = !packOk; $('packNote').hidden = !packOk;
+    premOk = j.premium_allowed === true; $('planPrem').hidden = !premOk; $('premNote').hidden = !premOk;
+    if (premOk && wantPrem) selectPlan('premium1'); else if (packOk && wantPack) selectPlan('pack10'); else refreshButton();
+  }
+  function done(text, c){
+    showCredits(c);
+    $('doneText').textContent = text;
+    $('doneCard').hidden = false;
+    $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function keepPending(impUid, merchantUid, p){ try { sessionStorage.setItem('skopos_int_pending', JSON.stringify({ imp_uid: impUid, merchant_uid: merchantUid, plan: p, ts: Date.now() })); } catch (e) {} }
+  function pendingPay(){ let pv = null; try { pv = JSON.parse(sessionStorage.getItem('skopos_int_pending') || 'null'); } catch (e) {} return (pv && pv.imp_uid && Date.now() - (pv.ts || 0) < 24 * 3600 * 1000) ? pv : null; }
+  
+  function settled(status, message){
+    const m = String(message || '');
+    if (status >= 500 || /자동 취소도 완료되지|취소에 실패/.test(m)) return false;
+    return /자동 취소|취소된 결제입니다|결제가 완료되지 않았습니다|형식이 올바르지 않습니다/.test(m);
+  }
+  const HOLD_NOTE = ' Your card may already have been charged. Do not pay again; use the button below to check the payment again. If it still doesn\'t work, send us the payment number at skopos@skopos.kr or on our KakaoTalk channel. Payment number: ';
+  async function verify(impUid, merchantUid, p){
+    busy = true; refreshButton(); setMsg($('payMsg'), 'Checking your payment...', true);
+    try{
+      const j = await call({ action: 'verify', imp_uid: impUid, merchant_uid: merchantUid, plan: p });
+      if (j.status === 401) {
+        hold = true;
+        try { sessionStorage.setItem('skopos_int_pending', JSON.stringify({ imp_uid: impUid, merchant_uid: merchantUid, plan: p, ts: Date.now() })); } catch (e) {}
+        setMsg($('payMsg'), 'Your sign-in expired before we could finish checking the payment. Sign in again and we\'ll pick up the check automatically. The payment is already complete, so please do not pay again.');
+        SkoposAuth.showGate({ title: 'Please sign in again', subtitle: 'Sign in with the account you paid with and we\'ll continue checking the payment.' });
+        return;
+      }
+      if (!j.success) {
+        if (settled(j.status, j.message)) { hold = false; try { sessionStorage.removeItem('skopos_int_pending'); } catch (e) {} setMsg($('payMsg'), enMsg(j.message, 'We couldn\'t confirm the payment.')); return; }
+        
+        hold = true; keepPending(impUid, merchantUid, p);
+        setMsg($('payMsg'), enMsg(j.message, 'We couldn\'t confirm the payment.') + HOLD_NOTE + impUid);
+        return;
+      }
+      hold = false;
+      try { sessionStorage.removeItem('skopos_int_pending'); } catch (e) {}
+      
+      try { if (!j.already) window.SkoposTrack && SkoposTrack.event('purchase', { value: PRICES[p], order_id: merchantUid, result_type: 'interior_' + p, user_id: user && user.id }); } catch (e) {}
+      setMsg($('payMsg'), '');
+      if (p === 'premium1') { $('doneGo').href = '/business#credits'; $('doneGo').textContent = 'Go to the business screen'; done('1 SDTI Full Test credit has been added. You can use it on the business screen to purchase a customer\'s report.', j.credits); }
+      else done((p === 'pack10' ? '10 passes have' : '1 pass has') + ' been added. You can start the test right now.', j.credits);
+    } catch (e) {
+      hold = true; keepPending(impUid, merchantUid, p);
+      setMsg($('payMsg'), 'We couldn\'t reach the payment verification server.' + HOLD_NOTE + impUid);
+    } finally { busy = false; refreshButton(); }
+  }
+  function pay(){
+    if (!user || busy) return;
+    
+    if (hold) { const pv = pendingPay(); if (pv) { verify(pv.imp_uid, pv.merchant_uid, pv.plan); return; } hold = false; refreshButton(); }
+    if (!window.IMP) { setMsg($('payMsg'), 'The payment module did not load. Refresh the page and try again. If you use an ad blocker, turn it off for a moment.'); return; }
+    if (!salesOpen && plan !== 'premium1') return;
+    if (plan === 'pack10' && !packOk) return;
+    if (plan === 'premium1' && !premOk) return;
+    busy = true; refreshButton(); setMsg($('payMsg'), '');
+    const merchantUid = 'SKOPOS-INT-' + Date.now();
+    const p = plan;
+    try { sessionStorage.setItem('skopos_int_plan', p); } catch (e) {}
+    IMP.request_pay({
+      pg: 'kcp', pay_method: 'card', merchant_uid: merchantUid, name: NAMES[p], amount: PRICES[p],
+      buyer_name: (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || '', buyer_email: user.email || '', buyer_tel: '',
+      m_redirect_url: location.origin + location.pathname + '?plan=' + p,
+    }, async (rsp) => {
+      if (rsp.success) { await verify(rsp.imp_uid, rsp.merchant_uid, p); }
+      else { busy = false; refreshButton(); const m = rsp.error_msg || '\uCDE8\uC18C'; setMsg($('payMsg'), m.includes('취소') ? '' : 'Payment failed: ' + enMsg(m, 'The card payment was not approved. Please check your card and try again.')); }
+    });
+  }
+  async function redeem(){
+    const code = $('code').value.trim().toUpperCase();
+    if (!code) { setMsg($('codeMsg'), 'Please enter a code.'); return; }
+    if (!user) { SkoposAuth.showGate({ title: 'Sign-in required', subtitle: 'Pass codes are added to the account you are signed in with.' }); return; }
+    $('codeBtn').disabled = true; setMsg($('codeMsg'), 'Checking...', true);
+    try {
+      const j = await call({ action: 'redeem', coupon_code: code });
+      if (!j.success) { setMsg($('codeMsg'), enMsg(j.message, 'We couldn\'t register the code.')); return; }
+      setMsg($('codeMsg'), '1 pass has been added.', true);
+      try { window.SkoposTrack && SkoposTrack.event('free_redeem', { product: 'interior', coupon_code: code }); } catch (e) {}
+      done('1 pass has been added. You can start the test right now.', j.credits);
+    } catch (e) { setMsg($('codeMsg'), 'Please try again in a moment.'); }
+    finally { $('codeBtn').disabled = false; }
+  }
+
+  document.querySelectorAll('.plan').forEach(b => b.addEventListener('click', () => selectPlan(b.dataset.plan)));
+  $('payBtn').addEventListener('click', pay);
+  $('codeBtn').addEventListener('click', redeem);
+  $('code').addEventListener('keydown', e => { if (e.key === 'Enter') redeem(); });
+  selectPlan(plan);
+
+  
+  const q = new URLSearchParams(location.search);
+  const ret = q.get('imp_uid') ? { imp_uid: q.get('imp_uid'), merchant_uid: q.get('merchant_uid'), ok: q.get('imp_success') === 'true' } : null;
+  const retPlan = ret && ['pack10', 'single', 'premium1'].includes(q.get('plan')) ? q.get('plan') : '';
+  if (ret) { try { history.replaceState({}, '', location.pathname); } catch (e) {} }
+
+  
+  
+  if (!ret) document.addEventListener('DOMContentLoaded', () => { try { window.SkoposTrack && SkoposTrack.event('checkout_view', { value: PRICES[wantPlan] || PRICES.single, result_type: 'interior_' + (PRICES[wantPlan] ? wantPlan : 'single') }); } catch (e) {} });
+  SkoposAuth.guard({
+    title: 'Interior Space Desire Test pass',
+    subtitle: 'Passes are added to the account you are signed in with.<br>Sign in to buy one or register a code.',
+    cta: 'Sign in and continue',
+    async onReady(u){
+      user = u; await loadStatus();
+      
+      let p = retPlan; if (!p) { try { p = sessionStorage.getItem('skopos_int_plan') || 'single'; } catch (e) { p = 'single'; } }
+      if (ret && ret.ok) { await verify(ret.imp_uid, ret.merchant_uid, p); return; }
+      if (ret && !ret.ok) { setMsg($('payMsg'), 'The payment was not completed. Please try again.'); return; }
+      let pv = null; try { pv = JSON.parse(sessionStorage.getItem('skopos_int_pending') || 'null'); } catch (e) {}
+      if (pv && pv.imp_uid && Date.now() - (pv.ts || 0) < 24 * 3600 * 1000) await verify(pv.imp_uid, pv.merchant_uid, pv.plan);
+    }
+  });
+})();
+</script>
+</body>
+</html>

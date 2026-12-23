@@ -3,6 +3,9 @@
 // 찾을 글이 원본에서 사라지거나 횟수가 달라지면 만들기가 실패한다. 그때는 이 목록을 원본에 맞춰 고친다.
 'use strict';
 const LANG = ['<html lang="ko">', '<html lang="en">'];
+// 인테리어 엔진은 서버 함수 안의 문자열(\" \n \\ 로 적힌 글)이라, 찾을 글을 그 표기로 바꿔서 쓴다
+const J = s => JSON.stringify(s).slice(1, -1);
+const E = (find, rep, count) => [J(find), J(rep), count];
 const TYPO = ['<script src="/skopos-typo.js?v=20261222" defer></script>', ''];   // 한글 문단 양쪽 맞춤 스크립트는 영어판에서 쓰지 않는다
 const LOCALE = ['<meta property="og:locale" content="ko_KR">', '<meta property="og:locale" content="en_US">'];
 const sw = (enHref, koHref) => ['<a class="nav-lang" href="' + enHref + '" hreflang="en" lang="en" aria-label="English version">EN</a>',
@@ -59,6 +62,17 @@ const EN_MSG = [
   "    [/쿠폰 처리와 결제 취소에 실패/, 'The coupon could not be applied and the cancellation did not go through. Please contact us so we can check the payment.'],",
   "    [/결제 기록을 확인할 수 없습니다/, 'We could not find the payment record. Please contact us.'],",
   "    [/결제 기록 저장에 실패/, 'We could not save the payment record. Please check again. If it keeps happening, please contact us.'],",
+  "    [/이용권 적립에 실패/, 'We could not add the pass. Please contact us'+(id?' with your payment number ('+id+')':'')+' and we will take care of it right away.'],",
+  "    [/정밀검사 횟수권은 등록 업체 전용/, 'Full Test credits are only for registered businesses, so the payment was canceled automatically.'],",
+  "    [/10회 이용권은 등록 업체 전용/, 'The 10-test pass is only for registered businesses, so the payment was canceled automatically.'],",
+  "    [/정식판 이용권은 12월 1일부터/, 'Passes go on sale on December 1.'],",
+  "    [/이용권 코드가 아니에요/, 'This coupon is not a pass code. Please contact us.'],",
+  "    [/이용권 종류가 올바르지/, 'The pass type is not valid.'],",
+  "    [/인테리어 검사 결제가 아닙니다|인테리어 검사 이용권 주문이 아닙니다/, 'This payment is not for an Interior Test pass.'],",
+  "    [/쿠폰 코드를 확인/, 'Please check the coupon code.'],",
+  "    [/사용 기한이 지난 쿠폰/, 'This coupon has expired.'],",
+  "    [/쿠폰이 모두 소진/, 'This coupon has reached its usage limit.'],",
+  "    [/쿠폰을 적용하지 못했/, 'We could not apply the coupon. Please try again in a moment.'],",
   "    [/형식이 올바르지 않습니다|imp_uid가 없습니다/, 'The payment number is not in a valid format.'],",
   "    [/쿠폰 코드를 입력|쿠폰 코드가 없습니다/, 'Please enter a coupon code.'],",
   "    [/로그인 후 쿠폰을 적용|로그인이 필요합니다/, 'Please sign in first.'],",
@@ -97,6 +111,24 @@ const DATE = n => ["toLocaleDateString('ko-KR')", "toLocaleDateString('en-CA')",
 const LEGAL_NOTE = (h1, koHref) => ['<main><h1>' + h1 + '</h1>', '<main><h1>' + h1 + '</h1>\n<p style="margin:-6px 0 20px;padding:12px 14px;background:#fff;border:1px solid #E3E3EA;border-radius:10px;font-size:.86rem;color:#5A5A6E">This English translation is provided for convenience. If it differs from the Korean version, the <a href="' + koHref + '" hreflang="ko" lang="ko">Korean version</a> applies.</p>'];
 const CSS_LOGIN = R('.btn-google', 'order:-2') + R('#googleInapp', 'order:-1') +   // 영어 화면은 Google 로그인을 맨 위에
   R('.tab', 'white-space:nowrap') + R('.pw-toggle', 'font-size:.7rem');
+const CSS_INTERIOR = '';
+// 인테리어 검사 엔진(검사 화면·결과지) 안에 넣는 영어판 모양 손질. 영어는 글이 길어 표의 칸과 인쇄 쪽 나눔이 달라진다
+const CSS_ENGINE = '<style id="en-fit">' +
+  // 상담 실장님용 "범위·조건 체크" 표: 첫 칸 줄바꿈을 허용하고 두 표를 위아래로 놓는다 (한국어는 좌우로 나란히)
+  R('.ca-chk', 'grid-template-columns:1fr') + R('.ca-chk-t td:first-child', 'white-space:normal;width:36%') +
+  R('.ca-chk-t th:last-child', 'font-size:.7rem;width:54px') + R('.ca-chk-t td.ca-box', 'width:54px') +
+  // 한국어용 글자 사이 양쪽 맞춤은 영어에서 낱말이 벌어져 보이므로 왼쪽 맞춤으로 둔다
+  R('#report .fm p,#report .fm li,#report .rp-tip p', 'text-align:left;text-justify:auto') +
+  '@media print{' +
+  // 인쇄: 소개 쪽과 "상담 전 생각 정리" 쪽이 한국어처럼 한 쪽에 들어가도록 글자와 간격을 조금 줄인다
+  R('#report .fm-theory p,#report .fm-theory li', 'font-size:10.9px;line-height:1.55;margin:0 0 4px') +
+  R('.fm-theory h3', 'margin:8px 0 3px!important;font-size:12.5px!important') + R('.fm-box', 'padding:6px 9px!important') + R('.fm-box p', 'font-size:10.7px!important;margin:3px 0 0!important') +
+  R('.fm-case', 'padding:6px 11px 2px!important') + R('.fm-theory>p.muted', 'margin-top:5px!important;padding-top:5px!important;font-size:9.6px!important') +
+  // 영역 이름이 길어 두 줄이 되면 "8개 영역 분석" 쪽의 해석 TIP 이 다음 쪽으로 밀린다: 이름 칸을 넓히고 줄 간격을 조금 줄인다
+  R('.na-row', 'grid-template-columns:24px minmax(164px,1.1fr) 2fr auto auto 40px;padding:8px 12px!important;margin-bottom:5px') +
+  R('.rp-prep-list', 'gap:6px;margin-top:8px') + R('.rp-prep-row', 'padding:5px 12px') + R('.rp-prep-row p', 'font-size:10.4px!important;line-height:1.42!important') +
+  R('.rp-prep-write', 'margin-top:9px;padding:8px 14px') + R('.rp-prep-note', 'margin-top:8px!important') +
+  '}</style>';
 const CSS_MYPAGE = R('.pay-right', 'max-width:46%') + R('.pay-status', 'white-space:nowrap');
 // 커플 결과지 인쇄용(A4) 쪽: 영어는 글이 길어 3쪽(부딪히기 쉬운 영역)이 넘치고 꼬리말이 두 줄이 되므로 글자와 간격을 조금 줄인다
 const CSS_COUPLE = R('#printArea .cf', 'padding:3.4mm 5mm;margin-bottom:3mm') + R('#printArea .cf-h', 'margin-bottom:2mm') + R('#printArea .cf-h h3', 'font-size:11pt') +
@@ -172,8 +204,6 @@ module.exports = {
     ["deleteItems += '<li>설문 응답 '+s.intake_responses+'건 (휴대폰 번호 포함)</li>';", "deleteItems += '<li>Survey responses (including your phone number): '+s.intake_responses+'</li>';"],
     ["deleteItems += '<li>인테리어 공간욕구검사 결과 '+ir.count+'건</li>';", "deleteItems += '<li>Interior Space Desire Test results: '+ir.count+'</li>';"],
     ["'<li>결제 기록 '+payTotal+'건: 5년 보관 (전자상거래법 제6조)</li>'", "'<li>Payment records: '+payTotal+', kept for 5 years (Article 6 of the Act on the Consumer Protection in Electronic Commerce)</li>'"],
-    // 영어판이 아직 없는 화면으로 가는 링크에는 표시를 붙인다 (인테리어 검사 영어판을 올리면 지운다)
-    ['<a href="/interior-beta">인테리어 검사 알아보기</a>', '<a href="/interior-beta" hreflang="ko">인테리어 검사 알아보기</a>'],
     // 회원 탈퇴: 서버는 한국어 확인 문구를 받는다. 영어 화면에서는 DELETE 를 입력받고, 서버에는 약속된 문구를 보낸다
     [">취소</button>'", ">Cancel</button>'"],
     ["go.disabled = input.value.trim() !== '탈퇴합니다';", "go.disabled = input.value.trim().toUpperCase() !== 'DELETE';"],
@@ -202,6 +232,106 @@ module.exports = {
     ['function inviteUrl(code){', EN_MSG + 'function inviteUrl(code){'],
     ["else joinMsg = j.message || '초대 코드를 확인하지 못했어요.';", "else joinMsg = enMsg(j.message, '초대 코드를 확인하지 못했어요.');"],
     ["viewCheckFail(st && st.message, st && st._status===401);", "viewCheckFail(st && st.message ? enMsg(st.message, '') : '', st && st._status===401);"],
+  ],
+  'interior-beta.html': [LANG, TYPO, LOCALE, css2(CSS_INTERIOR),
+    ['<a href="/en/interior-beta" hreflang="en" lang="en" id="langAlt">English</a>', '<a href="/interior-beta" hreflang="ko" lang="ko" id="langAlt">한국어</a>'],
+    // 대표 주소, 공유 정보, 구조화 데이터의 주소를 영어판 주소로 (대체 주소 표시의 한국어 줄은 되돌린다)
+    { all: 'https://skopos.kr/interior-beta', rep: 'https://skopos.kr/en/interior-beta' },
+    ['<link rel="alternate" hreflang="ko" href="https://skopos.kr/en/interior-beta">', '<link rel="alternate" hreflang="ko" href="https://skopos.kr/interior-beta">'],
+    ['<link rel="alternate" hreflang="x-default" href="https://skopos.kr/en/interior-beta">', '<link rel="alternate" hreflang="x-default" href="https://skopos.kr/interior-beta">'],
+    ['"item": "https://skopos.kr/"', '"item": "https://skopos.kr/en/"'],
+    { all: 'https://skopos.kr/og-interior.jpg', rep: 'https://skopos.kr/og-image-en.jpg' },   // 한국어 글자가 든 그림 대신 영어 대표 이미지
+  ],
+  'interior-pay.html': [LANG, css2(''),
+    ['<a href="/en/interior-pay" hreflang="en" lang="en" id="langAlt">English</a>', '<a href="/interior-pay" hreflang="ko" lang="ko" id="langAlt">한국어</a>'],
+    // 금액 표기: ₩59,900
+    ["function won(n){ return Number(n).toLocaleString('ko-KR') + '원'; }", "function won(n){ return '₩' + Number(n).toLocaleString('en-US'); }"],
+    // 버튼 글과 적립 안내는 영어 어순으로 다시 적는다
+    ["LABELS[plan] + won(PRICES[plan]) + ' 결제하기';", "'Pay ' + won(PRICES[plan]) + ' · ' + LABELS[plan].trim();"],
+    ["done((p === 'pack10' ? '10회' : '1회') + ' 이용권이 적립됐어요. 지금 바로 검사를 시작할 수 있어요.', j.credits);", "done((p === 'pack10' ? '10 passes have' : '1 pass has') + ' been added. You can start the test right now.', j.credits);"],
+    // 서버와 결제사가 보내는 한국어 안내는 영어로 바꿔 보여 준다 (다시 결제해도 되는지 가르는 판단(settled)은 원문 그대로 본다)
+    ["  function won(n){", EN_MSG.split('\n').map(x => x ? '  ' + x : x).join('\n') + "  function won(n){"],
+    ["setMsg($('payMsg'), j.message || '이용권 정보를 불러오지 못했어요.'); return; }", "setMsg($('payMsg'), enMsg(j.message, '이용권 정보를 불러오지 못했어요.')); return; }"],
+    ["setMsg($('payMsg'), j.message); return; }", "setMsg($('payMsg'), enMsg(j.message, '결제를 확인하지 못했어요.')); return; }"],
+    ["setMsg($('payMsg'), (j.message || '결제를 확인하지 못했어요.') + HOLD_NOTE + impUid);", "setMsg($('payMsg'), enMsg(j.message, '결제를 확인하지 못했어요.') + HOLD_NOTE + impUid);"],
+    ["setMsg($('payMsg'), m.includes('취소') ? '' : '결제 실패: ' + m); }", "setMsg($('payMsg'), m.includes('취소') ? '' : '결제 실패: ' + enMsg(m, '카드 결제가 승인되지 않았어요. 카드를 확인한 뒤 다시 시도해 주세요.')); }"],
+    // 결제 창을 닫았을 때는 안내를 띄우지 않는다: 결제사가 사유를 주지 않으면 "취소"로 본다 (비교용 글자라 그대로 둔다)
+    ["const m = rsp.error_msg || '결제가 취소됐어요';", "const m = rsp.error_msg || '\\uCDE8\\uC18C';"],
+    ["setMsg($('codeMsg'), j.message || '코드를 등록하지 못했어요.'); return; }", "setMsg($('codeMsg'), enMsg(j.message, '코드를 등록하지 못했어요.')); return; }"],
+  ],
+  'interior-beta.js': [
+    // 영어 검사 엔진은 /en/api/interior-beta 가 준다
+    { all: "fetch('/api/interior-beta',", rep: "fetch('/en/api/interior-beta'," },
+    // 업체 이름 뒤에 말이 붙는 문장은 영어 어순으로 다시 적는다 (이름이 없을 때 쓰는 말은 the business)
+    ["subtitle:(inviteBiz||'업체')+'에서 보낸 검사예요.<br>로그인하면 바로 시작할 수 있고, 결과는 로그인한 계정에 저장돼요.'", "subtitle:'This test was sent by '+(inviteBiz||'the business')+'.<br>Sign in to start right away. The result is saved to the account you sign in with.'"],
+    ["clear((inviteBiz||'업체')+'의 이용권이 부족해 지금은 시작할 수 없어요. 초대한 업체에 알려 주세요. 따로 결제하실 필요는 없어요.');", "clear('The test can\\'t start right now because '+(inviteBiz||'the business')+' has no passes left. Please let them know. You do not need to pay anything.');"],
+    ["message.textContent='결과가 내 계정에 저장됐어요. '+(inviteBiz||'업체')+'가 상담 가이드를 확인할 수 있어요.';", "message.textContent='The result is saved to your account, and '+(inviteBiz||'the business')+' can now see the consultation guide.';"],
+    { all: "(inviteBiz||'업체')", rep: "(inviteBiz||'the business')" },
+  ],
+  // ── 인테리어 검사 엔진 (서버 함수 안의 문자열). 찾을 글은 J()로 파일 안의 표기(\" \n \\)에 맞춘다 ──
+  'functions/api/interior-beta.js': [
+    // 정식판만 있으므로 베타 표기를 미리 지우고, 서버에서 바꿔 끼우는 목록은 비운다
+    { from: 'export function officialHtml(html){\n for(const [a,b] of [', to: ' ])html=html.split(a).join(b);\n', rep: 'export function officialHtml(html){\n' },
+    ["const gh=content.replace('베타 기간이 끝나 보기만 할 수 있어요','고객이 공유한 결과 · 보기 전용');", "const gh=content.replace(' · 보기 전용',' · 고객이 공유한 결과 · 보기 전용');"],
+    E('<html lang="ko">', '<html lang="en">'),
+    E('</head><body>', CSS_ENGINE.replace(/\n/g, '') + '</head><body>'),
+    // 영역별 막대 줄의 점수 칸은 좁아서 숫자만 적는다 ("67 points"는 두 줄이 된다)
+    E("h('span',r.score+'점','na-sc')", "h('span',String(r.score),'na-sc')"),
+    E(' · 11월 무료 베타</span>', '</span>'),
+    E("+' · BETA'", ''),
+    E('공간욕구검사 BETA · skopos.kr', '공간욕구검사 · skopos.kr'),
+    E('<span class="sx-beta">BETA</span>', ''),
+    E('저장돼요(베타)', '저장돼요'),
+    E("' · 베타 기간이 끝나 보기만 할 수 있어요'", "' · 보기 전용'"),
+    // 저장되는 응답에 언어를 적는다 (저장된 결과는 검사한 언어의 화면에서만 연다)
+    E('var st={v:{},c:[]};', "var st={v:{},c:[],lang:'en'};"),
+    // 한글로 비교하는 정규식은 영어 번역에 맞춘다 (번역을 바꾸면 여기도 함께 바꾼다. tests/en-interior.test.cjs 가 확인한다)
+    E('/미정|확인 필요|모르|상담 후/', '/undecided|needs checking|not sure|after consultation/i'),
+    E('/미정|모르겠음|특별한 불편 없음/', '/undecided|not sure yet|no particular discomfort/i'),
+    E('/건너뛰기/', '/Skip this step/'),
+    E('/\\s*\\(선택\\)\\s*$/', '/\\s*\\(optional\\)\\s*$/', 2),
+    E('[/8개 영역 분석/,', '[/Analysis of 8 areas/,'),
+    E('[/TOP 3/,', '[/Top 3 core desires/,'),
+    E('[/생활과 상담 포인트/,', '[/ifestyle and consultation points/,'),
+    E('[/핵심 요구/,', '[/core need/,'),
+    E('[/공사 범위|변경·유지/,', '[/Scope of work|Change, keep|Scope and conditions check/,'),
+    E('[/소통 성향/,', '[/communication tendencies/,'),
+    E('[/영역별 소통 가이드/,', '[/Communication guide by area/,'),
+    E('[/상담·합의 기록/,', '[/Consultation and agreement record/,'),
+    E('var SKIP=/내가 전달한 설계 조건|비용·색상·3D 선택 가이드|고객 설계 조건|상담 준비 상태/;', "var SKIP=/Design conditions I passed on|Guide to cost, color and 3D choices|Customer's design conditions|Consultation readiness/;"),
+    E('var SPLIT=/8개 영역 분석|TOP 3|소통 성향|공사 범위·조건 체크/;', 'var SPLIT=/Analysis of 8 areas|Top 3 core desires|communication tendencies|Scope and conditions check/;'),
+    E('/집 전체 공사 범위|내가 전달한 설계 조건/', '/Scope of work for the whole home|Design conditions I passed on/'),
+    E('/^[^\\w가-힣]+/', '/^[^\\w]+/'),
+    E('/설계 확정 전 확인/', '/Checks before the design is finalized/'),
+    E('/^(다음|검사 시작하기)$/', '/^(Next|Start the test)$/', 2),
+    E("toLocaleDateString('ko-KR')", "toLocaleDateString('en-CA')", 3),
+    // 이름: 영어에서는 "님"을 붙이지 않고, 이름이 없을 때는 Customer. 이름 뒤에 붙는 말은 영어 어순으로 적는다
+    E("const address=()=>input.value.trim()?input.value.trim()+'님':'고객님';window.InteriorPerson={address};", "const address=()=>input.value.trim()||'Customer';window.InteriorPerson={address,named:()=>!!input.value.trim()};"),
+    E("const labels={profile_occupation:who+'의 주요 직업·역할 (선택)',profile_workTime:who+'의 주된 생활 시간',profile_workFrequency:who+'이 집에서 업무·학습하는 빈도',profile_familyUse:who+'과 함께 사는 사람에게 필요한 공간·앞으로의 변화 (선택)',profile_respondent:who+'이 작성하는 답변은 누구의 의견인가요?'};",
+      "const labels={profile_occupation:'Your main job or role (optional)',profile_workTime:'Your main active hours',profile_workFrequency:'How often you work or study at home',profile_familyUse:'Space needed by the people you live with, and upcoming changes (optional)',profile_respondent:'Whose view do your answers reflect?'};"),
+    E("document.querySelector('[data-flow-key=profile]>h2').textContent=who+'의 생활을 알려 주세요';", "document.querySelector('[data-flow-key=profile]>h2').textContent=(input.value.trim()?input.value.trim()+', tell':'Tell')+' us about your daily life';"),
+    E("h('h2',who+'의 공간욕구 분석')", "h('h2',(root.InteriorPerson&&root.InteriorPerson.named&&root.InteriorPerson.named()?who+\"'s\":'Your')+' space desire analysis')"),
+    E("h('h2',who+' 상담 준비 시트')", "h('h2','Consultation prep sheet'+(root.InteriorPerson&&root.InteriorPerson.named&&root.InteriorPerson.named()?' · '+who:''))"),
+    E("$('reportTitle').textContent=customer?(window.InteriorPerson?.address()||'고객님')+'의 공간욕구 리포트':(window.InteriorPerson?.address()||'고객님')+' 상담 가이드';",
+      "$('reportTitle').textContent=customer?(window.InteriorPerson?.named?.()?window.InteriorPerson.address()+\"'s\":'Your')+' space desire report':'Consultation guide'+(window.InteriorPerson?.named?.()?' · '+window.InteriorPerson.address():'');"),
+    E("el('h2',(window.InteriorPerson?.address()||'고객님')+'의 생활과 상담 포인트')", "el('h2',(window.InteriorPerson?.named?.()?window.InteriorPerson.address()+\"'s lifestyle\":'Lifestyle')+' and consultation points')"),
+    E("h('div',c?name+'의':name,'fm-name')", "h('div',c?(window.InteriorPerson&&window.InteriorPerson.named&&window.InteriorPerson.named()?name+\"'s\":'Your'):name,'fm-name')"),
+    E("'이 리포트는 '+(c?'고객용':'상담 실장님용')+'입니다. '+(c?", "(c?'This is the customer report. ':'This is the consultant guide. ')+(c?"),
+    // 숫자·이름 뒤에 말이 붙는 곳은 영어 어순으로
+    E("r.name+' 높음'", "r.name+': high'"),
+    E("r.name+' 차이 '+r.gap", "r.name+' gap '+r.gap"),
+    E(".map((x,i)=>(i+1)+'순위 '+x)", ".map((x,i)=>'#'+(i+1)+' '+x)", 2),
+    E("return (i+1)+'순위 '+x;", "return '#'+(i+1)+' '+x;"),
+    E("el('label',i+'순위')", "el('label','Priority '+i)"),
+    E("(window.__autoRank?'공간욕구 분석 상위 '+n.rank+'위':'직접 고른 '+n.rank+'순위')", "(window.__autoRank?'Space desire analysis: top '+n.rank:'Your own choice: priority '+n.rank)"),
+    E("(k+1)+'순위'", "'#'+(k+1)"),
+    E("['공간','고객 응답','확인']", "['공간','고객 응답','Checked']"),
+    E("['항목','고객 입력','확인']", "['항목','고객 입력','Checked']"),
+    // "개"는 다른 화면에서 개수(left)로 쓰여 번역이 겹친다. 여기서는 반려동물 종류다
+    { all: J("['개','고양이','기타']"), rep: J("['Dog','고양이','기타']") },
+    { all: J(".join('·')"), rep: J(".join(', ')") },
+    E("box.querySelector('p').textContent=fmt(d.ts)+'에 이 기기에서 '+(answered?'문항 '+answered+'개까지 답한':'기초 정보를 입력하던')+' 기록이에요.';",
+      "box.querySelector('p').textContent='Saved on this device on '+fmt(d.ts)+': '+(answered?'you had answered '+answered+(answered===1?' question':' questions'):'you were filling in the basics')+'.';"),
   ],
   '404.html': [LANG, css2(''), alt('/en/', '/')],
   'guide/index.html': guide('index'),

@@ -31,8 +31,15 @@ skopos.kr
 ■ 영어판 (/en/)
 - 영어 화면: /en/(홈), /en/skopos_sample_result(샘플 결과지), /en/payment(결제), /en/skopos_premium_quiz(정밀 검사·결과·PDF),
   /en/login(로그인), /en/mypage(마이페이지), /en/terms·/en/privacy(약관·개인정보처리방침), /en/couple(커플 진단),
-  /en/guide/(공간 가이드 목록과 글 5편), /en/404.html(/en/ 아래의 없는 주소에서 보이는 화면).
-  인테리어 화면(/interior-beta, /interior-pay), 업체 화면(/business), 관리자 화면(/admin)은 한국어만 있습니다.
+  /en/guide/(공간 가이드 목록과 글 5편), /en/404.html(/en/ 아래의 없는 주소에서 보이는 화면),
+  /en/interior-beta(인테리어 검사 안내·검사·결과지), /en/interior-pay(인테리어 이용권 결제).
+  업체 화면(/business), 관리자 화면(/admin)은 한국어만 있습니다.
+- 인테리어 검사 엔진(문항·결과지)은 서버 함수 functions/api/interior-beta.js 안의 글입니다. 영어 엔진은 같은 도구로
+  functions/en/api/interior-beta.js 에 만들어지고 /en/api/interior-beta 가 줍니다(_routes.json 에 두 주소가 모두 있어야 합니다).
+  영어 엔진에는 베타 표기가 없고(officialHtml 이 바꿀 것이 없음), 한글로 비교하던 정규식은 i18n/en/patches.cjs 에서 영어 번역에 맞춰 둡니다.
+  엔진의 제목·선택지 번역을 바꾸면 그 정규식도 함께 바꿉니다. tests/en-interior.test.cjs 가 어긋남을 잡습니다.
+- 인테리어 검사는 선택지 글자가 그대로 저장되므로, 저장된 결과와 임시 저장(이 기기)은 검사한 언어의 화면에서만 엽니다.
+  영어로 검사한 결과에는 form_state.lang = "en" 이 들어가고, 다른 언어 화면에서 열면 맞는 화면(/interior-beta ↔ /en/interior-beta)으로 옮겨 갑니다.
 - 영어 화면을 더할 때: tools/build-en.cjs 의 FILES(만들 파일)와 EN_PAGES(영어판이 있는 화면 주소 표)에 넣습니다.
   EN_PAGES 에 있는 화면으로 가는 링크는 영어 화면 안에서 자동으로 영어 주소(/en/…)로 바뀌고, 로그인 뒤 돌아올 주소(?redirect=)도 함께 바뀝니다.
 - 네이버 로그인에서 돌아오는 화면(naver-callback.html)은 네이버에 등록한 주소가 하나라서 영어 사본을 두지 않습니다.
