@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="ko" href="https://skopos.kr/">
 <link rel="alternate" hreflang="en" href="https://skopos.kr/en/">
 <link rel="alternate" hreflang="x-default" href="https://skopos.kr/">
+<script>try{if(/^ko\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');}catch(e){}</script>
 
 
 <meta property="og:type" content="website">
@@ -299,6 +300,10 @@ html[lang="en"] .nav-pill{padding:6px 9px}
 html[lang="en"] .nav-pill-label{font-size:.6rem}
 html[lang="en"] .nav-pill-price{font-size:.66rem}
 }
+
+.lang-hint{display:none;font-size:.8rem;line-height:1.4;margin:0 0 14px}
+.lang-hint a{color:inherit;font-weight:700;text-decoration:underline}
+@media(max-width:520px){html.lang-other .lang-hint{display:block}}
 :root{
   
   
@@ -1100,6 +1105,7 @@ em{font-style:normal}
   </div>
   <div class="hero-inner">
     <div class="fade-up">
+      <p class="lang-hint"><a href="/" hreflang="ko" lang="ko">한국어로 보기 →</a></p>
       <div class="eyebrow"><span class="eyebrow-dot"></span>A taste and desire test built on space psychology</div>
       <div class="hero-badge-wrap">
         <span class="hero-badge-new">✦ NEW</span>

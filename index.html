@@ -23,6 +23,7 @@
 <link rel="alternate" hreflang="ko" href="https://skopos.kr/">
 <link rel="alternate" hreflang="en" href="https://skopos.kr/en/">
 <link rel="alternate" hreflang="x-default" href="https://skopos.kr/">
+<script>try{if(!/^ko\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');}catch(e){}</script>
 
 <!-- ══════════════════════════════════════════
      Open Graph (카카오톡 · 페이스북 공유 미리보기)
@@ -297,6 +298,10 @@
 .lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
 .lang-foot a{color:inherit;text-decoration:underline}
 @media(max-width:520px){.lang-foot{display:block}}
+/* 브라우저 언어가 한국어가 아닌 좁은 화면에서만 보이는 영어판 안내 (머리띠의 전환 링크가 숨겨지는 폭에서 쓴다) */
+.lang-hint{display:none;font-size:.8rem;line-height:1.4;margin:0 0 14px}
+.lang-hint a{color:inherit;font-weight:700;text-decoration:underline}
+@media(max-width:520px){html.lang-other .lang-hint{display:block}}
 :root{
   /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      🎨 로고 컬러 시스템 (SKOPOS 4분할 원형 로고 기반)
@@ -1102,6 +1107,7 @@ em{font-style:normal}
   </div>
   <div class="hero-inner">
     <div class="fade-up">
+      <p class="lang-hint"><a href="/en/" hreflang="en" lang="en">View this page in English →</a></p>
       <div class="eyebrow"><span class="eyebrow-dot"></span>공간심리학 기반 취향 욕구 진단</div>
       <div class="hero-badge-wrap">
         <span class="hero-badge-new">✦ NEW</span>

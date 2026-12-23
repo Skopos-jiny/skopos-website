@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="ko" href="https://skopos.kr/skopos_sample_result">
 <link rel="alternate" hreflang="en" href="https://skopos.kr/en/skopos_sample_result">
 <link rel="alternate" hreflang="x-default" href="https://skopos.kr/skopos_sample_result">
+<script>try{if(/^ko\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');}catch(e){}</script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -52,6 +53,10 @@ html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw
 html[lang="en"] .score-label{white-space:normal;line-height:1.3}
 html[lang="en"] .score-tier{white-space:nowrap}
 html[lang="en"] .nav-cta{white-space:nowrap}
+
+.lang-hint{display:none;font-size:.8rem;line-height:1.4;margin:0 0 14px}
+.lang-hint a{color:inherit;font-weight:700;text-decoration:underline}
+@media(max-width:520px){html.lang-other .lang-hint{display:block}}
 :root{
   --pink:#DC1478;--pink-lt:#FCE4F0;--pink-soft:#FF6B9D;
   --orange:#F0A014;--orange-lt:#FFF3DC;
@@ -588,6 +593,7 @@ h1,h2,h3,p,small,.result-name,.result-desc,.rx-item{word-break:keep-all;overflow
 
 
 <section class="hero">
+  <p class="lang-hint"><a href="/skopos_sample_result" hreflang="ko" lang="ko">한국어로 보기 →</a></p>
   <div class="hero-tag">✦ Full Test sample result</div>
   <h1 class="hero-title">The Full Test report<br><em>looks like this</em></h1>
   <p class="hero-sub">So you can check the structure and format before paying, <br>here is a short sample of the 22-page report.</p>

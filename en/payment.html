@@ -9,6 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Start the Full Test | SKOPOS</title>
 <meta name="robots" content="noindex">
+<script>try{if(/^ko\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');}catch(e){}</script>
 <meta name="description" content="Start the SKOPOS SDTI Full Test (144 questions, 8 areas, PDF report) or the couple test (2 people, 2 reports) from this page.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SKOPOS">
@@ -27,6 +28,10 @@
 @media(max-width:520px){.lang-foot{display:block}}
 /* English version: text runs longer than Korean */
 html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
+
+.lang-hint{display:none;font-size:.8rem;line-height:1.4;margin:0 0 14px}
+.lang-hint a{color:inherit;font-weight:700;text-decoration:underline}
+@media(max-width:520px){html.lang-other .lang-hint{display:block}}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F7F8FC;min-height:100vh;-webkit-font-smoothing:antialiased}
 nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
@@ -157,6 +162,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
   <a class="nav-lang" href="/payment" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
 </nav>
 <div class="container">
+  <p class="lang-hint"><a href="/payment" hreflang="ko" lang="ko">한국어로 보기 →</a></p>
   <div class="steps" id="stepsBar">
     <div class="step active" id="step1"><div class="step-num">1</div><span>Sign in</span></div>
     <div class="step-line"></div>

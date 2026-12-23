@@ -8,6 +8,9 @@ const LOCALE = ['<meta property="og:locale" content="ko_KR">', '<meta property="
 const sw = (enHref, koHref) => ['<a class="nav-lang" href="' + enHref + '" hreflang="en" lang="en" aria-label="English version">EN</a>',
   '<a class="nav-lang" href="' + koHref + '" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>'];
 const foot = (enHref, koHref) => ['<a href="' + enHref + '" hreflang="en" lang="en">English</a>', '<a href="' + koHref + '" hreflang="ko" lang="ko">한국어</a>'];
+// 좁은 화면 안내: 한국어 화면에서는 "브라우저 언어가 한국어가 아닐 때 영어판 안내", 영어 화면에서는 "브라우저 언어가 한국어일 때 한국어판 안내"
+const HINT_JS = ["if(!/^ko\\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');", "if(/^ko\\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');"];
+const hint = (enHref, koHref) => ['<p class="lang-hint"><a href="' + enHref + '" hreflang="en" lang="en">View this page in English →</a></p>', '<p class="lang-hint"><a href="' + koHref + '" hreflang="ko" lang="ko">한국어로 보기 →</a></p>'];
 const OG = { all: 'og-image-v3.jpg', rep: 'og-image-en.jpg' };   // 영어 글자가 들어간 대표 이미지
 const url = (ko, en) => [
   ['<link rel="canonical" href="' + ko + '">', '<link rel="canonical" href="' + en + '">'],
@@ -79,7 +82,7 @@ const EN_MSG = [
   '',
 ].join('\n');
 module.exports = {
-  'index.html': [LANG, TYPO, LOCALE, css(CSS_INDEX), ...url('https://skopos.kr/', 'https://skopos.kr/en/'), sw('/en/', '/'), foot('/en/', '/'), OG,
+  'index.html': [LANG, TYPO, LOCALE, css(CSS_INDEX), ...url('https://skopos.kr/', 'https://skopos.kr/en/'), sw('/en/', '/'), foot('/en/', '/'), HINT_JS, hint('/en/', '/'), OG,
     ['"inLanguage": "ko"', '"inLanguage": "en"'],
     // 검색 엔진용 설명(JSON-LD)의 화면 주소도 영어판 주소로
     ['"url": "https://skopos.kr/skopos_premium_quiz",', '"url": "https://skopos.kr/en/skopos_premium_quiz",'],
@@ -92,8 +95,8 @@ module.exports = {
     ['  <a href="login.html" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0F0F1A 0%,#2a2440 100%)', '  <a href="login.html?redirect=en/" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0F0F1A 0%,#2a2440 100%)'],
     ["      btn.href = 'login.html';", "      btn.href = '/login.html?redirect=en/';"],
   ],
-  'skopos_sample_result.html': [LANG, TYPO, LOCALE, css(CSS_SAMPLE), ...url('https://skopos.kr/skopos_sample_result', 'https://skopos.kr/en/skopos_sample_result'), sw('/en/skopos_sample_result', '/skopos_sample_result'), foot('/en/skopos_sample_result', '/skopos_sample_result'), OG],
-  'payment.html': [LANG, TYPO, css(''), sw('/en/payment', '/payment'), foot('/en/payment', '/payment'), OG,
+  'skopos_sample_result.html': [LANG, TYPO, LOCALE, css(CSS_SAMPLE), ...url('https://skopos.kr/skopos_sample_result', 'https://skopos.kr/en/skopos_sample_result'), sw('/en/skopos_sample_result', '/skopos_sample_result'), foot('/en/skopos_sample_result', '/skopos_sample_result'), HINT_JS, hint('/en/skopos_sample_result', '/skopos_sample_result'), OG],
+  'payment.html': [LANG, TYPO, css(''), sw('/en/payment', '/payment'), foot('/en/payment', '/payment'), HINT_JS, hint('/en/payment', '/payment'), OG,
     // 로그인 뒤 돌아올 주소: 영어판은 주소가 /en/ 아래라서 "/" 를 한 번 더 붙이면 //en/payment 가 된다
     ["redirectTo:window.location.origin+'/'+payReturnPath()", 'redirectTo:window.location.origin+payReturnPath()', 2],
     // 회원가입·비밀번호 찾기 링크: /en/ 아래에서 상대 주소(login.html)는 없는 주소가 되므로 맨 앞 "/" 를 지우지 않는다
@@ -109,7 +112,7 @@ module.exports = {
     ["showAlert('payAlert','결제 검증 실패: '+(result.message||'관리자에게 문의해 주세요'));", "showAlert('payAlert','결제 검증 실패: '+enMsg(result.message,'관리자에게 문의해 주세요'));"],
     ["showPayHold(result.message||'결제 확인을 마치지 못했어요.',impUid);", "showPayHold(enMsg(result.message,'결제 확인을 마치지 못했어요.'),impUid);"],
   ],
-  'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, css(CSS_QUIZ), ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'), foot('/en/skopos_premium_quiz', '/skopos_premium_quiz'), OG,
+  'skopos_premium_quiz.html': [LANG, TYPO, LOCALE, css(CSS_QUIZ), ...url('https://skopos.kr/skopos_premium_quiz', 'https://skopos.kr/en/skopos_premium_quiz'), sw('/en/skopos_premium_quiz', '/skopos_premium_quiz'), foot('/en/skopos_premium_quiz', '/skopos_premium_quiz'), HINT_JS, hint('/en/skopos_premium_quiz', '/skopos_premium_quiz'), OG,
     // 검색 엔진용 설명(JSON-LD)의 화면 주소도 영어판 주소로
     ['"url": "https://skopos.kr/skopos_premium_quiz"', '"url": "https://skopos.kr/en/skopos_premium_quiz"'],
     ['"item": "https://skopos.kr" }', '"item": "https://skopos.kr/en/" }'],

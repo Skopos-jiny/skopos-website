@@ -93,6 +93,20 @@ test('언어 전환 링크가 두 화면에 짝으로 있다', () => {
   }
 });
 
+test('좁은 화면 언어 안내: 브라우저 언어가 화면 언어와 다를 때만 보이게 한 쌍으로 있다', () => {
+  for (const p of PAGES) {
+    const ko = read(p.ko), en = read(p.en);
+    assert.ok(ko.includes("<script>try{if(!/^ko\\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');}catch(e){}</script>"), p.ko + ' 머리의 언어 확인');
+    assert.ok(en.includes("<script>try{if(/^ko\\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');}catch(e){}</script>"), p.en + ' 머리의 언어 확인');
+    assert.ok(ko.includes('<p class="lang-hint"><a href="' + p.enUrl + '" hreflang="en" lang="en">View this page in English →</a></p>'), p.ko + ' 영어판 안내');
+    assert.ok(en.includes('<p class="lang-hint"><a href="' + p.koUrl + '" hreflang="ko" lang="ko">한국어로 보기 →</a></p>'), p.en + ' 한국어판 안내');
+    for (const h of [ko, en]) {
+      assert.match(h, /\.lang-hint\{display:none;/);   // 기본은 숨김
+      assert.match(h, /@media\(max-width:520px\)\{html\.lang-other \.lang-hint\{display:block\}\}/);
+    }
+  }
+});
+
 test('영어 화면의 링크는 영어 화면으로 이어진다', () => {
   const KO_ONLY = new Set(PAGES.flatMap(p => [p.koUrl, p.koUrl + '.html', '/' + p.ko]));
   for (const p of PAGES) {
