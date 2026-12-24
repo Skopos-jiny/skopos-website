@@ -213,8 +213,10 @@ module.exports = {
     ["((r.data&&r.data.message)||'잠시 후 다시 시도해 주세요.')", "enMsg(r.data&&r.data.message,'잠시 후 다시 시도해 주세요.')"],
     ["toast((r.data && r.data.message) || '잠시 후 다시 시도해 주세요.');", "toast(enMsg(r.data && r.data.message, '잠시 후 다시 시도해 주세요.'));"],
   ],
-  'terms.html': [LANG, TYPO, css2(''), alt('/en/terms', '/terms'), LEGAL_NOTE('이용약관', '/terms')],
-  'privacy.html': [LANG, TYPO, css2(''), alt('/en/privacy', '/privacy'), LEGAL_NOTE('개인정보처리방침', '/privacy')],
+  'terms.html': [LANG, TYPO, css2(''), alt('/en/terms', '/terms'), LEGAL_NOTE('이용약관', '/terms'),
+    ['<link rel="canonical" href="https://skopos.kr/terms">', '<link rel="canonical" href="https://skopos.kr/en/terms">']],
+  'privacy.html': [LANG, TYPO, css2(''), alt('/en/privacy', '/privacy'), LEGAL_NOTE('개인정보처리방침', '/privacy'),
+    ['<link rel="canonical" href="https://skopos.kr/privacy">', '<link rel="canonical" href="https://skopos.kr/en/privacy">']],
   'couple.html': [LANG, TYPO, css2(CSS_COUPLE), alt('/en/couple', '/couple'),
     // 날짜: 2026-12-23 꼴로
     { from: 'function today(){', to: "+d.getDate()+'.'; }", rep: "function today(){ return new Date().toLocaleDateString('en-CA'); }" },
