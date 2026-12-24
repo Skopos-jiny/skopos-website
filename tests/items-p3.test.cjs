@@ -92,3 +92,26 @@ test('인테리어 검사 결과지에 베타 기간 안내가 남아 있지 않
   assert.ok(src.includes('조명이 밝은 흰빛이면 집에서도 긴장이 잘 풀리지 않는다.'));
   assert.ok(!src.includes('조명이 너무 밝거나 흰빛이면'));
 });
+
+// ── 결과 화면 (2026-12-24) ──
+test('결제 안내 화면을 지나면 위 메뉴의 가격 표시를 감추고, 결과 화면에서는 마이페이지 링크를 보여 준다', ()=>{
+  assert.match(page,/function show\(id\)\{[^}]*document\.body\.dataset\.screen=id;/);
+  assert.match(page,/body\[data-screen\]:not\(\[data-screen="sp"\]\) \.nav-tag,body\[data-screen\]:not\(\[data-screen="sp"\]\) \.nav-sample\{display:none\}/);
+  assert.match(page,/body\[data-screen="sr"\] \.nav-my\{display:inline-block\}/);
+  assert.match(page,/<a class="nav-my" href="mypage\.html">마이페이지<\/a>/);
+});
+
+test('공유 카드: 한 줄 소개는 유형마다 따로, TOP 3는 숫자 대신 단계 이름', ()=>{
+  const a=page.indexOf('const SHARE_COPY={'), b=page.indexOf('};',a);
+  const ctx2=vm.createContext({});
+  vm.runInContext(constant('TYPES')+page.slice(a,b+2).replace('const SHARE_COPY','globalThis.SHARE_COPY')+'globalThis.ids=TYPES.map(t=>t.id);',ctx2);
+  const copy=JSON.parse(JSON.stringify(ctx2.SHARE_COPY)), ids=JSON.parse(JSON.stringify(ctx2.ids));
+  assert.deepEqual(Object.keys(copy),ids);                       // 10유형 모두, 유형 순서대로
+  assert.equal(new Set(Object.values(copy)).size,10);            // 서로 다른 문장
+  for(const v of Object.values(copy)){ assert.match(v,/^내 공간은 .+ 곳$/); assert.ok([...v].length<=24,v); }
+  assert.ok(!page.includes('const groupCopy'));                  // 그룹 기준 문구는 쓰지 않는다
+  // 두 가지 그리기 방식 모두 숫자(b.val)를 글자로 찍지 않는다
+  assert.ok(!page.includes('ctx.fillText(String(b.val)'));
+  assert.ok(!/text-align:right">\$\{b\.val\}<\/span>/.test(page));
+  assert.equal(page.split('getScoreScale(b.val).label').length-1,2);
+});

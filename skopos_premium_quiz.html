@@ -105,6 +105,10 @@ nav{position:sticky;top:0;left:0;right:0;z-index:200;height:60px;display:flex;al
 .nav-brand span{color:var(--pink)}
 .nav-right{display:flex;align-items:center;gap:8px}
 .nav-tag{font-size:.7rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;padding:4px 12px;border-radius:50px}
+/* 결제 안내 화면(sp)을 지나면 가격 표시와 샘플 링크를 감춘다. 결과 화면(sr)에서는 마이페이지 링크를 보여 준다 */
+body[data-screen]:not([data-screen="sp"]) .nav-tag,body[data-screen]:not([data-screen="sp"]) .nav-sample{display:none}
+.nav-my{display:none;font-size:.78rem;font-weight:700;color:#3D3D5C;text-decoration:none;padding:6px 4px;white-space:nowrap}
+body[data-screen="sr"] .nav-my{display:inline-block}
 
 /* SCREENS */
 .screen{display:none;min-height:100vh;padding:40px 24px 60px}
@@ -1315,7 +1319,8 @@ html{scroll-behavior:smooth}
   <a class="nav-brand" href="index.html">SKO<span>POS</span></a>
   <div class="nav-right">
     <span class="nav-tag">✦ 정밀 진단 ₩29,900</span>
-    <a href="skopos_sample_result.html" style="font-size:.78rem;color:#6B7286;margin-left:8px">결과지 샘플 →</a>
+    <a class="nav-sample" href="skopos_sample_result.html" style="font-size:.78rem;color:#6B7286;margin-left:8px">결과지 샘플 →</a>
+    <a class="nav-my" href="mypage.html">마이페이지</a>
     <a class="nav-lang" href="/en/skopos_premium_quiz" hreflang="en" lang="en" aria-label="English version">EN</a>
   </div>
 </nav>
@@ -3907,7 +3912,7 @@ function bySecScore(type){
     return ia-ib;
   };
 }
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');if(document.body)document.body.dataset.screen=id;window.scrollTo({top:0,behavior:'smooth'});}
 function toast(msg,dur=2800){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
 function trackEvent(n,p){if(typeof gtag!=='undefined')gtag('event',n,p||{});}
 
@@ -5906,6 +5911,21 @@ function renderSpaceImgs(refs,tab){
 
 let _instaCardDataUrl = null; // 캡처된 이미지 dataURL 저장
 
+// 공유 카드의 한 줄 소개. 유형마다 따로 쓴다 (2026-12-24: 그룹 기준 문구는 같은 그룹의 다른 유형에 맞지 않았다)
+const SHARE_COPY={
+  sanctuary_deep:'내 공간은 조용히 나를 회복시키는 곳',
+  nature_forest:'내 공간은 볕과 초록으로 숨이 트이는 곳',
+  nature_earth:'내 공간은 손맛 나는 것들로 온기가 도는 곳',
+  luxe_royal:'내 공간은 일상의 품격을 올리는 곳',
+  luxe_gallery:'내 공간은 좋아하는 것을 골라 보여 주는 곳',
+  artistic_wild:'내 공간은 나다운 색이 또렷하게 드러나는 곳',
+  artistic_indie:'내 공간은 시간과 이야기가 쌓이는 곳',
+  minimal_pure:'내 공간은 덜어낼수록 선명해지는 곳',
+  cozy_hearth:'내 공간은 포근하게 나를 감싸 주는 곳',
+  cozy_family:'내 공간은 함께 머물수록 따뜻해지는 곳',
+};
+function shareCopy(t){ return (t&&SHARE_COPY[t.id]) || '나에게 맞는 공간에는 이유가 있습니다'; }
+
 // 카드 디자인 HTML 생성
 // , 1080×1080 컨테이너 안에 핵심 결과 요약만 압축적으로 표시
 function buildInstaCardHTML(t, scores, userName){
@@ -5933,16 +5953,8 @@ function buildInstaCardHTML(t, scores, userName){
     `<span style="display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 18px;border:1.5px solid rgba(201,169,110,.48);background:rgba(201,169,110,.07);border-radius:999px;font-size:18px;color:#F1D48B;font-weight:800;white-space:nowrap">${cleanText(k)}</span>`
   ).join('');
 
-  const groupCopy={
-    sanctuary:'내 공간은 조용히 나를 회복시키는 곳',
-    nature:'내 공간은 자연스럽게 숨이 트이는 곳',
-    luxe:'내 공간은 일상의 품격을 올리는 곳',
-    artistic:'내 공간은 취향이 또렷하게 드러나는 곳',
-    minimal:'내 공간은 덜어낼수록 선명해지는 곳',
-    cozy:'내 공간은 함께 머물수록 따뜻해지는 곳',
-  };
   const typeName = cleanText(t.plain || t.name || '나의 공간형');
-  const shortCopy = groupCopy[t.group] || '나에게 맞는 공간에는 이유가 있습니다';
+  const shortCopy = shareCopy(t);
   const heroEmoji = t.emoji || '✨';
 
   // 이름 처리 — 입력값이 있으면 "OOO님의", 없으면 "나의"
@@ -6003,7 +6015,7 @@ function buildInstaCardHTML(t, scores, userName){
             <div style="flex:1;height:9px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden">
               <div style="height:100%;width:${b.val}%;background:${b.color};border-radius:4px"></div>
             </div>
-            <span style="font-size:20px;font-weight:900;color:${b.color};width:42px;text-align:right">${b.val}</span>
+            <span style="font-size:15px;font-weight:800;color:${b.color};flex:none;min-width:42px;text-align:right;white-space:nowrap">${getScoreScale(b.val).label}</span>
           </div>
         `).join('')}
       </div>
@@ -6133,7 +6145,7 @@ async function _generateInstaCard(userName){
   // 폰트 로딩 대기 (Pretendard 글자 범위를 미리 받아둠)
   if(document.fonts && document.fonts.load){
     try{
-      const _t = [resultType&&resultType.plain, resultType&&resultType.name, resultType&&resultType.sub, userName, '내 공간은 조용히 나를 회복시키는 곳 자연스럽게 숨이 트이는 일상의 품격을 올리는 취향이 또렷하게 드러나는 덜어낼수록 선명해지는 함께 머물수록 따뜻해지는 나에게 맞는 공간에는 이유가 있습니다 님의 SPACE TYPE 0123456789%'].filter(Boolean).join(' ');
+      const _t = [resultType&&resultType.plain, resultType&&resultType.name, resultType&&resultType.sub, userName, shareCopy(resultType), '나에게 맞는 공간에는 이유가 있습니다 님의 SPACE TYPE 0123456789%', '잔잔한 편 은은한 정도 균형 잡힌 뚜렷한 욕구 매우 강한 욕구'].filter(Boolean).join(' ');
       await document.fonts.load("900 20px 'Pretendard Variable'", _t);
     }catch(e){}
   }
@@ -6219,16 +6231,8 @@ async function _renderInstaCardCanvas(t, scores, userName){
 
   const keys = ((t.keys&&t.keys.length)?t.keys:['포근함','자연소재','회복']).slice(0,3).map(cleanText);
 
-  const groupCopy = {
-    sanctuary:'내 공간은 조용히 나를 회복시키는 곳',
-    nature:'내 공간은 자연스럽게 숨이 트이는 곳',
-    luxe:'내 공간은 일상의 품격을 올리는 곳',
-    artistic:'내 공간은 취향이 또렷하게 드러나는 곳',
-    minimal:'내 공간은 덜어낼수록 선명해지는 곳',
-    cozy:'내 공간은 함께 머물수록 따뜻해지는 곳',
-  };
   const typeName = cleanText(t.plain || t.name || '나의 공간형');
-  const shortCopy = groupCopy[t.group] || '나에게 맞는 공간에는 이유가 있습니다';
+  const shortCopy = shareCopy(t);
   const heroEmoji = t.emoji || '✨';
   const cleanName = cleanText(userName).slice(0, 12);
   const personLabel = cleanName ? `${cleanName}님의 SPACE TYPE` : 'MY SPACE TYPE';
@@ -6484,8 +6488,13 @@ async function _renderInstaCardCanvas(t, scores, userName){
     ctx.fillStyle = '#fff';
     ctx.fillText(b.label, cardX + 62, rowY);
     // 바 배경 (영역 이름이 가장 긴 '빛·소리·촉감 민감도'도 잘리지 않게 자리를 둔다)
-    const barX = cardX + 262;
-    const barW = cardW - 262 - 80;
+    // 오른쪽에는 숫자 대신 결과 화면과 같은 단계 이름을 쓴다. 가장 긴 이름의 너비만큼 자리를 비운다.
+    ctx.font = `900 18px ${FONT_KR}`;
+    const nameW = Math.max(...top3.map(x=>ctx.measureText(x.label).width));
+    ctx.font = `800 15px ${FONT_KR}`;
+    const lvW = Math.max(...top3.map(x=>ctx.measureText(getScoreScale(x.val).label).width));
+    const barX = Math.max(cardX + 262, cardX + 62 + nameW + 18);
+    const barW = Math.max(120, cardX + cardW - 26 - lvW - 18 - barX);
     const barH = 9;
     ctx.fillStyle = 'rgba(255,255,255,0.09)';
     _drawRoundRect(ctx, barX, rowY - barH/2, barW, barH, 999);
@@ -6494,11 +6503,11 @@ async function _renderInstaCardCanvas(t, scores, userName){
     ctx.fillStyle = b.color;
     _drawRoundRect(ctx, barX, rowY - barH/2, barW * (b.val/100), barH, 999);
     ctx.fill();
-    // 점수
-    ctx.font = `900 20px ${FONT_KR}`;
+    // 단계 이름 (결과 화면과 PDF도 숫자 없이 단계로 보여 준다)
+    ctx.font = `800 15px ${FONT_KR}`;
     ctx.textAlign = 'right';
     ctx.fillStyle = b.color;
-    ctx.fillText(String(b.val), cardX + cardW - 26, rowY);
+    ctx.fillText(getScoreScale(b.val).label, cardX + cardW - 26, rowY);
   }
 
   // ══════ 14. 하단 디바이더 ══════

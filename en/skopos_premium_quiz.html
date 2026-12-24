@@ -116,6 +116,10 @@ nav{position:sticky;top:0;left:0;right:0;z-index:200;height:60px;display:flex;al
 .nav-right{display:flex;align-items:center;gap:8px}
 .nav-tag{font-size:.7rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;padding:4px 12px;border-radius:50px}
 
+body[data-screen]:not([data-screen="sp"]) .nav-tag,body[data-screen]:not([data-screen="sp"]) .nav-sample{display:none}
+.nav-my{display:none;font-size:.78rem;font-weight:700;color:#3D3D5C;text-decoration:none;padding:6px 4px;white-space:nowrap}
+body[data-screen="sr"] .nav-my{display:inline-block}
+
 /* SCREENS */
 .screen{display:none;min-height:100vh;padding:40px 24px 60px}
 .screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -1325,7 +1329,8 @@ html{scroll-behavior:smooth}
   <a class="nav-brand" href="/en/">SKO<span>POS</span></a>
   <div class="nav-right">
     <span class="nav-tag">✦ Full Test ₩29,900</span>
-    <a href="/en/skopos_sample_result" style="font-size:.78rem;color:#6B7286;margin-left:8px">Sample →</a>
+    <a class="nav-sample" href="/en/skopos_sample_result" style="font-size:.78rem;color:#6B7286;margin-left:8px">Sample →</a>
+    <a class="nav-my" href="/en/mypage">My Page</a>
     <a class="nav-lang" href="/skopos_premium_quiz" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
   </div>
 </nav>
@@ -3871,7 +3876,7 @@ function bySecScore(type){
     return ia-ib;
   };
 }
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');if(document.body)document.body.dataset.screen=id;window.scrollTo({top:0,behavior:'smooth'});}
 function toast(msg,dur=2800){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
 function trackEvent(n,p){if(typeof gtag!=='undefined')gtag('event',n,p||{});}
 
@@ -5877,6 +5882,21 @@ function renderSpaceImgs(refs,tab){
 let _instaCardDataUrl = null; 
 
 
+const SHARE_COPY={
+  sanctuary_deep:'My space is where I quietly recover',
+  nature_forest:'My space is where sunlight and greenery let me breathe',
+  nature_earth:'My space is where handmade things bring warmth',
+  luxe_royal:'My space is where everyday life gains class',
+  luxe_gallery:'My space is where I choose and show what I love',
+  artistic_wild:'My space is where my own colors show clearly',
+  artistic_indie:'My space is where time and stories build up',
+  minimal_pure:'My space is where less makes things clearer',
+  cozy_hearth:'My space is where I am wrapped in comfort',
+  cozy_family:'My space is where staying together makes it warmer',
+};
+function shareCopy(t){ return (t&&SHARE_COPY[t.id]) || 'There is a reason a space fits you'; }
+
+
 
 function buildInstaCardHTML(t, scores, userName){
   const secColors=['#E91E8C','#FF9800','#7CB342','#29B6F6','#AB47BC','#FF7043','#26A69A','#5C6BC0'];
@@ -5903,16 +5923,8 @@ function buildInstaCardHTML(t, scores, userName){
     `<span style="display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 18px;border:1.5px solid rgba(201,169,110,.48);background:rgba(201,169,110,.07);border-radius:999px;font-size:18px;color:#F1D48B;font-weight:800;white-space:nowrap">${cleanText(k)}</span>`
   ).join('');
 
-  const groupCopy={
-    sanctuary:'My space is where I quietly recover',
-    nature:'My space is where I breathe easily',
-    luxe:'My space is where everyday life gains class',
-    artistic:'My space is where my taste shows clearly',
-    minimal:'My space is where less makes things clearer',
-    cozy:'My space is where staying together makes it warmer',
-  };
   const typeName = cleanText(t.plain || t.name || 'My space type');
-  const shortCopy = groupCopy[t.group] || 'There is a reason a space fits you';
+  const shortCopy = shareCopy(t);
   const heroEmoji = t.emoji || '✨';
 
   
@@ -5973,7 +5985,7 @@ function buildInstaCardHTML(t, scores, userName){
             <div style="flex:1;height:9px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden">
               <div style="height:100%;width:${b.val}%;background:${b.color};border-radius:4px"></div>
             </div>
-            <span style="font-size:20px;font-weight:900;color:${b.color};width:42px;text-align:right">${b.val}</span>
+            <span style="font-size:15px;font-weight:800;color:${b.color};flex:none;min-width:42px;text-align:right;white-space:nowrap">${getScoreScale(b.val).label}</span>
           </div>
         `).join('')}
       </div>
@@ -6102,7 +6114,7 @@ async function _generateInstaCard(userName){
   
   if(document.fonts && document.fonts.load){
     try{
-      const _t = [resultType&&resultType.plain, resultType&&resultType.name, resultType&&resultType.sub, userName, 'My space is where I quietly recover breathe easily everyday life gains class my taste shows clearly less makes things clearer staying together makes it warmer There is a reason a space fits you \'s SPACE TYPE ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789%'].filter(Boolean).join(' ');
+      const _t = [resultType&&resultType.plain, resultType&&resultType.name, resultType&&resultType.sub, userName, shareCopy(resultType), 'There is a reason a space fits you \'s SPACE TYPE ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789%', 'Low-key Mild Balanced Clear Very strong'].filter(Boolean).join(' ');
       await document.fonts.load("900 20px 'Pretendard Variable'", _t);
     }catch(e){}
   }
@@ -6188,16 +6200,8 @@ async function _renderInstaCardCanvas(t, scores, userName){
 
   const keys = ((t.keys&&t.keys.length)?t.keys:['Coziness','Natural materials','Recovery']).slice(0,3).map(cleanText);
 
-  const groupCopy = {
-    sanctuary:'My space is where I quietly recover',
-    nature:'My space is where I breathe easily',
-    luxe:'My space is where everyday life gains class',
-    artistic:'My space is where my taste shows clearly',
-    minimal:'My space is where less makes things clearer',
-    cozy:'My space is where staying together makes it warmer',
-  };
   const typeName = cleanText(t.plain || t.name || 'My space type');
-  const shortCopy = groupCopy[t.group] || 'There is a reason a space fits you';
+  const shortCopy = shareCopy(t);
   const heroEmoji = t.emoji || '✨';
   const cleanName = cleanText(userName).slice(0, 12);
   const personLabel = cleanName ? `${cleanName}'s SPACE TYPE` : 'MY SPACE TYPE';
@@ -6453,8 +6457,13 @@ async function _renderInstaCardCanvas(t, scores, userName){
     ctx.fillStyle = '#fff';
     ctx.fillText(b.label, cardX + 62, rowY);
     
-    const barX = cardX + 262;
-    const barW = cardW - 262 - 80;
+    
+    ctx.font = `900 18px ${FONT_KR}`;
+    const nameW = Math.max(...top3.map(x=>ctx.measureText(x.label).width));
+    ctx.font = `800 15px ${FONT_KR}`;
+    const lvW = Math.max(...top3.map(x=>ctx.measureText(getScoreScale(x.val).label).width));
+    const barX = Math.max(cardX + 262, cardX + 62 + nameW + 18);
+    const barW = Math.max(120, cardX + cardW - 26 - lvW - 18 - barX);
     const barH = 9;
     ctx.fillStyle = 'rgba(255,255,255,0.09)';
     _drawRoundRect(ctx, barX, rowY - barH/2, barW, barH, 999);
@@ -6464,10 +6473,10 @@ async function _renderInstaCardCanvas(t, scores, userName){
     _drawRoundRect(ctx, barX, rowY - barH/2, barW * (b.val/100), barH, 999);
     ctx.fill();
     
-    ctx.font = `900 20px ${FONT_KR}`;
+    ctx.font = `800 15px ${FONT_KR}`;
     ctx.textAlign = 'right';
     ctx.fillStyle = b.color;
-    ctx.fillText(String(b.val), cardX + cardW - 26, rowY);
+    ctx.fillText(getScoreScale(b.val).label, cardX + cardW - 26, rowY);
   }
 
   
