@@ -71,3 +71,24 @@ test('판정 재료: 문항 내용과 어긋나던 5곳', ()=>{
   assert.deepEqual(Q(125).keys.A,{identity:2});                          // 정돈과 무관
   assert.deepEqual(Q(142).keys.A,{restore:2,sensory_low:1});             // 자기표현이 아니라 자극 민감도
 });
+
+// ── 같은 날 함께 고친 문구 (2026-12-24) ──
+test('"정식 등록 검사 도구"와 "사기 전"이 고객이 보는 화면에 남아 있지 않다', ()=>{
+  const root=path.join(__dirname,'..');
+  // 종료한 기초 검사 화면(skopos_quiz.html)의 첫 화면 글은 열리지 않는 화면이라 "사기 전" 점검에서 뺀다
+  const files=['index.html','payment.html','couple.html','skopos_premium_quiz.html','skopos_sample_result.html','interior-beta.html','interior-pay.html','mypage.html','login.html','guide/moving-furniture-order.html','functions/api/interior-beta.js'];
+  for(const f of files){
+    const s=fs.readFileSync(path.join(root,f),'utf8');
+    assert.ok(!/정식 등록/.test(s),f+': 저작권 등록은 검사의 타당성을 평가하는 절차가 아니므로 "정식 등록 검사 도구"라고 쓰지 않는다');
+    assert.ok(!/사기 전/.test(s),f+': "구매하기 전", "구매 전"으로 쓴다');
+  }
+  assert.ok(!/정식 등록/.test(fs.readFileSync(path.join(root,'skopos_quiz.html'),'utf8')));
+});
+
+test('인테리어 검사 결과지에 베타 기간 안내가 남아 있지 않고, 첫 문항에 "너무"가 없다', ()=>{
+  const src=fs.readFileSync(path.join(__dirname,'..','functions','api','interior-beta.js'),'utf8');
+  assert.ok(!src.includes('베타 기간에는 단계 기준값'));
+  assert.ok(src.includes('단계 기준값은 응답이 쌓이는 대로 다듬어 갑니다.'));
+  assert.ok(src.includes('조명이 밝은 흰빛이면 집에서도 긴장이 잘 풀리지 않는다.'));
+  assert.ok(!src.includes('조명이 너무 밝거나 흰빛이면'));
+});

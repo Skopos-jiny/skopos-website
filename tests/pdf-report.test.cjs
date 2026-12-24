@@ -71,7 +71,7 @@ test('22쪽: 검사의 성격과 한계, 참고한 연구', ()=>{
 test('예전 21쪽(컬러 팔레트, 궁합, 체크리스트)의 내용은 17쪽, 18쪽, 20쪽으로 옮겼다', ()=>{
   assert.ok(!pdf.includes('const p5Html'));
   const fit=between('const p4Html = `','let c4 = makeContainer(p4Html);'); assert.match(fit,/나의 공간 컬러 팔레트/); assert.match(fit,/\$\{paletteHtml\}/);
-  const price=between('const p8Html = `','let c8 = makeContainer(p8Html);'); assert.match(price,/사기 전에 한 번 더 보는 체크리스트/);
+  const price=between('const p8Html = `','let c8 = makeContainer(p8Html);'); assert.match(price,/구매하기 전에 한 번 더 보는 체크리스트/);
   const together=between('const pTogetherHtml = `','let cN6 = makeContainer(pTogetherHtml);'); assert.match(together,/함께 사는 분도 검사해 보세요/);
 });
 
