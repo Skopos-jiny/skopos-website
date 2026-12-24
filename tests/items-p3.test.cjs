@@ -115,3 +115,45 @@ test('공유 카드: 한 줄 소개는 유형마다 따로, TOP 3는 숫자 대�
   assert.ok(!/text-align:right">\$\{b\.val\}<\/span>/.test(page));
   assert.equal(page.split('getScoreScale(b.val).label').length-1,2);
 });
+
+// ── 유형 기준 팔레트, 가격대별 추천, 계절 가이드 (2026-12-24) ──
+test('그룹 기준 값이 유형 키워드와 맞지 않던 곳은 유형 기준 값을 쓴다', ()=>{
+  const obj=n=>{let a=page.indexOf('const '+n+'={');if(a<0)a=page.indexOf('const '+n+' = {');assert.ok(a>=0,n);return page.slice(a,page.indexOf('\n};',a)+3);};
+  const fn=n=>{const a=page.indexOf('function '+n+'(');assert.ok(a>=0,n);return page.slice(a,page.indexOf('\n',a)+1);};
+  const gtf=page.slice(page.indexOf('function getTypeField('),page.indexOf('// 안전한 avoid 데이터 조회'));
+  const c=vm.createContext({});
+  vm.runInContext(constant('TYPES')+obj('FALLBACK_BY_GROUP')+obj('TYPE_GUIDE')+obj('GROUP_BUDGET_GUIDE')+obj('GROUP_SEASONAL')+obj('TYPE_PALETTE')+obj('TYPE_BUDGET_GUIDE')+obj('TYPE_SEASONAL')+
+    gtf+fn('typeBudgetGuide')+fn('typeSeasonal')+
+    'globalThis.api={TYPES,FALLBACK_BY_GROUP,GROUP_BUDGET_GUIDE,GROUP_SEASONAL,TYPE_PALETTE,TYPE_BUDGET_GUIDE,TYPE_SEASONAL,getTypeField,typeBudgetGuide,typeSeasonal};',c);
+  const A=c.api, T=id=>A.TYPES.find(t=>t.id===id), plain=x=>JSON.parse(JSON.stringify(x));
+  // 팔레트: 세 유형만 따로, 나머지는 그룹 팔레트
+  assert.deepEqual(Object.keys(plain(A.TYPE_PALETTE)).sort(),['artistic_indie','luxe_gallery','nature_earth']);
+  for(const t of A.TYPES){
+    const p=plain(A.getTypeField(t,'palette'));
+    assert.equal(p.length,5,t.id); for(const hex of p) assert.match(hex,/^#[0-9A-F]{6}$/,t.id+' '+hex);
+    const own=A.TYPE_PALETTE[t.id];
+    assert.deepEqual(p,plain(own||A.FALLBACK_BY_GROUP[t.group].palette),t.id);
+  }
+  assert.notDeepEqual(plain(A.getTypeField(T('nature_earth'),'palette')),plain(A.getTypeField(T('nature_forest'),'palette')));
+  // 가격대별 추천과 계절 가이드: 핸드메이드 감성형만 따로
+  assert.deepEqual(Object.keys(plain(A.TYPE_BUDGET_GUIDE)),['nature_earth']);
+  assert.deepEqual(Object.keys(plain(A.TYPE_SEASONAL)),['nature_earth']);
+  for(const t of A.TYPES){
+    const own=t.id==='nature_earth';
+    assert.equal(A.typeBudgetGuide(t)===(own?A.TYPE_BUDGET_GUIDE[t.id]:A.GROUP_BUDGET_GUIDE[t.group]),true,t.id+' 가격대별 추천');
+    assert.equal(A.typeSeasonal(t)===(own?A.TYPE_SEASONAL[t.id]:A.GROUP_SEASONAL[t.group]),true,t.id+' 계절 가이드');
+  }
+  const bg=plain(A.TYPE_BUDGET_GUIDE.nature_earth), grp=plain(A.GROUP_BUDGET_GUIDE.nature);
+  assert.deepEqual(bg.map(x=>[x.tier,x.price,x.color]),grp.map(x=>[x.tier,x.price,x.color]));   // 단계 이름, 가격대, 색은 그룹 기준과 같다
+  for(const x of bg){ assert.equal(x.items.length,3,x.tier); }
+  const se=plain(A.TYPE_SEASONAL.nature_earth);
+  assert.deepEqual(Object.keys(se),['spring','summer','autumn','winter']);
+  for(const k of Object.keys(se)){ assert.ok(se[k].keyword&&se[k].shift,k); assert.equal(se[k].actions.length,3,k); for(const a of se[k].actions) assert.ok(a.icon&&a.title&&a.desc,k); }
+  // 식물 중심 글이 아니다 (그룹 기준 글이 초록 충전형에 맞춰져 있던 것이 문제였다). 줄표도 쓰지 않는다
+  const txt=JSON.stringify(bg)+JSON.stringify(se);
+  assert.doesNotMatch(txt,/식물|분갈이|허브|몬스테라/);
+  assert.doesNotMatch(txt,/[\u2014\u2013]/);
+  // 쓰는 곳 네 곳이 모두 유형 기준 함수를 거친다
+  assert.ok(!/GROUP_SEASONAL\[t\.group\]/.test(page.replace(fn('typeSeasonal'),'')));
+  assert.ok(!/GROUP_BUDGET_GUIDE\[t\.group\]/.test(page.replace(fn('typeBudgetGuide'),'')));
+});

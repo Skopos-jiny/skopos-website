@@ -2677,6 +2677,8 @@ function getTypeField(type, field){
   // 2순위: 유형 기준 안내 (예산 비율, 공간별 추천)
   const typeGuide = (typeof TYPE_GUIDE!=='undefined') && TYPE_GUIDE[type.id];
   if(typeGuide && typeGuide[field]) return typeGuide[field];
+  // 2-1순위: 유형 기준 팔레트 (그룹 팔레트가 유형의 키워드와 맞지 않는 유형만)
+  if(field==='palette' && (typeof TYPE_PALETTE!=='undefined') && TYPE_PALETTE[type.id]) return TYPE_PALETTE[type.id];
   // 3순위: 그룹 폴백
   const groupFallback = FALLBACK_BY_GROUP[type.group];
   if(groupFallback && groupFallback[field]) return groupFallback[field];
@@ -3356,7 +3358,7 @@ const GROUP_ACTION_PLAN={
 // 유형 기준 안내 (2026-12-22)
 // 한 그룹에 유형이 둘인 경우, 그룹 기준 안내(GROUP_INSIGHTS, GROUP_ACTION_PLAN, FALLBACK_BY_GROUP)는 한쪽 유형에 맞춰 쓰여 있었다.
 // 아래 4유형은 좋은 점·챙길 점·의외의 팁, 30/60/90일 플랜, 예산 비율, 공간별 추천을 유형 기준으로 따로 둔다.
-// 여기에 없는 유형과 항목(가격대별 추천, 계절 가이드, 컬러 팔레트, 궁합)은 그룹 기준 안내를 쓴다.
+// 여기에 없는 유형과 항목(궁합 등)은 그룹 기준 안내를 쓴다. 팔레트, 가격대별 추천, 계절 가이드는 아래 TYPE_PALETTE, TYPE_BUDGET_GUIDE, TYPE_SEASONAL 에 유형 기준 값이 있으면 그것을 쓴다.
 // ═══════════════════════════════════════════════════════
 const TYPE_GUIDE={
   nature_earth:{
@@ -3439,6 +3441,69 @@ const TYPE_GUIDE={
 // 유형 기준 안내가 있으면 그것을, 없으면 그룹 기준 안내를 쓴다
 function typeInsights(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.insights) || (t&&GROUP_INSIGHTS[t.group]) || null; }
 function typePlan(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.plan) || (t&&GROUP_ACTION_PLAN[t.group]) || null; }
+
+// ═══════════════════════════════════════════════════════
+// 유형 기준 팔레트, 가격대별 추천, 계절 가이드 (2026-12-24)
+// 그룹 기준 값이 유형의 키워드와 맞지 않는 곳만 따로 둔다.
+//  - 팔레트: 핸드메이드 감성형(키워드는 테라코타·머드 컬러인데 그룹 팔레트는 초록), 갤러리 큐레이터형(모노크롬인데 금빛·갈색),
+//            빈티지 스토리형(손때 묻은 색인데 선명한 원색 계열)
+//  - 가격대별 추천, 계절 가이드: 핸드메이드 감성형 (그룹 기준은 식물 중심이라 초록 충전형에 맞는 글이었다)
+// ═══════════════════════════════════════════════════════
+const TYPE_PALETTE={
+  nature_earth:['#F4EDE3','#D8C3A5','#C4704F','#8A5A44','#4A3528'],
+  luxe_gallery:['#FAFAF7','#D9D6CF','#8C8C88','#2B2B2E','#B08D57'],
+  artistic_indie:['#F2E8D5','#C9A66B','#A0522D','#5E6B4E','#3B2A22'],
+};
+const TYPE_BUDGET_GUIDE={
+  nature_earth:[
+    {tier:'가볍게 시작',price:'1만~3만 원',color:'#7CB342',items:['매일 쓰는 핸드메이드 머그잔 또는 밥그릇 1점','나무 수저 세트 또는 원목 도마','황마로 짠 컵받침·냄비 받침']},
+    {tier:'집 분위기 바꾸기',price:'5만~15만 원',color:'#29B6F6',items:['공방에서 만든 접시·그릇 세트','손으로 엮은 바구니 2~3개','린넨 식탁보 또는 면 쿠션 커버']},
+    {tier:'눈에 보이는 변화',price:'20만~50만 원',color:'#FF9800',items:['거실용 황마·울 러그','원목 사이드 테이블 또는 스툴','한지 갓이나 도자기 갓을 쓴 스탠드 조명']},
+    {tier:'오래 쓰는 투자',price:'100만 원~',color:'#E91E8C',items:['공방에서 만든 원목 식탁','원목 그릇장 또는 수납장','린넨·면 패브릭 소파']},
+  ],
+};
+const TYPE_SEASONAL={
+  nature_earth:{
+    spring:{
+      keyword:'가볍게 바꿔 입는 계절',
+      shift:'두꺼운 천을 걷어 내고, 밝은 흙빛과 가벼운 소재로 집의 옷을 갈아입히는 때예요.',
+      actions:[
+        {icon:'🧺',title:'천을 가벼운 것으로',desc:'울 담요와 두꺼운 깔개는 넣어 두고, 린넨 커버와 얇은 면 러그로 바꿔 보세요. 색은 밝은 모래빛이나 오트밀색이 잘 어울려요.'},
+        {icon:'🏺',title:'그릇장 다시 차리기',desc:'겨울 동안 쓴 묵직한 그릇은 안쪽으로, 밝은 유약의 접시와 유리잔은 앞쪽으로 옮겨 보세요. 새로 사지 않아도 식탁 분위기가 달라져요.'},
+        {icon:'🌿',title:'도자기 화병에 가지 하나',desc:'손으로 빚은 화병에 꽃이나 나뭇가지 하나만 꽂아 두세요. 이 유형에게는 꽃의 양보다 화병의 질감이 더 중요해요.'},
+      ],
+    },
+    summer:{
+      keyword:'시원한 감촉의 계절',
+      shift:'살에 닿는 소재를 시원한 것으로 바꾸면, 냉방을 덜 해도 집이 한결 가볍게 느껴져요.',
+      actions:[
+        {icon:'🎋',title:'대자리와 왕골 방석',desc:'소파나 바닥에 대나무 자리와 왕골 방석을 깔아 보세요. 손으로 엮은 결이 보이는 것이 이 유형에게 잘 맞아요.'},
+        {icon:'🥣',title:'유리와 흰 도자기 그릇',desc:'여름 식탁에는 두꺼운 흙빛 그릇 대신 맑은 유리와 흰 도자기를 꺼내 보세요. 보기만 해도 시원해요.'},
+        {icon:'🪟',title:'얇은 린넨 커튼',desc:'빛이 비치는 얇은 린넨이나 모시 커튼으로 바꿔 보세요. 바람에 움직이는 천의 결이 집 안 분위기를 만들어 줘요.'},
+      ],
+    },
+    autumn:{
+      keyword:'흙빛이 깊어지는 계절',
+      shift:'일 년 중 가장 이 유형다운 계절이에요. 흙으로 구운 그릇, 나무, 울처럼 따뜻한 소재가 제자리를 찾는 때입니다.',
+      actions:[
+        {icon:'🍂',title:'흙빛 그릇과 나무 쟁반',desc:'짙은 유약의 그릇, 토분, 나무 쟁반을 눈에 보이는 곳으로 꺼내 보세요.'},
+        {icon:'🧶',title:'울 담요와 손뜨개 쿠션',desc:'소파에 울 담요 하나, 손으로 뜬 쿠션 하나를 더해 보세요. 수를 늘리기보다 감촉이 좋은 것 하나가 좋아요.'},
+        {icon:'🛠️',title:'공방 수업 하나',desc:'도자기, 목공, 뜨개 가운데 하나를 골라 하루 수업을 들어 보세요. 직접 만든 물건 하나가 집에서 가장 아끼는 물건이 될 수 있어요.'},
+      ],
+    },
+    winter:{
+      keyword:'손에 쥐는 온기',
+      shift:'밖이 차가울수록 손에 닿는 온기가 중요해져요. 불빛과 감촉을 따뜻하게 맞추는 계절입니다.',
+      actions:[
+        {icon:'🍵',title:'두툼한 찻잔과 주전자',desc:'손에 쥐면 따뜻한 두툼한 도자기 잔을 가까이 두세요. 차를 내리는 시간이 겨울의 쉬는 시간이 돼요.'},
+        {icon:'🕯️',title:'한지 갓이나 도자기 갓 조명',desc:'빛이 은은하게 비치는 한지 갓, 도자기 갓 조명을 켜 두면 차가운 벽이 따뜻해 보여요.'},
+        {icon:'🧦',title:'바닥에 한 겹 더',desc:'러그 위에 작은 울 깔개나 양모 방석을 겹쳐 보세요. 발이 닿는 자리가 따뜻해지면 집 전체가 포근하게 느껴져요.'},
+      ],
+    },
+  },
+};
+function typeBudgetGuide(t){ return (t&&TYPE_BUDGET_GUIDE[t.id]) || (t&&GROUP_BUDGET_GUIDE[t.group]) || null; }
+function typeSeasonal(t){ return (t&&TYPE_SEASONAL[t.id]) || (t&&GROUP_SEASONAL[t.group]) || null; }
 
 // ═══════════════════════════════════════════════════════
 // 계절별 공간 변화 가이드 — 6개 그룹 × 4계절
@@ -5412,7 +5477,7 @@ function renderResult(t,scores){
     })()}
 
     ${(()=>{
-      const seasonal = (typeof GROUP_SEASONAL !== 'undefined') && GROUP_SEASONAL[t.group];
+      const seasonal = typeSeasonal(t);
       if(!seasonal) return '';
       const SEASONS = [
         {id:'spring', label:'봄',   icon:'🌸', months:[3,4,5]},
@@ -5503,7 +5568,7 @@ function renderResult(t,scores){
     </div>
 
     ${(()=>{
-      const guide = (typeof GROUP_BUDGET_GUIDE!=='undefined') && GROUP_BUDGET_GUIDE[t.group];
+      const guide = typeBudgetGuide(t);
       if(!guide) return '';
       return `<div class="analysis-block" data-anchor id="sec-shopping" data-toc-label="가격대별 추천">
         <div class="ab-tag">🛒 가격대별 추천</div>
@@ -7683,7 +7748,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 7 , 🆕 계절별 공간 변화 가이드 (4계절 한 페이지)
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const seasonalData = (typeof GROUP_SEASONAL !== 'undefined') && GROUP_SEASONAL[t.group];
+    const seasonalData = typeSeasonal(t);
     if(seasonalData){
       const SEASONS_PDF = [
         {id:'spring', label:'봄',   icon:'🌸', color:'#DC1478'},
@@ -7802,7 +7867,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PAGE 8 , 🆕 예산대별 쇼핑 가이드
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const shoppingData = (typeof GROUP_BUDGET_GUIDE !== 'undefined') && GROUP_BUDGET_GUIDE[t.group];
+    const shoppingData = typeBudgetGuide(t);
     if(shoppingData){
       const tiersHtml = shoppingData.map(g=>`
         <div class="pdf-shopping-card" style="--tier-color:#DC1478">

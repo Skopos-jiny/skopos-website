@@ -2688,6 +2688,8 @@ function getTypeField(type, field){
   const typeGuide = (typeof TYPE_GUIDE!=='undefined') && TYPE_GUIDE[type.id];
   if(typeGuide && typeGuide[field]) return typeGuide[field];
   
+  if(field==='palette' && (typeof TYPE_PALETTE!=='undefined') && TYPE_PALETTE[type.id]) return TYPE_PALETTE[type.id];
+  
   const groupFallback = FALLBACK_BY_GROUP[type.group];
   if(groupFallback && groupFallback[field]) return groupFallback[field];
   
@@ -3449,6 +3451,69 @@ const TYPE_GUIDE={
 
 function typeInsights(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.insights) || (t&&GROUP_INSIGHTS[t.group]) || null; }
 function typePlan(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.plan) || (t&&GROUP_ACTION_PLAN[t.group]) || null; }
+
+// ═══════════════════════════════════════════════════════
+
+
+
+
+
+// ═══════════════════════════════════════════════════════
+const TYPE_PALETTE={
+  nature_earth:['#F4EDE3','#D8C3A5','#C4704F','#8A5A44','#4A3528'],
+  luxe_gallery:['#FAFAF7','#D9D6CF','#8C8C88','#2B2B2E','#B08D57'],
+  artistic_indie:['#F2E8D5','#C9A66B','#A0522D','#5E6B4E','#3B2A22'],
+};
+const TYPE_BUDGET_GUIDE={
+  nature_earth:[
+    {tier:'Easy start',price:'₩10,000 to ₩30,000',color:'#7CB342',items:['One handmade mug or rice bowl for everyday use','A wooden spoon and chopstick set, or a solid wood cutting board','Woven jute coasters and trivets']},
+    {tier:'Change the mood of your home',price:'₩50,000 to ₩150,000',color:'#29B6F6',items:['A set of plates and bowls made in a craft studio','2 or 3 hand-woven baskets','A linen tablecloth or cotton cushion covers']},
+    {tier:'Visible change',price:'₩200,000 to ₩500,000',color:'#FF9800',items:['A jute or wool rug for the living room','A solid wood side table or stool','A floor or table lamp with a hanji paper or ceramic shade']},
+    {tier:'Long-term investment',price:'₩1,000,000 and up',color:'#E91E8C',items:['A solid wood dining table made in a workshop','A solid wood dish cabinet or storage cabinet','A linen or cotton fabric sofa']},
+  ],
+};
+const TYPE_SEASONAL={
+  nature_earth:{
+    spring:{
+      keyword:'The season to change into something lighter',
+      shift:'This is the time to take away heavy fabrics and dress your home in light earth tones and lighter materials.',
+      actions:[
+        {icon:'🧺',title:'Switch to lighter fabrics',desc:'Put away wool throws and thick mats, and switch to linen covers and a thin cotton rug. Light sand or oatmeal colors work well.'},
+        {icon:'🏺',title:'Rearrange the dish cabinet',desc:'Move the heavy dishes you used over winter to the back, and bring light-glazed plates and glasses to the front. The table feels different without buying anything new.'},
+        {icon:'🌿',title:'One branch in a ceramic vase',desc:'Put a single flower or branch in a hand-shaped vase. For this type, the texture of the vase matters more than the number of flowers.'},
+      ],
+    },
+    summer:{
+      keyword:'The season of cool textures',
+      shift:'When the materials that touch your skin are cool ones, your home feels lighter even with less air conditioning.',
+      actions:[
+        {icon:'🎋',title:'A bamboo mat and rush cushions',desc:'Lay a bamboo mat and rush cushions on the sofa or the floor. Pieces where you can see the hand-woven grain suit this type well.'},
+        {icon:'🥣',title:'Glass and white ceramic dishes',desc:'For the summer table, bring out clear glass and white ceramics instead of thick earth-toned dishes. Just looking at them feels cool.'},
+        {icon:'🪟',title:'Thin linen curtains',desc:'Switch to thin linen or ramie curtains that let the light through. The fabric moving in the breeze sets the mood of the room.'},
+      ],
+    },
+    autumn:{
+      keyword:'The season when earth tones deepen',
+      shift:'This is the season that suits this type best. Warm materials such as fired clay, wood and wool come into their own.',
+      actions:[
+        {icon:'🍂',title:'Earth-toned dishes and a wooden tray',desc:'Bring dark-glazed dishes, clay pots and a wooden tray out to where you can see them.'},
+        {icon:'🧶',title:'A wool throw and a hand-knitted cushion',desc:'Add one wool throw and one hand-knitted cushion to the sofa. One piece that feels good is better than many.'},
+        {icon:'🛠️',title:'One craft class',desc:'Pick pottery, woodworking or knitting and take a one-day class. Something you made yourself may become the thing you treasure most at home.'},
+      ],
+    },
+    winter:{
+      keyword:'Warmth you can hold',
+      shift:'The colder it is outside, the more the warmth in your hands matters. This is the season to make both light and texture warm.',
+      actions:[
+        {icon:'🍵',title:'A thick teacup and a teapot',desc:'Keep a thick ceramic cup that warms your hands close by. Making tea becomes your winter break.'},
+        {icon:'🕯️',title:'A lamp with a hanji paper or ceramic shade',desc:'With a lamp whose hanji paper or ceramic shade lets a soft glow through, cold walls look warm.'},
+        {icon:'🧦',title:'One more layer on the floor',desc:'Layer a small wool mat or sheepskin cushion over the rug. When the spot under your feet is warm, the whole home feels cozy.'},
+      ],
+    },
+  },
+};
+function typeBudgetGuide(t){ return (t&&TYPE_BUDGET_GUIDE[t.id]) || (t&&GROUP_BUDGET_GUIDE[t.group]) || null; }
+function typeSeasonal(t){ return (t&&TYPE_SEASONAL[t.id]) || (t&&GROUP_SEASONAL[t.group]) || null; }
 
 // ═══════════════════════════════════════════════════════
 
@@ -5376,7 +5441,7 @@ function renderResult(t,scores){
     })()}
 
     ${(()=>{
-      const seasonal = (typeof GROUP_SEASONAL !== 'undefined') && GROUP_SEASONAL[t.group];
+      const seasonal = typeSeasonal(t);
       if(!seasonal) return '';
       const SEASONS = [
         {id:'spring', label:'Spring',   icon:'🌸', months:[3,4,5]},
@@ -5467,7 +5532,7 @@ function renderResult(t,scores){
     </div>
 
     ${(()=>{
-      const guide = (typeof GROUP_BUDGET_GUIDE!=='undefined') && GROUP_BUDGET_GUIDE[t.group];
+      const guide = typeBudgetGuide(t);
       if(!guide) return '';
       return `<div class="analysis-block" data-anchor id="sec-shopping" data-toc-label="Picks by price range">
         <div class="ab-tag">🛒 Picks by price range</div>
@@ -7651,7 +7716,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const seasonalData = (typeof GROUP_SEASONAL !== 'undefined') && GROUP_SEASONAL[t.group];
+    const seasonalData = typeSeasonal(t);
     if(seasonalData){
       const SEASONS_PDF = [
         {id:'spring', label:'Spring',   icon:'🌸', color:'#DC1478'},
@@ -7770,7 +7835,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const shoppingData = (typeof GROUP_BUDGET_GUIDE !== 'undefined') && GROUP_BUDGET_GUIDE[t.group];
+    const shoppingData = typeBudgetGuide(t);
     if(shoppingData){
       const tiersHtml = shoppingData.map(g=>`
         <div class="pdf-shopping-card" style="--tier-color:#DC1478">
