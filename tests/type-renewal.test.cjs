@@ -63,14 +63,17 @@ test('정밀 검사: 유형별 사전(피할 것, 공간 예시, 공간 이야�
 });
 
 test('정밀 검사: 문항 세트와 채점 버전, 문구가 바뀐 문항의 ID', ()=>{
-  assert.match(premium,/const QUIZ_VERSION='P2\.0';/);
-  assert.match(premium,/const SCORING_VERSION='2026-12-22-t10';/);
+  assert.match(premium,/const QUIZ_VERSION='P2\.1';/);
+  assert.match(premium,/const SCORING_VERSION='2026-12-24-t10';/);
   const ctx=vm.createContext({});
-  vm.runInContext(between(premium,'const P2_ITEMS=','function buildResponses(')+'globalThis.api={qid,P2_ITEMS};',ctx);
-  const {qid,P2_ITEMS}=ctx.api;
+  vm.runInContext(constant(premium,'QS')+between(premium,"const QUIZ_VERSION=",'const CONSENT_KEY=')+between(premium,'const P2_ITEMS=','function buildResponses(')+'globalThis.api={qid,P2_ITEMS,P3_ITEMS};',ctx);   // 응답 ID는 이번 회차의 문항 세트(_qv)를 본다. 이전 세트의 ID는 items-legacy-resume 시험에서 본다
+  const {qid,P2_ITEMS,P3_ITEMS}=ctx.api;
   assert.equal(P2_ITEMS.size,63);        // 1차 개정 29문항 + 2차 개정에서 새로 바뀐 34문항
-  assert.equal(qid({},0),'P1-001');       // 문구가 그대로인 문항은 예전 ID를 유지한다
-  assert.equal(qid({},4),'P1-005');
+  assert.equal(P3_ITEMS.size,21);        // 3차 개정(P2.1, 2026-12-24)에서 문구가 바뀐 문항
+  assert.equal(qid({},0),'P3-001');       // P2.1에서 문구가 바뀐 문항
+  assert.equal(qid({},93),'P3-094');      // P2.0에서 바뀌고 P2.1에서 다시 바뀐 문항은 P3-
+  assert.equal(qid({},129),'P3-130');
+  assert.equal(qid({},4),'P1-005');       // 문구가 그대로인 문항은 예전 ID를 유지한다
   assert.equal(qid({},3),'P2-004');       // 문구가 바뀐 문항
   assert.equal(qid({},6),'P2-007');
   assert.equal(qid({},141),'P2-142');

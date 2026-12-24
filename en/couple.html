@@ -694,7 +694,7 @@ function coupleHTML(){
 }
 
 
-const A4_COPY = '© SKOPOS · SDTI test items, interpretation system and test engine are registered with the Korea Copyright Commission';
+const A4_COPY = '© SKOPOS · SDTI test items, interpretation system and test engine are copyright-registered with the Korea Copyright Commission';
 function a4Page(n, total, docName, docNo, who, body){
   return `<section class="page"><div class="hd"><span class="brand">SKO<i>POS</i></span><span class="dn">${docName}</span><span>${esc(docNo)} · Issued ${today()}</span></div>${body}<div class="ft"><span>${who}</span><span>${A4_COPY}</span><span>${n} / ${total}</span></div></section>`;
 }
@@ -838,7 +838,7 @@ function viewReport(r){
   </div>
   <section class="doc" data-doc="personal" id="personalDoc">${personalHTML('me')}</section>
   <section class="doc" data-doc="couple" id="coupleDoc">${coupleHTML()}</section>
-  <p class="foot">SDTI results are reference material showing tendencies. Use them as a starting point for your conversation.<br>© SKOPOS · SDTI test items, interpretation system and test engine are registered with the Korea Copyright Commission and protected by law</p>`;
+  <p class="foot">SDTI results are reference material showing tendencies. Use them as a starting point for your conversation.<br>© SKOPOS · SDTI test items, interpretation system and test engine are copyright-registered with the Korea Copyright Commission and protected by law</p>`;
   
   const dl=new URLSearchParams(location.search).get('dl');
   const wantDl = dl==='personal'||dl==='couple' ? dl : '';

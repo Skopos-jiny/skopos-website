@@ -619,7 +619,7 @@ function coupleHTML(){
 }
 
 // ── A4 출력용 결과지 (PDF 저장 시 사용) ──
-const A4_COPY = '© SKOPOS · SDTI 검사 문항·해석 체계와 검사 엔진은 한국저작권위원회에 정식 등록되어 법적으로 보호받고 있습니다';
+const A4_COPY = '© SKOPOS · SDTI 검사 문항·해석 체계와 검사 엔진은 한국저작권위원회에 저작권 등록되어 법적으로 보호받고 있습니다';
 function a4Page(n, total, docName, docNo, who, body){
   return `<section class="page"><div class="hd"><span class="brand">SKO<i>POS</i></span><span class="dn">${docName}</span><span>${esc(docNo)} · 발급일 ${today()}</span></div>${body}<div class="ft"><span>${who}</span><span>${A4_COPY}</span><span>${n} / ${total}</span></div></section>`;
 }
@@ -763,7 +763,7 @@ function viewReport(r){
   </div>
   <section class="doc" data-doc="personal" id="personalDoc">${personalHTML('me')}</section>
   <section class="doc" data-doc="couple" id="coupleDoc">${coupleHTML()}</section>
-  <p class="foot">SDTI 결과는 경향을 보여 주는 참고 자료예요. 두 분의 대화를 위한 출발점으로 활용해 주세요.<br>© SKOPOS · SDTI 검사 문항·해석 체계와 검사 엔진은 한국저작권위원회에 정식 등록되어 법적으로 보호받고 있습니다</p>`;
+  <p class="foot">SDTI 결과는 경향을 보여 주는 참고 자료예요. 두 분의 대화를 위한 출발점으로 활용해 주세요.<br>© SKOPOS · SDTI 검사 문항·해석 체계와 검사 엔진은 한국저작권위원회에 저작권 등록되어 법적으로 보호받고 있습니다</p>`;
   // 마이페이지 'PDF 저장' 바로가기(?dl=personal|couple): setDoc이 주소를 바꾸기 전에 먼저 읽어야 한다
   const dl=new URLSearchParams(location.search).get('dl');
   const wantDl = dl==='personal'||dl==='couple' ? dl : '';

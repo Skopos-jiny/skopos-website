@@ -116,6 +116,10 @@ nav{position:sticky;top:0;left:0;right:0;z-index:200;height:60px;display:flex;al
 .nav-right{display:flex;align-items:center;gap:8px}
 .nav-tag{font-size:.7rem;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;padding:4px 12px;border-radius:50px}
 
+body[data-screen]:not([data-screen="sp"]) .nav-tag,body[data-screen]:not([data-screen="sp"]) .nav-sample{display:none}
+.nav-my{display:none;font-size:.78rem;font-weight:700;color:#3D3D5C;text-decoration:none;padding:6px 4px;white-space:nowrap}
+body[data-screen="sr"] .nav-my{display:inline-block}
+
 /* SCREENS */
 .screen{display:none;min-height:100vh;padding:40px 24px 60px}
 .screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -1325,7 +1329,8 @@ html{scroll-behavior:smooth}
   <a class="nav-brand" href="/en/">SKO<span>POS</span></a>
   <div class="nav-right">
     <span class="nav-tag">✦ Full Test ₩29,900</span>
-    <a href="/en/skopos_sample_result" style="font-size:.78rem;color:#6B7286;margin-left:8px">Sample →</a>
+    <a class="nav-sample" href="/en/skopos_sample_result" style="font-size:.78rem;color:#6B7286;margin-left:8px">Sample →</a>
+    <a class="nav-my" href="/en/mypage">My Page</a>
     <a class="nav-lang" href="/skopos_premium_quiz" hreflang="ko" lang="ko" aria-label="Korean version">한국어</a>
   </div>
 </nav>
@@ -1376,7 +1381,7 @@ html{scroll-behavior:smooth}
     <div style="text-align:center">
       <span class="copyright-chip">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
-        Registered test tool · Registered with the Korea Copyright Commission, <b>No. C-2026-029862</b>
+        Copyright registered with the Korea Copyright Commission, <b>No. C-2026-029862</b>
       </span>
     </div>
     <p class="lang-foot"><a href="/skopos_premium_quiz" hreflang="ko" lang="ko">한국어</a></p>
@@ -1889,10 +1894,10 @@ const QS=[
 
 
 {s:0,type:'scale',
- t:'When the lighting is too bright as I come home, I somehow can\'t unwind.',
+ t:'With the ceiling lights on bright at home, I find it hard to unwind.',
  keys:{A:{sensory_low:2},D:{sensory_high:2}}},
 {s:0,type:'scale',
- t:'When I hear the neighbors, a TV or construction noise, my work or my rest keeps getting interrupted.',
+ t:'Even small household sounds, like a TV in the next room, often break my focus or my rest.',
  keys:{A:{sensory_low:2,restore:1},D:{sensory_high:2}}},
 {s:0,type:'scale',
  t:'If I stay under fluorescent light for long, I get tired for no clear reason.',
@@ -1925,10 +1930,10 @@ const QS=[
     {l:'Bright all over (bright and lively)',g:{energy:2,sensory_high:1}},
     {l:'Spotlights (only where needed)',g:{aesthetic:2,art:1}}]},
 {s:0,type:'scale',
- t:'I can rest only with warm, soft materials around, rather than hard, cold furniture (metal, glass, concrete).',
+ t:'I need warm materials such as wood or fabric around me, rather than metal or glass, to be able to rest.',
  keys:{A:{material:2,cozy:2},D:{minimal_m:1,industrial:1}}},
 {s:0,type:'scale',
- t:'If the colors of a space are too intense or primary, I find it hard to stay long.',
+ t:'I find it uncomfortable to stay long in a space with a lot of primary or strong colors.',
  keys:{A:{sensory_low:2,neutral:1},D:{art:2,bold:1}}},
 {s:0,type:'scale',
  t:'In cafes and restaurants, I tend to change seats or leave early because of the lighting, noise or temperature.',
@@ -1996,10 +2001,10 @@ const QS=[
     {l:'Open shelves (displayed nicely)',g:{display:3,art:1}},
     {l:'Own less (reduce storage itself)',g:{minimal_m:2}}]},
 {s:1,type:'scale',
- t:'I feel stifled when a path is blocked or furniture gets in the way.',
- keys:{A:{control:2,function:2},D:{cozy:1}}},
+ t:'When I add furniture, I check that there is enough room to walk past before I think about how it looks.',
+ keys:{A:{control:2,function:2},D:{aesthetic:1}}},
 {s:1,type:'scale',
- t:'I like using each room for one purpose only (bedroom for sleep only, study for work only).',
+ t:'I prefer to use each room for one purpose only.',
  keys:{A:{control:3,solo:1},D:{adaptable:2,cozy:1}}},
 {s:1,type:'choice',
  t:'What matters most in the bedroom?',
@@ -2111,7 +2116,7 @@ const QS=[
  t:'Patterns in a space (checks, stripes, florals) make it lively, and I like that.',
  keys:{A:{bold:2,art:2},D:{minimal_m:2,neutral:2}}},
 {s:3,type:'scale',
- t:'I like layering materials (a knit cushion on linen, a blanket over a rug).',
+ t:'I like layering cushions, throws and rugs.',
  keys:{A:{cozy:3,material:2},D:{minimal_m:2}}},
 {s:3,type:'choice',
  t:'Which wood are you most drawn to?',
@@ -2147,7 +2152,7 @@ const QS=[
  t:'I prefer colors that come from nature, such as terracotta, sage green and off-white.',
  keys:{A:{earth:2,natural_n:2},D:{bold:1,luxe:1}}},
 {s:3,type:'scale',
- t:'I prefer matte materials to glossy ones (glossy tiles, mirrors, chrome).',
+ t:'I prefer matte materials to shiny ones such as glossy tiles or chrome.',
  keys:{A:{earth:1,minimal_m:1,natural_n:1},D:{luxe:1,aesthetic:1}}},
 {s:3,type:'choice',
  t:'Which fabric do you prefer most?',
@@ -2168,7 +2173,7 @@ const QS=[
     {l:'Exposed brick or concrete (textured)',g:{industrial:2,art:1}},
     {l:'Fabric or tile accents (expressed through material)',g:{material:2,aesthetic:2}}]},
 {s:3,type:'scale',
- t:'I would like to try changing color accents with the seasons (pink in spring, deep blue in winter).',
+ t:'I would like to change the color of my cushions or curtains with the seasons.',
  keys:{A:{display:1,art:1,identity:1},D:{minimal_m:1,control:1}}},
 {s:3,type:'scale',
  t:'I am drawn to weighty, refined materials such as marble and velvet.',
@@ -2198,7 +2203,7 @@ const QS=[
  keys:{A:{function:2,control:1,health:2},D:{cozy:1}}},
 {s:4,type:'scale',
  t:'Time spent slowly in the bathroom, such as a long soak, is important to me.',
- keys:{A:{luxe:2,restore:2,cozy:1},D:{function:1,minimal_m:1}}},
+ keys:{A:{restore:2,cozy:1},D:{function:1,minimal_m:1}}},
 {s:4,type:'choice',
  t:'What evening do you want most?',
  o:[{l:'Lying on the sofa watching videos',g:{cozy:2,restore:1}},
@@ -2262,11 +2267,11 @@ const QS=[
     {l:'With family (with noise and warmth)',g:{family:3,social_s:1}},
     {l:'A community (friends coming and going)',g:{social_s:3}}]},
 {s:5,type:'scale',
- t:'If I live with someone whose interior taste differs from mine, I can give up some of my taste to meet theirs.',
+ t:'When my taste differs from that of the people I live with, I tend to set mine aside and go along with theirs.',
  keys:{A:{social_s:1,adaptable:2},D:{control:2,solo:1}}},
 {s:5,type:'scale',
- t:'I feel proud when a guest says "this home is really pretty".',
- keys:{A:{identity:2,social_s:1,aesthetic:1},D:{solo:1,minimal_m:1}}},
+ t:'When I decorate, I think a lot about how my home will look to guests.',
+ keys:{A:{social_s:1,aesthetic:1,display:1},D:{solo:1,minimal_m:1}}},
 {s:5,type:'choice',
  t:'What do you want your living room to be?',
  o:[{l:'A place to spend time alone',g:{solo:3,sensory_low:1}},
@@ -2277,7 +2282,7 @@ const QS=[
  t:'When decorating, I look closely at whether the home is a good setting for a child.',
  keys:{A:{family:3,function:2},D:{solo:1,minimal_m:1}}},
 {s:5,type:'scale',
- t:'I need a spot of my own at home that I can use as I like (even a corner of a room) to breathe freely.',
+ t:'I need a spot of my own at home, even just a corner of a room, to be able to breathe.',
  keys:{A:{solo:3,sensory_low:1},D:{social_s:1,family:1}}},
 {s:5,type:'choice',
  t:'If you spend time at home with someone, what do you most want to do?',
@@ -2298,7 +2303,7 @@ const QS=[
     {l:'A snug, comfortable mood',g:{cozy:2,social_s:1}},
     {l:'I don\'t care much',g:{adaptable:2,solo:1}}]},
 {s:5,type:'scale',
- t:'I am uncomfortable when someone else\'s things spill over into my space (desk, dressing table, wardrobe).',
+ t:'It bothers me when someone else\'s things spill over onto my desk or into my wardrobe.',
  keys:{A:{control:2,solo:1},D:{family:2,adaptable:2}}},
 {s:5,type:'scale',
  t:'I much prefer eating at home with someone to eating alone.',
@@ -2324,10 +2329,10 @@ const QS=[
 
 
 {s:6,type:'scale',
- t:'I think my home should reflect my taste and values as they are.',
+ t:'I want people to be able to tell what kind of person I am from my home.',
  keys:{A:{identity:3,art:1},D:{function:1,adaptable:1}}},
 {s:6,type:'scale',
- t:'My personal taste matters more to me than interior trends.',
+ t:'I bring home only what suits my own taste, not what is in fashion.',
  keys:{A:{identity:3,timeless:1},D:{aesthetic:1}}},
 {s:6,type:'choice',
  t:'What is the nicest thing to hear about your home?',
@@ -2336,7 +2341,7 @@ const QS=[
     {l:'"It is so refined and stylish"',g:{luxe:3,aesthetic:1}},
     {l:'"It is so snug and comfortable"',g:{cozy:2,restore:1}}]},
 {s:6,type:'scale',
- t:'I often look at interior magazines and social media and get a lot of inspiration from them.',
+ t:'I often look through home photos in interior magazines or on social media.',
  keys:{A:{aesthetic:2,display:1,art:1},D:{identity:1,timeless:1}}},
 {s:6,type:'scale',
  t:'Making or repairing furniture and objects myself appeals to me.',
@@ -2348,7 +2353,7 @@ const QS=[
     {l:'Something for living comfortably every day',g:{cozy:2,function:2}},
     {l:'Simply keeping things neat',g:{minimal_m:2,function:1}}]},
 {s:6,type:'scale',
- t:'I am willing to spend a generous budget on my home interior.',
+ t:'Even if I have to save elsewhere, I want to spend money on my home.',
  keys:{A:{luxe:2,quality:2,identity:1},D:{minimal_m:1,function:1}}},
 {s:6,type:'scale',
  t:'When I feel my current home does not express me well, I lose motivation.',
@@ -2360,7 +2365,7 @@ const QS=[
     {l:'Art and objects (the character of the space)',g:{art:3,identity:2}},
     {l:'Storage and systems (function and order)',g:{control:2,function:2}}]},
 {s:6,type:'scale',
- t:'I prefer a timeless style I will not tire of in 10 years.',
+ t:'I choose a style I will not tire of in ten years over one that stands out now.',
  keys:{A:{timeless:3,quality:2},D:{bold:1,art:1}}},
 {s:6,type:'scale',
  t:'Mixing vintage or antique furniture into a modern space appeals to me.',
@@ -2388,7 +2393,7 @@ const QS=[
  keys:{A:{adaptable:1,minimal_m:1},D:{identity:2}}},
 {s:6,type:'scale',
  t:'I would like my work or hobbies to show naturally around my home.',
- keys:{A:{identity:2,control:1},D:{adaptable:1}}},
+ keys:{A:{identity:2},D:{adaptable:1}}},
 {s:6,type:'choice',
  t:'Which value matters most to you in an interior style?',
  o:[{l:'Originality (my own, unlike anyone else\'s)',g:{identity:3,art:2}},
@@ -2401,7 +2406,7 @@ const QS=[
  t:'When choosing or decorating a home, I ask whether I can rest well there before whether it looks good.',
  keys:{A:{restore:3,sensory_low:1},D:{aesthetic:1}}},
 {s:7,type:'scale',
- t:'After a hard day, if my home cannot restore me, I feel even more tired.',
+ t:'The harder the day, the more I want to cut my plans short and get home early.',
  keys:{A:{restore:3,sensory_low:1},D:{adaptable:1}}},
 {s:7,type:'choice',
  t:'When you are stressed, what comforts you most at home?',
@@ -2410,7 +2415,7 @@ const QS=[
     {l:'Making food I like',g:{family:1,cozy:2,restore:1}},
     {l:'Being quiet in a space of my own',g:{solo:3,restore:2,sensory_low:1}}]},
 {s:7,type:'scale',
- t:'Sleeping well is one of my most important goals for an interior.',
+ t:'If I were doing up my home, I would put money and care into where I sleep before anywhere else.',
  keys:{A:{restore:3,sensory_low:1},D:{aesthetic:1,identity:1}}},
 {s:7,type:'scale',
  t:'I don\'t get bored staying home for a long time. It recharges me.',
@@ -2434,7 +2439,7 @@ const QS=[
     {l:'Pleasantly cool (temperature)',g:{sensory_low:2,restore:1}},
     {l:'Plush bedding (material and weight)',g:{material:2,cozy:2,restore:1}}]},
 {s:7,type:'scale',
- t:'Napping or resting at home during the day matters for my quality of life.',
+ t:'On days off, I really need time at home doing nothing at all.',
  keys:{A:{restore:3,cozy:1},D:{function:1,social_s:1}}},
 {s:7,type:'scale',
  t:'On days when I could not rest properly at home, I am not at ease outside either.',
@@ -2459,7 +2464,7 @@ const QS=[
     {l:'Minimal and neat (nothing there)',g:{minimal_m:3,restore:1}}]},
 {s:7,type:'scale',
  t:'Even a small change in lighting or furniture layout greatly changes how rested I feel.',
- keys:{A:{restore:2,identity:2},D:{adaptable:1}}},
+ keys:{A:{restore:2,sensory_low:1},D:{adaptable:1}}},
 {s:7,type:'scale',
  t:'I need to leave home in a tidy state to feel good when I come back.',
  keys:{A:{control:2,restore:1},D:{adaptable:2,free:1}}},
@@ -2682,6 +2687,8 @@ function getTypeField(type, field){
   
   const typeGuide = (typeof TYPE_GUIDE!=='undefined') && TYPE_GUIDE[type.id];
   if(typeGuide && typeGuide[field]) return typeGuide[field];
+  
+  if(field==='palette' && (typeof TYPE_PALETTE!=='undefined') && TYPE_PALETTE[type.id]) return TYPE_PALETTE[type.id];
   
   const groupFallback = FALLBACK_BY_GROUP[type.group];
   if(groupFallback && groupFallback[field]) return groupFallback[field];
@@ -3448,6 +3455,69 @@ function typePlan(t){ const g=t&&TYPE_GUIDE[t.id]; return (g&&g.plan) || (t&&GRO
 // ═══════════════════════════════════════════════════════
 
 
+
+
+
+// ═══════════════════════════════════════════════════════
+const TYPE_PALETTE={
+  nature_earth:['#F4EDE3','#D8C3A5','#C4704F','#8A5A44','#4A3528'],
+  luxe_gallery:['#FAFAF7','#D9D6CF','#8C8C88','#2B2B2E','#B08D57'],
+  artistic_indie:['#F2E8D5','#C9A66B','#A0522D','#5E6B4E','#3B2A22'],
+};
+const TYPE_BUDGET_GUIDE={
+  nature_earth:[
+    {tier:'Easy start',price:'₩10,000 to ₩30,000',color:'#7CB342',items:['One handmade mug or rice bowl for everyday use','A wooden spoon and chopstick set, or a solid wood cutting board','Woven jute coasters and trivets']},
+    {tier:'Change the mood of your home',price:'₩50,000 to ₩150,000',color:'#29B6F6',items:['A set of plates and bowls made in a craft studio','2 or 3 hand-woven baskets','A linen tablecloth or cotton cushion covers']},
+    {tier:'Visible change',price:'₩200,000 to ₩500,000',color:'#FF9800',items:['A jute or wool rug for the living room','A solid wood side table or stool','A floor or table lamp with a hanji paper or ceramic shade']},
+    {tier:'Long-term investment',price:'₩1,000,000 and up',color:'#E91E8C',items:['A solid wood dining table made in a workshop','A solid wood dish cabinet or storage cabinet','A linen or cotton fabric sofa']},
+  ],
+};
+const TYPE_SEASONAL={
+  nature_earth:{
+    spring:{
+      keyword:'The season to change into something lighter',
+      shift:'This is the time to take away heavy fabrics and dress your home in light earth tones and lighter materials.',
+      actions:[
+        {icon:'🧺',title:'Switch to lighter fabrics',desc:'Put away wool throws and thick mats, and switch to linen covers and a thin cotton rug. Light sand or oatmeal colors work well.'},
+        {icon:'🏺',title:'Rearrange the dish cabinet',desc:'Move the heavy dishes you used over winter to the back, and bring light-glazed plates and glasses to the front. The table feels different without buying anything new.'},
+        {icon:'🌿',title:'One branch in a ceramic vase',desc:'Put a single flower or branch in a hand-shaped vase. For this type, the texture of the vase matters more than the number of flowers.'},
+      ],
+    },
+    summer:{
+      keyword:'The season of cool textures',
+      shift:'When the materials that touch your skin are cool ones, your home feels lighter even with less air conditioning.',
+      actions:[
+        {icon:'🎋',title:'A bamboo mat and rush cushions',desc:'Lay a bamboo mat and rush cushions on the sofa or the floor. Pieces where you can see the hand-woven grain suit this type well.'},
+        {icon:'🥣',title:'Glass and white ceramic dishes',desc:'For the summer table, bring out clear glass and white ceramics instead of thick earth-toned dishes. Just looking at them feels cool.'},
+        {icon:'🪟',title:'Thin linen curtains',desc:'Switch to thin linen or ramie curtains that let the light through. The fabric moving in the breeze sets the mood of the room.'},
+      ],
+    },
+    autumn:{
+      keyword:'The season when earth tones deepen',
+      shift:'This is the season that suits this type best. Warm materials such as fired clay, wood and wool come into their own.',
+      actions:[
+        {icon:'🍂',title:'Earth-toned dishes and a wooden tray',desc:'Bring dark-glazed dishes, clay pots and a wooden tray out to where you can see them.'},
+        {icon:'🧶',title:'A wool throw and a hand-knitted cushion',desc:'Add one wool throw and one hand-knitted cushion to the sofa. One piece that feels good is better than many.'},
+        {icon:'🛠️',title:'One craft class',desc:'Pick pottery, woodworking or knitting and take a one-day class. Something you made yourself may become the thing you treasure most at home.'},
+      ],
+    },
+    winter:{
+      keyword:'Warmth you can hold',
+      shift:'The colder it is outside, the more the warmth in your hands matters. This is the season to make both light and texture warm.',
+      actions:[
+        {icon:'🍵',title:'A thick teacup and a teapot',desc:'Keep a thick ceramic cup that warms your hands close by. Making tea becomes your winter break.'},
+        {icon:'🕯️',title:'A lamp with a hanji paper or ceramic shade',desc:'With a lamp whose hanji paper or ceramic shade lets a soft glow through, cold walls look warm.'},
+        {icon:'🧦',title:'One more layer on the floor',desc:'Layer a small wool mat or sheepskin cushion over the rug. When the spot under your feet is warm, the whole home feels cozy.'},
+      ],
+    },
+  },
+};
+function typeBudgetGuide(t){ return (t&&TYPE_BUDGET_GUIDE[t.id]) || (t&&GROUP_BUDGET_GUIDE[t.group]) || null; }
+function typeSeasonal(t){ return (t&&TYPE_SEASONAL[t.id]) || (t&&GROUP_SEASONAL[t.group]) || null; }
+
+// ═══════════════════════════════════════════════════════
+
+
 // ═══════════════════════════════════════════════════════
 const GROUP_SEASONAL={
   sanctuary:{
@@ -3683,8 +3753,54 @@ const GROUP_SEASONAL={
 const KAKAO_APP_KEY='YOUR_KAKAO_JS_APP_KEY';
 
 const AGE_TIMES={ young:12.5, mid:14.5, senior:18.0 };
-const QUIZ_VERSION='P2.0';            
-const SCORING_VERSION='2026-12-22-t10'; 
+const QUIZ_VERSION='P2.1';            
+const SCORING_VERSION='2026-12-24-t10'; 
+
+
+
+
+
+const LEGACY_SETS={
+  'P2.0':{ sv:'2026-12-22-t10', items:{
+    1:{t:'When the lighting is too bright as I come home, I somehow can\'t unwind.'},
+    2:{t:'When I hear the neighbors, a TV or construction noise, my work or my rest keeps getting interrupted.'},
+    11:{t:'I can rest only with warm, soft materials around, rather than hard, cold furniture (metal, glass, concrete).'},
+    12:{t:'If the colors of a space are too intense or primary, I find it hard to stay long.'},
+    29:{t:'I feel stifled when a path is blocked or furniture gets in the way.',
+      keys:{A:{control:2,function:2},D:{cozy:1}}},
+    30:{t:'I like using each room for one purpose only (bedroom for sleep only, study for work only).'},
+    57:{t:'I like layering materials (a knit cushion on linen, a blanket over a rug).'},
+    66:{t:'I prefer matte materials to glossy ones (glossy tiles, mirrors, chrome).'},
+    71:{t:'I would like to try changing color accents with the seasons (pink in spring, deep blue in winter).'},
+    78:{keys:{A:{luxe:2,restore:2,cozy:1},D:{function:1,minimal_m:1}}},
+    94:{t:'If I live with someone whose interior taste differs from mine, I can give up some of my taste to meet theirs.'},
+    95:{t:'I feel proud when a guest says "this home is really pretty".',
+      keys:{A:{identity:2,social_s:1,aesthetic:1},D:{solo:1,minimal_m:1}}},
+    98:{t:'I need a spot of my own at home that I can use as I like (even a corner of a room) to breathe freely.'},
+    103:{t:'I am uncomfortable when someone else\'s things spill over into my space (desk, dressing table, wardrobe).'},
+    109:{t:'I think my home should reflect my taste and values as they are.'},
+    110:{t:'My personal taste matters more to me than interior trends.'},
+    112:{t:'I often look at interior magazines and social media and get a lot of inspiration from them.'},
+    115:{t:'I am willing to spend a generous budget on my home interior.'},
+    118:{t:'I prefer a timeless style I will not tire of in 10 years.'},
+    125:{keys:{A:{identity:2,control:1},D:{adaptable:1}}},
+    128:{t:'After a hard day, if my home cannot restore me, I feel even more tired.'},
+    130:{t:'Sleeping well is one of my most important goals for an interior.'},
+    136:{t:'Napping or resting at home during the day matters for my quality of life.'},
+    142:{keys:{A:{restore:2,identity:2},D:{adaptable:1}}},
+  }},
+};
+let _qv=QUIZ_VERSION, _sv=SCORING_VERSION; 
+const _nowItems={};                          
+
+function useItemSet(qv){
+  _TYPE_C=null; 
+  Object.keys(_nowItems).forEach(n=>{ Object.assign(QS[n-1], _nowItems[n]); delete _nowItems[n]; });
+  const set=(qv && qv!==QUIZ_VERSION) ? LEGACY_SETS[qv] : null;
+  if(!set){ _qv=QUIZ_VERSION; _sv=SCORING_VERSION; return _qv; }
+  Object.keys(set.items).forEach(n=>{ const q=QS[n-1], o=set.items[n]; _nowItems[n]={t:q.t,keys:q.keys}; if(o.t) q.t=o.t; if(o.keys) q.keys=o.keys; });
+  _qv=qv; _sv=set.sv; return _qv;
+}
 const CONSENT_KEY='skopos_research_consent';
 let _runConsent=false;   
 let _runId='';           
@@ -3720,7 +3836,7 @@ function saveProgress(){
     const key = progressKey();
     if(!key) return;
     localStorage.setItem(key, JSON.stringify({
-      uid:_currentUser.id, qv:QUIZ_VERSION, run:_runId, consent:_runConsent, cur, ans, paid:isPaid, age:ageGroup, retry:retryPass, re:_reAsked, ts:Date.now()
+      uid:_currentUser.id, qv:_qv, run:_runId, consent:_runConsent, cur, ans, paid:isPaid, age:ageGroup, retry:retryPass, re:_reAsked, ts:Date.now()
     }));
   }catch(e){ console.warn('Failed to save progress:', e); }
 }
@@ -3744,7 +3860,7 @@ function loadProgress(){
     const data = JSON.parse(raw);
     
     if(!data || data.uid !== _currentUser.id) return null;
-    if(data.qv && data.qv !== QUIZ_VERSION) return null; 
+    if(data.qv && data.qv !== QUIZ_VERSION && !LEGACY_SETS[data.qv]) return null; 
     if(typeof data.cur!=='number' || !data.ans || data.cur>=QS.length) return null;
     if(Object.keys(data.ans).length===0) return null;
     return data;
@@ -3871,7 +3987,7 @@ function bySecScore(type){
     return ia-ib;
   };
 }
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');if(document.body)document.body.dataset.screen=id;window.scrollTo({top:0,behavior:'smooth'});}
 function toast(msg,dur=2800){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
 function trackEvent(n,p){if(typeof gtag!=='undefined')gtag('event',n,p||{});}
 
@@ -3984,6 +4100,7 @@ function startQuiz(paid){
 
 function beginQuiz(paid){
   isPaid = paid||false;
+  useItemSet(QUIZ_VERSION); 
   cur=0;ans={};retryPass=false;_reAsked=0;resultMeta=null;resultInfo=null;
   runResult._running = false; 
   clearProgress(); 
@@ -4080,7 +4197,8 @@ function restoreAns(qi,idx){
 
 
 const P2_ITEMS=new Set([4,7,9,13,15,16,18,20,22,26,33,35,43,44,45,46,47,49,51,52,53,56,59,62,63,64,69,72,73,74,75,77,78,79,81,82,83,84,86,87,88,91,92,94,96,97,99,100,102,103,104,106,107,113,120,124,125,127,132,134,138,141,142]);
-function qid(q,i){ return q.id || ((P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); }
+const P3_ITEMS=new Set([1,2,11,12,29,30,57,66,71,94,95,98,103,109,110,112,115,118,128,130,136]); 
+function qid(q,i){ return q.id || (((!LEGACY_SETS[_qv]&&P3_ITEMS.has(i+1))?'P3-':P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); } 
 function buildResponses(){
   const items=QS.map((q,i)=>{
     const a=ans[i];
@@ -4088,7 +4206,7 @@ function buildResponses(){
     return [qid(q,i), q.type==='scale'?5-a.idx:a.idx, Number.isFinite(a.rt)?a.rt:null];
   });
   if(items.every(x=>x[1]===null)) return null;
-  const out={ v:QUIZ_VERSION, sv:SCORING_VERSION, age:ageGroup, q:qualityFlags(), items };
+  const out={ v:_qv, sv:_sv, age:ageGroup, q:qualityFlags(), items };
   if(_reAsked) out.re=_reAsked;                                   
   if(resultMeta&&resultMeta.t2) out.m={ t2:resultMeta.t2, d:Math.round(resultMeta.d*100)/100, un:resultMeta.un||0 }; 
   return out;
@@ -4320,8 +4438,8 @@ function runResult(){
     const res=compute();
     const{type,scores}=res;
     resultType=type;
-    resultMeta=(res.second&&Number.isFinite(res.margin))?{t2:res.second.id,d:res.margin,un:unansweredCount(),sv:SCORING_VERSION}:null;
-    resultInfo={date:new Date(),qv:QUIZ_VERSION,sv:SCORING_VERSION,answered:QS.length-unansweredCount(),total:QS.length,re:_reAsked,id:''};
+    resultMeta=(res.second&&Number.isFinite(res.margin))?{t2:res.second.id,d:res.margin,un:unansweredCount(),sv:_sv}:null;
+    resultInfo={date:new Date(),qv:_qv,sv:_sv,answered:QS.length-unansweredCount(),total:QS.length,re:_reAsked,id:''};
     trackEvent('premium_quiz_complete',{result_type:type.id,paid:isPaid});
     try{ window.SkoposTrack && SkoposTrack.event('premium_quiz_complete',{result_type:type.id}); }catch(e){}
     saveResult(type.id);
@@ -5370,7 +5488,7 @@ function renderResult(t,scores){
     })()}
 
     ${(()=>{
-      const seasonal = (typeof GROUP_SEASONAL !== 'undefined') && GROUP_SEASONAL[t.group];
+      const seasonal = typeSeasonal(t);
       if(!seasonal) return '';
       const SEASONS = [
         {id:'spring', label:'Spring',   icon:'🌸', months:[3,4,5]},
@@ -5461,7 +5579,7 @@ function renderResult(t,scores){
     </div>
 
     ${(()=>{
-      const guide = (typeof GROUP_BUDGET_GUIDE!=='undefined') && GROUP_BUDGET_GUIDE[t.group];
+      const guide = typeBudgetGuide(t);
       if(!guide) return '';
       return `<div class="analysis-block" data-anchor id="sec-shopping" data-toc-label="Picks by price range">
         <div class="ab-tag">🛒 Picks by price range</div>
@@ -5675,7 +5793,7 @@ async function saveScores(typeId, scores, isRetry){
       const { data, error } = await sb.from('premium_results').insert([Object.assign({
         user_id: session.user.id, result_type: typeId, scores: clean,
         responses: responses || null,
-        quiz_version: QUIZ_VERSION, scoring_version: SCORING_VERSION,
+        quiz_version: (responses&&responses.v)||_qv, scoring_version: (responses&&responses.sv)||_sv,
         research_consent: consent
       }, inviteCode ? { invite_code: inviteCode } : {})]).select('id').single();
       if(error) throw error;
@@ -5876,6 +5994,21 @@ function renderSpaceImgs(refs,tab){
 let _instaCardDataUrl = null; 
 
 
+const SHARE_COPY={
+  sanctuary_deep:'My space is where I quietly recover',
+  nature_forest:'My space is where sunlight and greenery let me breathe',
+  nature_earth:'My space is where handmade things bring warmth',
+  luxe_royal:'My space is where everyday life gains class',
+  luxe_gallery:'My space is where I choose and show what I love',
+  artistic_wild:'My space is where my own colors show clearly',
+  artistic_indie:'My space is where time and stories build up',
+  minimal_pure:'My space is where less makes things clearer',
+  cozy_hearth:'My space is where I am wrapped in comfort',
+  cozy_family:'My space is where staying together makes it warmer',
+};
+function shareCopy(t){ return (t&&SHARE_COPY[t.id]) || 'There is a reason a space fits you'; }
+
+
 
 function buildInstaCardHTML(t, scores, userName){
   const secColors=['#E91E8C','#FF9800','#7CB342','#29B6F6','#AB47BC','#FF7043','#26A69A','#5C6BC0'];
@@ -5902,16 +6035,8 @@ function buildInstaCardHTML(t, scores, userName){
     `<span style="display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 18px;border:1.5px solid rgba(201,169,110,.48);background:rgba(201,169,110,.07);border-radius:999px;font-size:18px;color:#F1D48B;font-weight:800;white-space:nowrap">${cleanText(k)}</span>`
   ).join('');
 
-  const groupCopy={
-    sanctuary:'My space is where I quietly recover',
-    nature:'My space is where I breathe easily',
-    luxe:'My space is where everyday life gains class',
-    artistic:'My space is where my taste shows clearly',
-    minimal:'My space is where less makes things clearer',
-    cozy:'My space is where staying together makes it warmer',
-  };
   const typeName = cleanText(t.plain || t.name || 'My space type');
-  const shortCopy = groupCopy[t.group] || 'There is a reason a space fits you';
+  const shortCopy = shareCopy(t);
   const heroEmoji = t.emoji || '✨';
 
   
@@ -5972,7 +6097,7 @@ function buildInstaCardHTML(t, scores, userName){
             <div style="flex:1;height:9px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden">
               <div style="height:100%;width:${b.val}%;background:${b.color};border-radius:4px"></div>
             </div>
-            <span style="font-size:20px;font-weight:900;color:${b.color};width:42px;text-align:right">${b.val}</span>
+            <span style="font-size:15px;font-weight:800;color:${b.color};flex:none;min-width:42px;text-align:right;white-space:nowrap">${getScoreScale(b.val).label}</span>
           </div>
         `).join('')}
       </div>
@@ -6101,7 +6226,7 @@ async function _generateInstaCard(userName){
   
   if(document.fonts && document.fonts.load){
     try{
-      const _t = [resultType&&resultType.plain, resultType&&resultType.name, resultType&&resultType.sub, userName, 'My space is where I quietly recover breathe easily everyday life gains class my taste shows clearly less makes things clearer staying together makes it warmer There is a reason a space fits you \'s SPACE TYPE ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789%'].filter(Boolean).join(' ');
+      const _t = [resultType&&resultType.plain, resultType&&resultType.name, resultType&&resultType.sub, userName, shareCopy(resultType), 'There is a reason a space fits you \'s SPACE TYPE ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789%', 'Low-key Mild Balanced Clear Very strong'].filter(Boolean).join(' ');
       await document.fonts.load("900 20px 'Pretendard Variable'", _t);
     }catch(e){}
   }
@@ -6187,16 +6312,8 @@ async function _renderInstaCardCanvas(t, scores, userName){
 
   const keys = ((t.keys&&t.keys.length)?t.keys:['Coziness','Natural materials','Recovery']).slice(0,3).map(cleanText);
 
-  const groupCopy = {
-    sanctuary:'My space is where I quietly recover',
-    nature:'My space is where I breathe easily',
-    luxe:'My space is where everyday life gains class',
-    artistic:'My space is where my taste shows clearly',
-    minimal:'My space is where less makes things clearer',
-    cozy:'My space is where staying together makes it warmer',
-  };
   const typeName = cleanText(t.plain || t.name || 'My space type');
-  const shortCopy = groupCopy[t.group] || 'There is a reason a space fits you';
+  const shortCopy = shareCopy(t);
   const heroEmoji = t.emoji || '✨';
   const cleanName = cleanText(userName).slice(0, 12);
   const personLabel = cleanName ? `${cleanName}'s SPACE TYPE` : 'MY SPACE TYPE';
@@ -6452,8 +6569,13 @@ async function _renderInstaCardCanvas(t, scores, userName){
     ctx.fillStyle = '#fff';
     ctx.fillText(b.label, cardX + 62, rowY);
     
-    const barX = cardX + 262;
-    const barW = cardW - 262 - 80;
+    
+    ctx.font = `900 18px ${FONT_KR}`;
+    const nameW = Math.max(...top3.map(x=>ctx.measureText(x.label).width));
+    ctx.font = `800 15px ${FONT_KR}`;
+    const lvW = Math.max(...top3.map(x=>ctx.measureText(getScoreScale(x.val).label).width));
+    const barX = Math.max(cardX + 262, cardX + 62 + nameW + 18);
+    const barW = Math.max(120, cardX + cardW - 26 - lvW - 18 - barX);
     const barH = 9;
     ctx.fillStyle = 'rgba(255,255,255,0.09)';
     _drawRoundRect(ctx, barX, rowY - barH/2, barW, barH, 999);
@@ -6463,10 +6585,10 @@ async function _renderInstaCardCanvas(t, scores, userName){
     _drawRoundRect(ctx, barX, rowY - barH/2, barW * (b.val/100), barH, 999);
     ctx.fill();
     
-    ctx.font = `900 20px ${FONT_KR}`;
+    ctx.font = `800 15px ${FONT_KR}`;
     ctx.textAlign = 'right';
     ctx.fillStyle = b.color;
-    ctx.fillText(String(b.val), cardX + cardW - 26, rowY);
+    ctx.fillText(getScoreScale(b.val).label, cardX + cardW - 26, rowY);
   }
 
   
@@ -7641,7 +7763,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const seasonalData = (typeof GROUP_SEASONAL !== 'undefined') && GROUP_SEASONAL[t.group];
+    const seasonalData = typeSeasonal(t);
     if(seasonalData){
       const SEASONS_PDF = [
         {id:'spring', label:'Spring',   icon:'🌸', color:'#DC1478'},
@@ -7760,7 +7882,7 @@ async function downloadPDF(){
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const shoppingData = (typeof GROUP_BUDGET_GUIDE !== 'undefined') && GROUP_BUDGET_GUIDE[t.group];
+    const shoppingData = typeBudgetGuide(t);
     if(shoppingData){
       const tiersHtml = shoppingData.map(g=>`
         <div class="pdf-shopping-card" style="--tier-color:#DC1478">
@@ -8033,6 +8155,7 @@ function retryQuiz(){
   clearProgress(); 
   _pendingSave = null; clearPendingSave(); showSaveRetry(false);
   runResult._running = false; 
+  useItemSet(QUIZ_VERSION);
   cur=0; ans={}; resultType=null; resultScores={}; resultMeta=null; resultInfo=null; retryPass=false; _reAsked=0;
   show('sp');
 }
@@ -8080,6 +8203,7 @@ async function resumeContinue(){
     toast('To continue, the payment needs to be checked. Please make sure you are signed in with the account you paid with.', 5000);
     return;
   }
+  useItemSet(_pendingResume.qv);                         
   cur    = _pendingResume.cur;
   ans    = _pendingResume.ans;
   retryPass = _pendingResume.retry===true;               
