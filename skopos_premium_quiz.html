@@ -1879,10 +1879,10 @@ const QS=[
 
 // ── 영역 1: 감각·자극 처리 (Q1~Q18) ──────────────────────────
 {s:0,type:'scale',
- t:'집에 들어왔을 때 조명이 너무 밝으면 왠지 긴장이 안 풀린다.',
+ t:'집에서 천장 등을 환하게 켜 두면 긴장이 잘 풀리지 않는다.',
  keys:{A:{sensory_low:2},D:{sensory_high:2}}},
 {s:0,type:'scale',
- t:'옆집 소음, TV 소리, 공사 소리가 들리면 하던 일이나 쉼이 자주 끊긴다.',
+ t:'옆방 TV 소리 같은 작은 생활 소음에도 하던 일이나 쉼이 자주 끊긴다.',
  keys:{A:{sensory_low:2,restore:1},D:{sensory_high:2}}},
 {s:0,type:'scale',
  t:'형광등 아래 오래 있으면 이유 없이 피곤해진다.',
@@ -1915,10 +1915,10 @@ const QS=[
     {l:'전체 밝은 조명 (환하고 활기찬)',g:{energy:2,sensory_high:1}},
     {l:'스포트라이트 (필요한 곳만 집중)',g:{aesthetic:2,art:1}}]},
 {s:0,type:'scale',
- t:'딱딱하고 차가운 가구(금속·유리·콘크리트)보다 따뜻하고 부드러운 소재가 있어야 쉬어진다.',
+ t:'금속이나 유리보다 나무나 천처럼 따뜻한 소재가 곁에 있어야 쉬어진다.',
  keys:{A:{material:2,cozy:2},D:{minimal_m:1,industrial:1}}},
 {s:0,type:'scale',
- t:'공간의 색감이 너무 강렬하거나 원색이면 오래 있기 불편하다.',
+ t:'원색이나 강한 색이 많은 공간에서는 오래 머물기 불편하다.',
  keys:{A:{sensory_low:2,neutral:1},D:{art:2,bold:1}}},
 {s:0,type:'scale',
  t:'카페나 식당에서 조명·소음·온도 때문에 자리를 옮기거나 일찍 나오는 편이다.',
@@ -1986,10 +1986,10 @@ const QS=[
     {l:'오픈 선반 (보기 좋게 디스플레이)',g:{display:3,art:1}},
     {l:'덜 소유하기 (수납 자체를 줄임)',g:{minimal_m:2}}]},
 {s:1,type:'scale',
- t:'공간에 동선이 막히거나 가구가 걸리는 느낌이 나면 답답하다.',
- keys:{A:{control:2,function:2},D:{cozy:1}}},
+ t:'가구를 들일 때 생김새보다 지나다닐 길이 넉넉한지를 먼저 따진다.',
+ keys:{A:{control:2,function:2},D:{aesthetic:1}}},
 {s:1,type:'scale',
- t:'방 하나를 특정 용도로만 쓰는 것(침실=수면 전용, 서재=작업 전용)이 좋다.',
+ t:'방 하나는 한 가지 용도로만 쓰는 편이 좋다.',
  keys:{A:{control:3,solo:1},D:{adaptable:2,cozy:1}}},
 {s:1,type:'choice',
  t:'침실에서 가장 중요한 것은?',
@@ -2101,7 +2101,7 @@ const QS=[
  t:'공간에 패턴(체크·스트라이프·플로럴 등)이 들어가면 생동감이 있어 좋다.',
  keys:{A:{bold:2,art:2},D:{minimal_m:2,neutral:2}}},
 {s:3,type:'scale',
- t:'소재를 여러 겹 겹쳐 쓰는 것(린넨 위에 니트 쿠션, 러그 위에 담요)을 좋아한다.',
+ t:'쿠션, 담요, 러그를 여러 겹 겹쳐 두는 것을 좋아한다.',
  keys:{A:{cozy:3,material:2},D:{minimal_m:2}}},
 {s:3,type:'choice',
  t:'가장 끌리는 나무 소재는?',
@@ -2137,7 +2137,7 @@ const QS=[
  t:'테라코타, 세이지 그린, 오프 화이트 같은 자연에서 온 색을 선호한다.',
  keys:{A:{earth:2,natural_n:2},D:{bold:1,luxe:1}}},
 {s:3,type:'scale',
- t:'공간에서 광택 있는 소재(유광 타일·거울·크롬)보다 무광·매트 소재가 좋다.',
+ t:'유광 타일이나 크롬처럼 반짝이는 소재보다 무광 소재가 좋다.',
  keys:{A:{earth:1,minimal_m:1,natural_n:1},D:{luxe:1,aesthetic:1}}},
 {s:3,type:'choice',
  t:'패브릭 소재 중 가장 선호하는 것은?',
@@ -2158,7 +2158,7 @@ const QS=[
     {l:'벽돌·콘크리트 노출 (질감 있는)',g:{industrial:2,art:1}},
     {l:'패브릭·타일 포인트 (소재로 표현)',g:{material:2,aesthetic:2}}]},
 {s:3,type:'scale',
- t:'계절에 따라 컬러 포인트를 바꾸는 것(봄=핑크, 겨울=딥 블루)을 해보고 싶다.',
+ t:'계절마다 쿠션이나 커튼 색을 바꿔 보고 싶다.',
  keys:{A:{display:1,art:1,identity:1},D:{minimal_m:1,control:1}}},
 {s:3,type:'scale',
  t:'대리석이나 벨벳처럼 묵직하고 고급스러운 소재에 끌린다.',
@@ -2188,7 +2188,7 @@ const QS=[
  keys:{A:{function:2,control:1,health:2},D:{cozy:1}}},
 {s:4,type:'scale',
  t:'반신욕처럼 욕실에서 천천히 보내는 시간을 중요하게 생각한다.',
- keys:{A:{luxe:2,restore:2,cozy:1},D:{function:1,minimal_m:1}}},
+ keys:{A:{restore:2,cozy:1},D:{function:1,minimal_m:1}}},
 {s:4,type:'choice',
  t:'가장 바라는 저녁 시간의 모습은?',
  o:[{l:'소파에 누워 영상 보기',g:{cozy:2,restore:1}},
@@ -2252,11 +2252,11 @@ const QS=[
     {l:'가족과 함께 (소음과 온기가 있는)',g:{family:3,social_s:1}},
     {l:'커뮤니티 (친구들이 드나드는)',g:{social_s:3}}]},
 {s:5,type:'scale',
- t:'함께 사는 사람과 인테리어 취향이 다르다면, 내 취향을 조금 양보하고 맞춰 갈 수 있다.',
+ t:'함께 사는 사람과 취향이 다르면 내 취향을 접고 맞추는 편이다.',
  keys:{A:{social_s:1,adaptable:2},D:{control:2,solo:1}}},
 {s:5,type:'scale',
- t:'손님이 왔을 때 "이 집 정말 예쁘다"는 말을 듣는 것이 뿌듯하다.',
- keys:{A:{identity:2,social_s:1,aesthetic:1},D:{solo:1,minimal_m:1}}},
+ t:'집을 꾸밀 때 손님 눈에 어떻게 보일지를 많이 생각한다.',
+ keys:{A:{social_s:1,aesthetic:1,display:1},D:{solo:1,minimal_m:1}}},
 {s:5,type:'choice',
  t:'거실이 어떤 곳이었으면 하나요?',
  o:[{l:'혼자만의 시간을 보내는 곳',g:{solo:3,sensory_low:1}},
@@ -2267,7 +2267,7 @@ const QS=[
  t:'집을 꾸밀 때 아이가 지내기 좋은 환경인지를 중요하게 본다.',
  keys:{A:{family:3,function:2},D:{solo:1,minimal_m:1}}},
 {s:5,type:'scale',
- t:'집에 내 마음대로 할 수 있는 나만의 자리(방 한구석이라도)가 있어야 숨통이 트인다.',
+ t:'집에 방 한구석이라도 나만의 자리가 있어야 숨통이 트인다.',
  keys:{A:{solo:3,sensory_low:1},D:{social_s:1,family:1}}},
 {s:5,type:'choice',
  t:'누군가와 집에서 시간을 보낸다면 가장 하고 싶은 것은?',
@@ -2288,7 +2288,7 @@ const QS=[
     {l:'아늑하고 편안한 분위기',g:{cozy:2,social_s:1}},
     {l:'별로 신경 안 쓴다',g:{adaptable:2,solo:1}}]},
 {s:5,type:'scale',
- t:'다른 사람의 물건이 내 자리(책상, 화장대, 옷장 등)로 넘어와 있으면 불편하다.',
+ t:'다른 사람의 물건이 내 책상이나 옷장에 넘어와 있으면 불편하다.',
  keys:{A:{control:2,solo:1},D:{family:2,adaptable:2}}},
 {s:5,type:'scale',
  t:'식사는 혼자보다 누군가와 함께 집에서 먹는 것이 훨씬 좋다.',
@@ -2314,10 +2314,10 @@ const QS=[
 
 // ── 영역 7: 자아표현·정체성 (Q109~Q126) ──────────────────────────
 {s:6,type:'scale',
- t:'내 집이 나의 취향과 가치관을 그대로 반영해야 한다고 생각한다.',
+ t:'집을 보면 내가 어떤 사람인지 알 수 있었으면 좋겠다.',
  keys:{A:{identity:3,art:1},D:{function:1,adaptable:1}}},
 {s:6,type:'scale',
- t:'인테리어 트렌드보다 내 개인 취향이 더 중요하다.',
+ t:'유행하는 것보다 내 취향에 맞는 것만 골라 집에 들인다.',
  keys:{A:{identity:3,timeless:1},D:{aesthetic:1}}},
 {s:6,type:'choice',
  t:'집에 대해 들었을 때 가장 기분 좋은 말은?',
@@ -2326,7 +2326,7 @@ const QS=[
     {l:'"엄청 고급스럽고 세련됐다"',g:{luxe:3,aesthetic:1}},
     {l:'"너무 아늑하고 편안해"',g:{cozy:2,restore:1}}]},
 {s:6,type:'scale',
- t:'인테리어 잡지·SNS를 자주 보고 거기서 영감을 많이 받는다.',
+ t:'인테리어 잡지나 SNS의 집 사진을 자주 찾아본다.',
  keys:{A:{aesthetic:2,display:1,art:1},D:{identity:1,timeless:1}}},
 {s:6,type:'scale',
  t:'가구나 소품을 직접 만들거나 고쳐 쓰는 일에 매력을 느낀다.',
@@ -2338,7 +2338,7 @@ const QS=[
     {l:'매일 편안하게 살기 위한 것',g:{cozy:2,function:2}},
     {l:'그냥 깔끔하게 지내는 것',g:{minimal_m:2,function:1}}]},
 {s:6,type:'scale',
- t:'집 인테리어 예산을 기꺼이 많이 쓸 의향이 있다.',
+ t:'다른 데서 아끼더라도 집을 꾸미는 데는 돈을 쓰고 싶다.',
  keys:{A:{luxe:2,quality:2,identity:1},D:{minimal_m:1,function:1}}},
 {s:6,type:'scale',
  t:'지금 집이 나를 잘 표현하지 못한다고 느낄 때 의욕이 떨어진다.',
@@ -2350,7 +2350,7 @@ const QS=[
     {l:'아트·소품 (공간의 개성)',g:{art:3,identity:2}},
     {l:'수납·시스템 (기능과 질서)',g:{control:2,function:2}}]},
 {s:6,type:'scale',
- t:'10년 뒤에도 질리지 않을 타임리스한 스타일을 선호한다.',
+ t:'지금 눈에 띄는 스타일보다 10년 뒤에도 질리지 않을 스타일을 고른다.',
  keys:{A:{timeless:3,quality:2},D:{bold:1,art:1}}},
 {s:6,type:'scale',
  t:'빈티지·앤틱 가구를 모던 공간에 믹스하는 것이 매력적이다.',
@@ -2378,7 +2378,7 @@ const QS=[
  keys:{A:{adaptable:1,minimal_m:1},D:{identity:2}}},
 {s:6,type:'scale',
  t:'내가 하는 일이나 취미가 집 안에 자연스럽게 드러나 있으면 좋겠다.',
- keys:{A:{identity:2,control:1},D:{adaptable:1}}},
+ keys:{A:{identity:2},D:{adaptable:1}}},
 {s:6,type:'choice',
  t:'인테리어 스타일에서 가장 중요하게 생각하는 가치는?',
  o:[{l:'독창성 (누구와도 다른 나만의 것)',g:{identity:3,art:2}},
@@ -2391,7 +2391,7 @@ const QS=[
  t:'집을 고르거나 꾸밀 때 보기 좋은 것보다 편히 쉴 수 있는지를 먼저 따진다.',
  keys:{A:{restore:3,sensory_low:1},D:{aesthetic:1}}},
 {s:7,type:'scale',
- t:'힘든 하루 후 집이 회복을 못 시켜주면 더 피곤해지는 느낌이 있다.',
+ t:'힘든 날일수록 약속을 줄이고 집에 일찍 들어가고 싶다.',
  keys:{A:{restore:3,sensory_low:1},D:{adaptable:1}}},
 {s:7,type:'choice',
  t:'스트레스 받을 때 집에서 가장 위로가 되는 것은?',
@@ -2400,7 +2400,7 @@ const QS=[
     {l:'좋아하는 음식 만들기',g:{family:1,cozy:2,restore:1}},
     {l:'혼자만의 공간에서 조용히',g:{solo:3,restore:2,sensory_low:1}}]},
 {s:7,type:'scale',
- t:'잠을 잘 자는 것이 인테리어에서 가장 중요한 목표 중 하나다.',
+ t:'집을 꾸민다면 다른 곳보다 잠자리에 먼저 돈과 공을 들이고 싶다.',
  keys:{A:{restore:3,sensory_low:1},D:{aesthetic:1,identity:1}}},
 {s:7,type:'scale',
  t:'집에 오래 있어도 지루하지 않고 오히려 충전이 되는 편이다.',
@@ -2424,7 +2424,7 @@ const QS=[
     {l:'적당한 서늘함 (온도)',g:{sensory_low:2,restore:1}},
     {l:'폭신한 침구 (소재와 무게)',g:{material:2,cozy:2,restore:1}}]},
 {s:7,type:'scale',
- t:'낮에 집에서 낮잠을 자거나 쉬는 시간이 삶의 질에 중요하다.',
+ t:'쉬는 날 집에서 아무것도 하지 않고 보내는 시간이 꼭 필요하다.',
  keys:{A:{restore:3,cozy:1},D:{function:1,social_s:1}}},
 {s:7,type:'scale',
  t:'집에서 제대로 쉬지 못한 날은 밖에서도 마음이 편하지 않다.',
@@ -2449,7 +2449,7 @@ const QS=[
     {l:'미니멀하고 깔끔 (아무것도 없는)',g:{minimal_m:3,restore:1}}]},
 {s:7,type:'scale',
  t:'조명이나 가구 배치가 조금만 달라져도 쉬는 느낌이 크게 달라진다.',
- keys:{A:{restore:2,identity:2},D:{adaptable:1}}},
+ keys:{A:{restore:2,sensory_low:1},D:{adaptable:1}}},
 {s:7,type:'scale',
  t:'집을 나설 때 잘 정돈된 상태로 두고 나가야 돌아올 때 기분이 좋다.',
  keys:{A:{control:2,restore:1},D:{adaptable:2,free:1}}},
@@ -3673,8 +3673,8 @@ const GROUP_SEASONAL={
 const KAKAO_APP_KEY='YOUR_KAKAO_JS_APP_KEY';
 // ── 연령대별 문항 응답 시간(초) ──────────────────────────────
 const AGE_TIMES={ young:12.5, mid:14.5, senior:18.0 };
-const QUIZ_VERSION='P2.0';            // 문항 세트 버전. 문항을 교체하면 올린다 (P2.0: 2026-12-22 문항 29개 개정)
-const SCORING_VERSION='2026-12-22-t10'; // 채점 방식 버전 (12/22: 응답 습관 보정, 가구 형태 문항 반영 비율, 영역 문항 수 보정. t10: 유형 10가지와 새 판정 재료)
+const QUIZ_VERSION='P2.1';            // 문항 세트 버전. 문항을 교체하면 올린다 (P2.0: 2026-12-22 개정, P2.1: 2026-12-24 문구 21문항 개정)
+const SCORING_VERSION='2026-12-24-t10'; // 채점 방식 버전 (12/22: 응답 습관 보정, 가구 형태 문항 반영 비율, 영역 문항 수 보정. t10: 유형 10가지와 새 판정 재료)
 const CONSENT_KEY='skopos_research_consent';
 let _runConsent=false;   // 이번 검사 회차에서 선택한 연구 활용 동의 (창마다 따로 유지)
 let _runId='';           // 이번 검사 회차 ID (임시 저장 구분용)
@@ -4114,9 +4114,10 @@ function restoreAns(qi,idx){
   else{document.querySelectorAll('.choice-opt').forEach((el,i)=>{if(i===idx)el.classList.add('sel');});}
 }
 
-// 응답 원본 (문항 ID: 문항에 id가 있으면 그것, 없으면 문항 번호. 문구가 P2.0에서 바뀐 문항만 P2-, 그대로인 문항은 P1-을 유지해 버전이 달라도 같은 문항끼리 이어 볼 수 있다)
+// 응답 원본 (문항 ID: 문항에 id가 있으면 그것, 없으면 문항 번호. 문구가 P2.1에서 바뀐 문항은 P3-, P2.0에서 바뀐 문항은 P2-, 그대로인 문항은 P1-을 유지해 버전이 달라도 같은 문항끼리 이어 볼 수 있다)
 const P2_ITEMS=new Set([4,7,9,13,15,16,18,20,22,26,33,35,43,44,45,46,47,49,51,52,53,56,59,62,63,64,69,72,73,74,75,77,78,79,81,82,83,84,86,87,88,91,92,94,96,97,99,100,102,103,104,106,107,113,120,124,125,127,132,134,138,141,142]);
-function qid(q,i){ return q.id || ((P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); }
+const P3_ITEMS=new Set([1,2,11,12,29,30,57,66,71,94,95,98,103,109,110,112,115,118,128,130,136]); // P2.1(2026-12-24)에서 문구가 바뀐 문항
+function qid(q,i){ return q.id || ((P3_ITEMS.has(i+1)?'P3-':P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); }
 function buildResponses(){
   const items=QS.map((q,i)=>{
     const a=ans[i];

@@ -1889,10 +1889,10 @@ const QS=[
 
 
 {s:0,type:'scale',
- t:'When the lighting is too bright as I come home, I somehow can\'t unwind.',
+ t:'With the ceiling lights on bright at home, I find it hard to unwind.',
  keys:{A:{sensory_low:2},D:{sensory_high:2}}},
 {s:0,type:'scale',
- t:'When I hear the neighbors, a TV or construction noise, my work or my rest keeps getting interrupted.',
+ t:'Even small household sounds, like a TV in the next room, often break my focus or my rest.',
  keys:{A:{sensory_low:2,restore:1},D:{sensory_high:2}}},
 {s:0,type:'scale',
  t:'If I stay under fluorescent light for long, I get tired for no clear reason.',
@@ -1925,10 +1925,10 @@ const QS=[
     {l:'Bright all over (bright and lively)',g:{energy:2,sensory_high:1}},
     {l:'Spotlights (only where needed)',g:{aesthetic:2,art:1}}]},
 {s:0,type:'scale',
- t:'I can rest only with warm, soft materials around, rather than hard, cold furniture (metal, glass, concrete).',
+ t:'I need warm materials such as wood or fabric around me, rather than metal or glass, to be able to rest.',
  keys:{A:{material:2,cozy:2},D:{minimal_m:1,industrial:1}}},
 {s:0,type:'scale',
- t:'If the colors of a space are too intense or primary, I find it hard to stay long.',
+ t:'I find it uncomfortable to stay long in a space with a lot of primary or strong colors.',
  keys:{A:{sensory_low:2,neutral:1},D:{art:2,bold:1}}},
 {s:0,type:'scale',
  t:'In cafes and restaurants, I tend to change seats or leave early because of the lighting, noise or temperature.',
@@ -1996,10 +1996,10 @@ const QS=[
     {l:'Open shelves (displayed nicely)',g:{display:3,art:1}},
     {l:'Own less (reduce storage itself)',g:{minimal_m:2}}]},
 {s:1,type:'scale',
- t:'I feel stifled when a path is blocked or furniture gets in the way.',
- keys:{A:{control:2,function:2},D:{cozy:1}}},
+ t:'When I add furniture, I check that there is enough room to walk past before I think about how it looks.',
+ keys:{A:{control:2,function:2},D:{aesthetic:1}}},
 {s:1,type:'scale',
- t:'I like using each room for one purpose only (bedroom for sleep only, study for work only).',
+ t:'I prefer to use each room for one purpose only.',
  keys:{A:{control:3,solo:1},D:{adaptable:2,cozy:1}}},
 {s:1,type:'choice',
  t:'What matters most in the bedroom?',
@@ -2111,7 +2111,7 @@ const QS=[
  t:'Patterns in a space (checks, stripes, florals) make it lively, and I like that.',
  keys:{A:{bold:2,art:2},D:{minimal_m:2,neutral:2}}},
 {s:3,type:'scale',
- t:'I like layering materials (a knit cushion on linen, a blanket over a rug).',
+ t:'I like layering cushions, throws and rugs.',
  keys:{A:{cozy:3,material:2},D:{minimal_m:2}}},
 {s:3,type:'choice',
  t:'Which wood are you most drawn to?',
@@ -2147,7 +2147,7 @@ const QS=[
  t:'I prefer colors that come from nature, such as terracotta, sage green and off-white.',
  keys:{A:{earth:2,natural_n:2},D:{bold:1,luxe:1}}},
 {s:3,type:'scale',
- t:'I prefer matte materials to glossy ones (glossy tiles, mirrors, chrome).',
+ t:'I prefer matte materials to shiny ones such as glossy tiles or chrome.',
  keys:{A:{earth:1,minimal_m:1,natural_n:1},D:{luxe:1,aesthetic:1}}},
 {s:3,type:'choice',
  t:'Which fabric do you prefer most?',
@@ -2168,7 +2168,7 @@ const QS=[
     {l:'Exposed brick or concrete (textured)',g:{industrial:2,art:1}},
     {l:'Fabric or tile accents (expressed through material)',g:{material:2,aesthetic:2}}]},
 {s:3,type:'scale',
- t:'I would like to try changing color accents with the seasons (pink in spring, deep blue in winter).',
+ t:'I would like to change the color of my cushions or curtains with the seasons.',
  keys:{A:{display:1,art:1,identity:1},D:{minimal_m:1,control:1}}},
 {s:3,type:'scale',
  t:'I am drawn to weighty, refined materials such as marble and velvet.',
@@ -2198,7 +2198,7 @@ const QS=[
  keys:{A:{function:2,control:1,health:2},D:{cozy:1}}},
 {s:4,type:'scale',
  t:'Time spent slowly in the bathroom, such as a long soak, is important to me.',
- keys:{A:{luxe:2,restore:2,cozy:1},D:{function:1,minimal_m:1}}},
+ keys:{A:{restore:2,cozy:1},D:{function:1,minimal_m:1}}},
 {s:4,type:'choice',
  t:'What evening do you want most?',
  o:[{l:'Lying on the sofa watching videos',g:{cozy:2,restore:1}},
@@ -2262,11 +2262,11 @@ const QS=[
     {l:'With family (with noise and warmth)',g:{family:3,social_s:1}},
     {l:'A community (friends coming and going)',g:{social_s:3}}]},
 {s:5,type:'scale',
- t:'If I live with someone whose interior taste differs from mine, I can give up some of my taste to meet theirs.',
+ t:'When my taste differs from that of the people I live with, I tend to set mine aside and go along with theirs.',
  keys:{A:{social_s:1,adaptable:2},D:{control:2,solo:1}}},
 {s:5,type:'scale',
- t:'I feel proud when a guest says "this home is really pretty".',
- keys:{A:{identity:2,social_s:1,aesthetic:1},D:{solo:1,minimal_m:1}}},
+ t:'When I decorate, I think a lot about how my home will look to guests.',
+ keys:{A:{social_s:1,aesthetic:1,display:1},D:{solo:1,minimal_m:1}}},
 {s:5,type:'choice',
  t:'What do you want your living room to be?',
  o:[{l:'A place to spend time alone',g:{solo:3,sensory_low:1}},
@@ -2277,7 +2277,7 @@ const QS=[
  t:'When decorating, I look closely at whether the home is a good setting for a child.',
  keys:{A:{family:3,function:2},D:{solo:1,minimal_m:1}}},
 {s:5,type:'scale',
- t:'I need a spot of my own at home that I can use as I like (even a corner of a room) to breathe freely.',
+ t:'I need a spot of my own at home, even just a corner of a room, to be able to breathe.',
  keys:{A:{solo:3,sensory_low:1},D:{social_s:1,family:1}}},
 {s:5,type:'choice',
  t:'If you spend time at home with someone, what do you most want to do?',
@@ -2298,7 +2298,7 @@ const QS=[
     {l:'A snug, comfortable mood',g:{cozy:2,social_s:1}},
     {l:'I don\'t care much',g:{adaptable:2,solo:1}}]},
 {s:5,type:'scale',
- t:'I am uncomfortable when someone else\'s things spill over into my space (desk, dressing table, wardrobe).',
+ t:'It bothers me when someone else\'s things spill over onto my desk or into my wardrobe.',
  keys:{A:{control:2,solo:1},D:{family:2,adaptable:2}}},
 {s:5,type:'scale',
  t:'I much prefer eating at home with someone to eating alone.',
@@ -2324,10 +2324,10 @@ const QS=[
 
 
 {s:6,type:'scale',
- t:'I think my home should reflect my taste and values as they are.',
+ t:'I want people to be able to tell what kind of person I am from my home.',
  keys:{A:{identity:3,art:1},D:{function:1,adaptable:1}}},
 {s:6,type:'scale',
- t:'My personal taste matters more to me than interior trends.',
+ t:'I bring home only what suits my own taste, not what is in fashion.',
  keys:{A:{identity:3,timeless:1},D:{aesthetic:1}}},
 {s:6,type:'choice',
  t:'What is the nicest thing to hear about your home?',
@@ -2336,7 +2336,7 @@ const QS=[
     {l:'"It is so refined and stylish"',g:{luxe:3,aesthetic:1}},
     {l:'"It is so snug and comfortable"',g:{cozy:2,restore:1}}]},
 {s:6,type:'scale',
- t:'I often look at interior magazines and social media and get a lot of inspiration from them.',
+ t:'I often look through home photos in interior magazines or on social media.',
  keys:{A:{aesthetic:2,display:1,art:1},D:{identity:1,timeless:1}}},
 {s:6,type:'scale',
  t:'Making or repairing furniture and objects myself appeals to me.',
@@ -2348,7 +2348,7 @@ const QS=[
     {l:'Something for living comfortably every day',g:{cozy:2,function:2}},
     {l:'Simply keeping things neat',g:{minimal_m:2,function:1}}]},
 {s:6,type:'scale',
- t:'I am willing to spend a generous budget on my home interior.',
+ t:'Even if I have to save elsewhere, I want to spend money on my home.',
  keys:{A:{luxe:2,quality:2,identity:1},D:{minimal_m:1,function:1}}},
 {s:6,type:'scale',
  t:'When I feel my current home does not express me well, I lose motivation.',
@@ -2360,7 +2360,7 @@ const QS=[
     {l:'Art and objects (the character of the space)',g:{art:3,identity:2}},
     {l:'Storage and systems (function and order)',g:{control:2,function:2}}]},
 {s:6,type:'scale',
- t:'I prefer a timeless style I will not tire of in 10 years.',
+ t:'I choose a style I will not tire of in ten years over one that stands out now.',
  keys:{A:{timeless:3,quality:2},D:{bold:1,art:1}}},
 {s:6,type:'scale',
  t:'Mixing vintage or antique furniture into a modern space appeals to me.',
@@ -2388,7 +2388,7 @@ const QS=[
  keys:{A:{adaptable:1,minimal_m:1},D:{identity:2}}},
 {s:6,type:'scale',
  t:'I would like my work or hobbies to show naturally around my home.',
- keys:{A:{identity:2,control:1},D:{adaptable:1}}},
+ keys:{A:{identity:2},D:{adaptable:1}}},
 {s:6,type:'choice',
  t:'Which value matters most to you in an interior style?',
  o:[{l:'Originality (my own, unlike anyone else\'s)',g:{identity:3,art:2}},
@@ -2401,7 +2401,7 @@ const QS=[
  t:'When choosing or decorating a home, I ask whether I can rest well there before whether it looks good.',
  keys:{A:{restore:3,sensory_low:1},D:{aesthetic:1}}},
 {s:7,type:'scale',
- t:'After a hard day, if my home cannot restore me, I feel even more tired.',
+ t:'The harder the day, the more I want to cut my plans short and get home early.',
  keys:{A:{restore:3,sensory_low:1},D:{adaptable:1}}},
 {s:7,type:'choice',
  t:'When you are stressed, what comforts you most at home?',
@@ -2410,7 +2410,7 @@ const QS=[
     {l:'Making food I like',g:{family:1,cozy:2,restore:1}},
     {l:'Being quiet in a space of my own',g:{solo:3,restore:2,sensory_low:1}}]},
 {s:7,type:'scale',
- t:'Sleeping well is one of my most important goals for an interior.',
+ t:'If I were doing up my home, I would put money and care into where I sleep before anywhere else.',
  keys:{A:{restore:3,sensory_low:1},D:{aesthetic:1,identity:1}}},
 {s:7,type:'scale',
  t:'I don\'t get bored staying home for a long time. It recharges me.',
@@ -2434,7 +2434,7 @@ const QS=[
     {l:'Pleasantly cool (temperature)',g:{sensory_low:2,restore:1}},
     {l:'Plush bedding (material and weight)',g:{material:2,cozy:2,restore:1}}]},
 {s:7,type:'scale',
- t:'Napping or resting at home during the day matters for my quality of life.',
+ t:'On days off, I really need time at home doing nothing at all.',
  keys:{A:{restore:3,cozy:1},D:{function:1,social_s:1}}},
 {s:7,type:'scale',
  t:'On days when I could not rest properly at home, I am not at ease outside either.',
@@ -2459,7 +2459,7 @@ const QS=[
     {l:'Minimal and neat (nothing there)',g:{minimal_m:3,restore:1}}]},
 {s:7,type:'scale',
  t:'Even a small change in lighting or furniture layout greatly changes how rested I feel.',
- keys:{A:{restore:2,identity:2},D:{adaptable:1}}},
+ keys:{A:{restore:2,sensory_low:1},D:{adaptable:1}}},
 {s:7,type:'scale',
  t:'I need to leave home in a tidy state to feel good when I come back.',
  keys:{A:{control:2,restore:1},D:{adaptable:2,free:1}}},
@@ -3683,8 +3683,8 @@ const GROUP_SEASONAL={
 const KAKAO_APP_KEY='YOUR_KAKAO_JS_APP_KEY';
 
 const AGE_TIMES={ young:12.5, mid:14.5, senior:18.0 };
-const QUIZ_VERSION='P2.0';            
-const SCORING_VERSION='2026-12-22-t10'; 
+const QUIZ_VERSION='P2.1';            
+const SCORING_VERSION='2026-12-24-t10'; 
 const CONSENT_KEY='skopos_research_consent';
 let _runConsent=false;   
 let _runId='';           
@@ -4080,7 +4080,8 @@ function restoreAns(qi,idx){
 
 
 const P2_ITEMS=new Set([4,7,9,13,15,16,18,20,22,26,33,35,43,44,45,46,47,49,51,52,53,56,59,62,63,64,69,72,73,74,75,77,78,79,81,82,83,84,86,87,88,91,92,94,96,97,99,100,102,103,104,106,107,113,120,124,125,127,132,134,138,141,142]);
-function qid(q,i){ return q.id || ((P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); }
+const P3_ITEMS=new Set([1,2,11,12,29,30,57,66,71,94,95,98,103,109,110,112,115,118,128,130,136]); 
+function qid(q,i){ return q.id || ((P3_ITEMS.has(i+1)?'P3-':P2_ITEMS.has(i+1)?'P2-':'P1-')+String(i+1).padStart(3,'0')); }
 function buildResponses(){
   const items=QS.map((q,i)=>{
     const a=ans[i];

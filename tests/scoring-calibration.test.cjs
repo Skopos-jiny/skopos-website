@@ -1,4 +1,4 @@
-// 채점 보정값 점검 (2026-12-22, 같은 날 10유형 개편과 문항 2차 개정에 맞춰 기준값 갱신)
+// 채점 보정값 점검 (2026-12-22, 같은 날 10유형 개편과 문항 2차 개정에 맞춰 기준값 갱신. 2026-12-24 문항 3차 개정에 맞춰 다시 갱신)
 // 1) "그렇다"를 자주 고르는 응답 습관이 유형과 영역 순위를 좌우하지 않는지
 // 2) 누구와 사는지를 묻는 문항이 유형을 좌우하지 않는지
 // 3) 고정 응답의 결과가 사이트 코드와 따로 만든 계산(시뮬레이션 엔진)으로 낸 값과 같은지
@@ -48,8 +48,9 @@ test('보정값과 가구 형태 문항 번호가 정해 둔 값과 같다', ()=
   for(const [qi,w] of Object.entries(words)) assert.ok(a.QS[qi].t.replace(/\[\[\/?\w+\]\]/g,'').includes(w),`${qi}번 문항: ${a.QS[qi].t}`);
 });
 
-test('"그렇다"를 자주 고르는 응답 4,000명에서도 10유형이 모두 7%~14%, 상위 4개 유형 합이 50% 미만', ()=>{
-  const a=loadPremium(), r=rng(7), N=4000, d={};
+// 4,000명으로는 표본 오차가 ±0.5%p쯤이라 가장 많은 유형(깔끔 정돈형, 12~13%)이 난수에 따라 14%에 닿는다. 12,000명으로 재서 기준(7%~14%)은 그대로 둔다.
+test('"그렇다"를 자주 고르는 응답 12,000명에서도 10유형이 모두 7%~14%, 상위 4개 유형 합이 50% 미만', ()=>{
+  const a=loadPremium(), r=rng(7), N=12000, d={};
   for(let i=0;i<N;i++){ const id=score(a,sample(a,r,AGREE)).type.id; d[id]=(d[id]||0)+1; }
   assert.equal(Object.keys(d).length,10);
   const ps=Object.entries(d).map(([id,c])=>[id,c/N*100]);
@@ -95,13 +96,14 @@ test('가구 형태 문항 8개만 바꿨을 때 유형이 달라지는 응답�
 
 test('고정 응답 5건의 유형, 그다음으로 가까운 유형, 점수 차이, 영역 점수가 따로 만든 계산과 같다', ()=>{
   const a=loadPremium();
-  // 기대값은 사이트 코드와 별개로 만든 시뮬레이션 엔진(개편 설계: P2.0 문항과 10유형 판정 재료)에서 낸 값
+  // 기대값은 사이트 코드와 별개로 만든 시뮬레이션 엔진(개편 설계: P2.1 문항과 10유형 판정 재료)에서 낸 값
+  // 2026-12-24 문항 3차 개정(문구 21문항, 판정 재료 5곳)에 맞춰 갱신. 영역 점수는 영역 구성이 그대로라 같다.
   const cases=[
-    {seed:101,p:[.2,.2,.2,.2,.2],miss:0,type:'nature_earth',second:'artistic_indie',margin:0.0036,scores:[38,45,77,36,34,40,50,45]},
-    {seed:202,p:AGREE,miss:0,type:'luxe_gallery',second:'nature_earth',margin:0.6355,scores:[68,73,72,65,57,65,70,52]},
+    {seed:101,p:[.2,.2,.2,.2,.2],miss:0,type:'artistic_indie',second:'nature_earth',margin:0.1595,scores:[38,45,77,36,34,40,50,45]},
+    {seed:202,p:AGREE,miss:0,type:'luxe_gallery',second:'nature_earth',margin:0.4758,scores:[68,73,72,65,57,65,70,52]},
     {seed:303,p:DISAGREE,miss:0,type:'cozy_family',second:'artistic_wild',margin:0.7631,scores:[42,32,45,40,26,40,38,30]},
-    {seed:404,p:[.45,.40,.10,.04,.01],miss:13,type:'nature_earth',second:'minimal_pure',margin:0.1082,scores:[65,67,68,63,64,68,61,63]},
-    {seed:505,p:[.05,.15,.60,.15,.05],miss:0,type:'sanctuary_deep',second:'nature_earth',margin:0.6174,scores:[49,48,55,44,53,47,56,48]},
+    {seed:404,p:[.45,.40,.10,.04,.01],miss:13,type:'nature_earth',second:'luxe_gallery',margin:0.0822,scores:[65,67,68,63,64,68,61,63]},
+    {seed:505,p:[.05,.15,.60,.15,.05],miss:0,type:'sanctuary_deep',second:'nature_earth',margin:0.7003,scores:[49,48,55,44,53,47,56,48]},
   ];
   for(const c of cases){
     const res=score(a,sample(a,rng(c.seed),c.p,c.miss));
