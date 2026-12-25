@@ -1,0 +1,12 @@
+# 설치한 꾸러미와 빌드 중에 생기는 파일
+node_modules/
+*.log
+.loader-check.js
+# 앱 안에 넣는 앱 전용 스크립트: 저장소의 app/skopos-app.js 를 빌드할 때 복사해 온다 (scripts/sync-site-script.sh)
+www/app/skopos-app.js
+# 서명 키와 비밀 값은 절대 올리지 않는다
+*.jks
+*.keystore
+keystore.properties
+*.json.key
+service-account*.json
