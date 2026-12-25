@@ -41,6 +41,18 @@
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     function won(n) { return '₩' + Number(n || 0).toLocaleString('ko-KR'); }
 
+    // ── 0. 광고 성과 측정은 앱 안에서 켜지 않는다 ───────────────────
+    // 사이트의 방문 기록 도구(skopos-track.js)는 fbq 가 이미 있으면 메타 픽셀을 불러오지 않는다.
+    // 방문 통계(Google Analytics)와 사이트 자체 기록은 그대로 둔다. 스토어의 '데이터 보안' 신고 내용과 맞춰야 하므로 바꿀 때는 신고도 함께 고친다.
+    try {
+      if (!W.fbq) {
+        var noPixel = function () {};
+        noPixel.loaded = true; noPixel.version = '2.0'; noPixel.queue = []; noPixel.push = noPixel; noPixel.skoposApp = true;
+        W.fbq = noPixel;
+        if (!W._fbq) W._fbq = noPixel;
+      }
+    } catch (e) {}
+
     // ── 1. 모양: 앱에서 숨길 것 ─────────────────────────────────────
     function installStyle() {
       if (byId('skAppStyle')) return;

@@ -106,3 +106,18 @@ test('앱 틀(mobile/)의 설정이 사이트와 맞고, 웹에서는 열리지 
   const tracked = fs.readdirSync(path.join(ROOT, 'mobile', 'www', 'app'));
   assert.ok(tracked.includes('loader.js'));
 });
+
+test('앱 안에서는 광고 성과 측정(메타 픽셀)을 켜지 않는다', () => {
+  // 사이트의 방문 기록 도구는 fbq 가 이미 있으면 픽셀을 불러오지 않는다. 앱 스크립트가 그 자리를 먼저 채운다.
+  assert.match(read('skopos-track.js'), /if \(CFG\.pixelId && !w\.fbq\)/, '방문 기록 도구의 픽셀 조건');
+  assert.ok(APP.includes('W.fbq = noPixel'), '앱 스크립트가 fbq 자리를 채운다');
+  const win = { __skoposAppDefine(v, fn) { win.__fn = fn; }, location: { pathname: '/' }, document: { readyState: 'complete', documentElement: null, head: null, addEventListener() {}, getElementById() { return null; } },
+    navigator: {}, MutationObserver: function () { this.observe = () => {}; this.disconnect = () => {}; }, HTMLAnchorElement: function () {}, EventTarget: function () {}, sessionStorage: { getItem() { return '1'; }, setItem() {} }, setTimeout() {} };
+  win.window = win; win.HTMLAnchorElement.prototype = {}; win.EventTarget.prototype = { dispatchEvent() {} };
+  const ctx = vm.createContext(win);
+  vm.runInContext(APP, ctx);
+  win.__fn({ platform: 'android' });
+  assert.equal(typeof win.fbq, 'function');
+  assert.equal(win.fbq.skoposApp, true);
+  assert.equal(win.fbq('track', 'PageView'), undefined);
+});
