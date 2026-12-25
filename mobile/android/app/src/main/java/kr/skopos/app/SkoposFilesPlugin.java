@@ -118,9 +118,7 @@ public class SkoposFilesPlugin extends Plugin {
             Intent view = new Intent(Intent.ACTION_VIEW);
             view.setDataAndType(Uri.parse(uriString), mimeType);
             view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            Intent chooser = Intent.createChooser(view, null);
-            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            getContext().startActivity(chooser);
+            getActivity().startActivity(view);
             call.resolve();
         } catch (ActivityNotFoundException e) {
             call.reject("이 파일을 열 수 있는 앱이 없습니다.", "NO_VIEWER");

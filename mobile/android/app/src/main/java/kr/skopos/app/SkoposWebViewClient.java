@@ -56,9 +56,7 @@ public class SkoposWebViewClient extends BridgeWebViewClient {
 
     private void openExternal(Uri url) {
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, url);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            bridge.getContext().startActivity(intent);
+            bridge.getActivity().startActivity(new Intent(Intent.ACTION_VIEW, url));
         } catch (ActivityNotFoundException ignored) {
             // 열 수 있는 앱이 없으면 아무 일도 하지 않는다.
         }
@@ -77,10 +75,9 @@ public class SkoposWebViewClient extends BridgeWebViewClient {
         intent.addCategory(Intent.CATEGORY_BROWSABLE);
         intent.setComponent(null);
         intent.setSelector(null);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
         try {
-            bridge.getContext().startActivity(intent);
+            bridge.getActivity().startActivity(intent);
             return;
         } catch (ActivityNotFoundException | SecurityException ignored) {
             // 아래 대체 경로로 간다.
@@ -100,9 +97,7 @@ public class SkoposWebViewClient extends BridgeWebViewClient {
         String pkg = intent.getPackage();
         if (pkg != null && pkg.matches("[A-Za-z0-9_.]+")) {
             try {
-                Intent market = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg));
-                market.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                bridge.getContext().startActivity(market);
+                bridge.getActivity().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg)));
             } catch (ActivityNotFoundException ignored) {
                 // 스토어 앱도 없으면 아무 일도 하지 않는다.
             }
