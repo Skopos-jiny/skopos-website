@@ -1,0 +1,26 @@
+{
+  "name": "skopos-app",
+  "version": "1.0.0",
+  "description": "스코포스 안드로이드 앱 (skopos.kr 을 보여 주는 Capacitor 틀)",
+  "main": "index.js",
+  "scripts": {
+    "sync-script": "sh scripts/sync-site-script.sh",
+    "sync": "npm run sync-script && npx cap sync android",
+    "build:debug": "npm run sync && cd android && ./gradlew --no-daemon assembleDebug",
+    "build:release": "npm run sync && cd android && ./gradlew --no-daemon bundleRelease"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "8.4.3",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/cli": "8.4.3",
+    "@capacitor/core": "8.4.3",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/share": "^8.0.4",
+    "@capacitor/splash-screen": "^8.0.3",
+    "@capgo/native-purchases": "8.11.2"
+  },
+  "private": true
+}

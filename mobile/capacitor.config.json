@@ -1,0 +1,32 @@
+{
+  "appId": "kr.skopos.app",
+  "appName": "스코포스",
+  "webDir": "www",
+  "server": {
+    "url": "https://skopos.kr/?utm_source=app&utm_medium=android",
+    "androidScheme": "https",
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "rgbukqphcqptnfeqipfn.supabase.co",
+      "*.kakao.com",
+      "logins.daum.net",
+      "nid.naver.com"
+    ]
+  },
+  "android": {
+    "appendUserAgent": "SkoposApp/1.0",
+    "allowMixedContent": false,
+    "backgroundColor": "#ffffff"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "launchAutoHide": true,
+      "backgroundColor": "#ffffff",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
+}

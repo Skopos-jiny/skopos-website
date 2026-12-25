@@ -65,6 +65,18 @@ skopos.kr
   이름이나 영역 이름 뒤에 말이 붙는 문장도 patches.cjs 에서 영어 어순으로 다시 적습니다.
 - 영어판의 가격, 결제 방식(NHN KCP 카드), 환불 규정은 한국어판과 같습니다. 약관 요약 창은 참고용 번역이며 한국어 약관이 기준입니다.
 
+■ 스토어 앱 (안드로이드, 2026-12-25 준비 중)
+- 앱은 skopos.kr 화면을 그대로 보여 주는 틀입니다. 틀의 원본은 mobile/ 폴더에 있고(웹에서는 열리지 않게 _redirects 로 막음),
+  빌드·서명·확인 방법은 mobile/README.txt 에 있습니다.
+- app/skopos-app.js 는 앱 안에서만 실행되는 스크립트입니다. 사이트의 어떤 화면도 이 파일을 불러오지 않으므로 웹 방문자에게는 영향이 없습니다.
+  앱에서만 달라지는 것: 결제는 구글 플레이 결제(쿠폰·카드 결제 숨김), 결과지 PDF 는 휴대폰 다운로드 폴더에 저장,
+  구글 로그인 버튼 숨김, 뒤로 가기 처리.
+- 결제·로그인·검사 화면의 요소 이름(id)이나 함수 이름을 바꾸면 app/skopos-app.js 도 함께 고치고 그 파일의 VERSION 을 1 올립니다.
+  tests/app-script.test.cjs 가 어긋난 곳을 알려 줍니다. 앱 안의 문구에는 웹 결제로 이끄는 말을 넣지 않습니다(스토어 정책).
+- 앱 결제 확인은 서버 함수 supabase/functions/verify-iap 가 합니다(구글에 직접 확인한 뒤 payments 에 pg = 'Google Play' 로 기록).
+  배포와 설정값(GOOGLE_PLAY_SERVICE_ACCOUNT)은 Play Console 에 앱과 상품을 만든 뒤에 합니다. tests/app-iap.test.cjs 가 동작을 확인합니다.
+- 구글 플레이에서 환불한 주문은 자동으로 반영되지 않습니다. Play Console 에서 환불한 뒤 payments 의 그 행(imp_uid = 주문 번호) 상태를 직접 바꿉니다.
+
 ■ 운영 메모
 - 비밀번호, API 키 등 비밀 정보는 이 저장소에 적지 않습니다 (공개 저장소).
 - 서버 비밀 값은 Supabase 대시보드의 Edge Function Secrets 에서 관리합니다.

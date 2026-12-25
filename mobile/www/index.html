@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스코포스</title>
+<style>
+  html,body{height:100%;margin:0;background:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#1a1a1a}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .logo{font-weight:800;font-size:28px;letter-spacing:.04em}
+  .logo b{color:#DC1478}
+  p{color:#666;font-size:15px;line-height:1.6;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">SKO<b>POS</b></div>
+  <p>화면을 불러오고 있어요.</p>
+</div>
+<script>
+  // 앱은 skopos.kr 화면을 불러옵니다. 이 화면은 설정이 빠졌을 때만 보입니다.
+  setTimeout(function(){ location.replace('https://skopos.kr/?utm_source=app&utm_medium=android'); }, 300);
+</script>
+</body>
+</html>

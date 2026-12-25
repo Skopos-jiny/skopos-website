@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">스코포스</string>
+    <string name="title_activity_main">스코포스</string>
+    <string name="package_name">kr.skopos.app</string>
+    <string name="custom_url_scheme">kr.skopos.app</string>
+</resources>
