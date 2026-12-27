@@ -834,7 +834,20 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .sci-conclude{font-size:.95rem;color:var(--gray);line-height:1.85;margin:0;word-break:keep-all}
 .sci-conclude strong{color:var(--dark);font-weight:700}
 .sci-conclude em{display:block;margin-top:10px;font-style:normal;font-weight:800;color:var(--pink)}
-@media(max-width:600px){.sci-conclude{font-size:min(.95rem,3.75vw);letter-spacing:-.02em}.sci-quote{font-size:1.38rem;margin-bottom:20px}.sci-story{padding:20px}.sci-chips{margin-top:20px}}
+/* 공감 장면 목록, 연구 카드 아래로 옮긴 이야기 카드, 샘플 링크 (2026-12-27) */
+.sci-scenes{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.sci-scenes li{position:relative;padding-left:29px;font-size:.93rem;font-weight:600;color:var(--dark);line-height:1.6;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.sci-scenes li::before{content:"";position:absolute;left:0;top:.22em;width:19px;height:19px;border-radius:50%;background:rgba(220,20,120,.1)}
+.sci-scenes li::after{content:"";position:absolute;left:7px;top:calc(.22em + 4px);width:4px;height:8px;border:solid var(--pink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sci-story + .sci-conclude{margin-top:22px}
+.sci-more{margin-top:10px}
+.sci-term{white-space:nowrap;font-weight:700;color:var(--dark)}
+.sci-conclude + .sci-chips{margin:18px 0 4px}
+.sci-story-side{margin-top:14px;border-radius:14px;padding:18px 20px;box-shadow:none}
+.sci-story-side p{font-size:.84rem;line-height:1.75}
+.sci-link{display:inline-block;margin-top:16px;font-size:.92rem;font-weight:800;color:var(--dark);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:2px;transition:color .2s var(--ez)}
+.sci-link:hover{color:var(--pink)}
+@media(max-width:600px){.sci-conclude{font-size:min(.95rem,3.75vw);letter-spacing:-.02em}.sci-quote{font-size:1.38rem;margin-bottom:20px}.sci-story{padding:20px}.sci-chips{margin-top:20px}.sci-scenes li{font-size:.9rem}.sci-story-side{padding:16px 18px}.sci-conclude + .sci-chips{margin-top:16px}}
 .sci-body{font-size:.92rem;color:var(--gray);line-height:1.9;word-break:keep-all}
 .sci-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
 .sci-card{border-radius:14px;padding:20px;border:1.5px solid;transition:all .25s var(--ez)}
@@ -1383,16 +1396,27 @@ em{font-style:normal}
           <div class="sci-card c3"><div class="sci-icon">🪞</div><div class="sci-name">공간과 나다움</div><div class="sci-desc">방만 보고도 그 방 주인의 성격 일부를 꽤 정확히 짐작할 수 있었습니다.<span class="sci-src">Gosling 외, 2002</span></div></div>
           <div class="sci-card c4"><div class="sci-icon">⚡</div><div class="sci-name">감각 민감도</div><div class="sci-desc">빛과 소리 같은 자극을 얼마나 깊게 받아들이는지는 사람마다 다른 기질입니다.<span class="sci-src">Aron·Aron, 1997</span></div></div>
         </div>
+        <div class="sci-story sci-story-side">
+          <span class="sci-story-label">공간이 생각을 바꾼 이야기</span>
+          <p>소아마비 백신을 개발한 <strong>조너스 소크 박사</strong>는 연구가 막혔을 때 이탈리아 아시시의 수도원을 찾았고, 그곳에서 새로운 생각이 열렸다고 회고한 것으로 전해집니다. 이 경험은 훗날 <strong>소크 연구소의 건축</strong>으로 이어졌다고 합니다.</p>
+        </div>
         <p class="sci-note">SDTI는 응답을 바탕으로 공간 욕구의 경향을 보여 주는 자기 보고식 검사이며, 의학적·심리학적 진단이 아닙니다.</p>
       </div>
       <div>
-        <p class="sci-quote">소파를 고르기 전에,<br>조명을 바꾸기 전에,<br><strong>나의 욕구를 먼저 아는 것</strong>이<br>시작입니다.</p>
+        <p class="sci-quote">소파를 바꿔도, 조명을 바꿔도<br>집이 편해지지 않았다면<br><strong>감각이 없어서가 아닙니다.</strong></p>
         <div class="sci-story">
-          <span class="sci-story-label">공간이 생각을 바꾼 이야기</span>
-          <p>소아마비 백신을 개발한 <strong>조너스 소크 박사</strong>는 연구가 막혔을 때 이탈리아 아시시의 수도원을 찾았고, 그곳에서 새로운 생각이 열렸다고 회고했습니다. 이 경험은 훗날 <strong>소크 연구소의 건축</strong>으로 이어졌습니다.</p>
+          <span class="sci-story-label">혹시 이런 적 있나요?</span>
+          <ul class="sci-scenes">
+            <li>저장해 둔 사진처럼 꾸몄는데, 우리 집에서는 어딘가 어색했다</li>
+            <li>원하는 분위기는 있는데, 말로 설명하기가 어렵다</li>
+            <li>같이 고르는 사람과 매번 의견이 갈린다</li>
+          </ul>
         </div>
-        <div class="sci-chips" aria-hidden="true"><span>가구 배치</span><span>소품 선택</span><span>조명 색온도</span><span>소재의 질감</span></div>
-        <p class="sci-conclude">이런 결정이 자꾸 어긋나는 건 취향이 없어서가 아니라,<br><strong>나의 공간 욕구 구조를 모르기 때문</strong>입니다.<em>스코포스는 그 질문에서 시작합니다.</em></p>
+        <p class="sci-conclude">이런 일이 반복되는 건,<br><strong>내가 어떤 공간에서 편안해지는지 아직 모르기 때문</strong>입니다.</p>
+        <p class="sci-conclude sci-more">밝아야 기운이 나는 사람이 있고, 어두워야 긴장이 풀리는 사람이 있습니다. 스코포스는 사람마다 다른 이 조건을 <b class="sci-term">공간 욕구</b>라고 부르고, 8개 영역으로 나누어 묻습니다.</p>
+        <div class="sci-chips"><span>쉼·회복</span><span>빛·소리·촉감</span><span>동선·정리</span><span>색감·소재</span><span>소품·살림</span><span>집에서 보내는 시간</span><span>함께 사는 방식</span><span>나를 드러내는 취향</span></div>
+        <p class="sci-conclude"><em>내 공간 욕구를 알면, 고르는 기준이 생깁니다.</em></p>
+        <a class="sci-link" href="skopos_sample_result.html" onclick="if(window.gtag)gtag('event','sample_preview_click',{location:'science'})">결과지 샘플 먼저 보기 →</a>
       </div>
     </div>
   </div>

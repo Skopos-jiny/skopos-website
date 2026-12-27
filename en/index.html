@@ -836,7 +836,20 @@ nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-
 .sci-conclude{font-size:.95rem;color:var(--gray);line-height:1.85;margin:0;word-break:keep-all}
 .sci-conclude strong{color:var(--dark);font-weight:700}
 .sci-conclude em{display:block;margin-top:10px;font-style:normal;font-weight:800;color:var(--pink)}
-@media(max-width:600px){.sci-conclude{font-size:min(.95rem,3.75vw);letter-spacing:-.02em}.sci-quote{font-size:1.38rem;margin-bottom:20px}.sci-story{padding:20px}.sci-chips{margin-top:20px}}
+
+.sci-scenes{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.sci-scenes li{position:relative;padding-left:29px;font-size:.93rem;font-weight:600;color:var(--dark);line-height:1.6;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.sci-scenes li::before{content:"";position:absolute;left:0;top:.22em;width:19px;height:19px;border-radius:50%;background:rgba(220,20,120,.1)}
+.sci-scenes li::after{content:"";position:absolute;left:7px;top:calc(.22em + 4px);width:4px;height:8px;border:solid var(--pink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sci-story + .sci-conclude{margin-top:22px}
+.sci-more{margin-top:10px}
+.sci-term{white-space:nowrap;font-weight:700;color:var(--dark)}
+.sci-conclude + .sci-chips{margin:18px 0 4px}
+.sci-story-side{margin-top:14px;border-radius:14px;padding:18px 20px;box-shadow:none}
+.sci-story-side p{font-size:.84rem;line-height:1.75}
+.sci-link{display:inline-block;margin-top:16px;font-size:.92rem;font-weight:800;color:var(--dark);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:2px;transition:color .2s var(--ez)}
+.sci-link:hover{color:var(--pink)}
+@media(max-width:600px){.sci-conclude{font-size:min(.95rem,3.75vw);letter-spacing:-.02em}.sci-quote{font-size:1.38rem;margin-bottom:20px}.sci-story{padding:20px}.sci-chips{margin-top:20px}.sci-scenes li{font-size:.9rem}.sci-story-side{padding:16px 18px}.sci-conclude + .sci-chips{margin-top:16px}}
 .sci-body{font-size:.92rem;color:var(--gray);line-height:1.9;word-break:keep-all}
 .sci-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
 .sci-card{border-radius:14px;padding:20px;border:1.5px solid;transition:all .25s var(--ez)}
@@ -1385,16 +1398,27 @@ em{font-style:normal}
           <div class="sci-card c3"><div class="sci-icon">🪞</div><div class="sci-name">Space and being yourself</div><div class="sci-desc">Looking at a room alone, people could guess part of its owner's personality fairly accurately.<span class="sci-src">Gosling et al., 2002</span></div></div>
           <div class="sci-card c4"><div class="sci-icon">⚡</div><div class="sci-name">Sensory sensitivity</div><div class="sci-desc">How deeply a person takes in stimulation such as light and sound is a trait that differs from person to person.<span class="sci-src">Aron & Aron, 1997</span></div></div>
         </div>
+        <div class="sci-story sci-story-side">
+          <span class="sci-story-label">A story of a space that changed thinking</span>
+          <p><strong>Dr. Jonas Salk</strong>, who developed the polio vaccine, went to a monastery in Assisi, Italy when his research was stuck, and is said to have recalled later that new ideas opened up there. This experience is said to have led to <strong>the architecture of the Salk Institute</strong>.</p>
+        </div>
         <p class="sci-note">SDTI is a self-report test that shows tendencies in your space desires based on your answers. It is not a medical or psychological diagnosis.</p>
       </div>
       <div>
-        <p class="sci-quote">Before choosing a sofa,<br>before changing the lighting,<br><strong>knowing your own desires</strong><br>is where it starts.</p>
+        <p class="sci-quote">New sofa, new lighting,<br>and home still isn't restful?<br><strong>It's not a lack of taste.</strong></p>
         <div class="sci-story">
-          <span class="sci-story-label">A story of a space that changed thinking</span>
-          <p><strong>Dr. Jonas Salk</strong>, who developed the polio vaccine, went to a monastery in Assisi, Italy when his research was stuck, and later recalled that new ideas opened up there. This experience led to <strong>the architecture of the Salk Institute</strong>.</p>
+          <span class="sci-story-label">Has this ever happened to you?</span>
+          <ul class="sci-scenes">
+            <li>You decorated like the photos you saved, but in your own home something felt off</li>
+            <li>You know the mood you want, but it is hard to put into words</li>
+            <li>You and the person you choose with disagree every time</li>
+          </ul>
         </div>
-        <div class="sci-chips" aria-hidden="true"><span>Furniture layout</span><span>Choice of objects</span><span>Light color temperature</span><span>Texture of materials</span></div>
-        <p class="sci-conclude">These decisions keep going wrong not because you have no taste,<br><strong>but because you do not know the structure of your space desires</strong>.<em>SKOPOS starts from that question.</em></p>
+        <p class="sci-conclude">This keeps happening<br><strong>because you do not yet know what kind of space puts you at ease</strong>.</p>
+        <p class="sci-conclude sci-more">Some people need bright light to feel energized, and others need dim light to unwind. SKOPOS calls these conditions, which differ from person to person, <b class="sci-term">space desires</b>, and asks about them across 8 areas.</p>
+        <div class="sci-chips"><span>Rest & Recovery</span><span>Sensory Sensitivity</span><span>Flow & Order</span><span>Color & Material</span><span>Objects & Belongings</span><span>Time at Home</span><span>Living Together</span><span>Self-Expression</span></div>
+        <p class="sci-conclude"><em>Once you know your space desires, you have a standard to choose by.</em></p>
+        <a class="sci-link" href="/en/skopos_sample_result" onclick="if(window.gtag)gtag('event','sample_preview_click',{location:'science'})">See the sample report first →</a>
       </div>
     </div>
   </div>
