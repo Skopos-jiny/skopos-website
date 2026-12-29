@@ -120,7 +120,7 @@
   <dl class="ev-facts" id="event-facts" aria-label="이벤트 요약">
     <div><dt>경품</dt><dd>SDTI 정밀 검사 이용권 1매 (정가 29,900원)</dd></div>
     <div><dt>인원</dt><dd>30명, 무작위 추첨</dd></div>
-    <div><dt>응모 기간</dt><dd><time datetime="2027-01-02">2027년 1월 2일(토)</time>부터 <time datetime="2027-01-15">1월 15일(금)</time> 23시 59분까지</dd></div>
+    <div><dt>응모 기간</dt><dd><time datetime="2026-12-29">2026년 12월 29일(화)</time>부터 <time datetime="2027-01-15">2027년 1월 15일(금)</time> 23시 59분까지</dd></div>
     <div><dt>발표</dt><dd><time datetime="2027-01-18">2027년 1월 18일(월)</time>, 당첨되신 분께 이메일로 안내</dd></div>
     <div><dt>응모 방법</dt><dd>아래에 이메일 주소 입력. 로그인 없음, 한 사람 한 번</dd></div>
   </dl>
@@ -245,12 +245,12 @@
 <script>
 /* 응모 처리. 스크립트가 꺼져 있어도 폼은 /api/event-entry 로 그대로 보내지고, 서버가 읽을 수 있는 화면으로 답한다. */
 (function(){
-  var EVENT={id:'sdti30-2701',startsAt:Date.parse('2027-01-02T00:00:00+09:00'),endsAt:Date.parse('2027-01-16T00:00:00+09:00'),announceOn:'2027-01-18'};
+  var EVENT={id:'sdti30-2701',startsAt:Date.parse('2026-12-29T00:00:00+09:00'),endsAt:Date.parse('2027-01-16T00:00:00+09:00'),announceOn:'2027-01-18'};
   var API='/api/event-entry', KEY='skopos_event_sdti30_2701';
   var form=document.getElementById('entry-form'), btn=document.getElementById('entry-submit'), msg=document.getElementById('entry-msg');
   var done=document.getElementById('entry-done'), prev=document.getElementById('entry-prev');
   var TEXT={
-    before:'아직 응모 기간이 아닙니다. 2027년 1월 2일(토)부터 응모하실 수 있습니다.',
+    before:'아직 응모 기간이 아닙니다. 2026년 12월 29일(화)부터 응모하실 수 있습니다.',
     closed:'응모가 마감되었습니다. 당첨되신 분께는 2027년 1월 18일(월)에 이메일로 안내해 드립니다.',
     email:'이메일 주소를 다시 확인해 주세요.',
     agree:'개인정보 수집·이용에 동의하셔야 응모하실 수 있습니다.',
