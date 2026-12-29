@@ -120,10 +120,15 @@ test('기간과 발표일이 화면, 접수 함수, DB 정의, 미니앱에서 �
   const purge = new Date(Date.parse('2027-01-18T12:00:00+09:00')+30*86400000);
   assert.equal(purge.getUTCMonth()+1, 2); assert.equal(purge.getUTCDate(), 17);
   assert.ok(t.includes('2027년 2월 17일')); assert.ok(visible(MINI).includes('2027년 2월 17일'));
-  // 구조화 데이터
-  const ev = [...PAGE.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x=>JSON.parse(x[1])).find(x=>x['@type']==='Event');
-  assert.equal(Date.parse(ev.startDate), fn.EVENT.startsAt); assert.equal(Date.parse(ev.endDate), fn.EVENT.endsAt-1000);
-  assert.equal(ev.name, fn.EVENT.title);
+  // 화면의 날짜 표시(time 요소)가 접수 함수의 날짜와 같다
+  const times = [...PAGE.matchAll(/<time datetime="([^"]+)">/g)].map(x=>x[1]);
+  assert.deepEqual(times,['2027-01-02','2027-01-15','2027-01-18']);
+  assert.equal(Date.parse(times[0]+'T00:00:00+09:00'), fn.EVENT.startsAt);
+  assert.equal(Date.parse(times[1]+'T23:59:59+09:00'), fn.EVENT.endsAt-1000);
+  assert.equal(times[2], fn.EVENT.announceOn);
+  // 구조화 데이터에 Event 를 쓰지 않는다: 구글은 쿠폰·이용권 같은 것을 Event 로 표시하는 것을 지침 위반으로 보고, 사이트 전체의 구조화 데이터를 쓰지 않을 수 있다
+  const types = [...PAGE.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x=>JSON.parse(x[1])['@type']);
+  assert.deepEqual(types,['BreadcrumbList']);
 });
 
 test('접수 함수: 상태 조회는 서버 시계로 기간을 알려 준다',async()=>{
