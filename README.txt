@@ -16,6 +16,8 @@ skopos.kr
 - /mypage               마이페이지
 - /skopos_sample_result 정밀 검사 결과 샘플
 - /guide/               공간 가이드 (검색으로 들어오는 정보 글. guide 폴더)
+- /event/               추첨 이벤트 응모 (2027-01 SDTI 정밀 검사 이용권 30명 추첨. event 폴더)
+- /pickle/              피클(Pickle) 미니앱 원본 (index.html 화면, app.py 백엔드. 피클이 주소로 받아 간다. 검색 제외)
 
 ■ 공간 가이드와 검색 설정 (2026-12-22)
 - 글은 guide/글주소.html 한 파일이 한 편입니다. 모양은 guide/guide.css, 공유 이미지는 guide/og/글주소.jpg (1200x630).
@@ -76,6 +78,30 @@ skopos.kr
 - 앱 결제 확인은 서버 함수 supabase/functions/verify-iap 가 합니다(구글에 직접 확인한 뒤 payments 에 pg = 'Google Play' 로 기록).
   배포와 설정값(GOOGLE_PLAY_SERVICE_ACCOUNT)은 Play Console 에 앱과 상품을 만든 뒤에 합니다. tests/app-iap.test.cjs 가 동작을 확인합니다.
 - 구글 플레이에서 환불한 주문은 자동으로 반영되지 않습니다. Play Console 에서 환불한 뒤 payments 의 그 행(imp_uid = 주문 번호) 상태를 직접 바꿉니다.
+
+■ 추첨 이벤트와 피클 미니앱 (2026-12-29 준비 중)
+- 응모 화면은 event/index.html, 접수는 functions/api/event-entry.js(Cloudflare Pages 함수, 주소 /api/event-entry),
+  저장은 Supabase 의 event_enter() 함수입니다(supabase/sql/2026-12-29_event_entries.sql. 운영 DB 에는 대표 승인 뒤 적용).
+  로그인 없이 이메일과 필수 동의 하나만 받습니다. 접속 주소(IP)와 기기 정보는 읽지도 저장하지도 않습니다.
+- 접수 함수는 Supabase 공개 키(anon)를 파일에 적지 않고, 사이트 파일(skopos-track.js 의 sbAnon)에서 읽어 씁니다(env.ASSETS).
+  Cloudflare Pages 환경 변수 SUPABASE_ANON_KEY 를 넣으면 그 값을 먼저 씁니다. 읽지 못하면 접수하지 않고 "준비 중"으로 답하며,
+  상태 조회(GET /api/event-entry)의 configured 로 읽혔는지 볼 수 있습니다. skopos-track.js 의 sbAnon 줄 모양을 바꾸면 tests/event.test.cjs 가 잡습니다.
+- 운영 사이트는 파이썬 기본 User-Agent 요청을 403(error code: 1010)으로 막습니다. 미니앱 백엔드(app.py)는 자기 이름을 적어 부릅니다.
+- 응모 표(event_entries)는 밖에서 직접 읽거나 쓸 수 없고, event_enter() 로만 들어옵니다. 한 이메일은 한 번만 인정하며
+  같은 이메일이 다시 와도 새 응모와 똑같이 답합니다(어떤 이메일이 응모했는지 밖에서 알 수 없게).
+- 사람과 AI 비서(피클 등)가 같은 화면으로 응모합니다. 그래서 자동 입력 방지 문자를 두지 않고, 입력 안내는 브라우저 말풍선이 아니라
+  화면 안의 글로 보여 주며, 스크립트 없이 폼을 그대로 보내도 서버가 읽을 수 있는 화면으로 답합니다.
+- 기간과 발표일은 네 곳에 있습니다: event/index.html(글과 스크립트 상수), functions/api/event-entry.js(EVENT),
+  supabase/sql 의 이벤트 정의, pickle/index.html. 한 곳을 바꾸면 나머지도 함께 바꿉니다. tests/event.test.cjs 가 어긋남과 요일을 잡습니다.
+- 피클 미니앱(pickle/)은 화면 한 파일과 백엔드 한 파일입니다. 피클 미니앱의 규칙(이용자들이 공개한 설명 기준, 공식 문서는 없음)에 맞춰
+  바깥 글꼴·그림·스크립트를 부르지 않고, 열리는 링크는 파일에 적어 둔 고정 주소뿐이며, 알림 창을 쓰지 않습니다.
+  app.py 가 접속하는 곳은 skopos.kr/api/event-entry 하나입니다. 바깥 접속이 막힌 곳(미니앱 스토어판 등)에서는
+  "피클에게 응모 맡기기"(prompt: 링크)가 /event/pickle 주소를 알려 주고, 그 주소는 응모 화면으로 넘어가며 유입 표시를 붙입니다(_redirects).
+- 피클에 미니앱을 만들 때는 피클 채팅에 GitHub 원본 주소 두 개를 주고 "고치지 말고 그대로 미니앱으로 만들어 줘"라고 합니다.
+  https://raw.githubusercontent.com/Skopos-jiny/skopos-website/main/pickle/index.html 와 같은 자리의 app.py 입니다.
+  사이트 주소(skopos.kr/pickle/index.html)는 Cloudflare Pages 가 /pickle/ 로 넘기므로 받아 가는 주소로는 쓰지 않습니다.
+  남이 만든 미니앱은 처음 열 때 메뉴의 "이 미니앱 신뢰하기"를 한 번 눌러야 켜집니다.
+- 추첨은 발표일에 관리자 권한으로 한 번 합니다(SQL 파일 머리말의 쿼리). 응모 기록은 발표 30일 뒤에 모두 지웁니다.
 
 ■ 운영 메모
 - 비밀번호, API 키 등 비밀 정보는 이 저장소에 적지 않습니다 (공개 저장소).
