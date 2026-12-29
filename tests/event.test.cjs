@@ -9,6 +9,7 @@ const SITE = 'https://skopos.kr';
 const PAGE = read('event/index.html');
 const FN_SRC = read('functions/api/event-entry.js');
 const SQL = read('supabase/sql/2026-12-29_event_entries.sql');
+const SQL_START = read('supabase/sql/2026-12-29_event_start_1229.sql');
 const MINI = read('pickle/index.html');
 const APP = read('pickle/app.py');
 const decode = s => s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
@@ -91,29 +92,36 @@ test('기간과 발표일이 화면, 접수 함수, DB 정의, 미니앱에서 �
   const seed = SQL.match(/values \('sdti30-2701', '([^']+)', '([^']+)', '([^']+)', '([^']+)', (\d+)\)/);
   assert.ok(seed,'DB 이벤트 정의');
   assert.equal(seed[1], fn.EVENT.title);
-  assert.equal(Date.parse(seed[2]), fn.EVENT.startsAt); assert.equal(Date.parse(seed[3]), fn.EVENT.endsAt);
+  // 시작일은 처음 정의(2027-01-02)를 같은 날 앞당겼다. 처음 정의는 기록으로 두고, 지금 값은 시작일 변경 SQL 에 있다
+  assert.equal(seed[2], '2027-01-02T00:00:00+09:00','처음 적용한 정의는 기록으로 그대로 둔다');
+  const moved = SQL_START.match(/update public\.events\s+set starts_at = '([^']+)'\s+where id = 'sdti30-2701';/);
+  assert.ok(moved,'시작일 변경 SQL');
+  assert.match(SQL_START,/^-- 적용 상태: 2026-12-29 운영 DB에 적용/m,'시작일 변경을 운영 DB 에 적용한 날이 머리말에 적혀 있다');
+  assert.equal(Date.parse(moved[1]), fn.EVENT.startsAt); assert.equal(Date.parse(seed[3]), fn.EVENT.endsAt);
   assert.equal(seed[4], fn.EVENT.announceOn); assert.equal(Number(seed[5]), fn.EVENT.winners);
-  assert.equal(fn.EVENT.startsAt, Date.parse('2027-01-02T00:00:00+09:00'));
+  assert.equal(fn.EVENT.startsAt, Date.parse('2026-12-29T00:00:00+09:00'));
   assert.equal(fn.EVENT.endsAt, Date.parse('2027-01-16T00:00:00+09:00'));
-  assert.equal(fn.EVENT.endsAt-fn.EVENT.startsAt, 14*86400000,'2주');
+  assert.equal(fn.EVENT.endsAt-fn.EVENT.startsAt, 18*86400000,'12월 29일부터 1월 15일까지 18일');
   // 화면과 미니앱의 스크립트 상수
   for(const [name,src] of [['응모 화면',PAGE],['미니앱',MINI]]){
-    assert.ok(src.includes("startsAt:Date.parse('2027-01-02T00:00:00+09:00')"), name+' 시작');
+    assert.ok(src.includes("startsAt:Date.parse('2026-12-29T00:00:00+09:00')"), name+' 시작');
     assert.ok(src.includes("endsAt:Date.parse('2027-01-16T00:00:00+09:00')"), name+' 마감');
   }
   assert.ok(PAGE.includes("announceOn:'2027-01-18'")); assert.ok(MINI.includes("announce:Date.parse('2027-01-18T00:00:00+09:00')"));
   // 글로 적은 날짜와 요일
-  assert.equal(kday('2027-01-02'),'토'); assert.equal(kday('2027-01-15'),'금'); assert.equal(kday('2027-01-18'),'월');
+  assert.equal(kday('2026-12-29'),'화'); assert.equal(kday('2027-01-15'),'금'); assert.equal(kday('2027-01-18'),'월');
   for(const [name,src] of [['응모 화면',visible(PAGE)],['미니앱',visible(MINI)],['접수 함수',FN_SRC]]){
+    assert.ok(!src.includes('1월 2일'), name+': 예전 시작일이 글로 남아 있지 않다');
     for(const m of src.matchAll(/(?:(\d{4})년 )?(\d{1,2})월 (\d{1,2})일\(([일월화수목금토])\)/g)){
-      const iso = '2027-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0');
+      // 해를 적지 않은 날짜는 12월이면 2026년, 그 밖은 2027년이다
+      const iso = (m[1] || (m[2]==='12' ? '2026' : '2027'))+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0');
       assert.equal(m[4], kday(iso), name+': '+m[0]);
-      assert.ok(['2027-01-02','2027-01-15','2027-01-18'].includes(iso), name+': 모르는 날짜 '+m[0]);
+      assert.ok(['2026-12-29','2027-01-15','2027-01-18'].includes(iso), name+': 모르는 날짜 '+m[0]);
     }
   }
   const t = visible(PAGE);
-  assert.ok(t.replace(/ /g,'').includes('2027년1월2일(토)부터1월15일(금)23시59분까지'),'응모 화면의 기간 글');
-  assert.ok(visible(MINI).replace(/ /g,'').includes('2027년1월2일(토)부터1월15일(금)23시59분까지'),'미니앱의 기간 글');
+  assert.ok(t.replace(/ /g,'').includes('2026년12월29일(화)부터2027년1월15일(금)23시59분까지'),'응모 화면의 기간 글');
+  assert.ok(visible(MINI).replace(/ /g,'').includes('2026년12월29일(화)부터2027년1월15일(금)23시59분까지'),'미니앱의 기간 글');
   for(const src of [t, visible(MINI)]) assert.ok(!src.includes('밤 12시'),'마감 시각은 23시 59분으로 적는다(밤 12시는 어느 쪽 자정인지 헷갈린다)');
   assert.ok(t.includes('2027년 1월 18일(월)'));
   // 보관 기간: 발표 30일 뒤
@@ -122,7 +130,7 @@ test('기간과 발표일이 화면, 접수 함수, DB 정의, 미니앱에서 �
   assert.ok(t.includes('2027년 2월 17일')); assert.ok(visible(MINI).includes('2027년 2월 17일'));
   // 화면의 날짜 표시(time 요소)가 접수 함수의 날짜와 같다
   const times = [...PAGE.matchAll(/<time datetime="([^"]+)">/g)].map(x=>x[1]);
-  assert.deepEqual(times,['2027-01-02','2027-01-15','2027-01-18']);
+  assert.deepEqual(times,['2026-12-29','2027-01-15','2027-01-18']);
   assert.equal(Date.parse(times[0]+'T00:00:00+09:00'), fn.EVENT.startsAt);
   assert.equal(Date.parse(times[1]+'T23:59:59+09:00'), fn.EVENT.endsAt-1000);
   assert.equal(times[2], fn.EVENT.announceOn);
@@ -132,7 +140,7 @@ test('기간과 발표일이 화면, 접수 함수, DB 정의, 미니앱에서 �
 });
 
 test('접수 함수: 상태 조회는 서버 시계로 기간을 알려 준다',async()=>{
-  for(const [at,state] of [['2027-01-01T23:59:59+09:00','before'],['2027-01-02T00:00:00+09:00','open'],['2027-01-15T23:59:59+09:00','open'],['2027-01-16T00:00:00+09:00','closed']]){
+  for(const [at,state] of [['2026-12-28T23:59:59+09:00','before'],['2026-12-29T00:00:00+09:00','open'],['2027-01-15T23:59:59+09:00','open'],['2027-01-16T00:00:00+09:00','closed']]){
     const fn = loadFn(Date.parse(at));
     const res = await fn.onRequest({request:new Request(SITE+'/api/event-entry')});
     assert.equal(res.status,200); assert.equal(res.headers.get('Cache-Control'),'no-store');
@@ -175,7 +183,7 @@ test('접수 함수: 동의, 이메일 형식, 크기, 기간을 DB 를 부르�
   [s,d] = await j(post({email:'a@example.com',agree:true,pad:'x'.repeat(5000)})); assert.equal(s,413); assert.equal(d.reason,'too_large');
   [s,d] = await j(new Request(SITE+'/api/event-entry',{method:'POST',headers:{'Content-Type':'multipart/form-data; boundary=x'},body:'--x--'})); assert.equal(d.reason,'bad_request');
   [s,d] = await j(new Request(SITE+'/api/event-entry',{method:'DELETE'})); assert.equal(s,405);
-  for(const [at,status,reason] of [['2027-01-01T12:00:00+09:00',409,'not_started'],['2027-01-16T00:00:01+09:00',410,'closed']]){
+  for(const [at,status,reason] of [['2026-12-28T12:00:00+09:00',409,'not_started'],['2027-01-16T00:00:01+09:00',410,'closed']]){
     const r = await loadFn(Date.parse(at)).onRequest({request:post({email:'a@example.com',agree:true})});
     assert.equal(r.status,status); assert.equal((await r.json()).reason,reason);
   }
@@ -253,7 +261,8 @@ test('피클 미니앱 화면: 바깥 자원을 불러오지 않고, 열리는 �
   const web = hrefs.filter(h=>!h.startsWith('prompt:'));
   assert.deepEqual(web.sort(),['https://skopos.kr/event/','https://skopos.kr/event/?utm_source=pickle&utm_medium=miniapp&utm_campaign=sdti30_2701','https://skopos.kr/skopos_sample_result?utm_source=pickle&utm_medium=miniapp&utm_campaign=sdti30_2701'].sort());
   const ask = hrefs.filter(h=>h.startsWith('prompt:')).map(h=>h.slice('prompt:'.length));
-  assert.equal(ask.length,2,'부탁 문장은 둘: 미리 맡겨 두기(기간 전), 응모 맡기기(기간 중)');
+  assert.equal(ask.length,1,'부탁 문장은 하나: 응모 맡기기. 응모가 열려 있어 기간 전에 쓰던 미리 맡겨 두기 칸은 두지 않는다');
+  assert.ok(!/way-reserve|ask-reserve|mark-reserve/.test(MINI),'미리 맡겨 두기 칸의 흔적이 없다');
   for(const text of ask){
     assert.ok(!/[?&#%"'<>\n]/.test(text),'부탁 문장에 주소가 끊길 수 있는 글자가 없다');
     assert.ok(text.includes('https://skopos.kr/event/pickle')); assert.ok(text.includes('필수 동의')); assert.ok(text.includes('AI 비서 칸')); assert.ok(text.includes('접수 번호'));
@@ -261,9 +270,7 @@ test('피클 미니앱 화면: 바깥 자원을 불러오지 않고, 열리는 �
     assert.ok([...text].length<=110, '부탁 문장 '+[...text].length+'자');
     assert.ok([...('prompt:'+text)].length<=120, 'prompt: 를 더해도 120자 안');
   }
-  assert.equal(ask[0], '1월 2일 오전 9시에 '+ask[1], '미리 맡기는 문장은 날짜만 앞에 붙는다');
-  assert.equal(meta(MINI,/<p class="say" id="ask-reserve-text">([^<]*)<\/p>/), ask[0],'보이는 문장과 버튼의 문장이 같다(미리 맡겨 두기)');
-  assert.equal(meta(MINI,/<p class="say" id="ask-text">([^<]*)<\/p>/), ask[1],'보이는 문장과 버튼의 문장이 같다(응모 맡기기)');
+  assert.equal(meta(MINI,/<p class="say" id="ask-text">([^<]*)<\/p>/), ask[0],'보이는 문장과 버튼의 문장이 같다(응모 맡기기)');
   assert.match(MINI,/<meta name="robots" content="noindex">/); assert.ok(!read('sitemap.xml').includes('/pickle'));
   assert.match(MINI,/viewport-fit=cover/); assert.match(MINI,/env\(safe-area-inset-bottom/); assert.match(MINI,/prefers-color-scheme:dark/);
   assert.match(MINI,/fetch\('api\/health'/); assert.match(MINI,/fetch\('api\/enter'/);

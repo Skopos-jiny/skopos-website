@@ -1,6 +1,7 @@
 // 추첨 이벤트 응모 접수 (2026-12-29)
 // 응모 화면(/event/), 피클 미니앱(/pickle/), AI 비서가 같은 주소로 응모한다. 로그인이 없고 이메일만 받는다.
 // 저장은 Supabase 의 event_enter() 가 한다(supabase/sql/2026-12-29_event_entries.sql). 표는 밖에서 직접 읽거나 쓸 수 없다.
+// 응모 시작일은 처음 정한 2027-01-02 에서 2026-12-29 로 앞당겼다(대표 요청, supabase/sql/2026-12-29_event_start_1229.sql).
 // 접속 주소(IP)와 기기 정보는 읽지도 넘기지도 않는다.
 const AUTH_URL = "https://rgbukqphcqptnfeqipfn.supabase.co";
 // Supabase 공개 키(anon)는 이 파일에 적지 않는다. 사이트의 모든 화면이 쓰는 값(skopos-track.js 의 sbAnon)을
@@ -22,7 +23,7 @@ export const EVENT = {
   id: 'sdti30-2701',
   title: 'SDTI 정밀 검사 이용권 30명 추첨',
   winners: 30,
-  startsAt: Date.parse('2027-01-02T00:00:00+09:00'),
+  startsAt: Date.parse('2026-12-29T00:00:00+09:00'), // 12월 29일(화)부터 받는다
   endsAt: Date.parse('2027-01-16T00:00:00+09:00'),   // 1월 15일(금) 23시 59분까지 받는다
   announceOn: '2027-01-18',
 };
@@ -32,7 +33,7 @@ const EMAIL = /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const MAX_BODY = 4096;
 const MESSAGES = {
   entered: '응모가 접수되었습니다.',
-  not_started: '아직 응모 기간이 아닙니다. 1월 2일(토)부터 응모하실 수 있습니다.',
+  not_started: '아직 응모 기간이 아닙니다. 12월 29일(화)부터 응모하실 수 있습니다.',
   closed: '응모가 마감되었습니다. 당첨자는 1월 18일(월)에 이메일로 안내해 드립니다.',
   consent_required: '개인정보 수집·이용에 동의하셔야 응모하실 수 있습니다.',
   invalid_email: '이메일 주소를 다시 확인해 주세요.',

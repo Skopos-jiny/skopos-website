@@ -10,7 +10,7 @@
   - 이 파일 하나로 화면이 모두 그려진다. 바깥의 글꼴, 그림, 스크립트를 불러오지 않는다.
   - 같은 폴더의 app.py(선택)가 있으면 화면에서 바로 응모할 수 있다. app.py 가 접속하는 곳은 skopos.kr 한 곳이다.
   - app.py 가 없거나 바깥 접속이 막힌 곳(미니앱 스토어판 등)에서는 "피클에게 응모 맡기기"(prompt: 링크)와 응모 화면 주소로 안내한다.
-  - 응모 기간 전에는 "1월 2일에 응모해 달라고 맡기기"(prompt: 링크)로 피클에게 미리 부탁해 둘 수 있다.
+  - 응모는 2026-12-29 부터 받는다. 처음 정한 시작일(2027-01-02)을 앞당기면서, 기간 전에 쓰던 "미리 맡겨 두기" 칸은 뺐다.
   - prompt: 링크의 부탁 문장은 120자를 넘으면 피클이 눌러도 동작하지 않게 막는다(2026-12-29 실제 앱에서 확인). 110자 안으로 쓴다.
     자세한 순서는 응모 화면(/event/)의 "AI 비서에게 맡기셔도 됩니다"에 있으므로 문장에는 주소, 필수 동의와 AI 비서 칸, 접수 번호만 적는다.
   - 열리는 링크는 아래에 그대로 적어 둔 고정 주소뿐이다. 스크립트로 주소를 만들거나 바꾸지 않는다.
@@ -69,7 +69,7 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
     <dl class="facts">
       <div><dt>경품</dt><dd>SDTI 정밀 검사 이용권 1매 (정가 29,900원)</dd></div>
       <div><dt>인원</dt><dd>30명, 무작위 추첨</dd></div>
-      <div><dt>기간</dt><dd>2027년 1월 2일(토)부터 1월 15일(금) 23시 59분까지</dd></div>
+      <div><dt>기간</dt><dd>2026년 12월 29일(화)부터 2027년 1월 15일(금) 23시 59분까지</dd></div>
       <div><dt>발표</dt><dd>2027년 1월 18일(월), 당첨되신 분께 이메일로 안내</dd></div>
     </dl>
   </section>
@@ -78,15 +78,6 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
     <strong id="status-title">아직 응모 전이에요</strong>
     <p id="status-text">아래 두 가지 방법 가운데 편한 쪽으로 응모해 주세요. 한 사람 한 번이에요.</p>
     <p class="code" id="status-code" hidden></p>
-  </section>
-
-  <section class="card" id="way-reserve" hidden>
-    <h2>피클에게 미리 맡겨 두기</h2>
-    <p>응모는 1월 2일(토)부터 받아요. 지금 맡겨 두면 그날 피클이 대신 응모하고 접수 번호를 알려 줘요.</p>
-    <a class="btn p" id="ask-reserve" href="prompt:1월 2일 오전 9시에 https://skopos.kr/event/pickle 에서 스코포스 추첨에 내 이메일로 응모해 줘. 필수 동의와 AI 비서 칸을 체크하고 접수 번호를 알려 줘.">1월 2일에 응모해 달라고 맡기기</a>
-    <p class="hint">버튼이 반응하지 않으면 아래 문장을 길게 눌러 복사한 뒤 피클 채팅에 보내 주세요.</p>
-    <p class="say" id="ask-reserve-text">1월 2일 오전 9시에 https://skopos.kr/event/pickle 에서 스코포스 추첨에 내 이메일로 응모해 줘. 필수 동의와 AI 비서 칸을 체크하고 접수 번호를 알려 줘.</p>
-    <button class="btn s" id="mark-reserve" type="button">피클에게 맡겨 두었어요</button>
   </section>
 
   <section class="card" id="way-agent">
@@ -142,7 +133,7 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
 
 <script>
 (function(){
-  var EVENT={startsAt:Date.parse('2027-01-02T00:00:00+09:00'),endsAt:Date.parse('2027-01-16T00:00:00+09:00'),announce:Date.parse('2027-01-18T00:00:00+09:00')};
+  var EVENT={startsAt:Date.parse('2026-12-29T00:00:00+09:00'),endsAt:Date.parse('2027-01-16T00:00:00+09:00'),announce:Date.parse('2027-01-18T00:00:00+09:00')};
   var K={receipt:'sk30.receipt',at:'sk30.enteredAt',agent:'sk30.viaAgent',m1:'sk30.memo1',m2:'sk30.memo2',m3:'sk30.memo3'};
   function $(id){return document.getElementById(id);}
   function get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
@@ -157,12 +148,12 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
       title.textContent='응모가 접수됐어요';
       text.textContent=Date.now()<EVENT.announce?('발표는 2027년 1월 18일(월)이에요. '+(daysTo(EVENT.announce)>0?daysTo(EVENT.announce)+'일 남았어요.':'')):'발표일이 지났어요. 당첨되신 분께는 이메일로 안내해 드렸어요.';
       code.textContent=receipt; code.hidden=false;
-    }else if(agent&&state!=='closed'){
+    }else if(agent&&state==='open'){
       title.textContent='피클에게 맡겨 두었어요';
-      text.textContent=state==='before'?'1월 2일(토)에 피클이 응모하면 접수 번호를 알려 줄 거예요. 발표는 2027년 1월 18일(월)이에요.':'접수 번호는 피클이 알려 준 것을 확인해 주세요. 발표는 2027년 1월 18일(월)이에요.';
+      text.textContent='접수 번호는 피클이 알려 준 것을 확인해 주세요. 발표는 2027년 1월 18일(월)이에요.';
     }else if(state==='before'){
-      title.textContent='응모는 1월 2일(토)부터예요';
-      text.textContent='시작까지 '+daysTo(EVENT.startsAt)+'일 남았어요. 아래에서 피클에게 미리 맡겨 둘 수 있어요.';
+      title.textContent='아직 응모 기간이 아니에요';
+      text.textContent='응모는 2026년 12월 29일(화)부터 받아요.';
     }else if(state==='closed'){
       title.textContent='응모가 마감됐어요';
       text.textContent='당첨되신 분께는 2027년 1월 18일(월)에 이메일로 안내해 드려요.';
@@ -171,11 +162,9 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
       text.textContent='아래 두 가지 방법 가운데 편한 쪽으로 응모해 주세요. 한 사람 한 번이에요.';
     }
     var open=state==='open', entered=!!receipt;
-    $('way-reserve').hidden=state!=='before'||entered;
     $('way-agent').hidden=!open||entered;
     $('way-direct').hidden=!open||entered;
     $('mark-agent').textContent=agent?'표시를 지울게요':'피클이 응모를 마쳤어요';
-    $('mark-reserve').textContent=agent?'표시를 지울게요':'피클에게 맡겨 두었어요';
     $('direct-form').hidden=backend!=='ready';
     $('direct-off').hidden=backend!=='off';
     $('direct-wait').hidden=backend!=='wait';
@@ -192,7 +181,7 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
       render();
     }).catch(function(){ backend='off'; render(); });
   }catch(e){ backend='off'; render(); }
-  ['mark-agent','mark-reserve'].forEach(function(id){ $(id).addEventListener('click',function(){ set(K.agent,get(K.agent)==='1'?'':'1'); render(); }); });
+  $('mark-agent').addEventListener('click',function(){ set(K.agent,get(K.agent)==='1'?'':'1'); render(); });
   $('direct-form').addEventListener('submit',function(e){
     e.preventDefault();
     var msg=$('d-msg'), btn=$('d-submit'), email=($('d-email').value||'').trim();
