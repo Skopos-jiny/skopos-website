@@ -9,3 +9,6 @@
 # 피클 미니앱의 백엔드 원본: 피클이 주소로 받아 가므로 글자 파일로 내려 준다
 /pickle/app.py
   Content-Type: text/plain; charset=utf-8
+
+/pickle-sdti/app.py
+  Content-Type: text/plain; charset=utf-8
