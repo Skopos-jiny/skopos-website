@@ -11,6 +11,8 @@
   - 같은 폴더의 app.py(선택)가 있으면 화면에서 바로 응모할 수 있다. app.py 가 접속하는 곳은 skopos.kr 한 곳이다.
   - app.py 가 없거나 바깥 접속이 막힌 곳(미니앱 스토어판 등)에서는 "피클에게 응모 맡기기"(prompt: 링크)와 응모 화면 주소로 안내한다.
   - 응모 기간 전에는 "1월 2일에 응모해 달라고 맡기기"(prompt: 링크)로 피클에게 미리 부탁해 둘 수 있다.
+  - prompt: 링크의 부탁 문장은 120자를 넘으면 피클이 눌러도 동작하지 않게 막는다(2026-12-29 실제 앱에서 확인). 110자 안으로 쓴다.
+    자세한 순서는 응모 화면(/event/)의 "AI 비서에게 맡기셔도 됩니다"에 있으므로 문장에는 주소, 필수 동의와 AI 비서 칸, 접수 번호만 적는다.
   - 열리는 링크는 아래에 그대로 적어 둔 고정 주소뿐이다. 스크립트로 주소를 만들거나 바꾸지 않는다.
   - 이메일은 skopos.kr 로 보내기만 하고 이 미니앱에는 남기지 않는다. 기기에 남는 것은 접수 번호, 응모한 날, 세 줄 메모다.
 -->
@@ -81,18 +83,18 @@ details p{font-size:.82rem;line-height:1.7;margin-top:6px}
   <section class="card" id="way-reserve" hidden>
     <h2>피클에게 미리 맡겨 두기</h2>
     <p>응모는 1월 2일(토)부터 받아요. 지금 맡겨 두면 그날 피클이 대신 응모하고 접수 번호를 알려 줘요.</p>
-    <a class="btn p" id="ask-reserve" href="prompt:2027년 1월 2일 오전 9시에 스코포스 SDTI 정밀 검사 이용권 30명 추첨에 응모해 줘. 주소는 https://skopos.kr/event/pickle 이고 로그인은 필요 없어. 이메일 칸에 내 이메일을 넣고, 필수 동의 하나와 AI 비서 응모 칸을 체크한 다음 응모하기를 눌러 줘. 끝나면 접수 번호와 발표일을 알려 줘.">1월 2일에 응모해 달라고 맡기기</a>
+    <a class="btn p" id="ask-reserve" href="prompt:1월 2일 오전 9시에 https://skopos.kr/event/pickle 에서 스코포스 추첨에 내 이메일로 응모해 줘. 필수 동의와 AI 비서 칸을 체크하고 접수 번호를 알려 줘.">1월 2일에 응모해 달라고 맡기기</a>
     <p class="hint">버튼이 반응하지 않으면 아래 문장을 길게 눌러 복사한 뒤 피클 채팅에 보내 주세요.</p>
-    <p class="say" id="ask-reserve-text">2027년 1월 2일 오전 9시에 스코포스 SDTI 정밀 검사 이용권 30명 추첨에 응모해 줘. 주소는 https://skopos.kr/event/pickle 이고 로그인은 필요 없어. 이메일 칸에 내 이메일을 넣고, 필수 동의 하나와 AI 비서 응모 칸을 체크한 다음 응모하기를 눌러 줘. 끝나면 접수 번호와 발표일을 알려 줘.</p>
+    <p class="say" id="ask-reserve-text">1월 2일 오전 9시에 https://skopos.kr/event/pickle 에서 스코포스 추첨에 내 이메일로 응모해 줘. 필수 동의와 AI 비서 칸을 체크하고 접수 번호를 알려 줘.</p>
     <button class="btn s" id="mark-reserve" type="button">피클에게 맡겨 두었어요</button>
   </section>
 
   <section class="card" id="way-agent">
     <h2><span class="num">1</span>피클에게 맡기기</h2>
     <p>버튼을 누르면 내 피클에게 응모를 부탁하는 문장이 전달돼요. 피클이 응모 화면에서 대신 입력하고 접수 번호를 알려 줘요.</p>
-    <a class="btn p" id="ask-pickle" href="prompt:스코포스 SDTI 정밀 검사 이용권 30명 추첨에 응모해 줘. 주소는 https://skopos.kr/event/pickle 이고 로그인은 필요 없어. 이메일 칸에 내 이메일을 넣고, 필수 동의 하나와 AI 비서 응모 칸을 체크한 다음 응모하기를 눌러 줘. 끝나면 접수 번호와 발표일을 알려 줘.">피클에게 응모 맡기기</a>
+    <a class="btn p" id="ask-pickle" href="prompt:https://skopos.kr/event/pickle 에서 스코포스 추첨에 내 이메일로 응모해 줘. 필수 동의와 AI 비서 칸을 체크하고 접수 번호를 알려 줘.">피클에게 응모 맡기기</a>
     <p class="hint">버튼이 반응하지 않으면 아래 문장을 길게 눌러 복사한 뒤 피클 채팅에 보내 주세요.</p>
-    <p class="say" id="ask-text">스코포스 SDTI 정밀 검사 이용권 30명 추첨에 응모해 줘. 주소는 https://skopos.kr/event/pickle 이고 로그인은 필요 없어. 이메일 칸에 내 이메일을 넣고, 필수 동의 하나와 AI 비서 응모 칸을 체크한 다음 응모하기를 눌러 줘. 끝나면 접수 번호와 발표일을 알려 줘.</p>
+    <p class="say" id="ask-text">https://skopos.kr/event/pickle 에서 스코포스 추첨에 내 이메일로 응모해 줘. 필수 동의와 AI 비서 칸을 체크하고 접수 번호를 알려 줘.</p>
     <button class="btn s" id="mark-agent" type="button">피클이 응모를 마쳤어요</button>
   </section>
 

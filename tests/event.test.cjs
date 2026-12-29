@@ -256,10 +256,12 @@ test('피클 미니앱 화면: 바깥 자원을 불러오지 않고, 열리는 �
   assert.equal(ask.length,2,'부탁 문장은 둘: 미리 맡겨 두기(기간 전), 응모 맡기기(기간 중)');
   for(const text of ask){
     assert.ok(!/[?&#%"'<>\n]/.test(text),'부탁 문장에 주소가 끊길 수 있는 글자가 없다');
-    assert.ok(text.includes('https://skopos.kr/event/pickle')); assert.ok(text.includes('필수 동의 하나')); assert.ok(text.includes('접수 번호와 발표일'));
-    assert.ok(text.includes('로그인은 필요 없어'));
+    assert.ok(text.includes('https://skopos.kr/event/pickle')); assert.ok(text.includes('필수 동의')); assert.ok(text.includes('AI 비서 칸')); assert.ok(text.includes('접수 번호'));
+    // 피클은 prompt: 링크의 문장이 120자를 넘으면 눌러도 동작하지 않게 막는다(2026-12-29 실제 앱에서 확인). 여유를 두고 110자 안으로 쓴다.
+    assert.ok([...text].length<=110, '부탁 문장 '+[...text].length+'자');
+    assert.ok([...('prompt:'+text)].length<=120, 'prompt: 를 더해도 120자 안');
   }
-  assert.equal(ask[0], '2027년 1월 2일 오전 9시에 '+ask[1], '미리 맡기는 문장은 날짜만 앞에 붙는다');
+  assert.equal(ask[0], '1월 2일 오전 9시에 '+ask[1], '미리 맡기는 문장은 날짜만 앞에 붙는다');
   assert.equal(meta(MINI,/<p class="say" id="ask-reserve-text">([^<]*)<\/p>/), ask[0],'보이는 문장과 버튼의 문장이 같다(미리 맡겨 두기)');
   assert.equal(meta(MINI,/<p class="say" id="ask-text">([^<]*)<\/p>/), ask[1],'보이는 문장과 버튼의 문장이 같다(응모 맡기기)');
   assert.match(MINI,/<meta name="robots" content="noindex">/); assert.ok(!read('sitemap.xml').includes('/pickle'));
