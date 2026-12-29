@@ -23,5 +23,8 @@
 /ig-couple  /skopos_sample_result?utm_source=instagram&utm_medium=bio&utm_campaign=couple  302
 /ig-sample  /skopos_sample_result?utm_source=instagram&utm_medium=bio&utm_campaign=sample  302
 
+# 추첨 이벤트(2027-01): 피클 미니앱의 "피클에게 응모 맡기기"가 알려 주는 주소. 응모 화면으로 보내며 유입 표시를 붙인다
+/event/pickle  /event/?utm_source=pickle&utm_medium=miniapp_prompt&utm_campaign=sdti30_2701  302
+
 # Interior beta: keep server sources out of static navigation
 /functions/* / 301

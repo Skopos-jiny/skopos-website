@@ -190,7 +190,7 @@ test('저장되는 응답에 언어가 적히고, 저장 결과·임시 저장�
 
 test('영어 안내·결제 화면: 영어 엔진 주소를 부르고, 영어 화면끼리 이어지며, 한국어 화면과 서로 링크가 있다', () => {
   const routes = JSON.parse(read('_routes.json'));
-  assert.deepEqual(routes.include, ['/api/interior-beta', '/en/api/interior-beta']);
+  assert.deepEqual(routes.include, ['/api/interior-beta', '/en/api/interior-beta', '/api/event-entry']);   // 세 번째는 추첨 이벤트 접수(2026-12-29, tests/event.test.cjs)
   const ldEn = read('en/interior-beta.js'), ldKo = read('interior-beta.js');
   assert.equal(ldEn.split("fetch('/en/api/interior-beta',").length - 1, 2);
   assert.ok(!ldEn.includes("fetch('/api/interior-beta'"));
