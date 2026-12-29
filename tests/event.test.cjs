@@ -240,7 +240,7 @@ test('DB 정의: 표는 밖에서 읽고 쓸 수 없고, 응모 함수만 열려
   assert.ok(SQL.includes('revoke all on function public.event_enter(text, text, text, boolean, text, boolean, text, text, text) from public;'));
   assert.ok(SQL.includes('constraint event_entries_one_per_email unique (event_id, email_norm)'));
   assert.ok(!/\bip\b|user_agent/i.test(SQL.replace(/--.*$/gm,'')),'접속 주소와 기기 정보 칸이 없다');
-  assert.match(SQL,/^-- 적용 상태: 미적용/m);
+  assert.match(SQL,/^-- 적용 상태: 2026-12-29 운영 DB에 적용/m,'운영 DB 에 적용한 날이 머리말에 적혀 있다');
 });
 
 test('피클 미니앱 화면: 바깥 자원을 불러오지 않고, 열리는 링크는 적어 둔 고정 주소뿐이다',()=>{
