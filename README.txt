@@ -79,9 +79,9 @@ skopos.kr
   배포와 설정값(GOOGLE_PLAY_SERVICE_ACCOUNT)은 Play Console 에 앱과 상품을 만든 뒤에 합니다. tests/app-iap.test.cjs 가 동작을 확인합니다.
 - 구글 플레이에서 환불한 주문은 자동으로 반영되지 않습니다. Play Console 에서 환불한 뒤 payments 의 그 행(imp_uid = 주문 번호) 상태를 직접 바꿉니다.
 
-■ 추첨 이벤트와 피클 미니앱 (2026-12-29 준비 중)
+■ 추첨 이벤트와 피클 미니앱 (2026-12-29 운영 반영)
 - 응모 화면은 event/index.html, 접수는 functions/api/event-entry.js(Cloudflare Pages 함수, 주소 /api/event-entry),
-  저장은 Supabase 의 event_enter() 함수입니다(supabase/sql/2026-12-29_event_entries.sql. 운영 DB 에는 대표 승인 뒤 적용).
+  저장은 Supabase 의 event_enter() 함수입니다(supabase/sql/2026-12-29_event_entries.sql. 2026-12-29 운영 DB 에 적용).
   로그인 없이 이메일과 필수 동의 하나만 받습니다. 접속 주소(IP)와 기기 정보는 읽지도 저장하지도 않습니다.
 - 접수 함수는 Supabase 공개 키(anon)를 파일에 적지 않고, 사이트 파일(skopos-track.js 의 sbAnon)에서 읽어 씁니다(env.ASSETS).
   Cloudflare Pages 환경 변수 SUPABASE_ANON_KEY 를 넣으면 그 값을 먼저 씁니다. 읽지 못하면 접수하지 않고 "준비 중"으로 답하며,
