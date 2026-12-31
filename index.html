@@ -1064,6 +1064,14 @@ em{font-style:normal}
   .bpl-badge{font-size:.7rem}
   .nav-pill-label,.hero-badge-en,.tier-tag,.popular,.deliv-tag{font-size:.74rem}
 }
+/* 디브리퍼 과정 안내 (2026-12-31): 회원 안내 아래 한 줄. 검사를 사려는 분의 눈길을 뺏지 않게 줄로만 나눈다 */
+.course-note{max-width:1080px;margin:0 auto 56px;padding:0 24px}
+.cn-in{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;border-top:2px solid var(--dark);border-bottom:1px solid rgba(15,15,26,.16);padding:26px 2px}
+.cn-title{font-size:1.16rem;font-weight:800;letter-spacing:-.02em;line-height:1.5;color:var(--dark)}
+.cn-desc{font-size:.92rem;line-height:1.75;color:var(--mid);margin-top:4px}
+.cn-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:50px;border:1.5px solid rgba(15,15,26,.22);background:var(--white);font-size:.92rem;font-weight:800;color:var(--dark);text-decoration:none;transition:border-color .2s,color .2s}
+.cn-btn:hover{border-color:var(--pink);color:var(--pink)}
+@media(max-width:768px){.cn-in{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -1544,6 +1552,18 @@ em{font-style:normal}
   </a>
 </div>
 
+<!-- 디브리퍼 과정 안내 (한국어 화면에만 둔다. 영어판에서는 i18n/en/patches.cjs 가 뺀다) -->
+<div class="course-note">
+  <div class="cn-in">
+    <div>
+      <h2 class="cn-title">코치, 강사, 정리수납 전문가이신가요?</h2>
+      <p class="cn-desc">SDTI 결과지를 고객과 함께 읽는 법을 배우는 디브리퍼 과정(가칭)을 준비하고 있습니다. 배우는 것과 1기 일정을 먼저 보실 수 있어요.</p>
+    </div>
+    <a class="cn-btn" href="/course/" onclick="if(window.gtag)gtag('event','course_click',{location:'home'})">과정 살펴보기</a>
+  </div>
+</div>
+<!-- 디브리퍼 과정 안내 끝 -->
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -1560,6 +1580,7 @@ em{font-style:normal}
       <div class="footer-links">
         <a href="skopos_sample_result.html">결과지 샘플</a>
         <a href="/guide/">공간 가이드</a>
+        <a href="/course/">디브리퍼 과정</a>
         <a href="skopos_premium_quiz.html">정밀 검사 ₩29,900</a>
         <a href="https://pf.kakao.com/_dtGjX" target="_blank" rel="noopener">카카오톡 채널</a>
         <a href="/en/" hreflang="en" lang="en">English</a>

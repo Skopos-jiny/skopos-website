@@ -17,6 +17,7 @@ skopos.kr
 - /skopos_sample_result 정밀 검사 결과 샘플
 - /guide/               공간 가이드 (검색으로 들어오는 정보 글. guide 폴더)
 - /event/               추첨 이벤트 응모 (2027-01 SDTI 정밀 검사 이용권 30명 추첨. event 폴더)
+- /course/              SDTI 디브리퍼 과정(가칭) 소개 (course 폴더. 신청은 받지 않는 소개 화면)
 - /pickle/              피클(Pickle) 미니앱 원본 (index.html 화면, app.py 백엔드. 피클이 주소로 받아 간다. 검색 제외)
 
 ■ 공간 가이드와 검색 설정 (2026-12-22)
@@ -78,6 +79,15 @@ skopos.kr
 - 앱 결제 확인은 서버 함수 supabase/functions/verify-iap 가 합니다(구글에 직접 확인한 뒤 payments 에 pg = 'Google Play' 로 기록).
   배포와 설정값(GOOGLE_PLAY_SERVICE_ACCOUNT)은 Play Console 에 앱과 상품을 만든 뒤에 합니다. tests/app-iap.test.cjs 가 동작을 확인합니다.
 - 구글 플레이에서 환불한 주문은 자동으로 반영되지 않습니다. Play Console 에서 환불한 뒤 payments 의 그 행(imp_uid = 주문 번호) 상태를 직접 바꿉니다.
+
+■ 디브리퍼 과정 소개 (2026-12-31)
+- 화면은 course/index.html 한 파일이고, 메뉴와 아래쪽 틀은 guide/guide.css 를 함께 씁니다. 공유 그림은 og-course.jpg (1200x630).
+- 과정 이름은 가칭입니다. 주소를 /course/ 로 둔 것은 이름이 바뀌어도 주소를 그대로 쓰기 위해서입니다.
+  이름을 바꿀 때 함께 고칠 곳: course/index.html(제목·설명·본문), og-course.jpg, 홈(index.html)의 안내 구역과 아래쪽 링크, tests/course.test.cjs.
+- 신청 폼과 결제는 없습니다. 신청을 열 때 고칠 곳: 첫 화면의 안내 한 줄, "1기는 여덟 분과 시작합니다" 옆의 글, 자주 묻는 질문의 신청 항목.
+- 자격증, 인증, 합격 같은 말과 수입을 약속하는 말은 쓰지 않습니다(민간자격 등록 전). 검사 문항과 채점 값도 싣지 않습니다.
+  날짜와 요일, 시간표, 40분의 합, 이 문구 기준을 tests/course.test.cjs 가 확인합니다.
+- 한국어 화면만 있습니다. 홈의 안내 구역과 링크는 영어판에서 i18n/en/patches.cjs 가 뺍니다.
 
 ■ 추첨 이벤트와 피클 미니앱 (2026-12-29 운영 반영)
 - 응모 화면은 event/index.html, 접수는 functions/api/event-entry.js(Cloudflare Pages 함수, 주소 /api/event-entry),

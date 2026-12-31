@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<title>SDTI 디브리퍼 과정(가칭) | 스코포스 SKOPOS</title>
+<meta name="description" content="공간 욕구 검사 결과지를 고객과 함께 읽는 법을 배웁니다. 온라인 하루, 실습 2주, 서울 하루로 이어지는 과정입니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#DC1478">
+<link rel="canonical" href="https://skopos.kr/course/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKOPOS 스코포스">
+<meta property="og:title" content="SDTI 디브리퍼 과정(가칭) | 스코포스 SKOPOS">
+<meta property="og:description" content="공간 욕구 검사 결과지를 고객과 함께 읽는 법을 배웁니다. 온라인 하루, 실습 2주, 서울 하루로 이어지는 과정입니다.">
+<meta property="og:image" content="https://skopos.kr/og-course.jpg">
+<meta property="og:image:secure_url" content="https://skopos.kr/og-course.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SDTI 디브리퍼 과정. 22쪽 결과지를 40분 대화로 바꾸는 사람">
+<meta property="og:url" content="https://skopos.kr/course/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SDTI 디브리퍼 과정(가칭) | 스코포스 SKOPOS">
+<meta name="twitter:description" content="공간 욕구 검사 결과지를 고객과 함께 읽는 법을 배웁니다. 온라인 하루, 실습 2주, 서울 하루로 이어지는 과정입니다.">
+<meta name="twitter:image" content="https://skopos.kr/og-course.jpg">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/guide/guide.css?v=20261223">
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<style>
+/* 디브리퍼 과정 소개 (2026-12-31). 메뉴와 아래쪽 틀, 색은 공간 가이드(/guide/guide.css)와 같다.
+   모양의 뼈대는 결과지 종이다: 본문은 카드 대신 줄로 나누고, 종이 모양은 첫 화면의 결과지와 1기 안내에만 쓴다. */
+html{scroll-padding-top:84px}
+.c-page{--pink-t:#BE0F66}   /* 작은 분홍 글자: 연회색·연분홍 바탕에서도 읽히는 진한 분홍 */
+.c-in{max-width:1040px;margin:0 auto;padding:0 22px}
+.g-logo{display:inline-flex;align-items:center;gap:8px}
+.g-logo img{width:30px;height:30px;display:block}
+.g-logo span.w{color:inherit}
+.c-sec{padding:clamp(62px,9vw,108px) 0;background:var(--white)}
+.c-sec.alt{background:var(--bg)}
+.c-top,.c-know div,.c-faqs{display:grid;grid-template-columns:338px minmax(0,1fr);column-gap:56px}
+.c-top{row-gap:14px;align-items:end;margin-bottom:clamp(30px,4.6vw,52px)}
+.c-top h2,.c-faqs h2,.c-end h2{font-size:clamp(1.62rem,3.5vw,2.35rem);line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.c-top p{font-size:1.03rem;line-height:1.85;color:var(--mid);max-width:35em}
+.c-page .sk-justify{text-align:left}
+.c-page .g-foot-in{max-width:996px}
+.c-page a:focus-visible,.c-page summary:focus-visible{outline:3px solid #008CDC;outline-offset:3px;border-radius:6px}
+
+/* 첫 화면 */
+.c-hero{background:var(--bg);padding:clamp(38px,6vw,78px) 0 clamp(64px,8vw,104px);overflow:hidden}
+.c-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:64px;align-items:center}
+.c-name{display:flex;align-items:center;gap:9px;font-size:1.02rem;font-weight:800;color:var(--pink-t)}
+.c-name small{font-size:.76rem;font-weight:700;line-height:1;color:var(--mid);border:1px solid rgba(15,15,26,.28);border-radius:4px;padding:4px 6px}
+.c-hero h1{font-size:clamp(2.5rem,6vw,4.05rem);line-height:1.15;font-weight:800;letter-spacing:-.05em;margin:18px 0 22px}
+.c-lead{font-size:clamp(1.03rem,1.6vw,1.13rem);line-height:1.86;color:var(--mid);max-width:30em}
+.c-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.c-btns .g-btn{padding:15px 24px;font-size:.98rem}
+.c-state{margin-top:18px;font-size:.92rem;line-height:1.7;color:var(--gray)}
+
+/* 결과지 한 장이 대화로 이어지는 그림 */
+.c-talk{width:100%;max-width:470px;margin:0 auto;padding:0 12px 0 10px}
+.c-sheet{position:relative;background:#fff;border:1px solid rgba(15,15,26,.14);border-radius:5px;padding:20px 22px 58px 28px;
+  box-shadow:5px 5px 0 -1px #fff,5px 5px 0 0 rgba(15,15,26,.14),10px 10px 0 -1px #fff,10px 10px 0 0 rgba(15,15,26,.14),0 34px 60px -26px rgba(15,15,26,.24)}
+.c-sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--dark);font-size:.98rem;font-weight:800}
+.c-sheet-h span{font-size:.8rem;font-weight:600;color:var(--gray)}
+.c-row{display:grid;grid-template-columns:minmax(0,1fr) auto 6.1em;align-items:center;gap:12px;height:40px;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600;color:#23233A}
+.c-row em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--gray);text-align:right}
+.c-dots{display:flex;gap:4px}
+.c-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(15,15,26,.24)}
+.c-dots i.f{background:var(--dark);border-color:var(--dark)}
+.c-row.on{position:relative;font-weight:800;color:var(--dark);border-bottom-color:transparent}
+.c-row.on::before{content:"";position:absolute;inset:0 -12px 0 -14px;background:var(--pink-lt);z-index:0}
+.c-row.on>*{position:relative;z-index:1}
+.c-row.on .c-dots i.f{background:var(--pink);border-color:var(--pink)}
+.c-row.on em{color:var(--pink-t);font-weight:800}
+.c-row.on>.c-line{position:absolute;z-index:1;left:-14px;top:0;width:2px;height:188px;background:var(--pink)}
+.c-say{position:relative;display:flex;flex-direction:column;gap:12px;margin-top:-34px}
+.c-b{max-width:86%;border-radius:16px;padding:12px 16px 13px;font-size:1rem;line-height:1.6;box-shadow:0 10px 26px -10px rgba(15,15,26,.3)}
+.c-b b{display:block;font-size:.8rem;font-weight:800;margin-bottom:1px}
+.c-b.q{align-self:flex-start;background:var(--pink);color:#fff;border-top-left-radius:3px;font-weight:700}
+.c-b.a{align-self:flex-end;background:#fff;color:#23233A;border:1px solid rgba(15,15,26,.12);border-bottom-right-radius:3px}
+.c-b.a b{color:var(--gray)}
+.c-pick{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;background:#fff;border:1px dashed rgba(220,20,120,.6);border-radius:5px;padding:14px 18px;font-size:1rem;line-height:1.6;font-weight:800}
+.c-pick b{font-size:.84rem;color:var(--pink-t)}
+.c-cap{margin-top:14px;font-size:.82rem;line-height:1.6;color:var(--gray);text-align:right}
+@media (prefers-reduced-motion:no-preference){
+  .c-row.on::before,.c-line,.c-b,.c-pick{animation:c-in .5s ease-out both}
+  .c-row.on::before{animation-delay:.25s}
+  .c-line{animation-name:c-draw;animation-delay:.55s;transform-origin:top}
+  .c-b.q{animation-delay:.9s}.c-b.a{animation-delay:1.7s}.c-pick{animation-delay:2.5s}
+  @keyframes c-in{from{opacity:0}to{opacity:1}}
+  @keyframes c-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+
+/* 40분: 막대의 길이는 실제 분과 같은 비율이다 */
+.c-bar{display:flex;gap:3px;height:62px}
+.c-bar i{flex:var(--m) 1 0;min-width:0;background:#EDEEF4;font-style:normal;font-weight:800;font-size:.95rem;color:var(--mid);display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.c-bar i.k{background:var(--pink);color:#fff}
+.c-tick{position:relative;height:28px;font-size:.84rem;font-weight:600;color:var(--gray);font-variant-numeric:tabular-nums}
+.c-tick span{position:absolute;top:7px;left:calc(var(--at)/40*100%);transform:translateX(-50%)}
+.c-tick span:first-child{transform:none}
+.c-tick span:last-child{transform:translateX(-100%)}
+.c-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px;margin-top:26px}
+.c-steps li{border-top:1px solid rgba(15,15,26,.16);padding-top:14px}
+.c-steps span{display:block;font-size:.88rem;font-weight:700;color:var(--gray);font-variant-numeric:tabular-nums}
+.c-steps b{display:block;font-size:1.1rem;line-height:1.5;font-weight:800;margin:2px 0 4px;letter-spacing:-.01em}
+.c-steps p{font-size:.97rem;line-height:1.75;color:var(--mid)}
+.c-steps li.k{border-top-color:var(--pink);border-top-width:2px;padding-top:13px}
+.c-steps li.k span,.c-steps li.k b{color:var(--pink-t)}
+
+/* 단정하는 말과 묻는 말 */
+.c-pairs{width:100%;border-collapse:collapse}
+.c-pairs th,.c-pairs td{text-align:left;vertical-align:top;border-bottom:1px solid rgba(15,15,26,.14);padding:24px 0}
+.c-pairs thead th{font-size:.9rem;font-weight:700;color:var(--gray);padding:0 0 12px;border-bottom:2px solid var(--dark)}
+.c-pairs td:first-child,.c-pairs th:first-child{width:394px;padding-right:56px}
+.c-pairs td:first-child{font-size:1.02rem;line-height:1.7;color:var(--gray);text-decoration:line-through;text-decoration-color:rgba(107,114,134,.65);text-decoration-thickness:1px}
+.c-pairs td:last-child{font-size:clamp(1.08rem,1.9vw,1.26rem);line-height:1.7;font-weight:700;letter-spacing:-.012em;color:var(--dark)}
+.c-pairs td:last-child span{display:block;font-weight:500;color:var(--mid);letter-spacing:-.005em}
+.c-pairs mark{background:linear-gradient(transparent 56%,#FBD0E5 56%,#FBD0E5 94%,transparent 94%);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* 누구에게 맞나 */
+.c-who{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.c-who li{border-top:2px solid var(--dark);padding-top:18px}
+.c-who b{display:block;font-size:1.16rem;line-height:1.45;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.c-who p{font-size:1rem;line-height:1.8;color:var(--mid)}
+
+/* 단계 */
+.c-path{list-style:none;display:grid;grid-template-columns:1.12fr .92fr 1.12fr 1.12fr;margin-bottom:clamp(44px,6vw,68px)}
+.c-path li{position:relative;padding:22px 26px 0 0}
+.c-path li::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--pink)}
+.c-path li.mid::before{background:repeating-linear-gradient(90deg,var(--pink) 0 5px,transparent 5px 11px)}
+.c-path li.next::before{background:repeating-linear-gradient(90deg,rgba(15,15,26,.3) 0 12px,transparent 12px 20px)}
+.c-path h3{font-size:1.3rem;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+.c-path h3 small{font-size:.8rem;font-weight:700;color:var(--mid);letter-spacing:0;margin-left:7px}
+.c-path .t{font-size:.93rem;font-weight:700;color:var(--pink-t);margin:2px 0 12px}
+.c-path li.next .t{color:var(--gray)}
+.c-path p{font-size:.98rem;line-height:1.75;color:#23233A}
+.c-path .if{margin-top:10px;font-size:.88rem;line-height:1.7;color:var(--gray)}
+
+/* 하루 시간표 */
+.c-days{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 56px;align-items:start}
+.c-day{width:100%;border-collapse:collapse}
+.c-day caption{text-align:left;padding-bottom:12px;font-size:1.16rem;font-weight:800;letter-spacing:-.015em}
+.c-day caption span{display:block;font-size:.93rem;font-weight:600;letter-spacing:0;color:var(--gray);margin-top:2px}
+.c-day tr{border-top:1px solid rgba(15,15,26,.14)}
+.c-day tr:first-child{border-top:2px solid var(--dark)}
+.c-day tr:last-child{border-bottom:1px solid rgba(15,15,26,.14)}
+.c-day th{width:4.6em;text-align:left;vertical-align:top;padding:14px 0;font-size:.95rem;line-height:1.6;font-weight:700;color:var(--gray);font-variant-numeric:tabular-nums}
+.c-day td{padding:14px 0;line-height:1.6}
+.c-day b{display:block;font-size:1.03rem;font-weight:800;letter-spacing:-.01em}
+.c-day td span{display:block;font-size:.94rem;line-height:1.7;color:var(--mid);margin-top:1px}
+.c-day tr.br th,.c-day tr.br td{padding:8px 0;font-size:.9rem;font-weight:600;color:var(--gray)}
+
+/* 1기 안내: 종이 한 장 */
+.c-paper{background:#fff;border:1px solid rgba(15,15,26,.14);border-radius:5px;padding:clamp(24px,4.4vw,48px);box-shadow:5px 5px 0 -1px #fff,5px 5px 0 0 rgba(15,15,26,.14),10px 10px 0 -1px #fff,10px 10px 0 0 rgba(15,15,26,.14)}
+.c-paper-in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:40px 56px}
+.c-paper h3{font-size:1.1rem;font-weight:800;letter-spacing:-.01em;padding-bottom:12px;border-bottom:2px solid var(--dark)}
+.c-facts div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.c-facts dt{font-size:.95rem;line-height:1.7;font-weight:700;color:var(--gray)}
+.c-facts dd{font-size:1rem;line-height:1.7;color:#23233A}
+.c-facts dd strong{display:block;font-size:1.5rem;line-height:1.3;font-weight:800;letter-spacing:-.025em;color:var(--dark)}
+.c-date{list-style:none}
+.c-date .nb{display:inline;font:inherit;color:inherit;white-space:nowrap}
+@media (min-width:901px){.c-when{display:flex;flex-direction:column}.c-date{flex:1;display:flex;flex-direction:column}.c-date li:not(:last-child){flex:1}}
+.c-date li{position:relative;padding:15px 0 0 24px}
+.c-date li::before{content:"";position:absolute;left:0;top:23px;width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--pink)}
+.c-date li.d::before{background:var(--pink)}
+.c-date li:not(:last-child)::after{content:"";position:absolute;left:4.5px;top:38px;bottom:-19px;width:2px;background:rgba(220,20,120,.26)}
+.c-date b{display:block;font-size:1.02rem;line-height:1.6;font-weight:800}
+.c-date span{display:block;font-size:.96rem;line-height:1.7;color:var(--mid)}
+.c-incl{grid-column:1/-1}
+.c-incl ul{list-style:none;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);column-gap:56px}
+.c-incl li{font-size:1rem;line-height:1.7;color:#23233A;padding:12px 0;border-bottom:1px solid var(--line)}
+
+/* 알아 두실 것, 자주 묻는 질문 */
+.c-know div{row-gap:6px;padding:22px 0;border-bottom:1px solid rgba(15,15,26,.14)}
+.c-know div:first-child{border-top:2px solid var(--dark)}
+.c-know dt{font-size:1.1rem;line-height:1.55;font-weight:800;letter-spacing:-.012em}
+.c-know dd{font-size:1rem;line-height:1.8;color:var(--mid)}
+.c-faq details{border-bottom:1px solid rgba(15,15,26,.14)}
+.c-faq details:first-child{border-top:2px solid var(--dark)}
+.c-faq summary{list-style:none;cursor:pointer;position:relative;padding:20px 44px 20px 0;font-size:1.08rem;line-height:1.55;font-weight:700;letter-spacing:-.01em}
+.c-faq summary::-webkit-details-marker{display:none}
+.c-faq summary::before,.c-faq summary::after{content:"";position:absolute;right:8px;top:50%;width:15px;height:2px;margin-top:-1px;background:var(--dark)}
+.c-faq summary::after{transform:rotate(90deg)}
+.c-faq details[open] summary::after{transform:none}
+.c-faq details p{font-size:1rem;line-height:1.85;color:var(--mid);max-width:44em;padding:0 44px 24px 0}
+
+/* 마지막 안내 */
+.c-end{background:var(--pink-lt);padding:clamp(52px,7.4vw,84px) 0}
+.c-end .c-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px 56px;align-items:center}
+.c-end p{margin-top:12px;font-size:1.03rem;line-height:1.85;color:var(--mid);max-width:34em}
+.c-end .c-btns{margin-top:0;flex-direction:column;align-items:stretch;min-width:250px}
+.c-end .g-btn.s{border-color:transparent}
+.c-end .mail{font-size:.94rem;text-align:center;color:var(--mid);margin:2px 0 0}
+.c-end .mail a{font-weight:700;text-underline-offset:3px}
+
+@media (max-width:900px){
+  .c-hero-in{grid-template-columns:1fr;gap:46px}
+  .c-talk{margin:0 auto}
+  .c-top,.c-faqs{grid-template-columns:1fr}
+  .c-faqs{row-gap:26px}
+  .c-know div{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:36px}
+  .c-pairs td:first-child,.c-pairs th:first-child{width:38%;padding-right:36px}
+  .c-path{grid-template-columns:1fr 1fr;row-gap:36px}
+  .c-paper-in{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .c-nav-a{display:none}
+  .c-steps,.c-who,.c-days{grid-template-columns:1fr}
+  .c-steps{gap:0;margin-top:18px}
+  .c-steps li,.c-steps li.k{display:grid;grid-template-columns:5.6em minmax(0,1fr);border-top:1px solid rgba(15,15,26,.14);padding:15px 0}
+  .c-steps span{grid-row:1/span 2;line-height:1.85}
+  .c-steps b{margin:0 0 2px;font-size:1.05rem}
+  .c-who{gap:26px}
+  .c-bar{height:46px}
+  .c-bar i{font-size:.82rem}
+  .c-pairs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .c-pairs,.c-pairs tbody{display:block}
+  .c-pairs tr{display:block;padding:20px 0;border-bottom:1px solid rgba(15,15,26,.14)}
+  .c-pairs tbody tr:first-child{border-top:2px solid var(--dark)}
+  .c-pairs td,.c-pairs td:first-child{display:block;width:auto;border:0;padding:0}
+  .c-pairs td:last-child{margin-top:8px}
+  .c-know div{grid-template-columns:1fr}
+  .c-incl ul{grid-template-columns:1fr}
+  .c-end .c-in{grid-template-columns:1fr}
+  .c-end .c-btns{min-width:0}
+}
+@media (max-width:520px){
+  .c-path{grid-template-columns:1fr;row-gap:0}
+  .c-path li{padding:0 0 28px 24px}
+  .c-path li:last-child{padding-bottom:0}
+  .c-path li::before{right:auto;bottom:0;width:5px;height:auto;top:7px}
+  .c-path li.mid::before{background:repeating-linear-gradient(180deg,var(--pink) 0 5px,transparent 5px 11px)}
+  .c-path li.next::before{background:repeating-linear-gradient(180deg,rgba(15,15,26,.3) 0 12px,transparent 12px 20px)}
+  .c-hero .c-btns .g-btn{flex:1 1 100%}
+  .c-row{grid-template-columns:minmax(0,1fr) auto}
+  .c-row>em,.c-row.on>em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .c-b{max-width:90%}
+  .c-pick{grid-template-columns:1fr}
+  .c-facts dd strong{font-size:1.36rem}
+}
+</style>
+
+<!-- 구조화 데이터 (JSON-LD) -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://skopos.kr/"}, {"@type": "ListItem", "position": 2, "name": "SDTI 디브리퍼 과정", "item": "https://skopos.kr/course/"}]}
+</script>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M6RMFNZ7W3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M6RMFNZ7W3');
+</script>
+<script src="/skopos-track.js" defer></script>
+<script src="/skopos-typo.js?v=20261222" defer></script>
+</head>
+<body class="c-page">
+<nav class="g-nav" aria-label="주요 메뉴">
+  <div class="g-nav-in">
+    <a class="g-logo" href="/" aria-label="스코포스 홈"><img src="/logo.png" alt="" width="60" height="60"><span class="w">SKO<span>POS</span></span></a>
+    <div class="g-nav-links">
+      <a class="g-nav-txt c-nav-a" href="#work">하는 일</a>
+      <a class="g-nav-txt c-nav-a" href="#learn">배우는 것</a>
+      <a class="g-nav-txt c-nav-a" href="#first">1기 안내</a>
+      <a class="g-nav-txt c-nav-a" href="#faq">자주 묻는 질문</a>
+      <a class="g-nav-cta" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" data-cta="nav_kakao">카카오톡 문의</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="c-hero">
+    <div class="c-in c-hero-in">
+      <div>
+        <p class="c-name">SDTI 디브리퍼 과정 <small>가칭</small></p>
+        <h1>22쪽 결과지를<br>40분 대화로<br>바꾸는 사람</h1>
+        <p class="c-lead">디브리퍼는 공간 욕구 검사(SDTI) 결과지를 고객과 함께 읽고, 고객이 집에서 바꿀 것 하나를 스스로 정하도록 돕습니다. 이틀 배우고 2주 동안 직접 해 보며 그 방법을 익힙니다.</p>
+        <div class="c-btns">
+          <a class="g-btn p" href="#first" data-cta="hero_first">1기 일정과 수강료 보기</a>
+          <a class="g-btn s" href="/skopos_sample_result" data-cta="hero_sample">결과지 샘플 보기</a>
+        </div>
+        <p class="c-state">1기 신청은 아직 받지 않습니다. 신청을 열면 이 화면에서 알려 드립니다.</p>
+      </div>
+
+      <figure class="c-talk" aria-label="결과지 한 줄에서 시작한 대화 예시">
+        <div class="c-sheet">
+          <div class="c-sheet-h">8개 영역의 세기 <span>결과지 5쪽</span></div>
+          <div class="c-row"><span>쉼·회복 욕구</span><span class="c-dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><em>매우 강한 욕구</em></div>
+          <div class="c-row on"><span>빛·소리·촉감 민감도</span><span class="c-dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><em>뚜렷한 욕구</em><span class="c-line" aria-hidden="true"></span></div>
+          <div class="c-row"><span>동선·정리 욕구</span><span class="c-dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><em>뚜렷한 욕구</em></div>
+          <div class="c-row"><span>색감·소재 취향</span><span class="c-dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><em>균형 잡힌</em></div>
+          <div class="c-row"><span>집에서 보내는 시간</span><span class="c-dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><em>균형 잡힌</em></div>
+        </div>
+        <div class="c-say">
+          <p class="c-b q"><b>디브리퍼</b>집에서 불을 끄고 싶은 순간은 언제인가요?</p>
+          <p class="c-b a"><b>고객</b>퇴근하고 들어왔을 때요. 천장등이 너무 환해요.</p>
+          <p class="c-pick"><b>정한 것 하나</b>저녁에는 천장등 대신 낮은 등 하나만 켜 보기</p>
+        </div>
+        <figcaption class="c-cap">공개 샘플 결과지로 만든 대화 예시입니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="c-sec" id="work">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>40분을 이렇게 씁니다</h2>
+        <p>디브리핑은 결과를 함께 읽으며 그 뜻을 풀어 보는 대화입니다. 설명하는 시간이 아니어서, 고객이 절반 넘게 말해야 잘된 40분입니다.</p>
+      </div>
+      <div class="c-bar" role="img" aria-label="40분의 배분. 시작 안내 2분, 지금 집 이야기 8분, 맞는 문장 고르기 10분, 지금 집과 견주기 8분, 바꿀 것 정하기 7분, 적고 약속하기 5분">
+        <i style="--m:2"></i><i style="--m:8">8분</i><i style="--m:10">10분</i><i style="--m:8">8분</i><i class="k" style="--m:7">7분</i><i style="--m:5">5분</i>
+      </div>
+      <div class="c-tick" aria-hidden="true"><span style="--at:0">0</span><span style="--at:2">2</span><span style="--at:10">10</span><span style="--at:20">20</span><span style="--at:28">28</span><span style="--at:35">35</span><span style="--at:40">40분</span></div>
+      <ol class="c-steps">
+        <li><span>0~2분</span><b>시작 안내</b><p>오늘 할 일을 말하고, 진단이나 치료가 아니라는 점을 먼저 알립니다.</p></li>
+        <li><span>2~10분</span><b>지금 집 이야기 듣기</b><p>미리 받은 답에서 시작해, 요즘 집에서 무엇이 거슬리는지 묻습니다.</p></li>
+        <li><span>10~20분</span><b>맞는 문장, 안 맞는 문장</b><p>고객이 결과지에서 직접 고릅니다. 안 맞는 문장은 빼도 됩니다.</p></li>
+        <li><span>20~28분</span><b>지금 집과 견주기</b><p>강하게 나온 욕구를 지금 집이 얼마나 채워 주는지 고객이 표시합니다.</p></li>
+        <li class="k"><span>28~35분</span><b>방 하나, 바꿀 것 하나</b><p>이번 달에 바꿀 것을 고객이 하나만 정합니다.</p></li>
+        <li><span>35~40분</span><b>적고 약속하기</b><p>정한 것을 한 줄로 적고, 2주 뒤에 어땠는지 묻기로 합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="c-sec alt" id="ask">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>단정하는 말을<br>묻는 말로 바꿉니다</h2>
+        <p>같은 결과도 어떻게 꺼내느냐에 따라 대화가 달라집니다. 베이직 과정에서 소리 내어 연습하는 말 가운데 세 가지입니다.</p>
+      </div>
+      <table class="c-pairs">
+        <thead><tr><th scope="col">이렇게 단정하는 대신</th><th scope="col">이렇게 묻습니다</th></tr></thead>
+        <tbody>
+          <tr><td>예민한 분이시네요.</td><td><span>빛과 소리가 편안함에 영향을 많이 주는 쪽으로 나왔어요.</span> <mark>집에서도 그런 순간이 있으세요?</mark></td></tr>
+          <tr><td>두 분은 유형이 반대라 힘드셨겠어요.</td><td><span>쉬는 방식이 서로 다르게 나왔어요.</span> <mark>각자 편해지는 자리가 어디인지부터 말씀해 주시겠어요?</mark></td></tr>
+          <tr><td>검사 결과가 그러니 맞는 거예요.</td><td><span>안 맞는 문장도 있을 수 있어요.</span> <mark>빼고 싶은 문장이 있으세요?</mark></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="c-sec" id="who">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>지금 만나는 고객이<br>있는 분께 맞습니다</h2>
+        <p>배운 것을 바로 써 볼 자리가 있는 분을 먼저 모십니다. 인테리어 지식은 없어도 됩니다.</p>
+      </div>
+      <ul class="c-who">
+        <li><b>코치, 강사, 상담사</b><p>자기 이해 수업이나 1:1 상담에서 이야기를 여는 자료로 씁니다.</p></li>
+        <li><b>정리수납, 홈스타일링 전문가</b><p>방문하기 전에 고객이 집에 먼저 바라는 것이 무엇인지 함께 확인합니다.</p></li>
+        <li><b>신혼집, 이사 상담을 하는 분</b><p>두 사람이 집에 먼저 바라는 것을 나란히 놓고, 조율할 곳부터 이야기합니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="c-sec alt" id="learn">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>베이직에서 시작해<br>심화로 이어집니다</h2>
+        <p>베이직에서는 한 사람과, 심화에서는 여러 사람과 결과지를 읽습니다. 그 사이 2주 동안 두 사람을 직접 만나 봅니다.</p>
+      </div>
+      <ol class="c-path">
+        <li><h3>베이직</h3><p class="t">하루 6시간, 온라인</p><p>결과지를 읽고 한 사람과 40분 디브리핑을 합니다.</p><p class="if">본인 정밀 검사를 마친 분이 듣습니다.</p></li>
+        <li class="mid"><h3>2주 실습</h3><p class="t">두 사람, 40분씩</p><p>디브리핑을 하고 기록지를 냅니다. 진행자가 한 장마다 의견을 적어 돌려드립니다.</p></li>
+        <li><h3>심화</h3><p class="t">하루 6시간, 서울</p><p>실습 사례를 나누고, 6~12명이 함께하는 90분 수업을 이끌어 봅니다.</p><p class="if">베이직을 마치고 실습 기록 2건을 낸 분이 듣습니다.</p></li>
+        <li class="next"><h3>전문가<small>준비 중</small></h3><p class="t">열리면 따로 안내합니다</p><p>검사가 만들어진 방식을 이해하고, 다른 디브리퍼의 사례를 함께 봅니다.</p><p class="if">심화를 마치고 디브리핑 5건과 수업 1회를 해 본 분이 듣습니다.</p></li>
+      </ol>
+      <div class="c-days">
+        <table class="c-day" id="day-basic">
+          <caption>베이직에서 하루 동안 배우는 것 <span>2027년 2월 20일(토), 온라인</span></caption>
+          <tbody>
+            <tr><th scope="row">10:00</th><td><b>내 결과지에서 시작하기</b><span>맞는 문장과 안 맞는 문장을 고객의 자리에서 말해 봅니다.</span></td></tr>
+            <tr><th scope="row">10:40</th><td><b>SDTI가 재는 것과 재지 않는 것</b><span>30초 안에 소개하고, 한계를 먼저 말하는 법을 익힙니다.</span></td></tr>
+            <tr><th scope="row">11:30</th><td><b>8개 영역 읽기</b><span>점을 바르게 읽고, 욕구를 집의 장면으로 바꿔 말합니다.</span></td></tr>
+            <tr class="br"><th scope="row">12:30</th><td>점심</td></tr>
+            <tr><th scope="row">13:30</th><td><b>10가지 유형 읽기</b><span>유형을 이름표가 아니라 이야기의 시작으로 씁니다.</span></td></tr>
+            <tr><th scope="row">14:30</th><td><b>1:1 디브리핑 시연과 짝 실습</b><span>시연을 본 뒤, 짝과 역할을 바꿔 가며 해 봅니다.</span></td></tr>
+            <tr><th scope="row">15:40</th><td><b>조언의 범위와 개인정보</b><span>말하지 않을 것을 구분하고, 다른 전문가에게 넘기는 말을 익힙니다.</span></td></tr>
+            <tr><th scope="row">16:30</th><td><b>2주 실습 준비</b><span>실습 상대 두 사람과 만날 날짜를 정합니다.</span></td></tr>
+            <tr class="br"><th scope="row">17:00</th><td>마침</td></tr>
+          </tbody>
+        </table>
+        <table class="c-day" id="day-adv">
+          <caption>심화에서 하루 동안 배우는 것 <span>2027년 3월 6일(토), 서울</span></caption>
+          <tbody>
+            <tr><th scope="row">10:00</th><td><b>실습 사례 나누기</b><span>잘된 순간과 막힌 순간을 말로 정리합니다.</span></td></tr>
+            <tr><th scope="row">11:10</th><td><b>90분 수업 겪어 보기</b><span>수업 참여자가 되어, 다섯 구간에서 하는 일을 봅니다.</span></td></tr>
+            <tr class="br"><th scope="row">12:10</th><td>점심</td></tr>
+            <tr><th scope="row">13:10</th><td><b>참여 이끌기와 어려운 질문</b><span>수업이 막히는 순간과 검사를 묻는 질문에 답해 봅니다.</span></td></tr>
+            <tr><th scope="row">14:00</th><td><b>수업 시연</b><span>한 사람이 10분씩 진행하고 의견을 듣습니다.</span></td></tr>
+            <tr><th scope="row">16:00</th><td><b>활동 준비</b><span>검사 이용권 쓰는 법과 가격, 소개 글을 정합니다.</span></td></tr>
+            <tr><th scope="row">16:40</th><td><b>첫 활동 계획</b><span>누구에게 언제 첫 연락을 할지 적습니다.</span></td></tr>
+            <tr class="br"><th scope="row">17:00</th><td>마침</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-sec" id="first">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>1기는 여덟 분과<br>시작합니다</h2>
+        <p>지금은 준비 단계입니다. 신청을 열 때 일정과 조건을 최종 확정하고, 결제와 환불 기준도 이 화면에 함께 적겠습니다.</p>
+      </div>
+      <div class="c-paper">
+        <div class="c-paper-in">
+          <div>
+            <h3>1기 조건</h3>
+            <dl class="c-facts">
+              <div><dt>수강료</dt><dd><strong>290,000원</strong>부가세 포함, 베이직과 심화를 묶은 금액입니다.</dd></div>
+              <div><dt>인원</dt><dd>8명입니다. 4명보다 적게 모이면 열지 않고 전액 돌려 드립니다.</dd></div>
+              <div><dt>수업</dt><dd>이틀 모두 토요일 10시부터 17시까지, 합해서 12시간입니다.</dd></div>
+              <div><dt>장소</dt><dd>베이직은 화상으로, 심화는 서울에서 만나서 합니다. 서울 장소는 정해지면 알려 드립니다.</dd></div>
+              <div><dt>진행</dt><dd>SDTI를 만든 스코포스 대표 최지훈이 직접 진행합니다.</dd></div>
+              <div><dt>수료</dt><dd>이틀 출석과 실습 기록 2건이면 수료입니다. 시험과 점수는 없습니다.</dd></div>
+            </dl>
+          </div>
+          <div class="c-when">
+            <h3>2027년 일정</h3>
+            <ol class="c-date">
+              <li><b>2월 18일(목)까지</b><span>본인 정밀 검사를 마치고 활동지 한 장을 씁니다.</span></li>
+              <li class="d"><b>2월 20일(토)</b><span>베이직, 온라인</span></li>
+              <li><b>2월 21일(일)~3월 5일(금)</b><span>2주 실습. 기록지는 3월 3일(수)까지 냅니다.</span></li>
+              <li class="d"><b>3월 6일(토)</b><span>심화, 서울</span></li>
+              <li><b><span class="nb">3월 25일(목),</span> <span class="nb">4월 22일(목),</span> <span class="nb">5월 20일(목)</span></b><span>저녁 8시부터 90분 동안 온라인으로 모여 사례를 나눕니다.</span></li>
+            </ol>
+          </div>
+          <div class="c-incl">
+            <h3>수강료에 들어 있는 것</h3>
+            <ul>
+              <li>본인 SDTI 정밀 검사 1회와 22쪽 결과지</li>
+              <li>실습용 검사 이용권 5매</li>
+              <li>교재 84쪽과 단계별 수강생 자료(PDF)</li>
+              <li>90분 수업 구성안과 수업용 활동지</li>
+              <li>온라인 사례 모임 3회</li>
+              <li>수료증</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-sec alt" id="know">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>신청하기 전에<br>알아 두실 것</h2>
+        <p>기대와 다를 수 있는 점을 먼저 적습니다.</p>
+      </div>
+      <dl class="c-know">
+        <div><dt>자격증이 아니라 수료증입니다</dt><dd>과정을 마치면 “SDTI 디브리퍼 과정을 수료했습니다”라고 소개하실 수 있습니다.</dd></div>
+        <div><dt>수입을 약속하지 않습니다</dt><dd>강의나 고객을 연결해 드린다고 약속하지 않습니다. 디브리핑과 수업의 가격은 직접 정하십니다.</dd></div>
+        <div><dt>SDTI는 진단이나 치료가 아닙니다</dt><dd>환경심리학 연구를 참고해 설계한 자기 보고식 검사입니다. 실제 응답자를 대상으로 한 신뢰도 연구는 준비 단계이며, 이 점은 베이직 과정에서도 다룹니다.</dd></div>
+        <div><dt>집 이야기까지만 합니다</dt><dd>조명, 가구 자리, 소재, 수납, 색을 이야기합니다. 공사와 비용, 병과 치료, 특정 업체나 상품은 다루지 않습니다.</dd></div>
+        <div><dt>결과지는 고객의 것입니다</dt><dd>고객이 보여 줄 때만 함께 봅니다. 스코포스는 디브리퍼에게 고객의 결과를 넘기지 않습니다.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="c-sec" id="faq">
+    <div class="c-in c-faqs">
+      <h2>자주 묻는 질문</h2>
+      <div class="c-faq">
+        <details><summary>SDTI를 해 본 적이 없어도 되나요?</summary><p>네. 1기에 들어오시면 본인 검사에 쓸 이용권을 먼저 보내 드립니다. 베이직 전까지 검사(35분 내외)를 마치고 결과지를 가지고 오시면 됩니다.</p></details>
+        <details><summary>베이직만 들을 수 있나요?</summary><p>1기는 베이직과 심화를 묶어서 엽니다. 하루만 듣는 과정은 아직 없습니다.</p></details>
+        <details><summary>이틀 모두 온라인으로 들을 수 있나요?</summary><p>베이직만 온라인입니다. 심화는 서로의 수업을 보고 의견을 나누는 날이라 서울에서 만나서 합니다.</p></details>
+        <details><summary>수료한 뒤에는 무엇을 할 수 있나요?</summary><p>1:1 디브리핑과 90분 수업을 직접 여실 수 있습니다. 고객에게 수업 구성안과 검사 이용권을 쓰시려면 이용 계약을 맺습니다. 조건은 심화 과정에서 설명해 드립니다.</p></details>
+        <details><summary>신청은 언제, 어떻게 하나요?</summary><p>아직 받지 않습니다. 신청을 열면 이 화면에 신청 방법과 결제, 환불 기준을 함께 적겠습니다. 궁금한 점은 카카오톡 채널이나 이메일로 먼저 물어보셔도 됩니다.</p></details>
+        <details><summary>전문가 과정은 언제 열리나요?</summary><p>준비 중이며 일정과 수강료는 정해지지 않았습니다. 심화를 마치고 디브리핑 5건과 수업 1회를 해 본 분을 위한 과정이고, 열리면 따로 안내합니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-end">
+    <div class="c-in">
+      <div>
+        <h2>고객과 함께 읽을 결과지를<br>먼저 펼쳐 보세요</h2>
+        <p>8개 영역의 세기와 유형이 어떤 문장으로 담기는지 샘플로 보실 수 있습니다.</p>
+      </div>
+      <div class="c-btns">
+        <a class="g-btn p" href="/skopos_sample_result" data-cta="end_sample">결과지 샘플 보기</a>
+        <a class="g-btn s" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" data-cta="end_kakao">카카오톡으로 문의하기</a>
+        <p class="mail">이메일 <a href="mailto:skopos@skopos.kr" data-cta="end_mail">skopos@skopos.kr</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="g-foot">
+  <div class="g-foot-in">
+    <a class="g-logo g-logo-foot" href="/" aria-label="스코포스 홈"><span class="w">SKO<span>POS</span></span></a>
+    <p class="g-foot-tag">나에게 맞는 공간의 기준을 찾아 주는 공간욕구검사, 스코포스</p>
+    <div class="g-foot-links">
+      <a href="/">홈</a>
+      <a href="/guide/">공간 가이드</a>
+      <a href="/skopos_sample_result">결과지 샘플</a>
+      <a href="/skopos_premium_quiz">SDTI 정밀 검사</a>
+      <a href="/interior-beta">인테리어 공간욕구검사</a>
+      <a href="https://pf.kakao.com/_dtGjX" target="_blank" rel="noopener">카카오톡 채널</a>
+    </div>
+    <div class="g-foot-legal">
+      <a href="/terms">이용약관</a>
+      <a href="/privacy">개인정보처리방침</a>
+      <a href="mailto:skopos@skopos.kr">skopos@skopos.kr</a>
+    </div>
+    <p class="g-foot-copy">© 2026 스코포스(Skopos)</p>
+  </div>
+</footer>
+
+<script>
+/* 누른 곳 기록. 화면은 스크립트 없이도 모두 보이고 동작한다. */
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('[data-cta]'):null;
+  if(a&&typeof window.gtag==='function')window.gtag('event','course_cta_click',{target:a.getAttribute('data-cta')});
+});
+</script>
+</body>
+</html>
