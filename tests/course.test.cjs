@@ -1,4 +1,4 @@
-// 디브리퍼 과정 소개 화면(/course/, 2026-12-31): 날짜와 시간, 문구 기준, 연결, 실으면 안 되는 내용을 확인한다.
+// 디브리퍼 과정 화면(/course/, 2026-12-31): 날짜와 시간, 신청서와 메일, 문구 기준, 연결, 실으면 안 되는 내용을 확인한다.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -54,7 +54,7 @@ test('날짜와 요일이 맞고, 일정이 앞뒤로 어긋나지 않는다',()
     const y=Number(m[1]||2027); assert.equal(y,2027,m[0]);
     assert.equal(m[4],kday(y,Number(m[2]),Number(m[3])),'요일 '+m[0]); seen.push(m[2]+'/'+m[3]);
   }
-  for(const d of ['2/18','2/20','2/21','3/3','3/5','3/6','3/25','4/22','5/20']) assert.ok(seen.includes(d),'일정에 있는 날짜 '+d);
+  for(const d of ['1/19','2/11','2/12','2/14','2/18','2/20','2/21','3/3','3/5','3/6','3/25','4/22','5/20']) assert.ok(seen.includes(d),'일정에 있는 날짜 '+d);
   const line=[...between('<ol class="c-date">','</ol>').matchAll(/<li[^>]*><b>([\s\S]*?)<\/b>/g)].map(x=>x[1].match(/(\d+)월 (\d+)일/)).map(x=>Number(x[1])*100+Number(x[2]));
   assert.equal(line.length,5); assert.deepEqual(line,[...line].sort((a,b)=>a-b),'일정이 날짜 순서다');
   // 시간표 제목의 날짜와 일정표의 날짜가 같다
@@ -91,11 +91,46 @@ test('첫 화면의 결과지 그림은 공개 샘플 결과지와 같다',()=>{
   assert.equal(sample.length,8); assert.equal(mine.length,5); assert.deepEqual(mine,sample.slice(0,5));
 });
 
-test('신청을 받지 않는 상태로 보이고, 전문가 과정은 준비 중이다',()=>{
-  assert.ok(TEXT.includes('1기 신청은 아직 받지 않습니다'));
-  assert.ok(!/<form|<input|<iframe/i.test(PAGE),'신청 폼이 없다'); assert.ok(!/payment|interior-pay|docs\.google\.com\/forms|forms\.gle/.test(PAGE),'결제나 신청 주소가 없다');
+test('신청은 이메일로 받고, 화면에 입력 칸과 결제 주소가 없다. 전문가 과정은 준비 중이다',()=>{
+  const html=PAGE.replace(/<script[\s\S]*?<\/script>/g,'');
+  assert.ok(!/<form|<input|<textarea|<select|<iframe/i.test(html),'입력 칸이 없다(이 화면은 아무것도 저장하지 않는다)');
+  assert.ok(!/payment|interior-pay|docs\.google\.com\/forms|forms\.gle/.test(PAGE),'결제나 바깥 신청 주소가 없다');
+  assert.ok(!/아직 받지 않습니다|신청을 열면|준비하고 있습니다/.test(TEXT+visible(HOME.slice(HOME.indexOf('class="course-note"'),HOME.indexOf('디브리퍼 과정 안내 끝')))),'신청 전 상태의 글이 남아 있지 않다');
+  assert.ok(TEXT.includes('1기 신청은 2월 11일(목)까지 이메일로 받습니다'));
+  assert.equal((PAGE.match(/href="#apply"/g)||[]).length,3,'위쪽 메뉴, 첫 화면, 마지막 안내에서 신청 방법으로 간다');
+  // 순서와 날짜: 마감 → 통화 → 결과 안내 → 본인 검사 → 베이직
+  const flow=[...between('<ol class="c-flow">','</ol>').matchAll(/<li><b>([^<]*)<\/b><em>([^<]*)<\/em>/g)];
+  assert.deepEqual(flow.map(m=>m[1]),['신청서 보내기','15분 통화','결과 안내','결제']);
+  const day=t=>[...t.matchAll(/(\d+)월 (\d+)일/g)].map(x=>Number(x[1])*100+Number(x[2]));
+  const [close,call,result]=flow.slice(0,3).map(m=>day(m[2]));
+  assert.deepEqual([close,call,result],[[211],[212,214],[214]]); assert.ok(result[0]<218,'결과를 안 뒤에 본인 검사를 한다');
+  assert.ok(TEXT.includes('신청 기간은 1월 19일(화)부터 2월 11일(목)까지'));
   assert.match(PAGE,/<h3>전문가<small>준비 중<\/small><\/h3>/); assert.ok(TEXT.includes('일정과 수강료는 정해지지 않았습니다'));
-  for(const w of ['290,000원','부가세 포함','8명','4명보다 적게 모이면','시험과 점수는 없습니다']) assert.ok(TEXT.includes(w),w);
+  for(const w of ['290,000원','부가세 포함','8명','4명보다 적게 모이면','시험과 점수는 없습니다','신청서를 보내는 데는 비용이 들지 않습니다','결제 전에는 언제든 취소하실 수 있습니다','신청서는 이메일로만 받습니다']) assert.ok(TEXT.includes(w),w);
+});
+
+test('신청서의 문항과 메일 본문이 같고, 메일 주소가 잘리지 않을 길이다',()=>{
+  const q=[...between('<div class="c-paper c-form">','</ol>').matchAll(/<li><b>([^<]*)<\/b>(?:<span>([^<]*)<\/span>)?<\/li>/g)].map((m,i)=>(i+1)+'. '+m[1]+(m[2]?'('+m[2]+')':'')+': ');
+  assert.equal(q.length,10);
+  const href=decode(PAGE.match(/href="(mailto:[^"]*)" data-cta="apply_mail"/)[1]);
+  assert.ok(href.length<2000,'메일 주소 '+href.length+'자: 2,000자 안팎에서 자르는 메일 앱이 있다');
+  assert.match(href,/^mailto:skopos@skopos\.kr\?subject=[^&]+&body=[^&]+$/);
+  assert.equal(decodeURIComponent(href.match(/subject=([^&]*)/)[1]),'[SDTI 디브리퍼 과정 1기 신청] 이름');
+  assert.equal(decodeURIComponent(href.match(/body=(.*)$/)[1]),['[SDTI 디브리퍼 과정 1기 신청서]',...q].join('\r\n'));
+  assert.ok(q.some(x=>x.includes('수입을 약속하지 않는 수료증 과정임을 확인합니다'))&&q.some(x=>x.includes('개인정보 이용에 동의합니다')),'확인과 동의 줄');
+  // 복사 단추는 스크립트가 켜져 있을 때만 나온다. 메일 구역은 Cloudflare 이메일 가림에서 뺀다
+  assert.match(PAGE,/<button type="button"[^>]*id="apply-copy"[^>]* hidden>/);
+  const a=PAGE.indexOf('<!--email_off-->'),b=PAGE.indexOf('<!--/email_off-->'),m=PAGE.indexOf('data-cta="apply_mail"'); assert.ok(a>=0&&a<m&&m<b);
+});
+
+test('신청서의 개인정보: 화면과 개인정보처리방침(두 곳)이 같은 내용을 적고, 영어 방침에도 있다',()=>{
+  const line=h=>{const m=h.match(/<li><b>교육 과정 신청 시:<\/b>([^\n]*)<\/li>/);assert.ok(m);return m[1];}, rev=h=>h.slice(h.indexOf('교육 과정 신청 시:')).match(/개정: (\d{4}년 \d{1,2}월 \d{1,2}일)/)[1];   // 홈에는 약관의 개정일도 있어 방침 쪽에서 찾는다
+  const priv=read('privacy.html'); assert.equal(line(priv),line(HOME)); assert.equal(rev(priv),rev(HOME));
+  const box=visible(between('<div class="c-priv">','</section>'));
+  for(const w of ['이름','휴대폰 번호','이메일 주소','신청 확인','통화','결과 안내','함께하지 못한 분','30일 안','과정이 끝난 뒤 30일 안']) assert.ok(box.includes(w)&&line(priv).includes(w),w);
+  assert.ok(box.includes('동의하지 않으셔도 됩니다')); assert.match(between('<div class="c-priv">','</section>'),/href="\/privacy"/);
+  assert.ok(priv.includes('문의와 신청 메일 보관, Gmail')&&HOME.includes('문의와 신청 메일 보관, Gmail'));
+  for(const f of ['en/privacy.html','en/index.html']) assert.ok(read(f).includes('When you apply for a course:'),f);
 });
 
 test('문구 기준: 자격·수입·검증을 부풀리지 않고, 과정의 한계를 적는다',()=>{

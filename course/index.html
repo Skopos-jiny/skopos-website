@@ -39,13 +39,14 @@
 <link rel="stylesheet" href="/skopos-typo.css?v=20261203">
 <style>
 /* 디브리퍼 과정 소개 (2026-12-31). 메뉴와 아래쪽 틀, 색은 공간 가이드(/guide/guide.css)와 같다.
-   모양의 뼈대는 결과지 종이다: 본문은 카드 대신 줄로 나누고, 종이 모양은 첫 화면의 결과지와 1기 안내에만 쓴다. */
+   모양의 뼈대는 결과지 종이다: 본문은 카드 대신 줄로 나누고, 종이 모양은 첫 화면의 결과지, 1기 안내, 신청서에만 쓴다. */
 html{scroll-padding-top:84px}
 .c-page{--pink-t:#BE0F66}   /* 작은 분홍 글자: 연회색·연분홍 바탕에서도 읽히는 진한 분홍 */
 .c-in{max-width:1040px;margin:0 auto;padding:0 22px}
 .g-logo{display:inline-flex;align-items:center;gap:8px}
 .g-logo img{width:30px;height:30px;display:block}
 .g-logo span.w{color:inherit}
+.c-nav-a{padding:7px 0}
 .c-sec{padding:clamp(62px,9vw,108px) 0;background:var(--white)}
 .c-sec.alt{background:var(--bg)}
 .c-top,.c-know div,.c-faqs{display:grid;grid-template-columns:338px minmax(0,1fr);column-gap:56px}
@@ -54,7 +55,7 @@ html{scroll-padding-top:84px}
 .c-top p{font-size:1.03rem;line-height:1.85;color:var(--mid);max-width:35em}
 .c-page .sk-justify{text-align:left}
 .c-page .g-foot-in{max-width:996px}
-.c-page a:focus-visible,.c-page summary:focus-visible{outline:3px solid #008CDC;outline-offset:3px;border-radius:6px}
+.c-page a:focus-visible,.c-page button:focus-visible,.c-page summary:focus-visible{outline:3px solid #008CDC;outline-offset:3px;border-radius:6px}
 
 /* 첫 화면 */
 .c-hero{background:var(--bg);padding:clamp(38px,6vw,78px) 0 clamp(64px,8vw,104px);overflow:hidden}
@@ -182,6 +183,41 @@ html{scroll-padding-top:84px}
 .c-incl ul{list-style:none;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);column-gap:56px}
 .c-incl li{font-size:1rem;line-height:1.7;color:#23233A;padding:12px 0;border-bottom:1px solid var(--line)}
 
+/* 신청 방법: 왼쪽은 순서, 오른쪽은 신청서 한 장 */
+.c-apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 64px;align-items:start}
+.c-apply h3,.c-priv h3{font-size:1.1rem;font-weight:800;letter-spacing:-.01em;padding-bottom:12px;border-bottom:2px solid var(--dark)}
+.c-flow{list-style:none}
+.c-flow li{position:relative;padding:17px 0 0 24px}
+.c-flow li::before{content:"";position:absolute;left:0;top:25px;width:11px;height:11px;border-radius:50%;background:var(--pink);border:2.5px solid var(--pink)}
+.c-flow li:not(:last-child)::after{content:"";position:absolute;left:4.5px;top:40px;bottom:-21px;width:2px;background:rgba(220,20,120,.26)}
+.c-flow b{display:block;font-size:1.08rem;line-height:1.6;font-weight:800;letter-spacing:-.01em}
+.c-flow em{display:block;font-style:normal;font-size:.93rem;line-height:1.6;font-weight:700;color:var(--pink-t);font-variant-numeric:tabular-nums}
+.c-flow span{display:block;font-size:.97rem;line-height:1.75;color:var(--mid);margin-top:3px}
+.c-ask{margin-top:24px;padding-top:16px;border-top:1px solid rgba(15,15,26,.14);font-size:.93rem;line-height:1.75;color:var(--mid)}
+.c-page .nb{white-space:nowrap}
+.c-page main p a:not(.g-btn){color:var(--pink-t);font-weight:700;text-underline-offset:3px}
+.c-form{padding:clamp(22px,3.4vw,34px)}
+.c-form h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+.c-form h3 span{font-size:.84rem;font-weight:600;letter-spacing:0;color:var(--gray)}
+.c-form ol{list-style:none;counter-reset:q}
+.c-form li{counter-increment:q;position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;padding:10px 0 10px 26px;border-bottom:1px solid rgba(15,15,26,.16);line-height:1.6}
+.c-form li::before{content:counter(q);position:absolute;left:0;top:11px;font-size:.86rem;font-weight:700;color:var(--gray);font-variant-numeric:tabular-nums}
+.c-form li b{font-size:.98rem;font-weight:700;color:#23233A}
+.c-form li span{font-size:.88rem;color:var(--gray)}
+.c-form .c-btns{margin-top:22px}
+.c-form .g-btn{flex:1 1 auto;padding:14px 18px;font-family:inherit;line-height:1.5;cursor:pointer}
+.c-form .g-btn[hidden]{display:none}
+.c-to{margin-top:16px;font-size:.92rem;line-height:1.75;color:var(--mid)}
+.c-to b{color:var(--dark)}
+.c-copied{font-size:.92rem;line-height:1.7;font-weight:700;color:var(--pink-t)}
+.c-copied:not(:empty){margin-top:8px}
+.c-priv{margin-top:clamp(44px,6vw,64px)}
+.c-priv dl{display:grid;grid-template-columns:1fr .86fr 1.2fr 1fr;gap:0 34px}
+.c-priv div{padding:14px 0 16px;border-bottom:1px solid rgba(15,15,26,.14)}
+.c-priv dt{font-size:.9rem;font-weight:700;color:var(--gray)}
+.c-priv dd{font-size:.95rem;line-height:1.7;color:#23233A;margin-top:2px}
+.c-priv>p{margin-top:14px;font-size:.92rem;line-height:1.7;color:var(--mid)}
+
 /* 알아 두실 것, 자주 묻는 질문 */
 .c-know div{row-gap:6px;padding:22px 0;border-bottom:1px solid rgba(15,15,26,.14)}
 .c-know div:first-child{border-top:2px solid var(--dark)}
@@ -203,7 +239,6 @@ html{scroll-padding-top:84px}
 .c-end .c-btns{margin-top:0;flex-direction:column;align-items:stretch;min-width:250px}
 .c-end .g-btn.s{border-color:transparent}
 .c-end .mail{font-size:.94rem;text-align:center;color:var(--mid);margin:2px 0 0}
-.c-end .mail a{font-weight:700;text-underline-offset:3px}
 
 @media (max-width:900px){
   .c-hero-in{grid-template-columns:1fr;gap:46px}
@@ -213,7 +248,8 @@ html{scroll-padding-top:84px}
   .c-know div{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);column-gap:36px}
   .c-pairs td:first-child,.c-pairs th:first-child{width:38%;padding-right:36px}
   .c-path{grid-template-columns:1fr 1fr;row-gap:36px}
-  .c-paper-in{grid-template-columns:1fr}
+  .c-paper-in,.c-apply{grid-template-columns:1fr}
+  .c-priv dl{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
   .c-nav-a{display:none}
@@ -233,6 +269,7 @@ html{scroll-padding-top:84px}
   .c-pairs td:last-child{margin-top:8px}
   .c-know div{grid-template-columns:1fr}
   .c-incl ul{grid-template-columns:1fr}
+  .c-priv dl{grid-template-columns:1fr}
   .c-end .c-in{grid-template-columns:1fr}
   .c-end .c-btns{min-width:0}
 }
@@ -271,13 +308,13 @@ html{scroll-padding-top:84px}
 <body class="c-page">
 <nav class="g-nav" aria-label="주요 메뉴">
   <div class="g-nav-in">
-    <a class="g-logo" href="/" aria-label="스코포스 홈"><img src="/logo.png" alt="" width="60" height="60"><span class="w">SKO<span>POS</span></span></a>
+    <a class="g-logo" href="/" aria-label="SKOPOS 스코포스 홈"><img src="/logo.png" alt="" width="60" height="60"><span class="w">SKO<span>POS</span></span></a>
     <div class="g-nav-links">
       <a class="g-nav-txt c-nav-a" href="#work">하는 일</a>
       <a class="g-nav-txt c-nav-a" href="#learn">배우는 것</a>
       <a class="g-nav-txt c-nav-a" href="#first">1기 안내</a>
       <a class="g-nav-txt c-nav-a" href="#faq">자주 묻는 질문</a>
-      <a class="g-nav-cta" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" data-cta="nav_kakao">카카오톡 문의</a>
+      <a class="g-nav-cta" href="#apply" data-cta="nav_apply">신청 방법</a>
     </div>
   </div>
 </nav>
@@ -293,7 +330,7 @@ html{scroll-padding-top:84px}
           <a class="g-btn p" href="#first" data-cta="hero_first">1기 일정과 수강료 보기</a>
           <a class="g-btn s" href="/skopos_sample_result" data-cta="hero_sample">결과지 샘플 보기</a>
         </div>
-        <p class="c-state">1기 신청은 아직 받지 않습니다. 신청을 열면 이 화면에서 알려 드립니다.</p>
+        <p class="c-state">1기 신청은 2월 11일(목)까지 이메일로 받습니다. <a class="nb" href="#apply" data-cta="hero_apply">신청 방법 보기</a></p>
       </div>
 
       <figure class="c-talk" aria-label="결과지 한 줄에서 시작한 대화 예시">
@@ -376,7 +413,7 @@ html{scroll-padding-top:84px}
       <ol class="c-path">
         <li><h3>베이직</h3><p class="t">하루 6시간, 온라인</p><p>결과지를 읽고 한 사람과 40분 디브리핑을 합니다.</p><p class="if">본인 정밀 검사를 마친 분이 듣습니다.</p></li>
         <li class="mid"><h3>2주 실습</h3><p class="t">두 사람, 40분씩</p><p>디브리핑을 하고 기록지를 냅니다. 진행자가 한 장마다 의견을 적어 돌려드립니다.</p></li>
-        <li><h3>심화</h3><p class="t">하루 6시간, 서울</p><p>실습 사례를 나누고, 6~12명이 함께하는 90분 수업을 이끌어 봅니다.</p><p class="if">베이직을 마치고 실습 기록 2건을 낸 분이 듣습니다.</p></li>
+        <li><h3>심화</h3><p class="t">하루 6시간, 서울</p><p>실습 사례를 나누고, 6~12명이 함께하는 90분 수업을 한 구간씩 이끌어 봅니다.</p><p class="if">베이직을 마치고 실습 기록 2건을 낸 분이 듣습니다.</p></li>
         <li class="next"><h3>전문가<small>준비 중</small></h3><p class="t">열리면 따로 안내합니다</p><p>검사가 만들어진 방식을 이해하고, 다른 디브리퍼의 사례를 함께 봅니다.</p><p class="if">심화를 마치고 디브리핑 5건과 수업 1회를 해 본 분이 듣습니다.</p></li>
       </ol>
       <div class="c-days">
@@ -415,14 +452,14 @@ html{scroll-padding-top:84px}
     <div class="c-in">
       <div class="c-top">
         <h2>1기는 여덟 분과<br>시작합니다</h2>
-        <p>지금은 준비 단계입니다. 신청을 열 때 일정과 조건을 최종 확정하고, 결제와 환불 기준도 이 화면에 함께 적겠습니다.</p>
+        <p>처음 여는 과정입니다. 모두가 수업을 시연하고 기록지마다 의견을 받을 수 있도록 <span class="nb">여덟 분만</span> 모십니다.</p>
       </div>
       <div class="c-paper">
         <div class="c-paper-in">
           <div>
             <h3>1기 조건</h3>
             <dl class="c-facts">
-              <div><dt>수강료</dt><dd><strong>290,000원</strong>부가세 포함, 베이직과 심화를 묶은 금액입니다.</dd></div>
+              <div><dt>수강료</dt><dd><strong>290,000원</strong> 부가세 포함, 베이직과 심화를 묶은 금액입니다.</dd></div>
               <div><dt>인원</dt><dd>8명입니다. 4명보다 적게 모이면 열지 않고 전액 돌려 드립니다.</dd></div>
               <div><dt>수업</dt><dd>이틀 모두 토요일 10시부터 17시까지, 합해서 12시간입니다.</dd></div>
               <div><dt>장소</dt><dd>베이직은 화상으로, 심화는 서울에서 만나서 합니다. 서울 장소는 정해지면 알려 드립니다.</dd></div>
@@ -444,7 +481,7 @@ html{scroll-padding-top:84px}
             <h3>수강료에 들어 있는 것</h3>
             <ul>
               <li>본인 SDTI 정밀 검사 1회와 22쪽 결과지</li>
-              <li>실습용 검사 이용권 5매</li>
+              <li>실습용 검사 이용권 5매 (5월 31일까지)</li>
               <li>교재 84쪽과 단계별 수강생 자료(PDF)</li>
               <li>90분 수업 구성안과 수업용 활동지</li>
               <li>온라인 사례 모임 3회</li>
@@ -472,15 +509,69 @@ html{scroll-padding-top:84px}
     </div>
   </section>
 
-  <section class="c-sec" id="faq">
+  <!--email_off-->
+  <section class="c-sec" id="apply">
+    <div class="c-in">
+      <div class="c-top">
+        <h2>신청서는<br>이메일로 받습니다</h2>
+        <p>신청 기간은 1월 19일(화)부터 2월 11일(목)까지이고, 먼저 보내 주신 신청서도 받습니다. 신청서를 보내는 데는 비용이 들지 않습니다.</p>
+      </div>
+      <div class="c-apply">
+        <div>
+          <h3>신청 순서</h3>
+          <ol class="c-flow">
+            <li><b>신청서 보내기</b><em>2월 11일(목)까지</em><span>신청서를 채워 이메일로 보내 주세요. 받으면 잘 받았다고 답장을 드립니다.</span></li>
+            <li><b>15분 통화</b><em>2월 12일(금)~2월 14일(일)</em><span>어떤 고객을 만나시는지, 무엇을 해 보고 싶으신지 여쭙습니다. 궁금한 점도 이때 물어보세요.</span></li>
+            <li><b>결과 안내</b><em>2월 14일(일)까지</em><span>함께하실 여덟 분을 정해 신청하신 모든 분께 알려 드립니다. 지금 만나는 고객이 있는 분을 먼저 모십니다.</span></li>
+            <li><b>결제</b><em>결과 안내를 받은 뒤</em><span>과정 설명서와 결제 방법, 기한, 환불 기준을 먼저 보내 드립니다. 읽어 보시고 결제하시면 자리가 정해집니다. 결제 전에는 언제든 취소하실 수 있습니다.</span></li>
+          </ol>
+          <p class="c-ask">궁금한 점은 <a href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" data-cta="apply_kakao">카카오톡 채널</a>로 물어보셔도 됩니다. 이름과 연락처가 들어가는 신청서는 이메일로만 받습니다.</p>
+        </div>
+        <div class="c-paper c-form">
+          <h3>1기 신청서 <span>SDTI 디브리퍼 과정</span></h3>
+          <ol>
+            <li><b>이름</b></li>
+            <li><b>휴대폰 번호</b></li>
+            <li><b>하는 일</b><span>언제 시작했는지도</span></li>
+            <li><b>지금 만나는 고객</b><span>누구를, 한 달에 몇 분</span></li>
+            <li><b>강의나 상담 횟수</b><span>최근 1년 동안 대략</span></li>
+            <li><b>SDTI를 쓰고 싶은 곳</b><span>수업, 상담, 방문 전 준비 등</span></li>
+            <li><b>해 보고 싶은 활동</b><span>과정을 마치고 석 달 안에 하나</span></li>
+            <li><b>이틀 모두 참석</b><span>2월 20일, 3월 6일. 네 또는 아니요</span></li>
+            <li><b>수입을 약속하지 않는 수료증 과정임을 확인합니다</b><span>네</span></li>
+            <li><b>개인정보 이용에 동의합니다</b><span>네</span></li>
+          </ol>
+          <div class="c-btns">
+            <a class="g-btn p" href="mailto:skopos@skopos.kr?subject=%5BSDTI%20%EB%94%94%EB%B8%8C%EB%A6%AC%ED%8D%BC%20%EA%B3%BC%EC%A0%95%201%EA%B8%B0%20%EC%8B%A0%EC%B2%AD%5D%20%EC%9D%B4%EB%A6%84&amp;body=%5BSDTI%20%EB%94%94%EB%B8%8C%EB%A6%AC%ED%8D%BC%20%EA%B3%BC%EC%A0%95%201%EA%B8%B0%20%EC%8B%A0%EC%B2%AD%EC%84%9C%5D%0D%0A1.%20%EC%9D%B4%EB%A6%84%3A%20%0D%0A2.%20%ED%9C%B4%EB%8C%80%ED%8F%B0%20%EB%B2%88%ED%98%B8%3A%20%0D%0A3.%20%ED%95%98%EB%8A%94%20%EC%9D%BC%28%EC%96%B8%EC%A0%9C%20%EC%8B%9C%EC%9E%91%ED%96%88%EB%8A%94%EC%A7%80%EB%8F%84%29%3A%20%0D%0A4.%20%EC%A7%80%EA%B8%88%20%EB%A7%8C%EB%82%98%EB%8A%94%20%EA%B3%A0%EA%B0%9D%28%EB%88%84%EA%B5%AC%EB%A5%BC%2C%20%ED%95%9C%20%EB%8B%AC%EC%97%90%20%EB%AA%87%20%EB%B6%84%29%3A%20%0D%0A5.%20%EA%B0%95%EC%9D%98%EB%82%98%20%EC%83%81%EB%8B%B4%20%ED%9A%9F%EC%88%98%28%EC%B5%9C%EA%B7%BC%201%EB%85%84%20%EB%8F%99%EC%95%88%20%EB%8C%80%EB%9E%B5%29%3A%20%0D%0A6.%20SDTI%EB%A5%BC%20%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B3%B3%28%EC%88%98%EC%97%85%2C%20%EC%83%81%EB%8B%B4%2C%20%EB%B0%A9%EB%AC%B8%20%EC%A0%84%20%EC%A4%80%EB%B9%84%20%EB%93%B1%29%3A%20%0D%0A7.%20%ED%95%B4%20%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%ED%99%9C%EB%8F%99%28%EA%B3%BC%EC%A0%95%EC%9D%84%20%EB%A7%88%EC%B9%98%EA%B3%A0%20%EC%84%9D%20%EB%8B%AC%20%EC%95%88%EC%97%90%20%ED%95%98%EB%82%98%29%3A%20%0D%0A8.%20%EC%9D%B4%ED%8B%80%20%EB%AA%A8%EB%91%90%20%EC%B0%B8%EC%84%9D%282%EC%9B%94%2020%EC%9D%BC%2C%203%EC%9B%94%206%EC%9D%BC.%20%EB%84%A4%20%EB%98%90%EB%8A%94%20%EC%95%84%EB%8B%88%EC%9A%94%29%3A%20%0D%0A9.%20%EC%88%98%EC%9E%85%EC%9D%84%20%EC%95%BD%EC%86%8D%ED%95%98%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EC%88%98%EB%A3%8C%EC%A6%9D%20%EA%B3%BC%EC%A0%95%EC%9E%84%EC%9D%84%20%ED%99%95%EC%9D%B8%ED%95%A9%EB%8B%88%EB%8B%A4%28%EB%84%A4%29%3A%20%0D%0A10.%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9D%B4%EC%9A%A9%EC%97%90%20%EB%8F%99%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4%28%EB%84%A4%29%3A%20" data-cta="apply_mail">이메일로 신청하기</a>
+            <button type="button" class="g-btn s" id="apply-copy" data-cta="apply_copy" hidden>양식 복사하기</button>
+          </div>
+          <p class="c-to">받는 곳 <b>skopos@skopos.kr</b><br>메일 앱이 열리지 않으면 위 내용을 적어 이 주소로 보내 주세요.</p>
+          <p class="c-copied" id="apply-state" role="status"></p>
+        </div>
+      </div>
+      <div class="c-priv">
+        <h3>신청서의 개인정보</h3>
+        <dl>
+          <div><dt>받는 것</dt><dd>이름, 휴대폰 번호, 이메일 주소와 신청서에 적으신 내용</dd></div>
+          <div><dt>쓰는 곳</dt><dd>신청 확인, 15분 통화, 결과 안내</dd></div>
+          <div><dt>지우는 때</dt><dd>함께하지 못한 분은 결과를 알려 드린 뒤 30일 안, 함께하시는 분은 과정이 끝난 뒤 30일 안</dd></div>
+          <div><dt>동의하지 않으시면</dt><dd>동의하지 않으셔도 됩니다. 다만 신청을 받을 수 없습니다.</dd></div>
+        </dl>
+        <p>보관하는 곳과 권리는 <a href="/privacy">개인정보처리방침</a>에 적어 두었습니다.</p>
+      </div>
+    </div>
+  </section>
+  <!--/email_off-->
+
+  <section class="c-sec alt" id="faq">
     <div class="c-in c-faqs">
       <h2>자주 묻는 질문</h2>
       <div class="c-faq">
-        <details><summary>SDTI를 해 본 적이 없어도 되나요?</summary><p>네. 1기에 들어오시면 본인 검사에 쓸 이용권을 먼저 보내 드립니다. 베이직 전까지 검사(35분 내외)를 마치고 결과지를 가지고 오시면 됩니다.</p></details>
+        <details><summary>SDTI를 해 본 적이 없어도 되나요?</summary><p>네. 결제를 마치시면 본인 검사에 쓸 이용권을 먼저 보내 드립니다. 2월 18일(목)까지 검사(35분 내외)를 마치고 결과지를 가지고 오시면 됩니다.</p></details>
         <details><summary>베이직만 들을 수 있나요?</summary><p>1기는 베이직과 심화를 묶어서 엽니다. 하루만 듣는 과정은 아직 없습니다.</p></details>
         <details><summary>이틀 모두 온라인으로 들을 수 있나요?</summary><p>베이직만 온라인입니다. 심화는 서로의 수업을 보고 의견을 나누는 날이라 서울에서 만나서 합니다.</p></details>
-        <details><summary>수료한 뒤에는 무엇을 할 수 있나요?</summary><p>1:1 디브리핑과 90분 수업을 직접 여실 수 있습니다. 고객에게 수업 구성안과 검사 이용권을 쓰시려면 이용 계약을 맺습니다. 조건은 심화 과정에서 설명해 드립니다.</p></details>
-        <details><summary>신청은 언제, 어떻게 하나요?</summary><p>아직 받지 않습니다. 신청을 열면 이 화면에 신청 방법과 결제, 환불 기준을 함께 적겠습니다. 궁금한 점은 카카오톡 채널이나 이메일로 먼저 물어보셔도 됩니다.</p></details>
+        <details><summary>수료한 뒤에는 무엇을 할 수 있나요?</summary><p>1:1 디브리핑과 90분 수업을 직접 여실 수 있습니다. 고객에게 수업 구성안과 검사 이용권을 쓰시려면 이용 계약을 맺습니다. 이용권 값과 계약 조건은 결제하시기 전에 과정 설명서로 보내 드립니다.</p></details>
+        <details><summary>신청하면 바로 결제하나요?</summary><p>아니요. 신청서를 보고 15분 통화를 한 뒤 결과를 알려 드립니다. 함께하시게 되면 과정 설명서와 결제 방법, 기한, 환불 기준을 먼저 보내 드리니, 읽어 보신 뒤에 결제하시면 됩니다.</p></details>
         <details><summary>전문가 과정은 언제 열리나요?</summary><p>준비 중이며 일정과 수강료는 정해지지 않았습니다. 심화를 마치고 디브리핑 5건과 수업 1회를 해 본 분을 위한 과정이고, 열리면 따로 안내합니다.</p></details>
       </div>
     </div>
@@ -490,12 +581,12 @@ html{scroll-padding-top:84px}
     <div class="c-in">
       <div>
         <h2>고객과 함께 읽을 결과지를<br>먼저 펼쳐 보세요</h2>
-        <p>8개 영역의 세기와 유형이 어떤 문장으로 담기는지 샘플로 보실 수 있습니다.</p>
+        <p>8개 영역의 세기와 유형이 어떤 문장으로 담기는지 샘플로 보실 수 있습니다. 고객과 나누고 싶은 이야기가 떠오르면 신청서를 보내 주세요.</p>
       </div>
       <div class="c-btns">
         <a class="g-btn p" href="/skopos_sample_result" data-cta="end_sample">결과지 샘플 보기</a>
-        <a class="g-btn s" href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" data-cta="end_kakao">카카오톡으로 문의하기</a>
-        <p class="mail">이메일 <a href="mailto:skopos@skopos.kr" data-cta="end_mail">skopos@skopos.kr</a></p>
+        <a class="g-btn s" href="#apply" data-cta="end_apply">신청 방법 보기</a>
+        <p class="mail">문의 <a href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener" data-cta="end_kakao">카카오톡 채널</a>, <a href="mailto:skopos@skopos.kr" data-cta="end_mail">이메일</a></p>
       </div>
     </div>
   </section>
@@ -503,7 +594,7 @@ html{scroll-padding-top:84px}
 
 <footer class="g-foot">
   <div class="g-foot-in">
-    <a class="g-logo g-logo-foot" href="/" aria-label="스코포스 홈"><span class="w">SKO<span>POS</span></span></a>
+    <a class="g-logo g-logo-foot" href="/" aria-label="SKOPOS 스코포스 홈"><span class="w">SKO<span>POS</span></span></a>
     <p class="g-foot-tag">나에게 맞는 공간의 기준을 찾아 주는 공간욕구검사, 스코포스</p>
     <div class="g-foot-links">
       <a href="/">홈</a>
@@ -523,6 +614,33 @@ html{scroll-padding-top:84px}
 </footer>
 
 <script>
+/* 양식 복사. 스크립트가 켜져 있을 때만 단추가 나온다. 글은 화면의 신청서 목록에서 만들고, 어디로도 보내거나 저장하지 않는다. */
+(function(){
+  var b=document.getElementById('apply-copy'),s=document.getElementById('apply-state');
+  if(!b||!s)return;
+  function form(){
+    var out=['[SDTI 디브리퍼 과정 1기 신청서]'];
+    [].forEach.call(document.querySelectorAll('.c-form li'),function(li,i){
+      var h=li.querySelector('span');
+      out.push((i+1)+'. '+li.querySelector('b').textContent+(h?'('+h.textContent+')':'')+': ');
+    });
+    return out.join('\n');
+  }
+  function say(ok){s.textContent=ok?'양식을 복사했습니다. 메일에 붙여 넣고 채워 주세요.':'복사하지 못했습니다. 위 내용을 메일에 적어 보내 주세요.';}
+  function byHand(t){   // 카카오톡 안에서 열리는 화면처럼 복사 기능이 막힌 곳
+    var a=document.createElement('textarea'),ok=false;
+    a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0;font-size:16px';
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+    try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(a);b.focus({preventScroll:true});return ok;
+  }
+  b.hidden=false;
+  b.addEventListener('click',function(){
+    var t=form();
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){say(true);},function(){say(byHand(t));});
+    else say(byHand(t));
+  });
+})();
 /* 누른 곳 기록. 화면은 스크립트 없이도 모두 보이고 동작한다. */
 document.addEventListener('click',function(e){
   var a=e.target.closest?e.target.closest('[data-cta]'):null;
