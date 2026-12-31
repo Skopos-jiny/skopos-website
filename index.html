@@ -1064,6 +1064,14 @@ em{font-style:normal}
   .bpl-badge{font-size:.7rem}
   .nav-pill-label,.hero-badge-en,.tier-tag,.popular,.deliv-tag{font-size:.74rem}
 }
+/* 디브리퍼 과정 안내 (2026-12-31): 회원 안내 아래 한 줄. 검사를 사려는 분의 눈길을 뺏지 않게 줄로만 나눈다 */
+.course-note{max-width:1080px;margin:0 auto 56px;padding:0 24px}
+.cn-in{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;border-top:2px solid var(--dark);border-bottom:1px solid rgba(15,15,26,.16);padding:26px 2px}
+.cn-title{font-size:1.16rem;font-weight:800;letter-spacing:-.02em;line-height:1.5;color:var(--dark)}
+.cn-desc{font-size:.92rem;line-height:1.75;color:var(--mid);margin-top:4px}
+.cn-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:50px;border:1.5px solid rgba(15,15,26,.22);background:var(--white);font-size:.92rem;font-weight:800;color:var(--dark);text-decoration:none;transition:border-color .2s,color .2s}
+.cn-btn:hover{border-color:var(--pink);color:var(--pink)}
+@media(max-width:768px){.cn-in{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -1544,6 +1552,18 @@ em{font-style:normal}
   </a>
 </div>
 
+<!-- 디브리퍼 과정 안내 (한국어 화면에만 둔다. 영어판에서는 i18n/en/patches.cjs 가 뺀다) -->
+<div class="course-note">
+  <div class="cn-in">
+    <div>
+      <h2 class="cn-title">코치, 강사, 정리수납 전문가이신가요?</h2>
+      <p class="cn-desc">SDTI 결과지를 고객과 함께 읽는 법을 배우는 디브리퍼 과정(가칭)을 엽니다. 배우는 것과 1기 일정, 신청 방법을 보실 수 있어요.</p>
+    </div>
+    <a class="cn-btn" href="/course/" onclick="if(window.gtag)gtag('event','course_click',{location:'home'})">과정 살펴보기</a>
+  </div>
+</div>
+<!-- 디브리퍼 과정 안내 끝 -->
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -1560,6 +1580,7 @@ em{font-style:normal}
       <div class="footer-links">
         <a href="skopos_sample_result.html">결과지 샘플</a>
         <a href="/guide/">공간 가이드</a>
+        <a href="/course/">디브리퍼 과정</a>
         <a href="skopos_premium_quiz.html">정밀 검사 ₩29,900</a>
         <a href="https://pf.kakao.com/_dtGjX" target="_blank" rel="noopener">카카오톡 채널</a>
         <a href="/en/" hreflang="en" lang="en">English</a>
@@ -1685,6 +1706,7 @@ em{font-style:normal}
         <li><b>정밀 검사 이용 시:</b> 문항별 응답과 응답 시간, 선택한 연령대, 연구 활용 동의 여부(선택)</li>
         <li><b>업체 초대 검사 이용 시:</b> 초대한 업체가 입력한 고객 이름(별칭)과 이메일 주소, 검사 종류, 초대·동의·검사 완료 일시</li>
         <li><b>이벤트 응모 시:</b> 이메일 주소(필수), 선택 문항의 답, 응모 경로 표시. 추첨, 당첨 안내와 이용권 전달, 중복 응모 확인에 쓰고 당첨자 발표 30일 뒤에 지웁니다</li>
+        <li><b>교육 과정 신청 시:</b> 이름, 휴대폰 번호, 이메일 주소, 신청서에 적은 하는 일과 활동 내용. 신청 확인, 통화, 결과 안내에 쓰고, 함께하지 못한 분의 신청서는 결과를 알린 뒤 30일 안에, 수강생의 신청서는 과정이 끝난 뒤 30일 안에 지웁니다</li>
         <li><b>자동 수집:</b> 접속 IP, 브라우저 정보, 이용 기록 (Google Analytics)</li>
       </ul>
       <h3>2. 개인정보 수집 목적</h3>
@@ -1728,7 +1750,7 @@ em{font-style:normal}
         <li>Airtable Inc. (진단 데이터 저장 및 관리)</li>
         <li>Google LLC (이용 통계 분석, Google Analytics)</li>
         <li>Supabase Inc. (회원·결제·설문 데이터 저장)</li>
-        <li>Google LLC (검사 안내 메일 발송, Gmail)</li>
+        <li>Google LLC (검사 안내 메일 발송, 문의와 신청 메일 보관, Gmail)</li>
         <li>Meta Platforms, Inc. (광고 성과 측정, 메타 픽셀)</li>
         <li>주식회사 코리아포트원, 엔에이치엔케이씨피 주식회사 (결제 처리, 결제 내역 확인)</li>
         <li>Cloudflare, Inc. (웹사이트 호스팅, 문의 메일 전달)</li>
@@ -1737,7 +1759,7 @@ em{font-style:normal}
       <p>서비스 운영을 위해 아래와 같이 개인정보가 국외의 서버에 저장·처리됩니다. 이전은 서비스를 이용하는 시점에 암호화된 통신(HTTPS)으로 이루어집니다.</p>
       <ul>
         <li>Supabase Inc.: 호주(시드니) 소재 서버. 계정 정보, 검사 응답과 결과, 결제 기록. 회원 탈퇴 또는 법정 보관 기간 종료 시까지</li>
-        <li>Google LLC: 미국. 접속·이용 기록(Google Analytics), 검사 안내 메일의 수신 주소. 각 서비스의 보관 기간에 따름</li>
+        <li>Google LLC: 미국. 접속·이용 기록(Google Analytics), 검사 안내 메일의 수신 주소, 문의와 신청 메일. 각 서비스의 보관 기간에 따름(신청 메일은 1항에 적은 때까지)</li>
         <li>Meta Platforms, Inc.: 미국. 접속·이용 기록(메타 픽셀). 서비스의 보관 기간에 따름</li>
         <li>Airtable Inc.: 미국. 진단 데이터. 수집 목적 달성 시까지</li>
         <li>Cloudflare, Inc.: 미국 등 전 세계 전송망. 접속 기록, 문의 메일. 전달 후 보관하지 않거나 서비스의 보관 기간에 따름</li>
@@ -1749,7 +1771,7 @@ em{font-style:normal}
       <p>개인정보 열람·수정·삭제·처리 정지를 언제든지 요청할 수 있습니다. 회원 탈퇴는 마이페이지에서 직접 하실 수 있으며, 그 밖의 요청은 skopos@skopos.kr 로 보내 주시면 됩니다.</p>
       <h3>10. 개인정보 보호 책임자</h3>
       <p>개인정보보호 책임자: 최지훈 · 이메일: skopos@skopos.kr · 전화: 010-2133-0426</p>
-      <p style="margin-top:20px;color:rgba(255,255,255,.3);font-size:.75rem">시행일: 2026년 5월 15일 · 개정: 2026년 12월 29일</p>
+      <p style="margin-top:20px;color:rgba(255,255,255,.3);font-size:.75rem">시행일: 2026년 5월 15일 · 개정: 2026년 12월 31일</p>
     </div>
   </div>
 </div>

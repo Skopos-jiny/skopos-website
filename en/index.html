@@ -1066,6 +1066,14 @@ em{font-style:normal}
   .bpl-badge{font-size:.7rem}
   .nav-pill-label,.hero-badge-en,.tier-tag,.popular,.deliv-tag{font-size:.74rem}
 }
+
+.course-note{max-width:1080px;margin:0 auto 56px;padding:0 24px}
+.cn-in{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;border-top:2px solid var(--dark);border-bottom:1px solid rgba(15,15,26,.16);padding:26px 2px}
+.cn-title{font-size:1.16rem;font-weight:800;letter-spacing:-.02em;line-height:1.5;color:var(--dark)}
+.cn-desc{font-size:.92rem;line-height:1.75;color:var(--mid);margin-top:4px}
+.cn-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:50px;border:1.5px solid rgba(15,15,26,.22);background:var(--white);font-size:.92rem;font-weight:800;color:var(--dark);text-decoration:none;transition:border-color .2s,color .2s}
+.cn-btn:hover{border-color:var(--pink);color:var(--pink)}
+@media(max-width:768px){.cn-in{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -1682,6 +1690,7 @@ em{font-style:normal}
         <li><b>When you use the Full Test:</b> your answer and answer time for each question, the age group you chose, and whether you agreed to research use (optional)</li>
         <li><b>When you take a test by business invitation:</b> the customer name (nickname) and email address entered by the inviting business, the type of test, and the dates and times of invitation, consent and completion</li>
         <li><b>When you enter a giveaway:</b> your email address (required), your answer to the optional question, and how the entry reached us. We use these to run the draw, notify winners and deliver the voucher, and check for duplicate entries, and we delete them 30 days after the winners are announced</li>
+        <li><b>When you apply for a course:</b> your name, mobile number, email address, and what you write in the application about your work and plans. We use these to confirm the application, hold a call and send the result. We delete the applications of people we could not include within 30 days of sending the result, and participants' applications within 30 days after the course ends</li>
         <li><b>Collected automatically:</b> IP address, browser information, usage records (Google Analytics)</li>
       </ul>
       <h3>2. Why we collect personal information</h3>
@@ -1725,7 +1734,7 @@ em{font-style:normal}
         <li>Airtable Inc. (storage and management of test data)</li>
         <li>Google LLC (usage statistics, Google Analytics)</li>
         <li>Supabase Inc. (storage of member, payment and survey data)</li>
-        <li>Google LLC (sending test guidance emails, Gmail)</li>
+        <li>Google LLC (sending test guidance emails, keeping inquiry and application emails, Gmail)</li>
         <li>Meta Platforms, Inc. (measuring ad performance, Meta Pixel)</li>
         <li>Korea PortOne Co., Ltd. and NHN KCP Corp. (payment processing and checking payment details)</li>
         <li>Cloudflare, Inc. (website hosting, forwarding inquiry emails)</li>
@@ -1734,7 +1743,7 @@ em{font-style:normal}
       <p>To operate the service, personal information is stored and processed on servers outside Korea as follows. The transfer takes place over encrypted connections (HTTPS) at the time you use the service.</p>
       <ul>
         <li>Supabase Inc.: servers in Sydney, Australia. Account information, test answers and results, payment records. Until you delete your account or the legal retention period ends</li>
-        <li>Google LLC: United States. Access and usage records (Google Analytics), recipient addresses of test guidance emails. According to each service's retention period</li>
+        <li>Google LLC: United States. Access and usage records (Google Analytics), recipient addresses of test guidance emails, inquiry and application emails. According to each service's retention period (application emails until the time stated in section 1)</li>
         <li>Meta Platforms, Inc.: United States. Access and usage records (Meta Pixel). According to the service's retention period</li>
         <li>Airtable Inc.: United States. Test data. Until the purpose of collection is met</li>
         <li>Cloudflare, Inc.: a worldwide network including the United States. Access records, inquiry emails. Not kept after forwarding, or according to the service's retention period</li>
@@ -1746,7 +1755,7 @@ em{font-style:normal}
       <p>You can ask to view, correct, delete or stop the processing of your personal information at any time. You can delete your account yourself on My Page. Send any other request to skopos@skopos.kr.</p>
       <h3>10. Privacy officer</h3>
       <p>Privacy officer: Choi Jihun · Email: skopos@skopos.kr · Phone: 010-2133-0426</p>
-      <p style="margin-top:20px;color:rgba(255,255,255,.3);font-size:.75rem">Effective: May 15, 2026 · Revised: December 29, 2026 · This English text is a translation for reference. The Korean version prevails.</p>
+      <p style="margin-top:20px;color:rgba(255,255,255,.3);font-size:.75rem">Effective: May 15, 2026 · Revised: December 31, 2026 · This English text is a translation for reference. The Korean version prevails.</p>
     </div>
   </div>
 </div>

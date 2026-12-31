@@ -151,6 +151,9 @@ const guide = slug => {
 };
 module.exports = {
   'index.html': [LANG, TYPO, LOCALE, css(CSS_INDEX), ...url('https://skopos.kr/', 'https://skopos.kr/en/'), sw('/en/', '/'), foot('/en/', '/'), HINT_JS, hint('/en/', '/'), OG,
+    // 디브리퍼 과정(/course/)은 한국어 화면만 있어서, 영어 홈에서는 안내 구역과 아래쪽 링크를 뺀다
+    { from: '<!-- 디브리퍼 과정 안내 (', to: '<!-- 디브리퍼 과정 안내 끝 -->\n\n', rep: '' },
+    ['        <a href="/course/">디브리퍼 과정</a>\n', ''],
     ['"inLanguage": "ko"', '"inLanguage": "en"'],
     // 검색 엔진용 설명(JSON-LD)의 화면 주소도 영어판 주소로
     ['"url": "https://skopos.kr/skopos_premium_quiz",', '"url": "https://skopos.kr/en/skopos_premium_quiz",'],
