@@ -136,7 +136,7 @@ const EN_PAGES = { index: '/en/', skopos_premium_quiz: '/en/skopos_premium_quiz'
   'interior-beta': '/en/interior-beta', 'interior-pay': '/en/interior-pay',
   'guide/': '/en/guide/', 'guide/index': '/en/guide/' };
 for (const g of GUIDE_SLUGS) EN_PAGES['guide/' + g] = '/en/guide/' + g;
-const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js', 'skopos-track.js', 'interior-beta.js']);
+const EN_ASSETS = new Set(['skopos-characters.js', 'skopos-auth.js', 'skopos-track.js', 'interior-beta.js', 'skopos-premium-biz.js']);
 function rewriteUrl(u) {
   if (!u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(u) || isSent(u[0])) return u;
   const m = /^(\.\/|\/)?([^?#]*)([?#][\s\S]*)?$/.exec(u); if (!m) return u;
@@ -380,6 +380,7 @@ const FILES = [
   { src: 'skopos_premium_quiz.html', out: 'en/skopos_premium_quiz.html' },
   { src: 'skopos-characters.js', out: 'en/skopos-characters.js', js: true },
   { src: 'skopos-auth.js', out: 'en/skopos-auth.js', js: true },
+  { src: 'skopos-premium-biz.js', out: 'en/skopos-premium-biz.js', js: true },   // 업체 초대 정밀검사의 동의 안내와 업체의 고객 리포트 열람 안내
   { src: 'skopos-track.js', out: 'en/skopos-track.js', js: true },   // 카카오톡 문의 버튼과 채널 안내 문구가 들어 있다
   { src: 'login.html', out: 'en/login.html' },
   { src: 'mypage.html', out: 'en/mypage.html' },

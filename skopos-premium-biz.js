@@ -19,6 +19,13 @@
     }
   } catch (e) {}
 
+  // 언어 전환 링크: 이 안내 창이 화면 전체를 덮어 머리띠의 전환 링크를 누를 수 없으므로 창 안에도 둔다 (초대 코드는 그대로 넘긴다)
+  function langLink(){
+    var en = document.documentElement.lang === 'en', q = esc(location.search || '');
+    var st = 'font-size:.78rem;color:#8890A4;text-decoration:underline;padding:8px 6px';
+    return en ? '<a href="/skopos_premium_quiz' + q + '" hreflang="ko" lang="ko" style="' + st + '">한국어</a>'
+              : '<a href="/en/skopos_premium_quiz' + q + '" hreflang="en" lang="en" style="' + st + '">English</a>';
+  }
   var box = null;
   function panel(html){
     if (!box) {
@@ -29,7 +36,7 @@
     }
     box.style.display = 'block';
     box.innerHTML = '<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:18px;padding:24px 22px;box-shadow:0 6px 22px rgba(15,15,26,.08);line-height:1.7;word-break:keep-all">'
-      + '<div style="font-size:1.05rem;font-weight:900;letter-spacing:.02em;margin-bottom:14px">SKO<span style="color:#E91E8C">POS</span></div>' + html + '</div>';
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-size:1.05rem;font-weight:900;letter-spacing:.02em">SKO<span style="color:#E91E8C">POS</span></div>' + langLink() + '</div>' + html + '</div>';
   }
   function hidePanel(){ if (box) box.style.display = 'none'; }
   function note(text, err){ var m = document.getElementById('bizMsg'); if (m) { m.textContent = text || ''; m.style.color = err ? '#C0264B' : '#5A5A6E'; } }
