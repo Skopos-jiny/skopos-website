@@ -8403,7 +8403,11 @@ function _initPremiumGate(){
   }
 
   if(window.SkoposAuth){
+    // 처음 온 사람에게는 로그인 창부터 띄우지 않고 검사 소개와 가격을 먼저 보여 준다(2027-01-01).
+    // 로그인은 "검사 시작하기"를 누를 때 묻는다(initPayment 의 showGate). 이미 로그인한 사람은 예전처럼 바로 이어진다.
+    // 결제 직후 돌아온 경우(paid=1)만 예전처럼 로그인 창을 바로 띄운다.
     SkoposAuth.guard({
+      passive: p.get('paid') !== '1',
       subtitle:'SDTI 정밀 검사는 <strong>로그인 후</strong> 진행할 수 있어요.<br>결제 내역과 결과가 계정에 안전하게 저장됩니다.',
       onReady: afterLogin
     });

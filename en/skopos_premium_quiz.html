@@ -8365,7 +8365,11 @@ function _initPremiumGate(){
   }
 
   if(window.SkoposAuth){
+    
+    
+    
     SkoposAuth.guard({
+      passive: p.get('paid') !== '1',
       subtitle:'You can take the SDTI Full Test <strong>after signing in</strong>.<br>Your payment and result are saved safely to your account.',
       onReady: afterLogin
     });
