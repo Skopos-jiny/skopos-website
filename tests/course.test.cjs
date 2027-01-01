@@ -12,6 +12,7 @@ const PAGE = read('course/index.html');
 const HOME = read('index.html');
 const APPLY = read('course/apply.html');
 const SQL = read('supabase/sql/2027-01-01_course_applications.sql');
+const EARLY = read('supabase/sql/2027-01-01_course_early_bird.sql');
 const decode = s => s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
 const meta = (h,re) => { const m=h.match(re); return m?decode(m[1]):null; };
 const visible = h => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));
@@ -109,14 +110,14 @@ test('소개 화면: 신청은 로그인해서 바로 결제한다. 이 화면�
 });
 
 test('환불 기준: 소개 화면과 신청 화면의 표와 설명이 같고, 약관과 홈의 환불 창도 같은 내용이다',()=>{
-  const box=(h,c)=>{const t=between('<table class="'+c+'">','</ul>',h);return visible(t).trim();};
-  assert.equal(box(PAGE,'c-back'),box(APPLY,'a-back'));
-  const rows=[...between('<table class="a-back">','</table>',APPLY).matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([\s\S]*?)<\/td>/g)].map(m=>visible(m[2]).trim());
-  assert.deepEqual(rows,['290,000원 전액','145,000원 절반','없음']);
+  // 소개 화면은 낸 금액의 비율로, 신청 화면은 지금 수강료로 계산한 금액으로 적는다. 때와 덧붙인 조건은 같다
+  const rows=(h,c)=>[...between('<table class="'+c+'">','</table>',h).matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([\s\S]*?)<\/td>/g)].map(m=>[visible(m[1]).trim(),visible(m[2]).trim()]), dots=(h,c)=>[...between('<table class="'+c+'">','</ul>',h).matchAll(/<li>([^\n]*)<\/li>/g)].map(m=>visible(m[1]).trim());
+  const p=rows(PAGE,'c-back'), a=rows(APPLY,'a-back'); assert.deepEqual(p.map(r=>r[0]),a.map(r=>r[0])); assert.deepEqual(p.map(r=>r[1]),['내신 금액 전액','내신 금액의 절반','없음']); assert.deepEqual(a.map(r=>r[1]),['290,000원 전액','145,000원 절반','없음']);
+  assert.deepEqual(dots(PAGE,'c-back').filter(x=>!/^절반은/.test(x)),dots(APPLY,'a-back'));
   const terms=read('terms.html'); const art=h=>visible(h.slice(h.indexOf('제4조의2 (교육'),h.indexOf('제5조 (업체 서비스)'))).replace(/\s+/g,' ').trim();
   assert.match(terms,/<h3 id="course">제4조의2/); assert.match(APPLY,/href="\/terms#course"/); assert.equal(art(terms).replace(/^.*?제4조의2/,'제4조의2'),art(HOME).replace(/^.*?제4조의2/,'제4조의2'),'약관 두 곳이 같다');
-  for(const w of ['첫 수업(베이직)이 시작되기 전에는 전액','둘째 수업(심화)이 시작되기 전에는 절반','둘째 수업이 시작된 뒤에는 환불하지 않습니다','1매에 10,000원','받은 수강료를 모두 환불','그 수업의 수강료를 환불']) assert.ok(art(terms).includes(w),w);
-  const refund=visible(HOME.slice(HOME.indexOf('id="modal-refund"'))); for(const w of ['교육 과정 (SDTI 디브리퍼 과정)','베이직이 시작되기 전: 전액 환불','심화가 시작되기 전: 절반 환불','심화가 시작된 뒤: 환불 없음','1매에 10,000원으로 계산해 뺌']) assert.ok(refund.includes(w),w);
+  for(const w of ['첫 수업(베이직)이 시작되기 전에는 결제한 금액 전액','둘째 수업(심화)이 시작되기 전에는 결제한 금액의 절반','둘째 수업이 시작된 뒤에는 환불하지 않습니다','1매에 10,000원','받은 수강료를 모두 환불','그 수업의 수강료를 환불']) assert.ok(art(terms).includes(w),w);
+  const refund=visible(HOME.slice(HOME.indexOf('id="modal-refund"'))); for(const w of ['교육 과정 (SDTI 디브리퍼 과정)','베이직이 시작되기 전: 결제한 금액 전액 환불','심화가 시작되기 전: 결제한 금액의 절반 환불','심화가 시작된 뒤: 환불 없음','1매에 10,000원으로 계산해 뺌']) assert.ok(refund.includes(w),w);
   // 약관을 동의 기록의 판(terms_version)과 맞춘다: 약관을 고치면 DB 의 값도 바꾼다
   const ver=SQL.match(/'2027-06-01T00:00:00\+09:00', '(\d{4})-(\d\d)-(\d\d)'\)/); assert.ok(terms.includes('개정: '+ver[1]+'년 '+Number(ver[2])+'월 '+Number(ver[3])+'일'));
 });
@@ -127,7 +128,7 @@ test('신청 화면: 필요한 칸만 받고, 확인란은 미리 표시하지 �
   const ck=[...form.matchAll(/<input type="checkbox" id="(c\w+)"([^>]*)>/g)]; assert.deepEqual(ck.map(m=>m[1]),['cAttend','cNotice','cTerms','cPrivacy']); for(const m of ck) assert.ok(!/checked/.test(m[2]));
   for(const m of form.matchAll(/<(?:input|textarea) id="(\w+)"/g)) assert.ok(form.includes('for="'+m[1]+'"')||/type="checkbox"/.test(m.input.slice(m.index,m.index+60)),'이름표 '+m[1]);
   const seed=SQL.match(/values \('debriefer-1', '([^']*)', '([^']*)', (\d+), (\d+), (\d+),\s*'([^']*)'/); const won=Number(seed[3]).toLocaleString('ko-KR')+'원';
-  assert.equal(seed[3],'290000'); assert.match(APPLY,new RegExp('const PRICE = '+seed[3]+';')); assert.ok(between('class="a-sum"','</div>',APPLY).includes(won)); assert.ok(APPLY.includes("'"+won+" 결제하고 신청하기'")&&APPLY.includes('>'+won+' 결제하고 신청하기</button>'));
+  assert.equal(seed[3],'290000'); assert.match(APPLY,new RegExp('const PRICE = '+seed[3]+';')); assert.ok(between('class="a-sum"','</div>',APPLY).includes(won)); assert.ok(APPLY.includes("won(offer.price) + ' 결제하고 신청하기'")&&APPLY.includes('>'+won+' 결제하고 신청하기</button>'));
   assert.equal(seed[4],'8'); assert.equal(seed[5],'4'); assert.ok(ATEXT.includes('여덟 자리')&&ATEXT.includes('네 분보다 적게 모이면'));
   const last=new Date(Date.parse(seed[6])-1000+9*3600e3); assert.equal((last.getUTCMonth()+1)+'/'+last.getUTCDate(),'2/16','마감은 2월 16일이 끝날 때'); assert.ok(ATEXT.includes('2월 16일(화). 여덟 분이 차면 먼저 마감합니다'));
   assert.match(APPLY,/<meta name="robots" content="noindex">/); assert.ok(!read('sitemap.xml').includes('/course/apply'));
@@ -137,6 +138,23 @@ test('신청 화면: 필요한 칸만 받고, 확인란은 미리 표시하지 �
   // 사업자 정보는 홈에 적은 값과 같다
   const biz=visible(between('class="g-foot-biz"','</p>',APPLY)); for(const m of between('<div class="footer-biz-grid">','</div>',HOME).matchAll(/<span><b>(상호|대표자|사업자등록번호|통신판매업 신고번호|주소|대표전화)<\/b>([^<]+)<\/span>/g)) assert.ok(biz.includes(m[2]),m[1]);
   assert.ok(visible(between('class="c-foot-biz"','</p>')).length>60);
+});
+
+test('얼리버드: 소개 화면, 신청 화면, 약관의 금액과 날짜가 DB 의 차수 표와 같다',()=>{
+  const price=Number(SQL.match(/values \('debriefer-1', '[^']*', '[^']*', (\d+),/)[1]), won=n=>n.toLocaleString('ko-KR')+'원';
+  const tiers=[...EARLY.matchAll(/^  \('debriefer-1', (\d), '([^']+)', (\d+), (\d+), '([^']+)'\)/gm)].map(m=>({no:Number(m[1]),name:m[2],rate:Number(m[3]),seats:Number(m[4]),end:m[5]}));
+  assert.deepEqual(tiers.map(t=>[t.no,t.name,t.rate,t.seats]),[[1,'1차 얼리버드',30,2],[2,'2차 얼리버드',20,2]]);
+  const box=between('<table class="c-early"','</table>'), rows=[...box.matchAll(/<tr data-tier="(\d)"><th scope="row">([^<]+)<span>([^<]+)<\/span><\/th><td><b>([^<]+)<\/b><small><\/small><\/td><\/tr>/g)];
+  assert.deepEqual(rows.map(m=>[Number(m[1]),m[2],m[4]]),tiers.map(t=>[t.no,t.name,won(price*(100-t.rate)/100)])); rows.forEach((m,i)=>assert.ok(m[3].includes(tiers[i].rate+'%&nbsp;할인')&&/두 분/.test(m[3]),m[3]));
+  const end=new Set(tiers.map(t=>t.end)); assert.equal(end.size,1); const last=new Date(Date.parse([...end][0])-1000+9*3600e3), day=(last.getUTCMonth()+1)+'월 '+last.getUTCDate()+'일('+DAY[last.getUTCDay()]+')'; assert.equal(day,'1월 31일(일)');
+  assert.ok(PAGE.includes("Date.parse('"+[...end][0]+"')"),'화면에서 글을 감추는 때'); assert.ok(visible(box).includes(day+'까지는')); assert.ok(visible(between('class="c-eb"','</p>')).includes(day+'까지')); assert.ok(between('<details data-early>','</details>').includes(day+'까지'));
+  assert.ok(TEXT.includes('할인율은 얼리버드가 끝난 뒤에 받는 '+won(price)+'을 기준으로 계산했습니다')); assert.ok(APPLY.includes("'(얼리버드가 끝난 뒤에 받는 금액)에서 '"));
+  const half=between('<table class="c-back">','</ul>').match(/<li>(절반은[^<]*)<\/li>/)[1]; for(const p of [price,...tiers.map(t=>price*(100-t.rate)/100)]) assert.ok(half.includes(won(p/2)),won(p/2));
+  for(const [f,h] of [['terms.html',read('terms.html')],['index.html',HOME]]) assert.ok(h.includes('수강료 '+won(price)+' (2027년 1월 31일까지 얼리버드 '+tiers.map(t=>t.no+'차 '+won(price*(100-t.rate)/100)).join(', ')+', 차수마다 2명)'),f);
+  assert.ok(read('en/terms.html').includes('first round ₩203,000, second round ₩232,000, two places each'));
+  // 신청 화면: 본 금액을 함께 보내고, 그사이 바뀌었으면 결제창을 열지 않는다
+  assert.match(APPLY,/call\(\{ action: 'apply', form: f, expect: offer\.price \}\)/); assert.match(APPLY,/if \(j\.reason === 'price' && j\.offer\) \{ setOffer\(j\.offer\); msg\(j\.message, true\); return; \}/);
+  assert.ok(APPLY.indexOf("j.reason === 'price'")<APPLY.indexOf('IMP.request_pay')); assert.equal((APPLY.match(/data-price>290,000원</g)||[]).length,3); assert.ok(read('admin.html').includes('data.tiers'));
 });
 
 test('신청서의 개인정보: 신청 화면과 개인정보처리방침(두 곳)이 같은 내용을 적고, 영어 방침에도 있다',()=>{
@@ -164,7 +182,8 @@ test('마이페이지와 관리자 화면에서 신청을 볼 수 있다',()=>{
 
 test('문구 기준: 자격·수입·검증을 부풀리지 않고, 과정의 한계를 적는다',()=>{
   assert.ok(!/[\u2014\u2013\u2015]/.test(TEXT+ATEXT),'줄표');
-  for(const w of ['공인','인증','합격','등급','특허','검증된','국내 최초','유일','100%','무료 검사','3분 검사','12가지','셀인하자','굿파트너','견적','선착순','할인','마감 임박','월 수입','보장']) assert.ok(!TEXT.includes(w)&&!ATEXT.includes(w),w);
+  for(const w of ['공인','인증','합격','등급','특허','검증된','국내 최초','유일','100%','무료 검사','3분 검사','12가지','셀인하자','굿파트너','견적','선착순','마감 임박','월 수입','보장']) assert.ok(!TEXT.includes(w)&&!ATEXT.includes(w),w);
+  const rest=visible(PAGE.replace(/<table class="c-early"[\s\S]*?<\/table>\s*<span class="c-early-n"[\s\S]*?<\/span>/,'')); assert.ok(!rest.includes('할인')&&!ATEXT.includes('할인'),'할인은 얼리버드 표에만 적는다');
   assert.equal((TEXT.match(/자격증/g)||[]).length,1,'자격증은 "자격증이 아니라 수료증입니다" 한 번만'); assert.equal((ATEXT.match(/자격증/g)||[]).length,1); assert.ok(ATEXT.includes('자격증이 아닌 수료증 과정이고, 강의나 고객 연결과 수입을 약속하지 않는다는 점'));
   for(const w of ['자격증이 아니라 수료증입니다','수입을 약속하지 않습니다','환경심리학 연구를 참고해 설계한 자기 보고식 검사','신뢰도 연구는 준비 단계','SDTI는 진단이나 치료가 아닙니다']) assert.ok(TEXT.includes(w),w);
 });

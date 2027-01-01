@@ -103,6 +103,8 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
 .a-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin-top:14px;padding:15px 0 14px;border-top:2px solid var(--dark);border-bottom:1px solid var(--rule)}
 .a-sum span{font-size:1rem;color:#23233A;font-weight:600}
 .a-sum b{font-size:1.56rem;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.a-early{margin-top:13px;font-size:.97rem!important;line-height:1.75!important}
+.a-early b{color:var(--pink-t);font-weight:800}
 .a-msg{font-size:.97rem;line-height:1.75;color:var(--mid)}
 .a-msg:not(:empty){margin-top:14px}
 .a-msg.err{font-weight:700;color:#B3261E}
@@ -115,6 +117,8 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
 .a-side dt{font-size:.93rem;line-height:1.7;font-weight:700;color:var(--gray)}
 .a-side dd{font-size:.97rem;line-height:1.7;color:#23233A}
 .a-side dd strong{font-size:1.16rem;font-weight:800;letter-spacing:-.02em}
+.a-side .ln{display:block}
+.a-side .ln.e{font-weight:700;color:var(--pink-t)}
 .a-side p{margin-top:14px;font-size:.92rem;line-height:1.75;color:var(--mid)}
 
 /* 결제를 마친 화면 */
@@ -225,8 +229,8 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
           <table class="a-back">
             <thead><tr><th scope="col">취소하시는 때</th><th scope="col">돌려드리는 금액</th></tr></thead>
             <tbody>
-              <tr><th scope="row">베이직이 시작되기 전<span>2월 20일(토) 10시 전</span></th><td>290,000원<small>전액</small></td></tr>
-              <tr><th scope="row">베이직이 시작된 뒤, 심화가 시작되기 전<span>3월 6일(토) 10시 전</span></th><td>145,000원<small>절반</small></td></tr>
+              <tr><th scope="row">베이직이 시작되기 전<span>2월 20일(토) 10시 전</span></th><td><span data-price>290,000원</span><small>전액</small></td></tr>
+              <tr><th scope="row">베이직이 시작된 뒤, 심화가 시작되기 전<span>3월 6일(토) 10시 전</span></th><td><span id="rHalf">145,000원</span><small>절반</small></td></tr>
               <tr><th scope="row">심화가 시작된 뒤</th><td>없음</td></tr>
             </tbody>
           </table>
@@ -257,7 +261,9 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
 
         <div class="a-part">
           <h2>결제</h2>
-          <div class="a-sum"><span>수강료 (부가세 포함)</span><b>290,000원</b></div>
+          <div class="a-sum"><span>수강료 (부가세 포함)</span><b data-price>290,000원</b></div>
+          <p class="a-early" id="earlyLine" hidden></p>
+          <p class="a-early" id="waitLine" hidden></p>
           <button type="submit" class="g-btn p a-btn" id="payBtn">290,000원 결제하고 신청하기</button>
           <p class="a-msg" id="payMsg" role="alert"></p>
           <p class="a-under">NHN KCP 신용카드 결제창이 열립니다. 결제를 마치시면 이 화면에서 자리가 정해졌는지 바로 알려 드립니다.</p>
@@ -296,7 +302,7 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
         <div><dt>베이직</dt><dd>2월 20일(토) 10시~17시, 온라인</dd></div>
         <div><dt>심화</dt><dd>3월 6일(토) 10시~17시, 서울</dd></div>
         <div><dt>사례 모임</dt><dd><span class="nb">3월 25일(목),</span> <span class="nb">4월 22일(목),</span> <span class="nb">5월 20일(목)</span> 저녁 8시, 온라인</dd></div>
-        <div><dt>수강료</dt><dd><strong>290,000원</strong><br>본인 정밀 검사, 실습용 이용권 5매, 교재와 자료가 들어 있습니다.</dd></div>
+        <div><dt>수강료</dt><dd><strong id="sidePrice" data-price>290,000원</strong><span class="ln e" id="sideEarly" hidden></span><span class="ln">본인 정밀 검사, 실습용 이용권 5매, 교재와 자료가 들어 있습니다.</span></dd></div>
         <div><dt>신청 마감</dt><dd>2월 16일(화). 여덟 분이 차면 먼저 마감합니다.</dd></div>
       </dl>
       <p>수업 시간표와 자주 묻는 질문은 <a href="/course/">과정 안내</a>에 있습니다.</p>
@@ -328,7 +334,8 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
   'use strict';
   const FN = 'https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/course-order';
   const COURSE = 'debriefer-1';
-  const PRICE = 290000;        // 화면 표시용. 결제 금액은 서버가 정한 주문 금액을 쓴다
+  const PRICE = 290000;        // 정가. 화면 표시용이고, 결제 금액은 서버가 정한 주문 금액을 쓴다
+  let offer = { price: PRICE, rate: 0, name: null };   // 지금 신청하면 낼 수강료. 서버가 알려 준다(얼리버드면 차수 이름과 할인율이 있다)
   const PEND = 'skopos_course_pending', AGREED = 'skopos_course_agreed';
   const $ = id => document.getElementById(id);
   const CHECKS = { attend: 'cAttend', notice: 'cNotice', terms: 'cTerms', privacy: 'cPrivacy' };
@@ -346,7 +353,21 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
   }
   function note(id, text){ $(id).textContent = text || ''; $(id).hidden = !text; }
   function msg(text, err){ $('payMsg').textContent = text || ''; $('payMsg').className = 'a-msg' + (err ? ' err' : ''); }
-  function button(text){ $('payBtn').disabled = busy; $('payBtn').textContent = busy ? (text || '처리하고 있습니다') : '290,000원 결제하고 신청하기'; }
+  function button(text){ $('payBtn').disabled = busy; $('payBtn').textContent = busy ? (text || '처리하고 있습니다') : won(offer.price) + ' 결제하고 신청하기'; }
+  const won = n => Number(n).toLocaleString('ko-KR') + '원';
+  // 끝나는 시각(다음 날 0시)을 그 전날의 날짜로 적는다. 예: 1월 31일(일)
+  const until = t => { const d = new Date(Date.parse(t) - 60000); return isNaN(d) ? '' : d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }) + '(' + d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', weekday: 'short' }) + ')'; };
+  function setOffer(o){
+    if (o && o.price > 0) offer = o;
+    const e = !!(offer.name && offer.rate), day = e ? until(offer.ends_at) : '';
+    document.querySelectorAll('[data-price]').forEach(x => { x.textContent = won(offer.price); });
+    $('rHalf').textContent = won(Math.floor(offer.price / 2));
+    $('sideEarly').textContent = e ? offer.name + ' ' + offer.rate + '% 할인. 정가 ' + won(PRICE) : ''; $('sideEarly').hidden = !e;
+    $('earlyLine').innerHTML = ''; $('earlyLine').hidden = !e;
+    if (e) { const b = document.createElement('b'); b.textContent = offer.name; $('earlyLine').append(b, ' 정가 ' + won(PRICE) + '(얼리버드가 끝난 뒤에 받는 금액)에서 ' + offer.rate + '% 낮춘 금액입니다. ' + (day ? day + '까지 ' : '') + '먼저 결제하신 순서로 드리며, 결제창을 여시면 20분 동안 이 금액과 자리를 잡아 둡니다.'); }
+    $('waitLine').textContent = offer.waiting ? offer.waiting + ' 자리를 지금 다른 분이 결제하고 있습니다. 결제하지 않으시면 20분 안에 다시 열립니다.' : ''; $('waitLine').hidden = !offer.waiting;
+    if (!busy) button();
+  }
   const SHUT = {
     full: ['1기 여덟 자리가 모두 찼습니다', '관심 가져 주셔서 고맙습니다. 취소하시는 분이 생기면 이 화면에서 다시 신청을 받습니다.'],
     closed: ['1기 신청이 끝났습니다', '관심 가져 주셔서 고맙습니다. 다음 기수를 열면 과정 안내 화면에 적어 두겠습니다.'],
@@ -363,7 +384,7 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
     let j = {}; try { j = await res.json(); } catch (e) {}
     j.status = res.status; return j;
   }
-  function track(name, p){ try { window.SkoposTrack && SkoposTrack.event(name, Object.assign({ value: PRICE, result_type: 'course_' + COURSE }, p)); } catch (e) {} }
+  function track(name, p){ try { window.SkoposTrack && SkoposTrack.event(name, Object.assign({ value: offer.price, result_type: 'course_' + COURSE }, p)); } catch (e) {} }
 
   // ── 확인을 마치지 못한 결제: 이 탭에 결제 번호를 남겨 두고 새 결제를 막는다 ──
   function keep(p){ try { sessionStorage.setItem(PEND, JSON.stringify({ imp_uid: p.imp_uid, merchant_uid: p.merchant_uid, ts: Date.now() })); } catch (e) {} }
@@ -384,7 +405,7 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
     try {
       const j = await call({ action: 'verify', imp_uid: p.imp_uid, merchant_uid: p.merchant_uid });
       if (j.status === 401) { busy = false; user = null; hold(p, '로그인이 끊겨 결제 확인을 마치지 못했습니다. 결제하신 계정으로 다시 로그인하시면 이어서 확인합니다.'); gate(); return; }
-      if (j.success) { drop(); if (!j.already) track('purchase', { order_id: p.merchant_uid, user_id: user && user.id }); render(j, true); return; }
+      if (j.success) { drop(); if (!j.already) track('purchase', { order_id: p.merchant_uid, user_id: user && user.id, value: j.application && j.application.amount }); render(j, true); return; }
       if (j.settled) { drop(); await load(j.message, true); return; }
       hold(p, j.message);
     } catch (e) { hold(p); }
@@ -429,11 +450,12 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
     if (first) { msg('확인이 필요한 곳이 ' + n + '군데 있습니다.', true); first.focus(); return; }
     if (!window.IMP) { msg('결제창을 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요. 광고 차단 기능을 쓰신다면 잠시 꺼 주세요.', true); return; }
     busy = true; button('결제창을 여는 중입니다'); msg('');
-    let j; try { j = await call({ action: 'apply', form: f }); } catch (err) { j = { success: false }; }
+    let j; try { j = await call({ action: 'apply', form: f, expect: offer.price }); } catch (err) { j = { success: false }; }
     if (!j.success) {
       busy = false; button();
       if (j.status === 401) { user = null; gate(); msg('로그인이 끊겼습니다. 다시 로그인하신 뒤 결제해 주세요.', true); return; }
       if (j.reason === 'invalid' && FIELDS[j.field]) { mark({ [j.field]: j.message }).focus(); msg('한 곳을 확인해 주세요.', true); return; }
+      if (j.reason === 'price' && j.offer) { setOffer(j.offer); msg(j.message, true); return; }   // 보신 금액이 그사이 바뀌었다. 새 금액을 보고 다시 누르셔야 결제창이 열린다
       if (SHUT[j.reason]) { shut(j.reason, true); return; }
       if (j.settled === false && j.imp_uid) { hold({ imp_uid: j.imp_uid }, j.message); return; }
       msg(j.message || '연결이 고르지 않아 신청서를 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.', true); return;
@@ -459,10 +481,13 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
   // ── 상태에 맞는 화면 ──
   const when = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
   function render(j, focus, text){
+    if (j.offer) setOffer(j.offer);
     const a = j.application, n = text || (j.note && j.note.message) || '';
     if (a && a.status === 'paid') {
       $('dName').textContent = a.name; $('dPhone').textContent = phoneText(a.phone); $('dEmail').textContent = a.email;
-      $('dAmount').textContent = Number(a.amount || PRICE).toLocaleString('ko-KR') + '원'; $('dPaid').textContent = when(a.paid_at); $('dOrder').textContent = a.merchant_uid || '';
+      $('dAmount').textContent = won(a.amount || PRICE) + (a.tier_name ? ' (' + a.tier_name + ')' : '');
+      $('sidePrice').textContent = won(a.amount || PRICE); $('sideEarly').textContent = a.tier_name ? a.tier_name + '로 결제하신 금액입니다.' : ''; $('sideEarly').hidden = !a.tier_name;   // 옆 칸에도 지금 수강료가 아니라 내신 금액을 보인다
+      $('dPaid').textContent = when(a.paid_at); $('dOrder').textContent = a.merchant_uid || '';
       note('doneNote', n || (j.recovered ? '조금 전 결제를 확인해 신청을 마쳤습니다.' : '')); show('vDone', focus); return;
     }
     if (SHUT[j.state]) { shut(j.state, focus); if (n) $('shutText').textContent = n + ' ' + $('shutText').textContent; return; }
@@ -474,7 +499,7 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
   async function load(text, focus){
     if (view !== 'vForm') show('vLoad');
     let j; try { j = await call({ action: 'status' }); } catch (e) { j = { success: false }; }
-    if (j.success) { if (j.recovered) track('purchase', { order_id: j.application.merchant_uid, user_id: user && user.id }); render(j, focus, text); return; }
+    if (j.success) { if (j.recovered) track('purchase', { order_id: j.application.merchant_uid, user_id: user && user.id, value: j.application.amount }); render(j, focus, text); return; }
     if (j.status === 401) { user = null; show('vGate', focus); return; }
     $('shutTitle').textContent = '신청 상태를 불러오지 못했습니다'; $('shutText').textContent = (text ? text + ' ' : '') + '잠시 뒤 새로고침해 주세요. 계속 안 되면 카카오톡 채널로 알려 주세요.'; $('shutLogin').hidden = true; show('vShut', focus);
   }
@@ -509,6 +534,7 @@ body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
     if (pending()) { hold(pending(), '결제하신 계정으로 로그인하시면 이어서 확인합니다.'); return; }
     let s = null; try { s = (await sb.rpc('course_state', { p_course: COURSE })).data; } catch (e) {}
     if (user) return;
+    if (s && s.offer) setOffer(s.offer);
     if (s && SHUT[s.state]) shut(s.state); else show('vGate');
   })();
 })();

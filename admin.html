@@ -106,7 +106,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
       <button type="button" class="tile warn" data-f="submitted"><small>결제 전</small><b id="cSubmitted">0</b><span>신청서만 쓴 분</span></button>
       <button type="button" class="tile off" data-f="cancelled"><small>취소</small><b id="cCancelled">0</b><span>환불한 분</span></button>
     </div>
-    <div class="card"><div class="biz-row"><p class="msg" id="cState"></p><button type="button" class="btn sub" id="cToggle" hidden></button></div></div>
+    <div class="card"><div class="biz-row"><div><p class="msg" id="cState"></p><p class="msg" id="cTier" hidden></p></div><button type="button" class="btn sub" id="cToggle" hidden></button></div></div>
     <div class="toolbar">
       <button type="button" class="btn sub" id="cMails">결제한 분 이메일 모두 복사</button>
       <button type="button" class="btn sub" id="cReload">새로고침</button>
@@ -238,6 +238,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
   const CST = { paid:['결제 완료','ok'], submitted:['결제 전','warn'], cancelled:['취소','off'] };
   const COPEN = { open:'신청과 결제를 받고 있어요.', held:'남은 자리를 모두 누군가 결제하는 중이에요. 20분 안에 결제하지 않으면 자리가 풀려요.', full:'정원이 차서 더 받지 않아요.', paused:'신청 받기를 멈춰 두었어요.', closed:'신청 기간이 끝났어요.' };
   const fmtP = p => String(p||'').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+  const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
   let apps = [], course = null, cFilter = 'all';
   async function loadCourse(){
     setMsg($('cMsg'), '불러오는 중...');
@@ -249,6 +250,9 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
     $('cSeats').textContent = '정원 ' + course.seats + '명, 최소 ' + course.min_seats + '명';
     $('cntCourse').textContent = paid; $('cntCourse').hidden = !paid;
     $('cState').textContent = course.title + ': ' + (COPEN[course.state] || '') + ' 마감 ' + fmtD(new Date(Date.parse(course.closes_at) - 60000));
+    const ts = data.tiers || [], of = course.offer || {};
+    $('cTier').hidden = !ts.length;
+    $('cTier').textContent = ts.length ? '지금 받는 금액: ' + (of.name ? of.name + ' ' : '') + won(of.price || course.price) + '. ' + ts.map(t => t.name + ' ' + won(t.price) + ' ' + (t.ended ? '기간 끝남, ' : '') + t.paid + '/' + t.seats + '명' + (t.held ? ' (결제하는 중 ' + t.held + '명)' : '')).join(', ') : '';
     $('cToggle').hidden = course.state === 'closed'; $('cToggle').textContent = course.is_open ? '신청 받기 멈추기' : '신청 다시 받기';
     setMsg($('cMsg'), ''); drawCourse();
   }
@@ -264,7 +268,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
           '<div><small>이메일</small><span>' + esc(a.email) + '</span>' + cp(a.email) + '</div>' +
           '<div><small>하는 일</small><span>' + esc(a.job) + '</span></div>' +
           '<div><small>가입 계정</small><span>' + esc(a.account_email || '-') + '</span></div>' +
-          (a.merchant_uid ? '<div><small>결제 금액</small><span>' + Number(a.amount || 0).toLocaleString('ko-KR') + '원</span></div>' +
+          (a.merchant_uid ? '<div><small>결제 금액</small><span>' + won(a.amount) + (a.tier_name ? ' (' + esc(a.tier_name) + ')' : '') + ', 절반이면 ' + won(Math.floor((a.amount || 0) / 2)) + '</span></div>' +
           '<div><small>주문 번호</small><span>' + esc(a.merchant_uid) + '</span>' + cp(a.merchant_uid) + '</div>' +
           '<div><small>본인 정밀 검사</small><span>' + (a.own_test ? '마침 (환불하면 10,000원을 빼요)' : '아직') + '</span></div>' : '') +
         '</div>' +

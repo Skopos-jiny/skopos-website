@@ -66,6 +66,8 @@ html{scroll-padding-top:84px}
 .c-lead{font-size:clamp(1.03rem,1.6vw,1.13rem);line-height:1.86;color:var(--mid);max-width:30em}
 .c-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .c-btns .g-btn{padding:15px 24px;font-size:.98rem}
+.c-eb{margin-top:22px;font-size:1rem;line-height:1.7;font-weight:700;color:var(--pink-t)}
+.c-eb+.c-state{margin-top:6px}
 .c-state{margin-top:18px;font-size:.92rem;line-height:1.7;color:var(--gray)}
 
 /* 결과지 한 장이 대화로 이어지는 그림 */
@@ -170,6 +172,18 @@ html{scroll-padding-top:84px}
 .c-facts dt{font-size:.95rem;line-height:1.7;font-weight:700;color:var(--gray)}
 .c-facts dd{font-size:1rem;line-height:1.7;color:#23233A}
 .c-facts dd strong{display:block;font-size:1.5rem;line-height:1.3;font-weight:800;letter-spacing:-.025em;color:var(--dark)}
+.c-early{width:100%;border-collapse:collapse;margin-top:14px}
+.c-early caption{text-align:left;font-size:.95rem;line-height:1.65;font-weight:700;color:var(--dark);padding-bottom:9px}
+.c-early th,.c-early td{text-align:left;vertical-align:baseline;border-top:1px solid var(--line);padding:10px 0;font-size:1rem;line-height:1.6;color:#23233A}
+.c-early th{font-weight:700;padding-right:14px}
+.c-early th span{display:block;font-size:.9rem;font-weight:500;color:var(--mid)}
+.c-early td{text-align:right;white-space:nowrap;font-size:1.12rem;font-weight:800;letter-spacing:-.015em;color:var(--pink-t);font-variant-numeric:tabular-nums}
+.c-early td small{display:block;min-height:1.6em;font-size:.86rem;font-weight:700;letter-spacing:0;color:var(--gray)}
+.c-early tr.on td small{color:var(--pink-t)}
+.c-early tr.off td b{font-weight:700;color:var(--gray);text-decoration:line-through}
+.c-early td b{font-weight:800}
+.c-early-n{display:block;margin-top:2px;font-size:.88rem;line-height:1.65;color:var(--gray)}
+.c-page [hidden]{display:none!important}
 .c-date{list-style:none}
 .c-date .nb{display:inline;font:inherit;color:inherit;white-space:nowrap}
 @media (min-width:901px){.c-when{display:flex;flex-direction:column}.c-date{flex:1;display:flex;flex-direction:column}.c-date li:not(:last-child){flex:1}}
@@ -325,6 +339,7 @@ html{scroll-padding-top:84px}
           <a class="g-btn p" href="/course/apply" data-cta="hero_apply">1기 신청하기</a>
           <a class="g-btn s" href="#first" data-cta="hero_first">일정과 수강료 보기</a>
         </div>
+        <p class="c-eb" data-early>1월 31일(일)까지 먼저 결제하신 네 분께 20~30% 낮춰 받습니다.</p>
         <p class="c-state">1기 신청은 2월 16일(화)까지 받고, 먼저 결제하신 여덟 분으로 마감합니다. <a class="nb" href="/skopos_sample_result" data-cta="hero_sample">결과지 샘플 보기</a></p>
       </div>
 
@@ -454,7 +469,15 @@ html{scroll-padding-top:84px}
           <div>
             <h3>1기 조건</h3>
             <dl class="c-facts">
-              <div><dt>수강료</dt><dd><strong>290,000원</strong> 부가세 포함, 베이직과 심화를 묶은 금액입니다.</dd></div>
+              <div><dt>수강료</dt><dd><strong>290,000원</strong> 부가세 포함, 베이직과 심화를 묶은 금액입니다.
+                <table class="c-early" id="early" data-early>
+                  <caption>1월 31일(일)까지는 먼저 결제하신 네 분께 낮춰 받습니다.</caption>
+                  <tbody>
+                    <tr data-tier="1"><th scope="row">1차 얼리버드<span>먼저 두 분, 30%&nbsp;할인</span></th><td><b>203,000원</b><small></small></td></tr>
+                    <tr data-tier="2"><th scope="row">2차 얼리버드<span>그다음 두 분, 20%&nbsp;할인</span></th><td><b>232,000원</b><small></small></td></tr>
+                  </tbody>
+                </table>
+                <span class="c-early-n" data-early>할인율은 얼리버드가 끝난 뒤에 받는 290,000원을 기준으로 계산했습니다.</span></dd></div>
               <div><dt>인원</dt><dd>8명입니다. 먼저 결제하신 순서로 받고, 4명보다 적게 모이면 열지 않고 전액 돌려 드립니다.</dd></div>
               <div><dt>수업</dt><dd>이틀 모두 토요일 10시부터 17시까지, 합해서 12시간입니다.</dd></div>
               <div><dt>장소</dt><dd>베이직은 화상으로, 심화는 서울에서 만나서 합니다. 서울 장소는 정해지면 알려 드립니다.</dd></div>
@@ -517,7 +540,7 @@ html{scroll-padding-top:84px}
           <h3 class="r">신청 순서</h3>
           <ol class="c-flow">
             <li><b>로그인</b><em>카카오, 네이버, 구글, 이메일</em><span>신청 내용과 결제 기록이 계정에 저장되어 마이페이지에서 다시 보실 수 있습니다.</span></li>
-            <li><b>신청서와 결제</b><em>2월 16일(화)까지</em><span>이름, 휴대폰 번호, 이메일, 하는 일을 적고 290,000원을 신용카드로 결제합니다. 여덟 분이 차면 먼저 마감합니다.</span></li>
+            <li><b>신청서와 결제</b><em>2월 16일(화)까지</em><span>이름, 휴대폰 번호, 이메일, 하는 일을 적고 수강료를 신용카드로 결제합니다. 여덟 분이 차면 먼저 마감합니다.</span></li>
             <li><b>과정을 여는지 안내</b><em>2월 17일(수)까지</em><span>이메일로 알려 드리고 교재와 수강생 자료, 화상 수업 주소를 함께 보내 드립니다.</span></li>
             <li><b>본인 정밀 검사</b><em>결제하신 뒤부터 2월 18일(목)까지</em><span>결제하신 계정에서 바로 하실 수 있습니다. 이용권 번호를 따로 넣지 않아도 됩니다.</span></li>
           </ol>
@@ -528,12 +551,13 @@ html{scroll-padding-top:84px}
           <table class="c-back">
             <thead><tr><th scope="col">취소하시는 때</th><th scope="col">돌려드리는 금액</th></tr></thead>
             <tbody>
-              <tr><th scope="row">베이직이 시작되기 전<span>2월 20일(토) 10시 전</span></th><td>290,000원<small>전액</small></td></tr>
-              <tr><th scope="row">베이직이 시작된 뒤, 심화가 시작되기 전<span>3월 6일(토) 10시 전</span></th><td>145,000원<small>절반</small></td></tr>
+              <tr><th scope="row">베이직이 시작되기 전<span>2월 20일(토) 10시 전</span></th><td>내신 금액 전액</td></tr>
+              <tr><th scope="row">베이직이 시작된 뒤, 심화가 시작되기 전<span>3월 6일(토) 10시 전</span></th><td>내신 금액의 절반</td></tr>
               <tr><th scope="row">심화가 시작된 뒤</th><td>없음</td></tr>
             </tbody>
           </table>
           <ul class="c-dots2">
+            <li>절반은 290,000원을 내셨으면 145,000원, 1차 얼리버드로 내셨으면 101,500원, 2차 얼리버드로 내셨으면 116,000원입니다.</li>
             <li>이미 쓰신 검사 이용권은 1매에 10,000원으로 계산해 뺍니다. 본인 정밀 검사를 하셨으면 1매로 봅니다.</li>
             <li>네 분보다 적게 모이면 과정을 열지 않습니다. 2월 17일(수)까지 알려 드리고 내신 금액을 모두 돌려 드립니다.</li>
             <li>스코포스 사정으로 수업을 열지 못하면 그 수업의 수강료를 돌려 드립니다.</li>
@@ -553,7 +577,8 @@ html{scroll-padding-top:84px}
         <details><summary>이틀 모두 온라인으로 들을 수 있나요?</summary><p>베이직만 온라인입니다. 심화는 서로의 수업을 보고 의견을 나누는 날이라 서울에서 만나서 합니다.</p></details>
         <details><summary>수료한 뒤에는 무엇을 할 수 있나요?</summary><p>1:1 디브리핑과 90분 수업을 직접 여실 수 있습니다. 고객에게 수업 구성안과 검사 이용권을 쓰시려면 이용 계약을 맺습니다. 비용과 조건은 <a href="#know">신청하기 전에 알아 두실 것</a>에 적어 두었습니다.</p></details>
         <details><summary>신청하면 바로 결제하나요?</summary><p>네. 신청서를 쓰신 뒤 바로 신용카드로 결제하시면 자리가 정해집니다. 신청서만 쓰고 결제를 미루시면 그 사이에 자리가 찰 수 있습니다.</p></details>
-        <details><summary>결제한 뒤에 취소할 수 있나요?</summary><p>네. 베이직이 시작되기 전에 취소하시면 전액을, 베이직이 시작된 뒤 심화가 시작되기 전에 취소하시면 절반을 돌려 드립니다. 자세한 기준은 <a href="#apply">신청 방법</a>에 있습니다. 취소하실 때는 skopos@skopos.kr나 카카오톡 채널로 알려 주세요.</p></details>
+        <details data-early><summary>얼리버드 자리는 어떻게 정하나요?</summary><p>1월 31일(일)까지 결제를 마치신 순서로 정합니다. 결제창을 여시면 20분 동안 그 금액과 자리를 잡아 둡니다. 결제하신 분이 1월 안에 취소하시면 그 자리는 다시 열리고, 이미 결제하신 다른 분의 금액은 다시 계산하지 않습니다.</p></details>
+        <details><summary>결제한 뒤에 취소할 수 있나요?</summary><p>네. 베이직이 시작되기 전에 취소하시면 내신 금액 전액을, 베이직이 시작된 뒤 심화가 시작되기 전에 취소하시면 절반을 돌려 드립니다. 자세한 기준은 <a href="#apply">신청 방법</a>에 있습니다. 취소하실 때는 skopos@skopos.kr나 카카오톡 채널로 알려 주세요.</p></details>
         <details><summary>전문가 과정은 언제 열리나요?</summary><p>준비 중이며 일정과 수강료는 정해지지 않았습니다. 심화를 마치고 디브리핑 5건과 수업 1회를 해 본 분을 위한 과정이고, 열리면 따로 안내합니다.</p></details>
       </div>
     </div>
@@ -602,6 +627,26 @@ document.addEventListener('click',function(e){
   var a=e.target.closest?e.target.closest('[data-cta]'):null;
   if(a&&typeof window.gtag==='function')window.gtag('event','course_cta_click',{target:a.getAttribute('data-cta')});
 });
+/* 얼리버드: 지금 어느 금액을 받는지 표시하고, 기간이 끝나면 얼리버드 글을 감춘다. 서버에 묻지 못하면 적힌 글이 그대로 보인다. */
+(function(){
+  var END=Date.parse('2027-02-01T00:00:00+09:00'),box=document.getElementById('early'),all=document.querySelectorAll('[data-early]');
+  var SAY={open:'지금 받는 금액',held:'결제하는 중',full:'마감',ended:'마감',next:'앞 차수가 차면 시작'};
+  function hide(h){for(var i=0;i<all.length;i++)all[i].hidden=h;}
+  hide(Date.now()>=END);
+  if(!window.fetch)return;
+  fetch('https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/course-order').then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.success||!j.tiers)return;
+    var t=j.tiers,left=0,i,row;
+    for(i=0;i<t.length;i++){
+      if(t[i].state!=='ended')left++;
+      row=box.querySelector('[data-tier="'+t[i].no+'"]');if(!row||!SAY[t[i].state])continue;
+      row.className=t[i].state==='open'?'on':(t[i].state==='full'||t[i].state==='ended'?'off':'');
+      row.querySelector('small').textContent=SAY[t[i].state];
+    }
+    hide(!left);
+    if(left&&t.every(function(x){return x.state==='full'||x.state==='ended';})){box.querySelector('caption').textContent='얼리버드 네 자리가 모두 찼습니다.';document.querySelector('.c-eb').hidden=true;}
+  })['catch'](function(){});
+})();
 </script>
 </body>
 </html>

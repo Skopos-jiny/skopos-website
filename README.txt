@@ -81,13 +81,20 @@ skopos.kr
   배포와 설정값(GOOGLE_PLAY_SERVICE_ACCOUNT)은 Play Console 에 앱과 상품을 만든 뒤에 합니다. tests/app-iap.test.cjs 가 동작을 확인합니다.
 - 구글 플레이에서 환불한 주문은 자동으로 반영되지 않습니다. Play Console 에서 환불한 뒤 payments 의 그 행(imp_uid = 주문 번호) 상태를 직접 바꿉니다.
 
-■ 디브리퍼 과정 소개와 신청·결제 (2026-12-31 소개, 2027-01-01 신청·결제)
+■ 디브리퍼 과정 소개와 신청·결제 (2026-12-31 소개, 2027-01-01 신청·결제와 얼리버드)
 - 소개 화면은 course/index.html, 신청서와 결제는 course/apply.html 입니다. 메뉴와 아래쪽 틀은 guide/guide.css 를 함께 쓰고, 공유 그림은 og-course.jpg (1200x630).
 - 과정 이름은 가칭입니다. 주소를 /course/ 로 둔 것은 이름이 바뀌어도 주소를 그대로 쓰기 위해서입니다.
   이름을 바꿀 때 함께 고칠 곳: course/index.html, course/apply.html, og-course.jpg, 홈(index.html)의 안내 구역과 아래쪽 링크, 약관(terms.html 과 홈 안의 약관·환불 창),
   서버 함수 course-order 의 메일 글, DB 의 courses 표(title, order_name), 마이페이지와 관리자 화면, 영어 번역(i18n/en), tests/course*.test.cjs.
 - 흐름: 로그인 → 신청서 → 카드 결제(포트원 V1, NHN KCP) → 자리 확정. 먼저 결제한 순서로 정원까지 받습니다. 먼저 뽑고 나중에 결제하는 단계는 없습니다.
     화면 course/apply.html → 서버 함수 supabase/functions/course-order (core.ts 가 본체) → DB 함수 course_me, course_apply, course_confirm (supabase/sql/2027-01-01_course_applications.sql)
+- 얼리버드(2027-01-01): 1월 31일까지 먼저 결제한 두 분은 30%(203,000원), 그다음 두 분은 20%(232,000원), 그 뒤로는 정가 290,000원입니다.
+  할인율, 자리 수, 끝나는 때는 DB 의 course_tiers 표에 있고 금액은 courses.price 에서 계산합니다(supabase/sql/2027-01-01_course_early_bird.sql).
+  화면이 보여 준 금액(expect)과 서버의 지금 금액이 다르면 주문을 만들지 않고 새 금액을 보여 줍니다. 결제창을 연 사람의 차수와 금액은 20분 동안 잡아 둡니다.
+  잡아 둔 시간을 넘겨 얼리버드 금액으로 결제했는데 그 차수가 이미 찼거나 끝났으면 자동으로 취소합니다. 결제한 분이 취소하면 그 차수의 자리가 다시 열립니다(기간 안에서만).
+  소개 화면은 서버에 물어(GET) 차수마다 지금 상태를 표시하고, 기간이 끝나면 data-early 를 붙인 글을 감춥니다. 몇 명이 결제했는지는 밖에 알려 주지 않습니다.
+  날짜를 바꿀 때 함께 고칠 곳: course_tiers.ends_at, course/index.html(글과 스크립트의 END), 약관 제2조(terms.html 과 홈, 영어 번역). 그만둘 때: delete from public.course_tiers where course_id = 'debriefer-1';
+  환불은 정가가 아니라 낸 금액을 기준으로 계산합니다(절반은 203,000원이면 101,500원, 232,000원이면 116,000원).
   수강료, 정원, 마감 시각, 동의한 약관의 판은 DB 의 courses 표가 기준입니다. 화면의 290,000원과 날짜는 안내 글이라 표를 바꾸면 화면, 약관, 메일 글도 함께 바꿉니다(테스트가 어긋남을 잡습니다).
 - 자리: 결제창을 연 사람에게 20분 동안 자리를 잡아 둡니다(hold_until). 그래도 정원을 넘겨 결제되면 서버가 자동으로 취소하고 알려 줍니다.
   금액이 다르거나 같은 사람이 두 번 결제한 때에도 자동으로 취소합니다. 자동 취소한 결제는 payments 에 cancelled 로 남아 마이페이지에서 보입니다.
