@@ -17,7 +17,8 @@ skopos.kr
 - /skopos_sample_result 정밀 검사 결과 샘플
 - /guide/               공간 가이드 (검색으로 들어오는 정보 글. guide 폴더)
 - /event/               추첨 이벤트 응모 (2027-01 SDTI 정밀 검사 이용권 30명 추첨. event 폴더)
-- /course/              SDTI 디브리퍼 과정(가칭) 소개와 신청 방법 (course 폴더. 신청서는 이메일로 받음)
+- /course/              SDTI 디브리퍼 과정(가칭) 소개 (course 폴더)
+- /course/apply         디브리퍼 과정 신청서와 수강료 결제 (로그인 필요, 검색 제외)
 - /pickle/              피클(Pickle) 미니앱 원본 (index.html 화면, app.py 백엔드. 피클이 주소로 받아 간다. 검색 제외)
 
 ■ 공간 가이드와 검색 설정 (2026-12-22)
@@ -80,18 +81,33 @@ skopos.kr
   배포와 설정값(GOOGLE_PLAY_SERVICE_ACCOUNT)은 Play Console 에 앱과 상품을 만든 뒤에 합니다. tests/app-iap.test.cjs 가 동작을 확인합니다.
 - 구글 플레이에서 환불한 주문은 자동으로 반영되지 않습니다. Play Console 에서 환불한 뒤 payments 의 그 행(imp_uid = 주문 번호) 상태를 직접 바꿉니다.
 
-■ 디브리퍼 과정 소개 (2026-12-31)
-- 화면은 course/index.html 한 파일이고, 메뉴와 아래쪽 틀은 guide/guide.css 를 함께 씁니다. 공유 그림은 og-course.jpg (1200x630).
+■ 디브리퍼 과정 소개와 신청·결제 (2026-12-31 소개, 2027-01-01 신청·결제)
+- 소개 화면은 course/index.html, 신청서와 결제는 course/apply.html 입니다. 메뉴와 아래쪽 틀은 guide/guide.css 를 함께 쓰고, 공유 그림은 og-course.jpg (1200x630).
 - 과정 이름은 가칭입니다. 주소를 /course/ 로 둔 것은 이름이 바뀌어도 주소를 그대로 쓰기 위해서입니다.
-  이름을 바꿀 때 함께 고칠 곳: course/index.html(제목·설명·본문), og-course.jpg, 홈(index.html)의 안내 구역과 아래쪽 링크, tests/course.test.cjs.
-- 신청서는 이메일(skopos@skopos.kr)로 받습니다. 사이트에는 입력 칸이 없고 아무것도 저장하지 않습니다. 결제도 이 화면에서 받지 않습니다.
-  신청서 문항은 화면의 목록(.c-form li)이 원본이고, 메일 본문(mailto 의 body)과 양식 복사 글이 같은 내용이어야 합니다. 문항을 바꾸면 mailto 도 함께 바꿉니다.
-  메일 주소가 든 구역은 <!--email_off--> 로 감쌌습니다. Cloudflare 의 이메일 가림이 본문이 든 mailto 를 바꾸지 않게 하려는 것입니다.
-  받는 개인정보와 지우는 때는 네 곳에 있습니다: 이 화면, privacy.html, index.html 의 방침, 영어 번역(i18n/en/dict.json). 한 곳을 바꾸면 함께 바꿉니다.
-- 신청이 끝나면 고칠 곳: 첫 화면의 안내 한 줄, 위쪽 메뉴의 "신청 방법", "신청서는 이메일로 받습니다" 구역, 자주 묻는 질문의 결제 항목, 홈의 안내 한 줄.
+  이름을 바꿀 때 함께 고칠 곳: course/index.html, course/apply.html, og-course.jpg, 홈(index.html)의 안내 구역과 아래쪽 링크, 약관(terms.html 과 홈 안의 약관·환불 창),
+  서버 함수 course-order 의 메일 글, DB 의 courses 표(title, order_name), 마이페이지와 관리자 화면, 영어 번역(i18n/en), tests/course*.test.cjs.
+- 흐름: 로그인 → 신청서 → 카드 결제(포트원 V1, NHN KCP) → 자리 확정. 먼저 결제한 순서로 정원까지 받습니다. 먼저 뽑고 나중에 결제하는 단계는 없습니다.
+    화면 course/apply.html → 서버 함수 supabase/functions/course-order (core.ts 가 본체) → DB 함수 course_me, course_apply, course_confirm (supabase/sql/2027-01-01_course_applications.sql)
+  수강료, 정원, 마감 시각, 동의한 약관의 판은 DB 의 courses 표가 기준입니다. 화면의 290,000원과 날짜는 안내 글이라 표를 바꾸면 화면, 약관, 메일 글도 함께 바꿉니다(테스트가 어긋남을 잡습니다).
+- 자리: 결제창을 연 사람에게 20분 동안 자리를 잡아 둡니다(hold_until). 그래도 정원을 넘겨 결제되면 서버가 자동으로 취소하고 알려 줍니다.
+  금액이 다르거나 같은 사람이 두 번 결제한 때에도 자동으로 취소합니다. 자동 취소한 결제는 payments 에 cancelled 로 남아 마이페이지에서 보입니다.
+- 결제한 뒤 창을 닫아 기록이 없는 결제는, 그 사람이 신청 화면을 다시 열거나 다시 신청할 때 주문 번호(SKOPOS-CRS-…)로 포트원에 물어 이어서 처리합니다.
+  그 사이에 웹훅이 payment_recovery_queue 에 no_payment_record 한 줄을 남길 수 있습니다. 같은 imp_uid 가 payments 에 있으면 이미 처리된 것이고, 없으면 그분께 신청 화면을 다시 열어 달라고 안내합니다.
+- 결제 기록은 payments(product='course') 입니다. 정밀 검사 화면과 앱은 "인테리어가 아닌 결제"를 이용권으로 보므로, 수강생은 이용권을 따로 받지 않아도 본인 정밀 검사가 열립니다.
+  이 조회 조건(.neq('product','interior'))을 바꾸면 수강생의 검사가 막히니 함께 확인합니다.
+- 환불: 포트원 관리 화면에서 취소합니다. 모두 취소하면 웹훅이 payments 를 cancelled 로 바꾸고 신청도 취소되어 자리가 빕니다.
+  일부만 환불한 때에는 관리자 화면(/admin#course)에서 "취소로 바꾸기"를 눌러야 자리가 빕니다.
+  환불 기준은 네 곳에 있습니다: course/index.html, course/apply.html, 약관 제4조의2(terms.html 과 홈), 홈의 환불 창. 메일 글(core.ts)에도 요약이 있습니다.
+- 관리자 화면 /admin#course: 신청 목록, 본인 검사를 마쳤는지, 결제한 분 이메일 모두 복사, 신청 받기 멈추기와 다시 받기.
+- 알림 메일: 새로 결제되면 skopos@skopos.kr 로 인원수만 적은 메일이 갑니다(신청자 정보는 넣지 않습니다). 결제한 분께 가는 확인 메일은 만들어 두었지만 꺼져 있습니다.
+  켜기: update public.courses set mail_buyer = true where id = 'debriefer-1';
+- 개인정보: 받는 것과 지우는 때는 네 곳에 있습니다: course/apply.html, privacy.html, index.html 의 방침, 영어 번역(i18n/en/dict.json). 한 곳을 바꾸면 함께 바꿉니다.
+  지우기는 DB 함수 private.course_cleanup() 이 합니다(신청, 상태 조회, 관리자 목록을 부를 때 함께 돕니다). 아무도 부르지 않으면 지워지지 않으니
+  2027년 3월 18일과 6월 30일 전에 관리자 화면을 한 번 열어 확인합니다.
+- 신청을 끝내거나 다음 기수를 열 때 고칠 곳: courses 표에 새 행, core.ts 와 apply.html, admin.html 의 과정 번호(debriefer-1), 소개 화면의 날짜와 안내, 홈의 안내 한 줄.
 - 자격증, 인증, 합격 같은 말과 수입을 약속하는 말은 쓰지 않습니다(민간자격 등록 전). 검사 문항과 채점 값도 싣지 않습니다.
-  날짜와 요일, 시간표, 40분의 합, 신청서와 메일 본문의 일치, 이 문구 기준을 tests/course.test.cjs 가 확인합니다.
-- 한국어 화면만 있습니다. 홈의 안내 구역과 링크는 영어판에서 i18n/en/patches.cjs 가 뺍니다.
+  날짜와 요일, 시간표, 40분의 합, 환불 기준과 개인정보 안내의 일치, 이 문구 기준을 tests/course.test.cjs 가, 서버 함수의 흐름을 tests/course-order.test.cjs 가 확인합니다.
+- 한국어 화면만 있습니다. 홈의 안내 구역과 링크는 영어판에서 i18n/en/patches.cjs 가 뺍니다. 약관, 방침, 마이페이지의 과정 안내는 영어판에도 있습니다.
 
 ■ 추첨 이벤트와 피클 미니앱 (2026-12-29 운영 반영)
 - 응모 화면은 event/index.html, 접수는 functions/api/event-entry.js(Cloudflare Pages 함수, 주소 /api/event-entry),

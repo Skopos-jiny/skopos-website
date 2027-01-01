@@ -197,7 +197,7 @@ module.exports = {
     ["<div class=\"result-meta\">${esc(r.quiz_type||'기초')} 검사 · ${date}</div>", "<div class=\"result-meta\">${isPrem?'SDTI Full Test':'SDTI Basic Test'} · ${date}</div>"],
     ["<span class=\"badge-type ${isPrem?'badge-premium':'badge-free'}\">${esc(r.quiz_type||'기초')}</span>", "<span class=\"badge-type ${isPrem?'badge-premium':'badge-free'}\">${isPrem?'Full':'Basic'}</span>"],
     // 주문 이름(order_name)도 한국어로 저장돼 있어, 아는 상품은 영어 이름으로 보여 준다
-    { from: 'function payName(p){', to: "return n.replace('SKOPOS SDTI ','SDTI ');\n}", rep: "function payName(p){\n  const n = String(p.order_name || '');\n  if(/커플/.test(n)) return 'Couple Test' + (/파트너/.test(n) ? ' · partner pass' : ' (2 people)');\n  if(/인테리어/.test(n)) return 'SDTI Interior Test' + (/10회/.test(n) ? ' · 10 passes' : ' · 1 pass');\n  if(/업체용/.test(n)) return 'SDTI Full Test · business pass';\n  if(!n || /정밀/.test(n)) return 'SDTI Full Test';\n  return n.replace('SKOPOS SDTI ','SDTI ');\n}" },
+    { from: 'function payName(p){', to: "return n.replace('SKOPOS SDTI ','SDTI ');\n}", rep: "function payName(p){\n  const n = String(p.order_name || '');\n  if(/커플/.test(n)) return 'Couple Test' + (/파트너/.test(n) ? ' · partner pass' : ' (2 people)');\n  if(/인테리어/.test(n)) return 'SDTI Interior Test' + (/10회/.test(n) ? ' · 10 passes' : ' · 1 pass');\n  if(/업체용/.test(n)) return 'SDTI Full Test · business pass';\n  if(/디브리퍼/.test(n)) return 'SDTI Debriefer Course · 1st class';\n  if(!n || /정밀/.test(n)) return 'SDTI Full Test';\n  return n.replace('SKOPOS SDTI ','SDTI ');\n}" },
     // 이름이 없을 때 쓰는 말
     ["my = esc(c.my_name || '나')", "my = esc(c.my_name || 'You')"],
     // 이름 뒤에 말이 붙는 곳은 영어 어순으로 다시 적는다
