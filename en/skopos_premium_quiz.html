@@ -155,7 +155,7 @@ body[data-screen="sr"] .nav-my{display:inline-block}
 
 #sa{background:linear-gradient(135deg,#0F0F1A 0%,#1E1040 100%);position:relative;overflow:hidden}
 
-#sq,#sl,#srv,#sr,.rv,.season-modal{--gray:#6B7286}
+#sq,#sl,#sr,.season-modal{--gray:#6B7286}
 #sa::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(233,30,140,.15) 0%,transparent 70%);pointer-events:none}
 #sa::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,152,0,.12) 0%,transparent 70%);pointer-events:none}
 .age-inner{position:relative;z-index:1;text-align:center;max-width:540px;width:100%}
@@ -1245,58 +1245,6 @@ html{scroll-behavior:smooth}
 .r-user-greeting{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:8px;display:block}
 
 
-#srv{background:var(--bg);justify-content:flex-start;padding-top:48px}
-.rv{max-width:460px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.rv-offer{background:linear-gradient(160deg,#0F0F1A,#1E1040);border-radius:24px;padding:28px 22px;color:#fff;text-align:center}
-.rv-offer .rv-ldt{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-variant-numeric:lining-nums;font-weight:300;font-size:1.6rem;margin:0 0 4px}
-.rv-offer .rv-lds{font-size:.8rem;color:rgba(255,255,255,.55);margin:0}
-.rv-card{background:#fff;color:var(--dark);border-radius:20px;padding:20px 18px;text-align:left;margin-top:20px;display:flex;flex-direction:column;gap:10px}
-.rv-card h3{margin:0;font-size:1.08rem;line-height:1.45;font-weight:800}
-.rv-card h3 em{color:var(--pink);font-style:normal}
-.rv-card ul{margin:0;padding:0 0 0 18px;font-size:.82rem;color:#55586A;line-height:1.7}
-.rv-card .rv-fine{font-size:.72rem;color:var(--gray);margin:0}
-.rv-ic{width:44px;height:44px;border-radius:12px;background:#FFF3F9;display:grid;place-items:center}
-.rv-top{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--gray);font-weight:700}
-.rv-bar{height:3px;background:rgba(15,15,26,.06);border-radius:3px}
-.rv-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#FF6B9D);border-radius:3px;transition:width .3s}
-.rv-tag{font-size:.68rem;font-weight:800;letter-spacing:.18em;color:var(--pink)}
-.rv-q{font-size:1.15rem;font-weight:800;line-height:1.45;margin:0}
-.rv-sub{font-size:.8rem;color:var(--gray);margin:-4px 0 4px}
-.rv-h{font-size:.86rem;font-weight:700;margin:8px 0 0}
-.rv-opts{display:flex;flex-direction:column;gap:8px}
-.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rv-opt{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;font-family:inherit;font-size:.9rem;color:var(--dark);text-align:left;cursor:pointer;width:100%}
-.rv-grid .rv-opt{padding:11px 12px;font-size:.84rem}
-.rv-mk{width:18px;height:18px;border-radius:50%;border:1.5px solid #C9CCD8;flex:none;display:grid;place-items:center}
-.rv-opt.multi .rv-mk{border-radius:5px}
-.rv-opt.sel{border-color:var(--pink);background:#FFF3F9}
-.rv-opt.sel .rv-mk{border-color:var(--pink);background:var(--pink)}
-.rv-opt.sel .rv-mk::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
-.rv-opt.multi.sel .rv-mk::after{width:8px;height:4px;border-radius:0;background:none;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.rv select,.rv input[type=tel]{width:100%;font-family:inherit;font-size:.92rem;padding:12px;border-radius:12px;border:1.5px solid rgba(0,0,0,.1);background:#fff;color:var(--dark)}
-.rv-chk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:12px;padding:11px 12px;font-size:.84rem;cursor:pointer}
-.rv-chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--pink);flex:none}
-.rv-chk.all{font-weight:800;border-color:rgba(233,30,140,.25)}
-.rv-req{color:var(--pink);font-weight:800}.rv-optl{color:var(--gray);font-weight:800}
-.rv details{font-size:.76rem;color:#55586A;margin-top:4px}
-.rv details summary{cursor:pointer;color:var(--gray)}
-.rv details table{width:100%;border-collapse:collapse;margin-top:6px}
-.rv details td{border-top:1px solid #ECEDF3;padding:4px 2px;vertical-align:top}
-.rv details td:first-child{width:62px;color:var(--gray)}
-.rv-foot{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.rv-btn{width:100%;padding:16px;border:none;border-radius:50px;font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:800;font-size:.98rem;color:#fff;background:linear-gradient(135deg,var(--pink),#FF6B9D);box-shadow:0 6px 20px rgba(233,30,140,.3);cursor:pointer}
-.rv-btn[disabled]{background:#D5D7E0;box-shadow:none;cursor:not-allowed}
-.rv-skip{background:none;border:none;font-family:inherit;font-size:.82rem;color:var(--gray);text-decoration:underline;cursor:pointer;padding:6px}
-.rv-offer .rv-skip{color:rgba(255,255,255,.7)}
-.rv-err{font-size:.8rem;color:#D6246E;margin:0}
-.rv-done{text-align:center;padding:40px 10px}
-.rv-done h3{font-size:1.2rem;margin:14px 0 6px;font-weight:800}
-.rv-done p{font-size:.86rem;color:#55586A;margin:0;line-height:1.7}
-.rv-opt:focus-visible,.rv-btn:focus-visible,.rv-skip:focus-visible,.rv-chk:focus-within{outline:2px solid var(--pink);outline-offset:2px}
-.rv-note{background:#fff;border:1.5px solid rgba(233,30,140,.2);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:.84rem;color:#55586A;line-height:1.6}
-.rv-note b{color:var(--dark)}
-
-
 
 
 .choice-opts.vis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1510,11 +1458,6 @@ html{scroll-behavior:smooth}
     <div class="ld-stage" id="ldst7">🌙 Recovery</div>
     <div class="ld-stage" id="ldst8">📊 Matching your type...</div>
   </div>
-</div>
-
-
-<div id="srv" class="screen">
-  <div class="rv" id="rvBox"></div>
 </div>
 
 
@@ -4454,8 +4397,7 @@ function runResult(){
     setTimeout(()=>{ try{ initTOC(); }catch(e){ console.warn('TOC init error:',e); } }, 300);
     setTimeout(()=>{ try{ checkSeasonSubscription(); }catch(e){} }, 400);
     };
-    
-    rvEligibleQuick().then(ctx=>{ if(ctx) rvStart(ctx, type.id, reveal); else reveal(); }).catch(()=>reveal());
+    reveal();
   },stages.length*350+900);
 }
 
@@ -8382,12 +8324,6 @@ if(document.readyState === 'loading'){
 }else{
   _initPremiumGate();
 }
-
-
-
-
-function rvEligibleQuick(){ return Promise.resolve(null); }
-function rvStart(ctx, typeId, onDone){ if(onDone) onDone(); }
 
 </script>
 </body>
