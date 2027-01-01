@@ -66,6 +66,7 @@
 .ev-note{margin-top:14px;font-size:.82rem;line-height:1.7;color:var(--gray)}
 .ev-done{margin:26px 0 0;background:linear-gradient(135deg,#FFF0F7 0%,#FFF8EE 100%);border:1px solid rgba(220,20,120,.2);border-radius:22px;padding:28px 24px}
 .ev-done[hidden],.ev-form[hidden],.ev-prev[hidden]{display:none}
+.ev-go{margin:18px 0 0}.ev-go[hidden]{display:none}
 .ev-done h2{font-size:1.3rem;font-weight:800;margin-bottom:10px}
 .ev-done p{font-size:.98rem;line-height:1.8;color:#23233A;margin-bottom:10px}
 .ev-receipt{display:inline-block;font-size:1.25rem;font-weight:900;letter-spacing:.08em;color:var(--pink);background:#fff;border:1.5px dashed rgba(220,20,120,.45);border-radius:12px;padding:8px 16px;margin:4px 0 12px}
@@ -115,6 +116,7 @@
     <p class="g-eyebrow">스코포스 새해 추첨</p>
     <h1>SDTI 정밀 검사 이용권, 30분께 드립니다</h1>
     <p class="g-lead">새해에 집을 바꿀 계획이 있다면 구매하기 전에, 리모델링하기 전에 내 공간 욕구부터 확인해 보세요. 이메일만 남기면 응모가 끝납니다. 로그인도, 마케팅 수신 동의도 없습니다.</p>
+    <p class="ev-go"><a class="g-btn p" href="#entry-form" data-cta="event_jump">이메일로 응모하기</a></p>
   </header>
 
   <dl class="ev-facts" id="event-facts" aria-label="이벤트 요약">
@@ -268,7 +270,7 @@
   }
   function showDone(receipt){
     document.getElementById('entry-receipt').textContent=receipt;
-    form.hidden=true; prev.hidden=true; done.hidden=false;
+    form.hidden=true; prev.hidden=true; done.hidden=false; var go=document.querySelector('.ev-go'); if(go) go.hidden=true;
     try{ document.getElementById('entry-done-title').setAttribute('tabindex','-1'); document.getElementById('entry-done-title').focus(); }catch(e){}
   }
   // 주소의 유입 표시를 폼에 옮긴다

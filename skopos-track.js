@@ -317,6 +317,8 @@
     st.textContent = '.skk-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:7px;background:#FEE500;color:#191919;font:800 .82rem/1 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:12px 16px 12px 13px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,.18);text-decoration:none}'
       + '.skk-fab svg{width:20px;height:20px;flex:none}.skk-fab:hover{transform:translateY(-2px)}'
       + '@media print{.skk-fab,.skk-card{display:none!important}}'
+      // 결제 화면의 좁은 폭에서는 글자를 빼고 동그란 단추만: 로그인 단추와 겹치는 넓이를 줄인다
+      + '@media (max-width:480px){.skk-fab.mini{padding:13px;gap:0}.skk-fab.mini span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}'
       + '.skk-card{width:100%;max-width:780px;margin:24px auto 0;border-radius:20px;background:#FFFBE0;border:1.5px solid #F5E27A;padding:20px 20px 18px;display:flex;gap:14px;align-items:flex-start;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;box-sizing:border-box}'
       + '.skk-card .ic{width:44px;height:44px;border-radius:12px;background:#FEE500;display:grid;place-items:center;flex:none}.skk-card .ic svg{width:26px;height:26px}'
       + '.skk-card b{display:block;font-size:1rem;font-weight:900;color:#191919;margin-bottom:4px}.skk-card p{margin:0;font-size:.84rem;color:#5A5440;line-height:1.6}'
@@ -327,7 +329,7 @@
     // 1) 떠 있는 카톡 문의 버튼: 소개·마이페이지·결제·커플 화면에만 (검사 진행 화면은 제외)
     if(/^\/(index|mypage|payment|couple|skopos_sample_result)$/.test(path)){
       var a = d.createElement('a');
-      a.className='skk-fab'; a.href=KAKAO.chat; a.target='_blank'; a.rel='noopener';
+      a.className='skk-fab' + (path==='/payment' ? ' mini' : ''); a.href=KAKAO.chat; a.target='_blank'; a.rel='noopener';
       a.setAttribute('aria-label','카카오톡으로 문의하기');
       a.innerHTML = ICON + '<span>카톡 문의</span>';
       a.addEventListener('click', function(){ kakaoClick('chat','fab'); });
