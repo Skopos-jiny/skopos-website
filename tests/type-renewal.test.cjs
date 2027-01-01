@@ -130,7 +130,7 @@ test('손님에게 보이는 화면에 "12가지 유형"과 합쳐진 예전 유
   assert.doesNotMatch(body,/12가지|12유형|12개 유형/);
   for(const n of OLD_NAMES) assert.ok(!body.includes(n),n);
   // 미리보기 그림은 10가지로 바꾼 새 파일을 쓴다
-  assert.ok(fs.existsSync(path.join(root,'og-image-v3.jpg')));
+  assert.ok(fs.existsSync(path.join(root,'og-image-v4.jpg')));
   for(const p of ['index.html','payment.html','skopos_sample_result.html','skopos_premium_quiz.html']) assert.ok(!read(p).includes('og-image-v2.jpg'),p);
 });
 

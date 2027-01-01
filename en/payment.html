@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="SKOPOS">
 <meta property="og:title" content="Start the SKOPOS Full Test">
 <meta property="og:description" content="Find the space that fits you with the 144-question SDTI Full Test. The couple test compares both results and suggests how to share one home.">
-<meta property="og:image" content="https://skopos.kr/og-image-en.jpg">
+<meta property="og:image" content="https://skopos.kr/og-image-en-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>
@@ -23,8 +23,8 @@
 .nav-lang:hover{color:#0F0F1A;border-color:#0F0F1A}
 
 @media(max-width:520px){.nav-lang{display:none}}
-.lang-foot{display:none;text-align:center;margin:16px 0 4px;font-size:.78rem;color:#8890A4}
-.lang-foot a{color:inherit;text-decoration:underline}
+.lang-foot{display:none;text-align:center;margin:6px 0 0;font-size:.78rem;color:#8890A4}
+.lang-foot a{display:inline-block;padding:10px 14px;color:inherit;text-decoration:underline}
 @media(max-width:520px){.lang-foot{display:block}}
 /* English version: text runs longer than Korean */
 html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
@@ -262,7 +262,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
         <button type="button" class="pay-hold-reset" onclick="resetPayHold()">If you did not get a card approval text or alert, start the payment over</button>
       </div>
       <button class="btn-pay" id="payBtn" onclick="requestPay()">Pay by credit card ₩29,900</button>
-      <div class="pay-notice" id="payNotice">One payment · No time limit on viewing · Come back any time<br>The test starts right after payment</div>
+      <div class="pay-notice" id="payNotice">One payment · No time limit on viewing · Come back any time<br>You can start the test right after payment</div>
       <div class="pay-notice" style="margin-top:8px">If you have not started the test, you can ask for a full refund within 7 days of payment. Once the test has started, it cannot be refunded because it is digital content. <a href="/en/terms" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Terms of Use</a></div>
       <div class="badge-row"><span class="badge">🔒 NHN KCP secure payment</span><span class="badge">PortOne V1</span><span class="badge">SSL secured</span></div>
     </div>
@@ -364,7 +364,7 @@ function setPlan(p){
   renderPreview(couple);
   document.getElementById('payNotice').innerHTML = couple
     ? 'After payment you get a partner invite link and a 6-character code · Your partner can open the link or enter the code on this page and start right away<br>One payment · No time limit on viewing (coupons cannot be used with the couple test)'
-    : 'One payment · No time limit on viewing · Come back any time<br>The test starts right after payment';
+    : 'One payment · No time limit on viewing · Come back any time<br>You can start the test right after payment';
   if(couple){ try{ document.getElementById('couponCode').value=''; showCouponMessage('',''); document.getElementById('couponMsg').className='coupon-msg'; }catch(e){} }
   resetCoupon();
 }
@@ -383,8 +383,8 @@ function renderPreview(couple){
        'Good for choosing furniture before a first home together or a remodel']
     : ['144 questions map your type among 10 space desire types and your 8 areas',
        'Keep the 22-page PDF report for good',
-       'Object picks for the living room, bedroom and kitchen, plus a 5-color palette',
-       'Includes a shopping guide by budget and a 30-day action plan'];
+       'Object picks for the living room, bedroom, kitchen and study, plus a 5-color palette',
+       'Includes a shopping guide by budget and a 30/60/90-day action plan'];
   document.getElementById('pvList').innerHTML = items.map(function(t){return '<li>'+t+'</li>';}).join('');
 }
 (function(){
