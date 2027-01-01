@@ -214,6 +214,13 @@ html[lang="en"] .pay-status{white-space:nowrap}
       <button type="button" class="tile" data-go="payments"><small>Interior Test passes</small><b id="tileCredits">0</b><span>left</span></button>
       <button type="button" class="tile" data-go="shares" id="tileSharesBtn" hidden><small>Businesses you share results with</small><b id="tileShares">0</b><span>Check the sharing status or stop sharing</span></button>
     </div>
+    
+    <div class="section" id="courseCard" hidden>
+      <div class="section-tag">COURSE</div>
+      <div class="section-title" id="courseTitle"></div>
+      <p style="font-size:.84rem;color:#5A5A6E;line-height:1.7;margin:8px 0 14px" id="courseText"></p>
+      <a class="btn-cta" id="courseLink" href="/course/apply"></a>
+    </div>
     <div class="section">
       <div class="section-tag">START</div>
       <div class="section-title">See what the Full Test report looks like first</div>
@@ -360,7 +367,7 @@ function toast(msg, dur=2800){
   else{badgeEl.textContent='Email sign-up';badgeEl.className='profile-badge badge-email';}
 
   
-  await Promise.all([renderResults(session.user), renderPayments(session.user), renderCouple(session), renderInterior(session.user), renderShares(), renderAdminLink()]);
+  await Promise.all([renderResults(session.user), renderPayments(session.user), renderCouple(session), renderInterior(session.user), renderShares(), renderAdminLink(), renderCourse()]);
 })();
 
 
@@ -487,6 +494,21 @@ async function renderInterior(user){
 }
 
 
+
+async function myCourses(){
+  try{ const {data}=await sb.rpc('my_courses'); return (data&&data.ok&&data.courses)||[]; }catch(_){ return []; }
+}
+async function renderCourse(){
+  const list=await myCourses();
+  const paid=list.find(c=>c.status==='paid'), open=list.find(c=>c.status==='submitted'&&(c.state==='open'||c.state==='held'));
+  if(!paid&&!open) return;
+  const set=(id,t)=>{ document.getElementById(id).textContent=t; };
+  if(paid){ set('courseTitle','Your place in the SDTI Debriefer Course is confirmed'); set('courseText','See what to do next, the schedule and your application. The course and its pages are in Korean.'); set('courseLink','View application'); }
+  else{ set('courseTitle','Your Debriefer Course application is saved'); set('courseText','Your place is confirmed once you pay. We take eight people in the order of payment. The course and its pages are in Korean.'); set('courseLink','Continue to payment'); }
+  document.getElementById('courseCard').hidden=false;
+}
+
+
 async function fetchPayments(user){
   return sb.from('payments')
     .select('*')
@@ -505,6 +527,7 @@ function payName(p){
   if(/커플/.test(n)) return 'Couple Test' + (/파트너/.test(n) ? ' · partner pass' : ' (2 people)');
   if(/인테리어/.test(n)) return 'SDTI Interior Test' + (/10회/.test(n) ? ' · 10 passes' : ' · 1 pass');
   if(/업체용/.test(n)) return 'SDTI Full Test · business pass';
+  if(/디브리퍼/.test(n)) return 'SDTI Debriefer Course · 1st class';
   if(!n || /정밀/.test(n)) return 'SDTI Full Test';
   return n.replace('SKOPOS SDTI ','SDTI ');
 }
@@ -548,7 +571,7 @@ async function renderPayments(user){
       const isCouple = /커플/.test(p.order_name||'') || p.pg==='couple';
       return `<div class="pay-item">
         <div class="pay-left">
-          <div class="pay-name">${esc(payName(p))}${isCouple?' <a class="pay-link" href="/en/couple">See report</a>':''}</div>
+          <div class="pay-name">${esc(payName(p))}${isCouple?' <a class="pay-link" href="/en/couple">See report</a>':''}${p.product==='course'&&cls==='ok'?' <a class="pay-link" href="/course/apply">View application</a>':''}</div>
           <div class="pay-detail">${date} ${time} · ${payMethod(p)} · Order no. ${esc((p.merchant_uid||p.imp_uid||'').slice(-12))}</div>
         </div>
         <div class="pay-right">
@@ -559,7 +582,7 @@ async function renderPayments(user){
     }).join('')}
   </div>
   <div style="margin-top:16px;padding:12px 14px;background:#F7F8FC;border-radius:10px;font-size:.74rem;color:#6B7286;line-height:1.7">
-    💡 Payment questions: skopos@skopos.kr · Refunds are available within 7 days of payment if the test has not been started
+    💡 Payment questions: skopos@skopos.kr · Refunds are available within 7 days of payment if the test has not been started${data.some(p=>p.product==='course')?'<br>Course refunds follow the course article in the Terms of Service.':''}
   </div>`;
 }
 
@@ -741,6 +764,13 @@ async function openWithdraw(){
   if(coupleAny) deleteItems += '<li>Couple Test link information</li>';
   try{ const ir = await sb.from('interior_results').select('id',{count:'exact',head:true}); if(ir && ir.count) deleteItems += '<li>Interior Space Desire Test results: '+ir.count+'</li>'; }catch(_){}
 
+  let courseWarn = '';
+  const courses = await myCourses();
+  if(courses.length) deleteItems += '<li>Course application</li>';
+  if(courses.some(c=>c.status==='paid')){
+    courseWarn = '<div class="wd-note" style="background:#FFF4F4;color:#A33">You have paid for a course. If you delete your account, your application is erased and you lose your place. If you want to cancel the course, please request a refund at skopos@skopos.kr before deleting your account.</div>';
+  }
+
   let keepItems = '';
   if(payTotal){
     keepItems = '<h5>Kept as required by law</h5><ul>'
@@ -757,6 +787,7 @@ async function openWithdraw(){
     '<h5>Deleted immediately</h5><ul>'+deleteItems+'</ul>'
     + keepItems
     + coupleWarn
+    + courseWarn
     + '<label class="wd-label" for="wdReason">Reason for leaving (optional)</label>'
     + '<select id="wdReason">'
       + '<option value="">Prefer not to say</option>'

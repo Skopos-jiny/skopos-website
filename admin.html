@@ -51,6 +51,9 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
 .modal p{margin:0 0 12px;font-size:.86rem;color:var(--mid)}
 .modal textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.88rem;resize:vertical}
 .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.biz-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.say{margin-top:12px;font-size:.86rem;line-height:1.7}
+.say small{display:block;font-size:.72rem;font-weight:700;color:var(--gray)}
 @media(max-width:860px){.tiles.t4{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr 1fr}}
 @media(max-width:500px){main{padding:20px 16px 50px}.kv{grid-template-columns:1fr}}
 </style>
@@ -61,7 +64,8 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
   <a class="side-logo" href="/">SKO<span>POS</span></a>
   <div class="ws-card"><small>관리자</small><b>스코포스 운영</b><span id="adminWho">확인 중</span></div>
   <div class="side-menu">
-    <button type="button" class="on"><span class="ico">🏢</span>등록 업체 관리<span class="cnt" id="cntPending" hidden></span></button>
+    <button type="button" class="on" data-view="biz"><span class="ico">🏢</span>등록 업체 관리<span class="cnt" id="cntPending" hidden></span></button>
+    <button type="button" data-view="course"><span class="ico">🎓</span>교육 과정 신청<span class="cnt" id="cntCourse" hidden></span></button>
     <a href="/mypage"><span class="ico">👤</span>내 마이페이지</a>
   </div>
   <div class="side-foot">
@@ -72,11 +76,12 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
 <div class="shell-main">
 <nav class="topbar">
   <button type="button" class="burger" id="burger" aria-label="메뉴 열기">☰</button>
-  <h1>등록 업체 관리</h1>
+  <h1 id="topTitle">등록 업체 관리</h1>
   <span class="who" id="who"></span>
 </nav>
 <main>
-  <div class="pg-head"><div><h2>등록 업체 현황</h2><p>업체가 등록한 사업자 정보를 확인하고 승인하거나 이용을 중지해요. 확인 중인 업체도 서비스는 쓸 수 있고, 초대 메일은 하루 20건으로 제한돼요(승인 후 200건).</p></div></div>
+  <div class="pg-head" id="headBiz"><div><h2>등록 업체 현황</h2><p>업체가 등록한 사업자 정보를 확인하고 승인하거나 이용을 중지해요. 확인 중인 업체도 서비스는 쓸 수 있고, 초대 메일은 하루 20건으로 제한돼요(승인 후 200건).</p></div></div>
+  <div class="pg-head" id="headCourse" hidden><div><h2>교육 과정 신청</h2><p>로그인해서 신청서를 쓰고 결제한 분들이에요. 환불은 포트원 관리 화면에서 결제를 취소하면 돼요. 모두 취소하면 여기에도 취소로 바뀌고 자리가 비어요. 일부만 환불했거나 바뀌지 않으면 "취소로 바꾸기"를 눌러 주세요.</p></div></div>
   <div class="card" id="gate"><p class="msg" id="gateMsg">관리자 권한을 확인하고 있어요...</p></div>
 
   <div id="app" hidden>
@@ -92,6 +97,22 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
       <span class="msg" id="appMsg"></span>
     </div>
     <div class="list" id="list"></div>
+  </div>
+
+  <div id="course" hidden>
+    <div class="tiles t4" id="cTiles">
+      <button type="button" class="tile on" data-f="all"><small>전체</small><b id="cAll">0</b><span>신청서</span></button>
+      <button type="button" class="tile ok" data-f="paid"><small>결제 완료</small><b id="cPaid">0</b><span id="cSeats">정원 확인 중</span></button>
+      <button type="button" class="tile warn" data-f="submitted"><small>결제 전</small><b id="cSubmitted">0</b><span>신청서만 쓴 분</span></button>
+      <button type="button" class="tile off" data-f="cancelled"><small>취소</small><b id="cCancelled">0</b><span>환불한 분</span></button>
+    </div>
+    <div class="card"><div class="biz-row"><p class="msg" id="cState"></p><button type="button" class="btn sub" id="cToggle" hidden></button></div></div>
+    <div class="toolbar">
+      <button type="button" class="btn sub" id="cMails">결제한 분 이메일 모두 복사</button>
+      <button type="button" class="btn sub" id="cReload">새로고침</button>
+      <span class="msg" id="cMsg"></span>
+    </div>
+    <div class="list" id="cList"></div>
   </div>
 </main>
 </div>
@@ -185,29 +206,104 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
   };
   function ask(id, act){
     const b = rows.find(x => x.id === id); if (!b) return;
-    pending = { id, act };
-    $('mTitle').textContent = b.name + ': ' + ACT[act][0];
-    $('mDesc').textContent = ACT[act][1];
-    $('mOk').textContent = ACT[act][2];
-    $('mNote').value = ''; setMsg($('mErr'), '', 'err');
-    $('modal').hidden = false; $('mNote').focus();
+    openModal({ title: b.name + ': ' + ACT[act][0], desc: ACT[act][1], ok: ACT[act][2], hint: '처리 메모 (업체에는 보이지 않아요)',
+      need: act === 'suspended' ? '중지 사유를 적어 주세요.' : '', after: load, say: $('appMsg'),
+      run: note => sb.rpc('admin_business_set_status', { p_id: id, p_status: act, p_note: note }) });
+  }
+  // need: 메모가 꼭 필요할 때의 안내, run: 확인을 누르면 할 일, after: 끝난 뒤 다시 불러올 목록
+  function openModal(o){
+    pending = o;
+    $('mTitle').textContent = o.title; $('mDesc').textContent = o.desc; $('mOk').textContent = o.ok;
+    $('mNote').value = ''; $('mNote').placeholder = o.hint || ''; $('mNote').hidden = !o.hint; setMsg($('mErr'), '', 'err');
+    $('modal').hidden = false; (o.hint ? $('mNote') : $('mOk')).focus();
   }
   async function confirmAct(){
     if (!pending) return;
     const note = $('mNote').value.trim();
-    if (pending.act === 'suspended' && note.length < 2) { setMsg($('mErr'), '중지 사유를 적어 주세요.', 'err'); return; }
+    if (pending.need && note.length < 2) { setMsg($('mErr'), pending.need, 'err'); return; }
     $('mOk').disabled = true;
-    const { data, error } = await sb.rpc('admin_business_set_status', { p_id: pending.id, p_status: pending.act, p_note: note });
+    const { data, error } = await pending.run(note);
     $('mOk').disabled = false;
     if (error || !data || !data.ok) {
       const r = data && data.reason;
-      setMsg($('mErr'), r === 'forbidden' ? '관리자 권한이 없어요.' : r === 'not_found' ? '업체를 찾지 못했어요.' : '처리하지 못했어요. 잠시 후 다시 시도해 주세요.', 'err');
+      setMsg($('mErr'), r === 'forbidden' ? '관리자 권한이 없어요.' : r === 'not_found' ? '대상을 찾지 못했어요. 새로고침해 주세요.' : '처리하지 못했어요. 잠시 후 다시 시도해 주세요.', 'err');
       return;
     }
-    $('modal').hidden = true; pending = null;
-    setMsg($('appMsg'), '처리했어요.', 'ok');
-    await load();
+    const o = pending; $('modal').hidden = true; pending = null;
+    await o.after(); setMsg(o.say, '처리했어요.', 'ok');
   }
+
+  // ── 교육 과정 신청 (SDTI 디브리퍼 과정) ──
+  const COURSE = 'debriefer-1';
+  const CST = { paid:['결제 완료','ok'], submitted:['결제 전','warn'], cancelled:['취소','off'] };
+  const COPEN = { open:'신청과 결제를 받고 있어요.', held:'남은 자리를 모두 누군가 결제하는 중이에요. 20분 안에 결제하지 않으면 자리가 풀려요.', full:'정원이 차서 더 받지 않아요.', paused:'신청 받기를 멈춰 두었어요.', closed:'신청 기간이 끝났어요.' };
+  const fmtP = p => String(p||'').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+  let apps = [], course = null, cFilter = 'all';
+  async function loadCourse(){
+    setMsg($('cMsg'), '불러오는 중...');
+    const { data, error } = await sb.rpc('admin_course_applications', { p_course: COURSE });
+    if (error || !data || !data.ok) { setMsg($('cMsg'), '신청 목록을 불러오지 못했어요.', 'err'); return; }
+    apps = data.applications || []; course = data.course;
+    const n = s => apps.filter(a => a.status === s).length, paid = n('paid');
+    $('cAll').textContent = apps.length; $('cPaid').textContent = paid; $('cSubmitted').textContent = n('submitted'); $('cCancelled').textContent = n('cancelled');
+    $('cSeats').textContent = '정원 ' + course.seats + '명, 최소 ' + course.min_seats + '명';
+    $('cntCourse').textContent = paid; $('cntCourse').hidden = !paid;
+    $('cState').textContent = course.title + ': ' + (COPEN[course.state] || '') + ' 마감 ' + fmtD(new Date(Date.parse(course.closes_at) - 60000));
+    $('cToggle').hidden = course.state === 'closed'; $('cToggle').textContent = course.is_open ? '신청 받기 멈추기' : '신청 다시 받기';
+    setMsg($('cMsg'), ''); drawCourse();
+  }
+  function drawCourse(){
+    const list = apps.filter(a => cFilter === 'all' || a.status === cFilter);
+    if (!list.length) { $('cList').innerHTML = '<div class="empty">' + (apps.length ? '조건에 맞는 신청서가 없어요.' : '아직 신청한 분이 없어요.') + '</div>'; return; }
+    const cp = v => v ? '<button type="button" class="copy" data-copy="' + esc(v) + '">복사</button>' : '';
+    $('cList').innerHTML = list.map(a => {
+      const st = CST[a.status] || CST.submitted;
+      return '<div class="biz"><div class="top"><div><h3>' + esc(a.name) + '<span class="pill ' + st[1] + '">' + st[0] + '</span></h3><div class="sub">신청 ' + esc(fmtD(a.created_at)) + (a.paid_at ? ' · 결제 ' + esc(fmtD(a.paid_at)) : '') + (a.cancelled_at ? ' · 취소 ' + esc(fmtD(a.cancelled_at)) : '') + '</div></div></div>' +
+        '<div class="kv">' +
+          '<div><small>휴대폰</small><span>' + esc(fmtP(a.phone)) + '</span>' + cp(fmtP(a.phone)) + '</div>' +
+          '<div><small>이메일</small><span>' + esc(a.email) + '</span>' + cp(a.email) + '</div>' +
+          '<div><small>하는 일</small><span>' + esc(a.job) + '</span></div>' +
+          '<div><small>가입 계정</small><span>' + esc(a.account_email || '-') + '</span></div>' +
+          (a.merchant_uid ? '<div><small>결제 금액</small><span>' + Number(a.amount || 0).toLocaleString('ko-KR') + '원</span></div>' +
+          '<div><small>주문 번호</small><span>' + esc(a.merchant_uid) + '</span>' + cp(a.merchant_uid) + '</div>' +
+          '<div><small>본인 정밀 검사</small><span>' + (a.own_test ? '마침 (환불하면 10,000원을 빼요)' : '아직') + '</span></div>' : '') +
+        '</div>' +
+        (a.clients ? '<div class="say"><small>지금 만나는 고객</small>' + esc(a.clients) + '</div>' : '') +
+        (a.plan ? '<div class="say"><small>해 보고 싶은 활동</small>' + esc(a.plan) + '</div>' : '') +
+        (a.admin_note ? '<div class="review">메모: ' + esc(a.admin_note) + '</div>' : '') +
+        (a.status === 'paid' ? '<div class="acts"><button type="button" class="btn off" data-cancel="' + esc(a.id) + '">취소로 바꾸기</button></div>' : '') +
+      '</div>';
+    }).join('');
+  }
+  function askCancel(id){
+    const a = apps.find(x => x.id === id); if (!a) return;
+    openModal({ title: a.name + '님의 신청을 취소로 바꿀까요?', desc: '자리가 비고 다른 분이 신청할 수 있어요. 여기서는 돈이 돌아가지 않으니, 환불은 포트원 관리 화면에서 먼저 해 주세요.', ok: '취소로 바꾸기',
+      hint: '돌려드린 금액과 까닭 (신청한 분께는 보이지 않아요)', need: '돌려드린 금액과 까닭을 적어 주세요.', after: loadCourse, say: $('cMsg'),
+      run: note => sb.rpc('admin_course_cancel', { p_id: id, p_note: note }) });
+  }
+  function askToggle(){
+    if (!course) return; const to = !course.is_open;
+    openModal({ title: to ? '신청을 다시 받을까요?' : '신청 받기를 멈출까요?', desc: to ? '신청 화면에서 바로 신청하고 결제할 수 있어요.' : '신청 화면에 "지금은 신청을 받지 않습니다"라고 보여요. 이미 결제한 분께는 영향이 없어요.', ok: to ? '다시 받기' : '멈추기', after: loadCourse, say: $('cMsg'),
+      run: () => sb.rpc('admin_course_open', { p_course: COURSE, p_open: to }) });
+  }
+  let view = 'biz';
+  function setView(v, push){
+    view = v === 'course' ? 'course' : 'biz';
+    document.querySelectorAll('#side [data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+    const c = view === 'course', ready = $('gate').hidden;
+    $('topTitle').textContent = c ? '교육 과정 신청' : '등록 업체 관리';
+    $('headBiz').hidden = c; $('headCourse').hidden = !c; $('app').hidden = c || !ready; $('course').hidden = !c || !ready;
+    if (push) { try { history.replaceState(null, '', c ? '#course' : location.pathname); } catch (_) {} closeSide(); window.scrollTo(0, 0); }
+  }
+  document.querySelectorAll('#side [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view, true)));
+  window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
+  setView(location.hash.slice(1));
+  $('cTiles').addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t) return; cFilter = t.dataset.f; document.querySelectorAll('#cTiles .tile').forEach(x => x.classList.toggle('on', x === t)); drawCourse(); });
+  $('cReload').addEventListener('click', loadCourse);
+  $('cToggle').addEventListener('click', askToggle);
+  function copyText(t, v){ try { navigator.clipboard.writeText(v); const o = t.textContent; t.textContent = '복사됨'; setTimeout(() => t.textContent = o, 1200); } catch (_) {} }
+  $('cMails').addEventListener('click', e => { const m = apps.filter(a => a.status === 'paid').map(a => a.email); if (!m.length) { setMsg($('cMsg'), '결제한 분이 아직 없어요.'); return; } copyText(e.target, m.join(', ')); });
+  $('cList').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.cancel) askCancel(t.dataset.cancel); else if (t.dataset.copy) copyText(t, t.dataset.copy); });
 
   $('list').addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
@@ -217,7 +313,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
   });
   $('tiles').addEventListener('click', e => {
     const t = e.target.closest('.tile'); if (!t) return;
-    filter = t.dataset.f; document.querySelectorAll('.tile').forEach(x => x.classList.toggle('on', x === t)); render();
+    filter = t.dataset.f; document.querySelectorAll('#tiles .tile').forEach(x => x.classList.toggle('on', x === t)); render();
   });
   $('q').addEventListener('input', render);
   $('reload').addEventListener('click', load);
@@ -243,8 +339,8 @@ main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
           setMsg($('gateMsg'), '관리자 권한이 없는 계정이에요. 관리자 계정으로 다시 로그인해 주세요.', 'err');
           return;
         }
-        $('gate').hidden = true; $('app').hidden = false;
-        await load();
+        $('gate').hidden = true; setView(view);
+        await Promise.all([load(), loadCourse()]);
       } catch (e) { setMsg($('gateMsg'), '관리자 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.', 'err'); }
     }
   });

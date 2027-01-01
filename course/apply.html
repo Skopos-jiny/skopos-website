@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1기 수강 신청 | SDTI 디브리퍼 과정(가칭) | 스코포스</title>
+<meta name="description" content="SDTI 디브리퍼 과정 1기 신청서를 쓰고 수강료를 결제하는 화면입니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DC1478">
+<link rel="canonical" href="https://skopos.kr/course/apply">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKOPOS 스코포스">
+<meta property="og:title" content="1기 수강 신청 | SDTI 디브리퍼 과정(가칭) | 스코포스">
+<meta property="og:description" content="SDTI 디브리퍼 과정 1기 신청서를 쓰고 수강료를 결제하는 화면입니다.">
+<meta property="og:image" content="https://skopos.kr/og-course.jpg">
+<meta property="og:url" content="https://skopos.kr/course/apply">
+<meta property="og:locale" content="ko_KR">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/guide/guide.css?v=20261223">
+<link rel="stylesheet" href="/skopos-typo.css?v=20261203">
+<style>
+/* 디브리퍼 과정 신청과 결제 (2027-01-01). 과정 소개(/course/)와 같은 종이 모양을 쓴다.
+   신청서는 종이에 적는 것처럼 칸마다 줄 하나를 두고, 상자나 카드로 나누지 않는다. */
+html{scroll-padding-top:84px}
+body{--pink-t:#BE0F66;--rule:rgba(15,15,26,.14);--write:#7F8396}
+[hidden]{display:none!important}
+.a-in{max-width:1040px;margin:0 auto;padding:0 22px}
+.g-logo{display:inline-flex;align-items:center;gap:8px}
+.g-logo img{width:30px;height:30px;display:block}
+.g-logo span.w{color:inherit}
+.a-page .g-foot-in{max-width:996px}
+.a-page a:focus-visible,.a-page button:focus-visible,.a-page summary:focus-visible,.a-page input[type=checkbox]:focus-visible{outline:3px solid #008CDC;outline-offset:3px;border-radius:6px}
+.a-page .nb{white-space:nowrap}
+.a-page .sk-justify{text-align:left}
+.a-page main p a,.a-page main label a,.a-page main dd a,.a-page main li a:not(.g-btn){color:var(--pink-t);font-weight:700;text-underline-offset:3px}
+
+.a-head{padding:clamp(34px,5vw,60px) 0 clamp(26px,3.6vw,40px)}
+.a-name{display:flex;align-items:center;gap:9px;font-size:1.02rem;font-weight:800;color:var(--pink-t)}
+.a-name small{font-size:.76rem;font-weight:700;line-height:1;color:var(--mid);border:1px solid rgba(15,15,26,.28);border-radius:4px;padding:4px 6px}
+.a-head h1{font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.2;font-weight:800;letter-spacing:-.045em;margin:12px 0 14px}
+.a-head p.l{font-size:1.05rem;line-height:1.85;color:var(--mid);max-width:46em}
+
+.a-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:40px 52px;align-items:start;padding-bottom:clamp(64px,8vw,104px)}
+.a-paper{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:clamp(24px,4.4vw,46px);box-shadow:5px 5px 0 -1px #fff,5px 5px 0 0 var(--rule),10px 10px 0 -1px #fff,10px 10px 0 0 var(--rule)}
+.a-paper h2{font-size:1.24rem;line-height:1.45;font-weight:800;letter-spacing:-.02em}
+.a-paper h2:focus{outline:none}
+.a-paper h2 small{font-size:.86rem;font-weight:600;letter-spacing:0;color:var(--gray);margin-left:6px}
+.a-paper p{font-size:1rem;line-height:1.85;color:var(--mid)}
+.a-paper h2+p{margin-top:8px}
+.a-paper p.s{font-size:.92rem;line-height:1.75}
+.a-part{margin-top:44px}
+.a-btn{display:flex;width:100%;margin-top:22px;padding:17px 22px;border:0;font-family:inherit;font-size:1.04rem;line-height:1.45;cursor:pointer}
+.a-btn:disabled{opacity:.5;cursor:default;transform:none}
+.a-note{margin:0 0 30px;padding:15px 18px;border-radius:5px;background:var(--pink-lt);font-size:.97rem;line-height:1.75;color:#23233A}
+.a-note b{font-weight:800}
+
+/* 신청서 칸: 이름표와 적는 줄 */
+.a-f{display:grid;grid-template-columns:7.4em minmax(0,1fr);column-gap:18px;align-items:start;padding-top:18px}
+.a-f>label{font-size:1rem;line-height:1.5;font-weight:700;color:#23233A;padding-top:11px}
+.a-f>label i{font-style:normal;font-size:.84rem;font-weight:600;color:var(--gray);display:block}
+.a-f input,.a-f textarea{display:block;width:100%;border:0;border-bottom:1.5px solid var(--write);border-radius:0;background:transparent;padding:10px 2px 9px;font-family:inherit;font-size:1.06rem;line-height:1.5;color:var(--dark)}
+.a-f textarea{resize:none;overflow:hidden;min-height:46px}
+.a-f input::placeholder,.a-f textarea::placeholder{color:#727789;opacity:1}
+.a-f input:focus,.a-f textarea:focus{outline:none;border-bottom-color:var(--pink);box-shadow:0 1.5px 0 0 var(--pink)}
+.a-f [aria-invalid=true]{border-bottom-color:#B3261E}
+.a-h{margin-top:7px;font-size:.89rem;line-height:1.6;color:var(--gray)}
+.a-e{font-size:.91rem;line-height:1.6;font-weight:700;color:#B3261E}
+.a-e:not(:empty){margin-top:6px}
+
+/* 환불 기준 */
+.a-back{width:100%;border-collapse:collapse;margin-top:16px}
+.a-back th,.a-back td{text-align:left;vertical-align:baseline;border-bottom:1px solid var(--rule);padding:14px 0;line-height:1.6}
+.a-back thead th{padding:0 0 10px;font-size:.9rem;font-weight:700;color:var(--gray);border-bottom:2px solid var(--dark)}
+.a-back tbody th{font-size:1rem;font-weight:700;color:#23233A;padding-right:20px}
+.a-back tbody th span{display:block;font-size:.91rem;font-weight:500;color:var(--mid)}
+.a-back td,.a-back thead th:last-child{text-align:right;white-space:nowrap}
+.a-back td{font-size:1.08rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.a-back td small{display:block;font-size:.86rem;font-weight:600;letter-spacing:0;color:var(--gray)}
+.a-dots{list-style:none;margin-top:14px}
+.a-dots li{position:relative;padding-left:15px;font-size:.95rem;line-height:1.75;color:var(--mid)}
+.a-dots li+li{margin-top:5px}
+.a-dots li::before{content:"";position:absolute;left:1px;top:.74em;width:5px;height:5px;border-radius:50%;background:var(--write)}
+
+/* 확인과 동의 */
+.a-ck{display:block;padding:13px 0;border-bottom:1px solid var(--rule)}
+.a-ck:first-of-type{border-top:2px solid var(--dark);margin-top:14px}
+.a-ck label{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;cursor:pointer;font-size:1rem;line-height:1.7;color:#23233A}
+.a-ck input{width:20px;height:20px;margin:.22em 0 0;accent-color:var(--pink);cursor:pointer}
+.a-ck .a-e,.a-ck details{margin-left:34px}
+.a-ck summary{display:inline-block;cursor:pointer;padding:5px 0;font-size:.92rem;font-weight:700;color:var(--pink-t);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.a-ck summary::-webkit-details-marker{display:none}
+.a-kv{margin:6px 0 4px}
+.a-kv div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.a-kv dt{font-size:.91rem;line-height:1.7;font-weight:700;color:var(--gray)}
+.a-kv dd{font-size:.94rem;line-height:1.7;color:#23233A}
+
+.a-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin-top:14px;padding:15px 0 14px;border-top:2px solid var(--dark);border-bottom:1px solid var(--rule)}
+.a-sum span{font-size:1rem;color:#23233A;font-weight:600}
+.a-sum b{font-size:1.56rem;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.a-msg{font-size:.97rem;line-height:1.75;color:var(--mid)}
+.a-msg:not(:empty){margin-top:14px}
+.a-msg.err{font-weight:700;color:#B3261E}
+.a-under{margin-top:12px;font-size:.91rem!important;line-height:1.7!important}
+
+/* 오른쪽: 수강 내용 */
+.a-side{position:sticky;top:88px}
+.a-side h2{font-size:1.02rem;font-weight:800;padding-bottom:11px;border-bottom:2px solid var(--dark)}
+.a-side dl div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.a-side dt{font-size:.93rem;line-height:1.7;font-weight:700;color:var(--gray)}
+.a-side dd{font-size:.97rem;line-height:1.7;color:#23233A}
+.a-side dd strong{font-size:1.16rem;font-weight:800;letter-spacing:-.02em}
+.a-side p{margin-top:14px;font-size:.92rem;line-height:1.75;color:var(--mid)}
+
+/* 결제를 마친 화면 */
+#doneTitle{font-size:clamp(1.5rem,3vw,1.86rem);letter-spacing:-.03em}
+.a-steps{list-style:none;counter-reset:s;margin-top:14px;border-top:2px solid var(--dark)}
+.a-steps li{counter-increment:s;position:relative;padding:17px 0 18px 38px;border-bottom:1px solid var(--rule)}
+.a-steps li::before{content:counter(s);position:absolute;left:0;top:18px;width:24px;height:24px;border-radius:50%;background:var(--dark);color:#fff;font-size:.84rem;line-height:24px;font-weight:800;text-align:center}
+.a-steps b{display:block;font-size:1.06rem;line-height:1.6;font-weight:800;letter-spacing:-.01em}
+.a-steps span.t{display:block;font-size:.97rem;line-height:1.75;color:var(--mid)}
+.a-steps .g-btn{margin-top:11px;padding:11px 20px;font-size:.93rem}
+.a-rec{margin-top:16px;border-top:2px solid var(--dark)}
+.a-rec div{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.a-rec dt{font-size:.94rem;line-height:1.7;font-weight:700;color:var(--gray)}
+.a-rec dd{font-size:1rem;line-height:1.7;color:#23233A;overflow-wrap:anywhere}
+
+/* 로그인 창 닫기 (로그인 창은 skopos-auth.js 가 만든다) */
+.a-later{display:block;margin:14px auto 0;padding:9px 16px;border:0;background:none;font:inherit;font-size:.86rem;font-weight:700;color:#5A5A6E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.g-foot .g-foot-copy{color:rgba(255,255,255,.6)}
+.g-foot-biz{margin-top:12px;font-size:.78rem;line-height:1.8;color:rgba(255,255,255,.62)}
+
+@media (max-width:900px){
+  .a-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .a-side{position:static}
+  .a-grid:not(.done) .a-side{order:-1}
+}
+@media (max-width:560px){
+  .a-f{grid-template-columns:minmax(0,1fr);padding-top:20px}
+  .a-f>label{padding-top:0}
+  .a-f>label i{display:inline;margin-left:6px}
+  .a-f input,.a-f textarea{padding-top:7px}
+  .a-kv div{grid-template-columns:minmax(0,1fr);gap:0}
+  .a-rec div{grid-template-columns:5.8em minmax(0,1fr)}
+  .a-part{margin-top:38px}
+}
+</style>
+<noscript><style>#vLoad{display:none}</style></noscript>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M6RMFNZ7W3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M6RMFNZ7W3');
+</script>
+<script src="/skopos-track.js" defer></script>
+<script src="/skopos-typo.js?v=20261222" defer></script>
+</head>
+<body class="a-page">
+<nav class="g-nav" aria-label="주요 메뉴">
+  <div class="g-nav-in">
+    <a class="g-logo" href="/" aria-label="SKOPOS 스코포스 홈"><img src="/logo.png" alt="" width="60" height="60"><span class="w">SKO<span>POS</span></span></a>
+    <div class="g-nav-links"><a class="g-nav-txt" href="/course/" style="padding:7px 0">과정 안내</a></div>
+  </div>
+</nav>
+
+<main class="a-in">
+  <header class="a-head">
+    <p class="a-name">SDTI 디브리퍼 과정 <small>가칭</small></p>
+    <h1>1기 수강 신청</h1>
+    <p class="l" id="lead">신청서를 쓰고 수강료를 결제하시면 자리가 정해집니다. 여덟 자리를 먼저 결제하신 순서로 받습니다.</p>
+  </header>
+
+  <div class="a-grid" id="grid">
+    <div class="a-paper" id="paper">
+
+      <noscript><p>이 화면은 자바스크립트를 켜야 쓸 수 있습니다. 브라우저 설정에서 켜신 뒤 다시 열어 주세요.</p></noscript>
+
+      <section id="vLoad"><p role="status">신청 상태를 확인하고 있습니다.</p></section>
+
+      <section id="vGate" hidden>
+        <h2 tabindex="-1">먼저 로그인해 주세요</h2>
+        <p>신청 내용과 결제 기록을 계정에 저장합니다. 결제를 마치시면 같은 계정에서 본인 정밀 검사도 바로 하실 수 있습니다.</p>
+        <button type="button" class="g-btn p a-btn" id="loginBtn">로그인하고 신청서 쓰기</button>
+        <p class="a-under">카카오, 네이버, 구글, 이메일로 로그인합니다. 처음이시면 같은 창에서 가입하실 수 있습니다. 신청서에서는 이름, 휴대폰 번호, 이메일, 하는 일을 여쭙니다.</p>
+      </section>
+
+      <section id="vShut" hidden>
+        <h2 tabindex="-1" id="shutTitle">신청 상태</h2>
+        <p id="shutText"></p>
+        <button type="button" class="g-btn s a-btn" id="shutLogin" hidden>이미 신청하신 분은 로그인해서 확인하기</button>
+      </section>
+
+      <!-- 결제는 됐을 수 있는데 확인을 마치지 못한 상태: 새 결제를 막고 다시 확인하게 한다 -->
+      <section id="vHold" hidden>
+        <h2 tabindex="-1">결제를 확인하지 못했습니다</h2>
+        <p id="holdText"></p>
+        <button type="button" class="g-btn p a-btn" id="holdBtn">결제 다시 확인하기</button>
+        <p class="a-under">카드 승인은 이미 났을 수 있으니 다시 결제하지 말아 주세요. 계속 안 되면 결제 번호 <b id="holdId"></b>를 <a href="mailto:skopos@skopos.kr">skopos@skopos.kr</a>나 <a href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 보내 주세요.</p>
+      </section>
+
+      <form id="vForm" novalidate hidden>
+        <p class="a-note" id="formNote" role="status" hidden></p>
+        <h2 tabindex="-1">신청하시는 분</h2>
+        <div class="a-f"><label for="fName">이름</label><div><input id="fName" name="name" type="text" autocomplete="name" maxlength="30" aria-describedby="hName eName"><p class="a-h" id="hName">수료증에 이 이름을 적습니다.</p><p class="a-e" id="eName"></p></div></div>
+        <div class="a-f"><label for="fPhone">휴대폰 번호</label><div><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="010-0000-0000" aria-describedby="ePhone"><p class="a-e" id="ePhone"></p></div></div>
+        <div class="a-f"><label for="fEmail">이메일</label><div><input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="hEmail eEmail"><p class="a-h" id="hEmail">교재와 화상 수업 주소를 이 주소로 보내 드립니다.</p><p class="a-e" id="eEmail"></p></div></div>
+        <div class="a-f"><label for="fJob">하는 일</label><div><input id="fJob" name="job" type="text" autocomplete="organization-title" maxlength="60" placeholder="예: 라이프 코치, 정리수납 전문가" aria-describedby="eJob"><p class="a-e" id="eJob"></p></div></div>
+
+        <div class="a-part">
+          <h2>수업 준비에 참고할 것 <small>적지 않으셔도 됩니다</small></h2>
+          <div class="a-f"><label for="fClients">지금 만나는 고객</label><div><textarea id="fClients" name="clients" rows="1" maxlength="200" placeholder="누구를, 한 달에 몇 분쯤 만나시는지"></textarea></div></div>
+          <div class="a-f"><label for="fPlan">해 보고 싶은 활동</label><div><textarea id="fPlan" name="plan" rows="1" maxlength="300" placeholder="수업, 상담, 방문 전 준비 등"></textarea></div></div>
+        </div>
+
+        <div class="a-part" id="refund">
+          <h2>취소하실 때 돌려드리는 금액</h2>
+          <table class="a-back">
+            <thead><tr><th scope="col">취소하시는 때</th><th scope="col">돌려드리는 금액</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">베이직이 시작되기 전<span>2월 20일(토) 10시 전</span></th><td>290,000원<small>전액</small></td></tr>
+              <tr><th scope="row">베이직이 시작된 뒤, 심화가 시작되기 전<span>3월 6일(토) 10시 전</span></th><td>145,000원<small>절반</small></td></tr>
+              <tr><th scope="row">심화가 시작된 뒤</th><td>없음</td></tr>
+            </tbody>
+          </table>
+          <ul class="a-dots">
+            <li>이미 쓰신 검사 이용권은 1매에 10,000원으로 계산해 뺍니다. 본인 정밀 검사를 하셨으면 1매로 봅니다.</li>
+            <li>네 분보다 적게 모이면 과정을 열지 않습니다. 2월 17일(수)까지 알려 드리고 내신 금액을 모두 돌려 드립니다.</li>
+            <li>스코포스 사정으로 수업을 열지 못하면 그 수업의 수강료를 돌려 드립니다.</li>
+          </ul>
+        </div>
+
+        <div class="a-part">
+          <h2>확인과 동의</h2>
+          <div class="a-ck"><label><input type="checkbox" id="cAttend" aria-describedby="eAttend"><span>2월 20일(토)과 3월 6일(토)에 모두 참석할 수 있습니다.</span></label><p class="a-e" id="eAttend"></p></div>
+          <div class="a-ck"><label><input type="checkbox" id="cNotice" aria-describedby="eNotice"><span>자격증이 아닌 수료증 과정이고, 강의나 고객 연결과 수입을 약속하지 않는다는 점을 읽었습니다.</span></label><p class="a-e" id="eNotice"></p></div>
+          <div class="a-ck"><label><input type="checkbox" id="cTerms" aria-describedby="eTerms"><span>위의 환불 기준과 <a href="/terms#course" target="_blank" rel="noopener">교육 과정 수강 조건</a>에 동의합니다.</span></label><p class="a-e" id="eTerms"></p></div>
+          <div class="a-ck"><label><input type="checkbox" id="cPrivacy" aria-describedby="ePrivacy"><span>개인정보 수집과 이용에 동의합니다.</span></label><p class="a-e" id="ePrivacy"></p>
+            <details id="priv"><summary>무엇을 받고 언제 지우는지 보기</summary>
+              <dl class="a-kv">
+                <div><dt>받는 것</dt><dd>이름, 휴대폰 번호, 이메일 주소, 하는 일. 지금 만나는 고객과 해 보고 싶은 활동은 적으신 경우에만 받습니다.</dd></div>
+                <div><dt>쓰는 곳</dt><dd>신청과 결제 확인, 수업 준비와 안내, 수료증 발급</dd></div>
+                <div><dt>지우는 때</dt><dd>결제하지 않거나 취소하신 신청서는 신청 마감 뒤 30일 안에(마감 뒤에 취소하시면 취소하신 날부터 30일 안에), 수강하신 분의 신청서는 과정이 끝난 뒤 30일 안에 지웁니다. 결제 기록은 전자상거래법에 따라 5년 보관합니다.</dd></div>
+                <div><dt>동의하지 않으시면</dt><dd>동의하지 않으셔도 됩니다. 다만 신청을 받을 수 없습니다.</dd></div>
+              </dl>
+              <p class="s">보관하는 곳과 권리는 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 적어 두었습니다.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="a-part">
+          <h2>결제</h2>
+          <div class="a-sum"><span>수강료 (부가세 포함)</span><b>290,000원</b></div>
+          <button type="submit" class="g-btn p a-btn" id="payBtn">290,000원 결제하고 신청하기</button>
+          <p class="a-msg" id="payMsg" role="alert"></p>
+          <p class="a-under">NHN KCP 신용카드 결제창이 열립니다. 결제를 마치시면 이 화면에서 자리가 정해졌는지 바로 알려 드립니다.</p>
+        </div>
+      </form>
+
+      <section id="vDone" hidden>
+        <p class="a-note" id="doneNote" role="status" hidden></p>
+        <h2 tabindex="-1" id="doneTitle">자리가 정해졌습니다</h2>
+        <p>결제가 확인되어 1기 여덟 자리 가운데 하나를 맡아 두었습니다. 이 화면은 마이페이지에서 언제든 다시 보실 수 있습니다.</p>
+        <div class="a-part">
+          <h2>다음에 하실 일</h2>
+          <ol class="a-steps">
+            <li><b>지금부터 2월 18일(목)까지, 본인 정밀 검사</b><span class="t">지금 로그인하신 계정으로 바로 하실 수 있습니다. 144문항이고 35분 안팎 걸립니다. 검사를 하신 뒤에 수강을 취소하시면 <span class="nb">이용권 1매(10,000원)를</span> 뺍니다.</span><a class="g-btn s" href="/skopos_premium_quiz" data-cta="apply_done_test">정밀 검사 하러 가기</a></li>
+            <li><b>2월 17일(수)까지, 이메일 확인</b><span class="t">과정을 여는지 알려 드리고 교재와 수강생 자료, 화상 수업 주소를 <span id="dEmail"></span>로 보내 드립니다.</span></li>
+            <li><b>2월 20일(토) 10시, 베이직</b><span class="t">결과지와 활동지 한 장을 가지고 화상으로 만납니다.</span></li>
+          </ol>
+        </div>
+        <div class="a-part">
+          <h2>신청 내용</h2>
+          <dl class="a-rec">
+            <div><dt>이름</dt><dd id="dName"></dd></div>
+            <div><dt>휴대폰 번호</dt><dd id="dPhone"></dd></div>
+            <div><dt>결제 금액</dt><dd id="dAmount"></dd></div>
+            <div><dt>결제한 때</dt><dd id="dPaid"></dd></div>
+            <div><dt>주문 번호</dt><dd id="dOrder"></dd></div>
+          </dl>
+          <p class="a-under">이름이나 연락처를 바꾸거나 수강을 취소하시려면 <a href="mailto:skopos@skopos.kr">skopos@skopos.kr</a>나 <a href="https://pf.kakao.com/_dtGjX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 알려 주세요. 환불 기준은 <a href="/terms#course">이용약관의 교육 과정 조항</a>에 있습니다.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="a-side" aria-labelledby="sideTitle">
+      <h2 id="sideTitle">수강 내용</h2>
+      <dl>
+        <div><dt>베이직</dt><dd>2월 20일(토) 10시~17시, 온라인</dd></div>
+        <div><dt>심화</dt><dd>3월 6일(토) 10시~17시, 서울</dd></div>
+        <div><dt>사례 모임</dt><dd><span class="nb">3월 25일(목),</span> <span class="nb">4월 22일(목),</span> <span class="nb">5월 20일(목)</span> 저녁 8시, 온라인</dd></div>
+        <div><dt>수강료</dt><dd><strong>290,000원</strong><br>본인 정밀 검사, 실습용 이용권 5매, 교재와 자료가 들어 있습니다.</dd></div>
+        <div><dt>신청 마감</dt><dd>2월 16일(화). 여덟 분이 차면 먼저 마감합니다.</dd></div>
+      </dl>
+      <p>수업 시간표와 자주 묻는 질문은 <a href="/course/">과정 안내</a>에 있습니다.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="g-foot">
+  <div class="g-foot-in">
+    <a class="g-logo g-logo-foot" href="/" aria-label="SKOPOS 스코포스 홈"><span class="w">SKO<span>POS</span></span></a>
+    <p class="g-foot-tag">나에게 맞는 공간의 기준을 찾아 주는 공간욕구검사, 스코포스</p>
+    <div class="g-foot-legal">
+      <a href="/course/">과정 안내</a>
+      <a href="/mypage">마이페이지</a>
+      <a href="/terms">이용약관</a>
+      <a href="/privacy">개인정보처리방침</a>
+      <a href="mailto:skopos@skopos.kr">skopos@skopos.kr</a>
+    </div>
+    <p class="g-foot-biz">상호 스코포스(Skopos), 대표자 최지훈, 사업자등록번호 <span class="nb">310-13-82312</span>, 통신판매업 신고번호 <span class="nb">제2026-고양덕양구-1108호</span><br>주소 경기도 고양시 덕양구 능곡로13번길 16, 207동 1203호, <span class="nb">전화 010-2133-0426</span></p>
+    <p class="g-foot-copy">© 2026 스코포스(Skopos)</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.iamport.kr/v1/iamport.js"></script>
+<script src="/skopos-auth.js"></script>
+<script>
+(function(){
+  'use strict';
+  const FN = 'https://rgbukqphcqptnfeqipfn.supabase.co/functions/v1/course-order';
+  const COURSE = 'debriefer-1';
+  const PRICE = 290000;        // 화면 표시용. 결제 금액은 서버가 정한 주문 금액을 쓴다
+  const PEND = 'skopos_course_pending', AGREED = 'skopos_course_agreed';
+  const $ = id => document.getElementById(id);
+  const CHECKS = { attend: 'cAttend', notice: 'cNotice', terms: 'cTerms', privacy: 'cPrivacy' };
+  const FIELDS = { name: 'fName', phone: 'fPhone', email: 'fEmail', job: 'fJob', ...CHECKS };
+  const ERR = f => $('e' + FIELDS[f].slice(1));
+  let user = null, busy = false, view = '';
+  try { if (window.IMP) IMP.init('imp57703773'); } catch (e) {}
+
+  // ── 화면 전환 ──
+  function show(v, focus){
+    view = v;
+    ['vLoad', 'vGate', 'vShut', 'vHold', 'vForm', 'vDone'].forEach(id => { $(id).hidden = id !== v; });
+    $('lead').hidden = v === 'vDone' || v === 'vShut'; $('grid').classList.toggle('done', v === 'vDone');
+    if (focus) { const h = $(v).querySelector('h2'); if (h) { h.focus({ preventScroll: true }); $('paper').scrollIntoView({ block: 'start' }); } }
+  }
+  function note(id, text){ $(id).textContent = text || ''; $(id).hidden = !text; }
+  function msg(text, err){ $('payMsg').textContent = text || ''; $('payMsg').className = 'a-msg' + (err ? ' err' : ''); }
+  function button(text){ $('payBtn').disabled = busy; $('payBtn').textContent = busy ? (text || '처리하고 있습니다') : '290,000원 결제하고 신청하기'; }
+  const SHUT = {
+    full: ['1기 여덟 자리가 모두 찼습니다', '관심 가져 주셔서 고맙습니다. 취소하시는 분이 생기면 이 화면에서 다시 신청을 받습니다.'],
+    closed: ['1기 신청이 끝났습니다', '관심 가져 주셔서 고맙습니다. 다음 기수를 열면 과정 안내 화면에 적어 두겠습니다.'],
+    paused: ['지금은 신청을 받지 않습니다', '다시 열면 이 화면에서 바로 신청하실 수 있습니다. 궁금한 점은 카카오톡 채널로 물어보세요.'],
+  };
+  function shut(state, focus){ $('shutTitle').textContent = SHUT[state][0]; $('shutText').textContent = SHUT[state][1]; $('shutLogin').hidden = !!user; show('vShut', focus); }
+
+  // ── 서버 ──
+  async function call(body){
+    const sb = await SkoposAuth.getClient();
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return { success: false, status: 401 };
+    const res = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify(body) });
+    let j = {}; try { j = await res.json(); } catch (e) {}
+    j.status = res.status; return j;
+  }
+  function track(name, p){ try { window.SkoposTrack && SkoposTrack.event(name, Object.assign({ value: PRICE, result_type: 'course_' + COURSE }, p)); } catch (e) {} }
+
+  // ── 확인을 마치지 못한 결제: 이 탭에 결제 번호를 남겨 두고 새 결제를 막는다 ──
+  function keep(p){ try { sessionStorage.setItem(PEND, JSON.stringify({ imp_uid: p.imp_uid, merchant_uid: p.merchant_uid, ts: Date.now() })); } catch (e) {} }
+  function drop(){ try { sessionStorage.removeItem(PEND); } catch (e) {} }
+  function pending(){ try { const p = JSON.parse(sessionStorage.getItem(PEND) || 'null'); return p && p.imp_uid && Date.now() - p.ts < 24 * 3600 * 1000 ? p : null; } catch (e) { return null; } }
+  function hold(p, text){ keep(p); $('holdText').textContent = text || '결제사에서 승인 여부를 아직 확인하지 못했습니다. 아래 단추를 눌러 다시 확인해 주세요.'; $('holdId').textContent = p.imp_uid; $('holdBtn').disabled = false; $('holdBtn').textContent = '결제 다시 확인하기'; show('vHold', true); }
+  function gate(){
+    SkoposAuth.showGate({ title: '로그인하고 신청하기', subtitle: '신청 내용과 결제 기록을 계정에 저장합니다.<br>자주 쓰시는 계정으로 로그인해 주세요.', cta: '로그인하고 신청서 쓰기' });
+    const card = document.querySelector('.sk-gate .sk-card');
+    if (card && !card.querySelector('.a-later')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'a-later'; b.textContent = '나중에 하기'; b.addEventListener('click', closeGate); card.appendChild(b); }
+  }
+  function closeGate(){ SkoposAuth.hideGate(); if (view === 'vGate') $('loginBtn').focus(); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.sk-gate')) closeGate(); });
+
+  async function verify(p){
+    busy = true; $('holdBtn').disabled = true; $('holdBtn').textContent = '확인하고 있습니다'; button('결제를 확인하고 있습니다'); msg('');
+    if (view !== 'vHold' && view !== 'vForm') show('vLoad');
+    try {
+      const j = await call({ action: 'verify', imp_uid: p.imp_uid, merchant_uid: p.merchant_uid });
+      if (j.status === 401) { busy = false; user = null; hold(p, '로그인이 끊겨 결제 확인을 마치지 못했습니다. 결제하신 계정으로 다시 로그인하시면 이어서 확인합니다.'); gate(); return; }
+      if (j.success) { drop(); if (!j.already) track('purchase', { order_id: p.merchant_uid, user_id: user && user.id }); render(j, true); return; }
+      if (j.settled) { drop(); await load(j.message, true); return; }
+      hold(p, j.message);
+    } catch (e) { hold(p); }
+    finally { busy = false; if (view === 'vForm') button(); }
+  }
+
+  // ── 신청서 ──
+  const phoneText = v => { const d = String(v || '').replace(/\D/g, '').slice(0, 11); return d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); };
+  const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(46, t.scrollHeight + 2) + 'px'; };
+  function fill(a){
+    $('fName').value = (a && a.name) || ''; $('fPhone').value = phoneText(a && a.phone); $('fEmail').value = (a && a.email) || (user && user.email) || '';
+    $('fJob').value = (a && a.job) || ''; $('fClients').value = (a && a.clients) || ''; $('fPlan').value = (a && a.plan) || '';
+    // 결제창에 다녀오는 사이에 화면이 새로 열려도(휴대폰) 조금 전에 표시한 확인란을 되살린다
+    let agreed = false; try { agreed = !!a && sessionStorage.getItem(AGREED) === user.id; } catch (e) {}
+    Object.values(CHECKS).forEach(id => { $(id).checked = agreed; });
+  }
+  function read(){
+    const f = { name: $('fName').value, phone: $('fPhone').value, email: $('fEmail').value, job: $('fJob').value, clients: $('fClients').value, plan: $('fPlan').value };
+    Object.keys(CHECKS).forEach(k => { f[k] = $(CHECKS[k]).checked; });
+    return f;
+  }
+  function check(f){
+    const bad = {}, len = s => s.replace(/\s+/g, ' ').trim().length;
+    if (len(f.name) < 2) bad.name = '이름을 두 글자 이상 적어 주세요.';
+    if (!/^01[016789]\d{7,8}$/.test(f.phone.replace(/\D/g, ''))) bad.phone = '휴대폰 번호를 확인해 주세요. 예: 010-1234-5678';
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(f.email.trim())) bad.email = '이메일 주소를 확인해 주세요.';
+    if (len(f.job) < 2) bad.job = '하는 일을 적어 주세요.';
+    if (!f.attend) bad.attend = '이틀 모두 참석하실 수 있으면 표시해 주세요.';
+    if (!f.notice) bad.notice = '읽으신 뒤 표시해 주세요.';
+    if (!f.terms) bad.terms = '읽으신 뒤 표시해 주세요.';
+    if (!f.privacy) bad.privacy = '동의하시면 표시해 주세요.';
+    return bad;
+  }
+  function mark(bad){
+    let first = null;
+    Object.keys(FIELDS).forEach(k => { const el = $(FIELDS[k]); ERR(k).textContent = bad[k] || ''; if (bad[k]) { el.setAttribute('aria-invalid', 'true'); first = first || el; } else el.removeAttribute('aria-invalid'); });
+    return first;
+  }
+  async function submit(e){
+    e.preventDefault(); if (busy) return;
+    const f = read(), bad = check(f), first = mark(bad), n = Object.keys(bad).length;
+    if (first) { msg('확인이 필요한 곳이 ' + n + '군데 있습니다.', true); first.focus(); return; }
+    if (!window.IMP) { msg('결제창을 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요. 광고 차단 기능을 쓰신다면 잠시 꺼 주세요.', true); return; }
+    busy = true; button('결제창을 여는 중입니다'); msg('');
+    let j; try { j = await call({ action: 'apply', form: f }); } catch (err) { j = { success: false }; }
+    if (!j.success) {
+      busy = false; button();
+      if (j.status === 401) { user = null; gate(); msg('로그인이 끊겼습니다. 다시 로그인하신 뒤 결제해 주세요.', true); return; }
+      if (j.reason === 'invalid' && FIELDS[j.field]) { mark({ [j.field]: j.message }).focus(); msg('한 곳을 확인해 주세요.', true); return; }
+      if (SHUT[j.reason]) { shut(j.reason, true); return; }
+      if (j.settled === false && j.imp_uid) { hold({ imp_uid: j.imp_uid }, j.message); return; }
+      msg(j.message || '연결이 고르지 않아 신청서를 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.', true); return;
+    }
+    try { sessionStorage.setItem(AGREED, user.id); } catch (err) {}
+    if (j.paid) { busy = false; render(j, true); return; }   // 앞서 하신 결제를 찾았다
+    const o = j.order;
+    IMP.request_pay({
+      pg: 'kcp', pay_method: 'card', merchant_uid: o.merchant_uid, name: o.name, amount: o.amount,
+      buyer_name: o.buyer.name, buyer_email: o.buyer.email, buyer_tel: o.buyer.phone,
+      m_redirect_url: location.origin + '/course/apply',
+    }, async rsp => {
+      if (rsp.success) { await verify({ imp_uid: rsp.imp_uid, merchant_uid: rsp.merchant_uid }); return; }
+      busy = false; button(); failed(rsp.error_msg);
+    });
+  }
+  function failed(m){
+    m = String(m || '');
+    if (!m || /취소/.test(m)) msg('결제를 취소하셨습니다. 신청서는 저장해 두었으니 다시 누르시면 결제창이 열립니다.');
+    else msg('결제가 되지 않았습니다. ' + m, true);
+  }
+
+  // ── 상태에 맞는 화면 ──
+  const when = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+  function render(j, focus, text){
+    const a = j.application, n = text || (j.note && j.note.message) || '';
+    if (a && a.status === 'paid') {
+      $('dName').textContent = a.name; $('dPhone').textContent = phoneText(a.phone); $('dEmail').textContent = a.email;
+      $('dAmount').textContent = Number(a.amount || PRICE).toLocaleString('ko-KR') + '원'; $('dPaid').textContent = when(a.paid_at); $('dOrder').textContent = a.merchant_uid || '';
+      note('doneNote', n || (j.recovered ? '조금 전 결제를 확인해 신청을 마쳤습니다.' : '')); show('vDone', focus); return;
+    }
+    if (SHUT[j.state]) { shut(j.state, focus); if (n) $('shutText').textContent = n + ' ' + $('shutText').textContent; return; }
+    fill(a);
+    note('formNote', n || (a && a.status === 'cancelled' ? '앞선 신청은 취소되었습니다. 다시 신청하시려면 아래 내용을 확인하고 결제해 주세요.' : a ? '저장해 둔 신청서를 불러왔습니다. 결제를 마치시면 자리가 정해집니다.' : ''));
+    mark({}); msg(''); busy = false; button(); show('vForm', focus); [$('fClients'), $('fPlan')].forEach(grow);
+    track('checkout_view');
+  }
+  async function load(text, focus){
+    if (view !== 'vForm') show('vLoad');
+    let j; try { j = await call({ action: 'status' }); } catch (e) { j = { success: false }; }
+    if (j.success) { if (j.recovered) track('purchase', { order_id: j.application.merchant_uid, user_id: user && user.id }); render(j, focus, text); return; }
+    if (j.status === 401) { user = null; show('vGate', focus); return; }
+    $('shutTitle').textContent = '신청 상태를 불러오지 못했습니다'; $('shutText').textContent = (text ? text + ' ' : '') + '잠시 뒤 새로고침해 주세요. 계속 안 되면 카카오톡 채널로 알려 주세요.'; $('shutLogin').hidden = true; show('vShut', focus);
+  }
+
+  $('vForm').addEventListener('submit', submit);
+  $('loginBtn').addEventListener('click', gate);
+  $('shutLogin').addEventListener('click', gate);
+  $('holdBtn').addEventListener('click', () => { if (busy) return; const p = pending(); if (!user) { gate(); return; } if (p) verify(p); else load('', true); });
+  $('fPhone').addEventListener('blur', () => { $('fPhone').value = phoneText($('fPhone').value); });
+  ['fClients', 'fPlan'].forEach(id => $(id).addEventListener('input', e => grow(e.target)));
+  // 고친 칸은 바로 안내를 지운다
+  Object.keys(FIELDS).forEach(k => $(FIELDS[k]).addEventListener(CHECKS[k] ? 'change' : 'input', () => { if ($(FIELDS[k]).getAttribute('aria-invalid')) { $(FIELDS[k]).removeAttribute('aria-invalid'); ERR(k).textContent = ''; if (!$('vForm').querySelector('[aria-invalid=true]')) msg(''); } }));
+  document.addEventListener('click', e => { const a = e.target.closest ? e.target.closest('[data-cta]') : null; if (a && typeof window.gtag === 'function') window.gtag('event', 'course_cta_click', { target: a.getAttribute('data-cta') }); });
+
+  // ── 시작 ──
+  // 휴대폰 결제 뒤 돌아옴: 주소의 결제 번호는 한 번만 쓰고 지운다
+  const q = new URLSearchParams(location.search);
+  const ret = /^imp_\d{6,20}$/.test(q.get('imp_uid') || '') ? { imp_uid: q.get('imp_uid'), merchant_uid: q.get('merchant_uid') || undefined, ok: q.get('imp_success') !== 'false', error: q.get('error_msg') } : null;
+  if (ret || q.has('imp_success')) { try { history.replaceState({}, '', location.pathname); } catch (e) {} }
+  show('vLoad');
+  (async () => {
+    let sb;
+    try { sb = await SkoposAuth.getClient(); }
+    catch (e) { $('shutTitle').textContent = '로그인 기능을 불러오지 못했습니다'; $('shutText').textContent = '인터넷 연결을 확인하고 새로고침해 주세요.'; $('shutLogin').hidden = true; show('vShut'); return; }
+    await SkoposAuth.guard({ passive: true, async onReady(u){
+      user = u; const p = ret && ret.ok ? ret : pending();
+      if (p) { await verify(p); return; }
+      await load(); if (ret && !ret.ok && view === 'vForm') failed(ret.error);
+    } });
+    if (user) return;
+    if (ret && ret.ok) keep(ret);   // 다른 브라우저로 돌아와 로그인이 풀린 경우: 로그인하면 이어서 확인한다
+    if (pending()) { hold(pending(), '결제하신 계정으로 로그인하시면 이어서 확인합니다.'); return; }
+    let s = null; try { s = (await sb.rpc('course_state', { p_course: COURSE })).data; } catch (e) {}
+    if (user) return;
+    if (s && SHUT[s.state]) shut(s.state); else show('vGate');
+  })();
+})();
+</script>
+</body>
+</html>

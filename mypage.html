@@ -210,6 +210,13 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
       <button type="button" class="tile" data-go="payments"><small>인테리어 검사 이용권</small><b id="tileCredits">0회</b><span>남은 횟수</span></button>
       <button type="button" class="tile" data-go="shares" id="tileSharesBtn" hidden><small>결과를 공유 중인 업체</small><b id="tileShares">0곳</b><span>공유 상태를 확인하고 중지할 수 있어요</span></button>
     </div>
+    <!-- 신청한 교육 과정이 있을 때만 보인다 (renderCourse) -->
+    <div class="section" id="courseCard" hidden>
+      <div class="section-tag">COURSE</div>
+      <div class="section-title" id="courseTitle"></div>
+      <p style="font-size:.84rem;color:#5A5A6E;line-height:1.7;margin:8px 0 14px" id="courseText"></p>
+      <a class="btn-cta" id="courseLink" href="/course/apply"></a>
+    </div>
     <div class="section">
       <div class="section-tag">START</div>
       <div class="section-title">정밀 검사 결과지가 어떤 형태인지 먼저 확인해 보세요</div>
@@ -356,7 +363,7 @@ function toast(msg, dur=2800){
   else{badgeEl.textContent='이메일 가입';badgeEl.className='profile-badge badge-email';}
 
   // 병렬 로드
-  await Promise.all([renderResults(session.user), renderPayments(session.user), renderCouple(session), renderInterior(session.user), renderShares(), renderAdminLink()]);
+  await Promise.all([renderResults(session.user), renderPayments(session.user), renderCouple(session), renderInterior(session.user), renderShares(), renderAdminLink(), renderCourse()]);
 })();
 
 // HTML 이스케이프 (DB·세션 값은 화면에 넣기 전에 반드시 통과)
@@ -482,6 +489,21 @@ async function renderInterior(user){
   }catch(_){area.innerHTML='';}
 }
 
+// ── 교육 과정 신청 (SDTI 디브리퍼 과정, 2027-01-01) ─────────────
+// 신청서와 결제는 /course/apply 에 있고, 여기서는 그 화면으로 가는 카드만 보여 준다
+async function myCourses(){
+  try{ const {data}=await sb.rpc('my_courses'); return (data&&data.ok&&data.courses)||[]; }catch(_){ return []; }
+}
+async function renderCourse(){
+  const list=await myCourses();
+  const paid=list.find(c=>c.status==='paid'), open=list.find(c=>c.status==='submitted'&&(c.state==='open'||c.state==='held'));
+  if(!paid&&!open) return;
+  const set=(id,t)=>{ document.getElementById(id).textContent=t; };
+  if(paid){ set('courseTitle','SDTI 디브리퍼 과정 1기 자리가 정해졌어요'); set('courseText','다음에 하실 일과 일정, 신청 내용을 확인할 수 있어요.'); set('courseLink','신청 내용 보기'); }
+  else{ set('courseTitle','디브리퍼 과정 신청서가 저장돼 있어요'); set('courseText','결제를 마치면 자리가 정해져요. 먼저 결제한 순서로 여덟 분까지 받아요.'); set('courseLink','이어서 결제하기'); }
+  document.getElementById('courseCard').hidden=false;
+}
+
 // ── 결제 내역 렌더링 ─────────────────────────────────────────
 async function fetchPayments(user){
   return sb.from('payments')
@@ -541,7 +563,7 @@ async function renderPayments(user){
       const isCouple = /커플/.test(p.order_name||'') || p.pg==='couple';
       return `<div class="pay-item">
         <div class="pay-left">
-          <div class="pay-name">${esc(payName(p))}${isCouple?' <a class="pay-link" href="couple.html">결과지 보기</a>':''}</div>
+          <div class="pay-name">${esc(payName(p))}${isCouple?' <a class="pay-link" href="couple.html">결과지 보기</a>':''}${p.product==='course'&&cls==='ok'?' <a class="pay-link" href="/course/apply">신청 내용 보기</a>':''}</div>
           <div class="pay-detail">${date} ${time} · ${payMethod(p)} · 주문번호 ${esc((p.merchant_uid||p.imp_uid||'').slice(-12))}</div>
         </div>
         <div class="pay-right">
@@ -552,7 +574,7 @@ async function renderPayments(user){
     }).join('')}
   </div>
   <div style="margin-top:16px;padding:12px 14px;background:#F7F8FC;border-radius:10px;font-size:.74rem;color:#6B7286;line-height:1.7">
-    💡 결제 관련 문의: skopos@skopos.kr · 환불은 결제일로부터 7일 이내 미이용 시 가능
+    💡 결제 관련 문의: skopos@skopos.kr · 환불은 결제일로부터 7일 이내 미이용 시 가능${data.some(p=>p.product==='course')?'<br>교육 과정의 환불은 이용약관의 교육 과정 조항을 따라요.':''}
   </div>`;
 }
 
@@ -673,6 +695,13 @@ async function openWithdraw(){
   if(coupleAny) deleteItems += '<li>커플 진단 연결 정보</li>';
   try{ const ir = await sb.from('interior_results').select('id',{count:'exact',head:true}); if(ir && ir.count) deleteItems += '<li>인테리어 공간욕구검사 결과 '+ir.count+'건</li>'; }catch(_){}
 
+  let courseWarn = '';
+  const courses = await myCourses();
+  if(courses.length) deleteItems += '<li>교육 과정 신청서</li>';
+  if(courses.some(c=>c.status==='paid')){
+    courseWarn = '<div class="wd-note" style="background:#FFF4F4;color:#A33">결제하신 교육 과정이 있습니다. 탈퇴하시면 신청 정보가 지워지고 자리도 없어집니다. 수강을 취소하시려면 탈퇴하시기 전에 skopos@skopos.kr로 환불을 먼저 신청해 주세요.</div>';
+  }
+
   let keepItems = '';
   if(payTotal){
     keepItems = '<h5>법령에 따라 보관되는 항목</h5><ul>'
@@ -689,6 +718,7 @@ async function openWithdraw(){
     '<h5>즉시 삭제되는 항목</h5><ul>'+deleteItems+'</ul>'
     + keepItems
     + coupleWarn
+    + courseWarn
     + '<label class="wd-label" for="wdReason">탈퇴 사유 (선택)</label>'
     + '<select id="wdReason">'
       + '<option value="">선택 안 함</option>'
