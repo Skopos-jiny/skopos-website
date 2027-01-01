@@ -169,7 +169,7 @@ label.f input:focus{outline:2px solid rgba(233,30,140,.35);border-color:var(--pi
 </nav>
 <main>
   <div class="panel active" id="panelSettings">
-  <div class="pg-head"><div><h2>업체 설정</h2><p>고객에게 검사 링크를 보내고, 고객이 공유에 동의한 결과를 상담 가이드로 받아 보는 곳이에요. 검사는 업체의 이용권으로 진행돼요.</p></div></div>
+  <div class="pg-head"><div><h2>업체 설정</h2><p>고객에게 검사 링크를 보내고, 고객이 공유에 동의한 결과를 상담 가이드로 받아 보는 곳이에요. 고객의 검사는 이용권이 없어도 진행되고, 결과를 구매할 때 고객 1명당 이용권 1회가 쓰여요.</p></div></div>
   <div class="card" id="loadCard"><p class="msg" id="loadMsg">업체 정보를 확인하고 있어요...</p></div>
 
   <!-- 업체 정보 등록 / 수정 -->
@@ -384,7 +384,7 @@ label.f input:focus{outline:2px solid rgba(233,30,140,.35);border-color:var(--pi
   }
 
   const TERMS_V = 'biz-v2-2026-11';
-  const TEST = { interior: { name: '인테리어 공간욕구검사', full: 'SDTI 인테리어 공간욕구검사', short: '인테리어', path: '/interior-beta?i=', info: '56문항, 15분 안팎이에요.', item: '상담 가이드', view: '가이드 보기' }, premium: { name: 'SDTI 정밀검사', full: 'SDTI 정밀검사', short: '정밀', path: '/skopos_premium_quiz.html?i=', info: '8개 영역 144문항이에요.', item: '리포트', view: '리포트 보기' } };
+  const TEST = { interior: { name: '인테리어 공간욕구검사', full: 'SDTI 인테리어 공간욕구검사', short: '인테리어', path: '/interior-beta?i=', info: '56문항, 15분 안팎이에요.', item: '상담 가이드', view: '가이드 보기' }, premium: { name: 'SDTI 정밀검사', full: 'SDTI 정밀검사', short: '정밀', path: '/skopos_premium_quiz.html?i=', info: '8개 영역 144문항, 35분 내외예요.', item: '리포트', view: '리포트 보기' } };
   const tt = c => TEST[c && c.test_type] || TEST.interior;
   const link = (code, type) => location.origin + (TEST[type] || TEST.interior).path + code;
   const guideText = (code, type) => '[' + biz.name + '] 상담 전에 ' + (TEST[type] || TEST.interior).full + '를 부탁드려요. ' + (TEST[type] || TEST.interior).info + ' 따로 결제하실 것은 없고, 결과는 동의하신 범위에서 상담 준비에만 씁니다.\n' + link(code, type);

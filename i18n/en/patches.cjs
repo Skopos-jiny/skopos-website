@@ -14,7 +14,7 @@ const foot = (enHref, koHref) => ['<a href="' + enHref + '" hreflang="en" lang="
 // 좁은 화면 안내: 한국어 화면에서는 "브라우저 언어가 한국어가 아닐 때 영어판 안내", 영어 화면에서는 "브라우저 언어가 한국어일 때 한국어판 안내"
 const HINT_JS = ["if(!/^ko\\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');", "if(/^ko\\b/i.test(navigator.language||''))document.documentElement.classList.add('lang-other');"];
 const hint = (enHref, koHref) => ['<p class="lang-hint"><a href="' + enHref + '" hreflang="en" lang="en">View this page in English →</a></p>', '<p class="lang-hint"><a href="' + koHref + '" hreflang="ko" lang="ko">한국어로 보기 →</a></p>'];
-const OG = { all: 'og-image-v3.jpg', rep: 'og-image-en.jpg' };   // 영어 글자가 들어간 대표 이미지
+const OG = { all: 'og-image-v4.jpg', rep: 'og-image-en-v2.jpg' };   // 영어 글자가 들어간 대표 이미지
 const url = (ko, en) => [
   ['<link rel="canonical" href="' + ko + '">', '<link rel="canonical" href="' + en + '">'],
   ['<meta property="og:url" content="' + ko + '">', '<meta property="og:url" content="' + en + '">'],
@@ -216,9 +216,11 @@ module.exports = {
     ["((r.data&&r.data.message)||'잠시 후 다시 시도해 주세요.')", "enMsg(r.data&&r.data.message,'잠시 후 다시 시도해 주세요.')"],
     ["toast((r.data && r.data.message) || '잠시 후 다시 시도해 주세요.');", "toast(enMsg(r.data && r.data.message, '잠시 후 다시 시도해 주세요.'));"],
   ],
-  'terms.html': [LANG, TYPO, css2(''), alt('/en/terms', '/terms'), LEGAL_NOTE('이용약관', '/terms')],
-  'privacy.html': [LANG, TYPO, css2(''), alt('/en/privacy', '/privacy'), LEGAL_NOTE('개인정보처리방침', '/privacy')],
-  'couple.html': [LANG, TYPO, css2(CSS_COUPLE), alt('/en/couple', '/couple'),
+  'terms.html': [LANG, TYPO, css2(''), alt('/en/terms', '/terms'), LEGAL_NOTE('이용약관', '/terms'),
+    ['<link rel="canonical" href="https://skopos.kr/terms">', '<link rel="canonical" href="https://skopos.kr/en/terms">']],
+  'privacy.html': [LANG, TYPO, css2(''), alt('/en/privacy', '/privacy'), LEGAL_NOTE('개인정보처리방침', '/privacy'),
+    ['<link rel="canonical" href="https://skopos.kr/privacy">', '<link rel="canonical" href="https://skopos.kr/en/privacy">']],
+  'couple.html': [LANG, TYPO, { all: 'og-couple-v2.jpg', rep: 'og-couple-en.jpg' }, css2(CSS_COUPLE), alt('/en/couple', '/couple'),
     // 날짜: 2026-12-23 꼴로
     { from: 'function today(){', to: "+d.getDate()+'.'; }", rep: "function today(){ return new Date().toLocaleDateString('en-CA'); }" },
     // 점수 수준 "보통"은 문항의 보기 "보통(Neutral)"과 글자가 같아 따로 적는다
@@ -243,7 +245,7 @@ module.exports = {
     ['<link rel="alternate" hreflang="ko" href="https://skopos.kr/en/interior-beta">', '<link rel="alternate" hreflang="ko" href="https://skopos.kr/interior-beta">'],
     ['<link rel="alternate" hreflang="x-default" href="https://skopos.kr/en/interior-beta">', '<link rel="alternate" hreflang="x-default" href="https://skopos.kr/interior-beta">'],
     ['"item": "https://skopos.kr/"', '"item": "https://skopos.kr/en/"'],
-    { all: 'https://skopos.kr/og-interior.jpg', rep: 'https://skopos.kr/og-image-en.jpg' },   // 한국어 글자가 든 그림 대신 영어 대표 이미지
+    { all: 'https://skopos.kr/og-interior.jpg', rep: 'https://skopos.kr/og-image-en-v2.jpg' },   // 한국어 글자가 든 그림 대신 영어 대표 이미지
   ],
   'interior-pay.html': [LANG, css2(''),
     ['<a href="/en/interior-pay" hreflang="en" lang="en" id="langAlt">English</a>', '<a href="/interior-pay" hreflang="ko" lang="ko" id="langAlt">한국어</a>'],

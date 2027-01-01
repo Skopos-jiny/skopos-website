@@ -43,8 +43,8 @@ h2{font-size:1rem;margin:0 0 12px}
 .done .big{font-size:2.2rem}
 [hidden]{display:none!important}
 
-.lang-alt{text-align:center;margin:16px 0 0;font-size:.78rem;color:#8890A4}
-.lang-alt a{color:inherit;text-decoration:underline}
+.lang-alt{text-align:center;margin:6px 0 0;font-size:.78rem;color:#8890A4}
+.lang-alt a{display:inline-block;padding:10px 14px;color:inherit;text-decoration:underline}
 /* English version */
 /* English version: text runs longer than Korean */
 html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;line-height:1.45}
@@ -67,7 +67,7 @@ html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw
     <div class="plans">
       <button type="button" class="plan sel" data-plan="single"><div class="pn">Single pass</div><div class="pp">₩59,900</div><div class="pd">1 test; the result and PDF stay available.</div></button>
       <button type="button" class="plan" data-plan="premium1" id="planPrem" hidden><div class="pn">SDTI Full Test credit ×1 (for businesses)</div><div class="pp">₩59,900</div><div class="pd">For registered businesses only. One credit is used each time you purchase a customer's Full Test report on the business screen.</div></button>
-      <button type="button" class="plan" data-plan="pack10" id="planPack" hidden><div class="pn">10-test pass</div><div class="pp">₩100,000</div><div class="pd">For registered businesses only. One pass is used each time you send a test link to a customer from the business screen.</div></button>
+      <button type="button" class="plan" data-plan="pack10" id="planPack" hidden><div class="pn">10-test pass</div><div class="pp">₩100,000</div><div class="pd">For registered businesses only. One pass is used each time you purchase a customer's consultation guide on the business screen.</div></button>
     </div>
     <button class="btn" id="payBtn" type="button" disabled>Checking sign-in...</button>
     <p class="msg" id="payMsg"></p>
@@ -75,7 +75,7 @@ html[lang="en"] .toast{white-space:normal;width:max-content;max-width:calc(100vw
 
   <div class="card">
     <h2>Have a pass code?</h2>
-    <div class="row"><input id="code" placeholder="e.g. INTERIORBETA" autocomplete="off" maxlength="40"><button type="button" id="codeBtn">Register</button></div>
+    <div class="row"><input id="code" placeholder="Enter your code" autocomplete="off" maxlength="40"><button type="button" id="codeBtn">Register</button></div>
     <p class="msg" id="codeMsg"></p>
   </div>
 

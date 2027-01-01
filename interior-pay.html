@@ -43,8 +43,8 @@ h2{font-size:1rem;margin:0 0 12px}
 .done .big{font-size:2.2rem}
 [hidden]{display:none!important}
 /* 언어 전환 링크 */
-.lang-alt{text-align:center;margin:16px 0 0;font-size:.78rem;color:#8890A4}
-.lang-alt a{color:inherit;text-decoration:underline}
+.lang-alt{text-align:center;margin:6px 0 0;font-size:.78rem;color:#8890A4}
+.lang-alt a{display:inline-block;padding:10px 14px;color:inherit;text-decoration:underline}
 /* lang-css */
 </style>
 <script src="/skopos-track.js" defer></script>
@@ -65,7 +65,7 @@ h2{font-size:1rem;margin:0 0 12px}
     <div class="plans">
       <button type="button" class="plan sel" data-plan="single"><div class="pn">1회 이용권</div><div class="pp">59,900원</div><div class="pd">검사 1번, 결과와 PDF는 계속 다시 볼 수 있어요.</div></button>
       <button type="button" class="plan" data-plan="premium1" id="planPrem" hidden><div class="pn">SDTI 정밀검사 횟수권 1회 (업체용)</div><div class="pp">59,900원</div><div class="pd">등록 업체 전용이에요. 업체 화면에서 고객의 정밀검사 리포트를 구매할 때 1회씩 쓰여요.</div></button>
-      <button type="button" class="plan" data-plan="pack10" id="planPack" hidden><div class="pn">10회 이용권</div><div class="pp">100,000원</div><div class="pd">등록 업체 전용이에요. 업체 화면에서 고객에게 검사 링크를 보낼 때 1회씩 쓰여요.</div></button>
+      <button type="button" class="plan" data-plan="pack10" id="planPack" hidden><div class="pn">10회 이용권</div><div class="pp">100,000원</div><div class="pd">등록 업체 전용이에요. 업체 화면에서 고객의 상담 가이드를 구매할 때 1회씩 쓰여요.</div></button>
     </div>
     <button class="btn" id="payBtn" type="button" disabled>로그인 확인 중...</button>
     <p class="msg" id="payMsg"></p>
@@ -73,7 +73,7 @@ h2{font-size:1rem;margin:0 0 12px}
 
   <div class="card">
     <h2>이용권 코드가 있으신가요?</h2>
-    <div class="row"><input id="code" placeholder="예: INTERIORBETA" autocomplete="off" maxlength="40"><button type="button" id="codeBtn">등록</button></div>
+    <div class="row"><input id="code" placeholder="받으신 코드 입력" autocomplete="off" maxlength="40"><button type="button" id="codeBtn">등록</button></div>
     <p class="msg" id="codeMsg"></p>
   </div>
 
