@@ -63,3 +63,7 @@ test('공유 그림: 1200x630 이고 한국어, 영어 화면이 각자의 그�
   for (const f of ['en/index.html', 'en/payment.html', 'en/skopos_premium_quiz.html', 'en/skopos_sample_result.html']) assert.ok(read(f).includes('og-image-en-v2.jpg'), f);
   assert.ok(read('couple.html').includes('og-couple-v2.jpg')); assert.ok(read('en/couple.html').includes('og-couple-en.jpg'));
 });
+test('바닥글의 저작권 연도는 모든 화면이 같다', () => {
+  const files = ['index.html', 'skopos_premium_quiz.html', 'event/index.html', 'course/index.html', 'course/apply.html', 'guide/index.html', 'en/index.html', 'en/guide/index.html'];
+  const years = new Set(files.flatMap(f => [...read(f).matchAll(/© ([\d-]+)/g)].map(m => m[1]))); assert.equal(years.size, 1, [...years].join());
+});
